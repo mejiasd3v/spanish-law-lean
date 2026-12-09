@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { useMemo, useState } from 'react';
+import { type KeyboardEvent, useMemo, useState } from 'react';
+import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
 import { formatInt, labelForKind } from '../../lib/format';
 import type { BillLintFault } from '../../types';
@@ -24,7 +25,6 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
         return bills.map((b, idx) => ({
             key: readString(b, 'expediente') || String(idx),
             expediente: readString(b, 'expediente'),
-            tipo: readString(b, 'tipo'),
             titulo: readString(b, 'titulo'),
             situacion: readString(b, 'situacion'),
             fecha: readString(b, 'fecha_presentacion'),
@@ -52,260 +52,277 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
         });
     }, [normalizedBills, billQuery, procFilter]);
 
+    const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            setMode((prev) => (prev === 'original' ? 'revised' : 'original'));
+        }
+    };
+
     return (
         <Layout>
-            <Head title="BillLint · Linter legislativo en Lean 4" />
+            <Head title="BillLint · Derecho Español en Lean 4" />
 
-            {/* Editorial Header */}
+            {/* Header */}
             <header className="border-b border-[#E5E2DC] pb-8">
-                <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#FDE68A] bg-[#FFFBEB] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#B45309] uppercase">
-                        BillLint · Técnica normativa verificada
-                    </span>
-                    <span className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-0.5 font-mono text-[11px] font-medium text-[#15803D]">
-                        theorem revised_passes
-                    </span>
-                </div>
-                <h1 className="mt-3 font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
-                    Linter legislativo previo al BOE
+                <p className="font-mono text-xs font-semibold text-[#92400E] uppercase">Linter legislativo · Lean 4</p>
+                <h1 className="mt-2 font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
+                    BillLint previo al BOE
                 </h1>
-                <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#52525B]">
-                    Comprobador formal escrito en Lean 4 para detectar defectos de técnica normativa en Proyectos de Ley
-                    antes de su publicación: numeraciones duplicadas, saltos de apartados, remisiones inexistentes,
-                    referencias a preceptos derogados, palabras omitidas y contradicciones internas.
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#57534E]">
+                    Comprueba proyectos de ley antes de publicarse: numeraciones duplicadas, saltos, remisiones rotas y
+                    contradicciones.
                 </p>
             </header>
 
-            {/* Interactive Draft Comparison Toggle */}
-            <section className="mt-8">
-                <div className="grid gap-3 md:grid-cols-2">
+            {/* Draft Comparison Tabs */}
+            <section aria-label="Comparación de borrador original y texto revisado" className="mt-8">
+                <div role="tablist" aria-label="Versión del borrador" className="grid gap-3 md:grid-cols-2">
                     <button
+                        id="tab-original"
                         type="button"
+                        role="tab"
+                        aria-selected={mode === 'original'}
+                        aria-controls="panel-borrador"
                         onClick={() => setMode('original')}
-                        className={`rounded-lg border p-5 text-left transition ${
+                        onKeyDown={handleTabKeyDown}
+                        className={`pressable rounded-xl border p-5 text-left ${
                             mode === 'original'
                                 ? 'border-[#991B1B] bg-[#FEF2F2] ring-1 ring-[#991B1B]'
-                                : 'border-[#E5E2DC] bg-white hover:border-[#D4D0C8]'
+                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#991B1B]">Borrador Original</span>
-                            <span className="rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#991B1B] tabular-nums">
-                                {originalFaults.length} defectos probados en Lean
+                            <span className="font-serif text-2xl text-[#18181B]">Borrador original</span>
+                            <span className="rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#991B1B] tabular-nums">
+                                {originalFaults.length} defectos
                             </span>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
-                            Texto de anteproyecto con las siete familias de defectos reales observadas en el corpus
-                            histórico del BOE, demostrados mecánicamente antes de su enmienda.
+                        <p className="mt-1.5 text-sm text-[#57534E]">
+                            Anteproyecto con las siete clases de error más frecuentes del BOE.
                         </p>
                     </button>
 
                     <button
+                        id="tab-revised"
                         type="button"
+                        role="tab"
+                        aria-selected={mode === 'revised'}
+                        aria-controls="panel-borrador"
                         onClick={() => setMode('revised')}
-                        className={`rounded-lg border p-5 text-left transition ${
+                        onKeyDown={handleTabKeyDown}
+                        className={`pressable rounded-xl border p-5 text-left ${
                             mode === 'revised'
-                                ? 'border-[#15803D] bg-[#F0FDF4] ring-1 ring-[#15803D]'
-                                : 'border-[#E5E2DC] bg-white hover:border-[#D4D0C8]'
+                                ? 'border-[#166534] bg-[#F0FDF4] ring-1 ring-[#166534]'
+                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#15803D]">Texto Revisado</span>
-                            <span className="rounded-full border border-[#BBF7D0] bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#15803D] tabular-nums">
-                                {revisedFaults.length} defectos · revised_passes
+                            <span className="font-serif text-2xl text-[#18181B]">Texto revisado</span>
+                            <span className="rounded-full border border-[#BBF7D0] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#166534] tabular-nums">
+                                {revisedFaults.length} defectos
                             </span>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
-                            Tras aplicar las enmiendas técnicas sugeridas, el núcleo de Lean demuestra que la lista de
-                            incidencias del borrador revisado es exactamente vacía.
+                        <p className="mt-1.5 text-sm text-[#57534E]">
+                            Enmiendas aplicadas y verificadas con{' '}
+                            <code className="font-mono text-xs">revised_passes</code>.
                         </p>
                     </button>
                 </div>
 
-                {mode === 'original' ? (
-                    <div className="mt-5 space-y-3">
-                        {originalFaults.map((fault, idx) => (
-                            <article
-                                key={`${fault.kind}-${fault.site}-${idx}`}
-                                className="rounded-lg border border-[#E5E2DC] bg-white p-5"
-                            >
-                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FEF2F2] font-mono text-xs font-semibold text-[#991B1B]">
-                                            {idx + 1}
-                                        </span>
-                                        <span className="rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#991B1B]">
-                                            {fault.kind}
-                                        </span>
-                                        <span className="text-xs font-medium text-[#52525B]">
-                                            {labelForKind(fault.kind)}
-                                        </span>
-                                    </div>
-                                    <div className="flex items-center gap-2 font-mono text-xs text-[#52525B]">
-                                        <span>
-                                            Sitio: <strong className="text-[#18181B]">{fault.site}</strong>
-                                        </span>
-                                        {fault.target && (
-                                            <span>
-                                                · Objetivo: <strong className="text-[#991B1B]">{fault.target}</strong>
+                <div
+                    id="panel-borrador"
+                    role="tabpanel"
+                    aria-labelledby={mode === 'original' ? 'tab-original' : 'tab-revised'}
+                    className="mt-5"
+                >
+                    {mode === 'original' ? (
+                        <div className="space-y-3">
+                            {originalFaults.map((fault, idx) => (
+                                <article key={`${fault.kind}-${fault.site}-${idx}`} className="card-surface p-5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FEF2F2] font-mono text-xs font-semibold text-[#991B1B]">
+                                                {idx + 1}
                                             </span>
-                                        )}
+                                            <span className="rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-0.5 text-xs font-semibold text-[#991B1B]">
+                                                {labelForKind(fault.kind)}
+                                            </span>
+                                        </div>
+                                        <span className="font-mono text-xs text-[#57534E]">
+                                            <strong className="text-[#18181B]">{fault.site}</strong>
+                                            {fault.target ? ` → ${fault.target}` : ''}
+                                        </span>
                                     </div>
-                                </div>
 
-                                <p className="mt-3 text-sm font-medium text-[#18181B]">{fault.message}</p>
+                                    <p className="mt-3 text-sm leading-relaxed font-medium text-[#18181B]">
+                                        {fault.message}
+                                    </p>
 
-                                <div className="mt-3 rounded-md border border-[#BBF7D0] bg-[#F0FDF4]/60 px-3.5 py-2.5 text-xs text-[#15803D]">
-                                    <span className="font-mono font-semibold uppercase">Enmienda técnica: </span>
-                                    <span className="text-[#18181B]">{fault.fix}</span>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="mt-5 rounded-lg border border-[#BBF7D0] bg-white p-8">
-                        <div className="flex flex-wrap items-center justify-between gap-4">
-                            <div>
-                                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1 font-mono text-xs font-semibold text-[#15803D]">
-                                    <span className="h-2 w-2 rounded-full bg-[#15803D]" />0 defectos detectados
-                                </span>
-                                <h2 className="mt-3 font-serif text-3xl text-[#18181B]">
-                                    Texto listo para tramitación parlamentaria
-                                </h2>
-                                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#52525B]">
-                                    Todas las remisiones internas y externas resuelven a preceptos activos del corpus
-                                    BOE, la numeración es estrictamente correlativa y sin duplicados, y no subsisten
-                                    contradicciones ni omisiones léxicas.
-                                </p>
-                            </div>
+                                    <p className="mt-2.5 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2 text-sm text-[#18181B]">
+                                        <span className="font-semibold text-[#166534]">Enmienda: </span>
+                                        {fault.fix}
+                                    </p>
+                                </article>
+                            ))}
                         </div>
+                    ) : (
+                        <div className="card-surface p-6 ring-1 ring-[#BBF7D0]">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1 text-xs font-semibold text-[#166534]">
+                                <span aria-hidden="true">✓</span> 0 defectos
+                            </span>
+                            <h2 className="mt-3 font-serif text-3xl text-[#18181B]">Texto listo para tramitación</h2>
+                            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+                                Todas las remisiones resuelven a preceptos en vigor, la numeración es correlativa y no
+                                quedan contradicciones.
+                            </p>
 
-                        <pre className="mt-5 overflow-x-auto rounded-md border border-[#E5E2DC] bg-[#FAF9F6] p-4 font-mono text-xs leading-relaxed text-[#18181B]">
-                            <code>{`theorem revised_passes : BillLint.lint corpus revisedBill = [] := by\n  decide +kernel`}</code>
-                        </pre>
-                    </div>
-                )}
+                            <pre className="mt-4 overflow-x-auto rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-4 font-mono text-xs leading-relaxed text-[#18181B]">
+                                <code>{`theorem revised_passes : BillLint.lint corpus revisedBill = [] := by\n  decide +kernel`}</code>
+                            </pre>
+                        </div>
+                    )}
+                </div>
             </section>
 
-            {/* XV Legislatura Proyectos de Ley Table */}
-            <section className="mt-12">
+            {/* XV Legislatura Bills Table */}
+            <section aria-labelledby="sec-proyectos" className="mt-14">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="font-mono text-[11px] tracking-wider text-[#991B1B] uppercase">
-                            Cortes Generales / Senado Open Data · XV Legislatura
-                        </p>
-                        <h2 className="mt-1 font-serif text-3xl text-[#18181B]">
-                            Proyectos de Ley ({formatInt(bills.length)} iniciativas)
+                        <h2 id="sec-proyectos" className="font-serif text-3xl text-[#18181B]">
+                            Proyectos de Ley ({formatInt(bills.length)})
                         </h2>
+                        <p className="mt-1 text-sm text-[#57534E]">
+                            XV Legislatura · Cortes Generales y Senado Open Data.
+                        </p>
                     </div>
 
                     <div className="w-full sm:w-72">
+                        <label htmlFor="bills-search" className="sr-only">
+                            Buscar proyectos de ley
+                        </label>
                         <input
+                            id="bills-search"
                             type="search"
                             value={billQuery}
                             onChange={(e) => setBillQuery(e.target.value)}
                             placeholder="Buscar expediente, título o comisión…"
-                            aria-label="Buscar proyectos de ley"
-                            className="w-full rounded-md border border-[#E5E2DC] bg-white px-3 py-1.5 text-sm text-[#18181B] placeholder:text-[#71717A] focus:border-[#991B1B] focus:outline-none"
+                            className="min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-white px-3.5 py-2 text-sm text-[#18181B] placeholder:text-[#57534E]"
                         />
                     </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                    {(
-                        [
-                            ['all', 'Todos'],
-                            ['urgente', 'Procedimiento urgente'],
-                            ['ordinario', 'Ordinario'],
-                            ['lectura', 'Lectura única'],
-                            ['veto', 'Veto del Senado'],
-                        ] as const
-                    ).map(([val, label]) => (
-                        <button
-                            key={val}
-                            type="button"
-                            onClick={() => setProcFilter(val)}
-                            className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
-                                procFilter === val
-                                    ? 'border-[#991B1B] bg-[#991B1B] text-white'
-                                    : 'border-[#E5E2DC] bg-white text-[#52525B] hover:border-[#D4D0C8] hover:text-[#18181B]'
-                            }`}
-                        >
-                            {label}
-                        </button>
-                    ))}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div role="group" aria-label="Filtrar proyectos por procedimiento" className="flex flex-wrap gap-2">
+                        {(
+                            [
+                                ['all', 'Todos'],
+                                ['urgente', 'Urgente'],
+                                ['ordinario', 'Ordinario'],
+                                ['lectura', 'Lectura única'],
+                                ['veto', 'Veto del Senado'],
+                            ] as const
+                        ).map(([val, label]) => (
+                            <button
+                                key={val}
+                                type="button"
+                                aria-pressed={procFilter === val}
+                                onClick={() => setProcFilter(val)}
+                                className={`pressable min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
+                                    procFilter === val
+                                        ? 'border-[#991B1B] bg-[#991B1B] text-white'
+                                        : 'border-[#D6D0C4] bg-white text-[#57534E] hover:border-[#9C958B] hover:text-[#18181B]'
+                                }`}
+                            >
+                                {label}
+                            </button>
+                        ))}
+                    </div>
+
+                    <span role="status" aria-live="polite" className="font-mono text-xs text-[#57534E] tabular-nums">
+                        {formatInt(filteredBills.length)} de {formatInt(bills.length)}
+                    </span>
                 </div>
 
-                <div className="mt-4 overflow-hidden rounded-lg border border-[#E5E2DC] bg-white">
+                <div className="card-surface mt-4 overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="min-w-full divide-y divide-[#E5E2DC] text-left text-sm">
-                            <thead className="bg-[#FAF9F6] font-mono text-[11px] tracking-wider text-[#52525B] uppercase">
+                            <caption className="sr-only">
+                                Proyectos de Ley de la XV Legislatura procedentes de datos abiertos del Senado
+                            </caption>
+                            <thead className="bg-[#FAF9F6] text-xs font-semibold text-[#57534E]">
                                 <tr>
-                                    <th className="px-4 py-3 font-semibold">Expediente</th>
-                                    <th className="px-4 py-3 font-semibold">Proyecto de Ley y comisión</th>
-                                    <th className="px-4 py-3 font-semibold">Procedimiento / Estado</th>
-                                    <th className="px-4 py-3 text-right font-semibold">Fecha</th>
-                                    <th className="px-4 py-3 text-right font-semibold">Fuentes</th>
+                                    <th scope="col" className="px-4 py-3">
+                                        Expediente
+                                    </th>
+                                    <th scope="col" className="px-4 py-3">
+                                        Proyecto de Ley
+                                    </th>
+                                    <th scope="col" className="px-4 py-3">
+                                        Estado
+                                    </th>
+                                    <th scope="col" className="px-4 py-3 text-right">
+                                        Fecha
+                                    </th>
+                                    <th scope="col" className="px-4 py-3 text-right">
+                                        Fuentes
+                                    </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#E5E2DC]/80">
+                            <tbody className="divide-y divide-[#E5E2DC]">
                                 {filteredBills.map((bill) => {
                                     const isVeto = bill.situacion.toLowerCase().includes('veto');
                                     return (
-                                        <tr key={bill.key} className="transition hover:bg-[#FAF9F6]/80">
-                                            <td className="px-4 py-3 align-top font-mono text-xs font-semibold whitespace-nowrap text-[#991B1B]">
+                                        <tr key={bill.key} className="transition-colors hover:bg-[#FAF9F6]">
+                                            <td className="px-4 py-3.5 align-top font-mono text-xs font-semibold whitespace-nowrap text-[#991B1B]">
                                                 {bill.expediente}
                                             </td>
-                                            <td className="px-4 py-3 align-top">
-                                                <p className="text-sm font-medium leading-snug text-[#18181B]">
+                                            <td className="px-4 py-3.5 align-top">
+                                                <p className="text-sm leading-snug font-medium text-[#18181B]">
                                                     {bill.titulo}
                                                 </p>
                                                 {bill.comision && (
-                                                    <p className="mt-1 text-xs text-[#71717A]">{bill.comision}</p>
+                                                    <p className="mt-1 text-xs text-[#57534E]">{bill.comision}</p>
                                                 )}
                                             </td>
-                                            <td className="px-4 py-3 align-top">
+                                            <td className="px-4 py-3.5 align-top">
                                                 <div className="flex flex-col items-start gap-1">
                                                     {bill.procedimiento && (
-                                                        <span className="rounded border border-[#E5E2DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[10px] text-[#52525B]">
+                                                        <span className="font-mono text-xs text-[#57534E]">
                                                             {bill.procedimiento}
                                                         </span>
                                                     )}
                                                     <span
-                                                        className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                                                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                                                             isVeto
                                                                 ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
-                                                                : 'border-[#E5E2DC] bg-white text-[#52525B]'
+                                                                : 'border-[#D6D0C4] bg-white text-[#57534E]'
                                                         }`}
                                                     >
                                                         {bill.situacion}
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-right align-top font-mono text-xs whitespace-nowrap text-[#52525B] tabular-nums">
+                                            <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap text-[#57534E] tabular-nums">
                                                 {bill.fecha}
                                             </td>
-                                            <td className="px-4 py-3 text-right align-top font-mono text-xs whitespace-nowrap">
-                                                <div className="flex flex-col items-end gap-1">
+                                            <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap">
+                                                <div className="flex flex-col items-end gap-1.5">
                                                     {bill.url && (
-                                                        <a
+                                                        <ExternalLink
                                                             href={bill.url}
-                                                            target="_blank"
-                                                            rel="noreferrer"
-                                                            className="text-[#991B1B] hover:underline"
+                                                            className="font-medium text-[#991B1B] hover:underline"
                                                         >
-                                                            Ficha ↗
-                                                        </a>
+                                                            Ficha
+                                                        </ExternalLink>
                                                     )}
                                                     {bill.xmlUrl && (
-                                                        <a
+                                                        <ExternalLink
                                                             href={bill.xmlUrl}
-                                                            target="_blank"
-                                                            rel="noreferrer"
-                                                            className="text-[#71717A] hover:text-[#18181B]"
+                                                            className="text-[#57534E] hover:text-[#18181B] hover:underline"
                                                         >
-                                                            XML ↗
-                                                        </a>
+                                                            XML
+                                                        </ExternalLink>
                                                     )}
                                                 </div>
                                             </td>
@@ -314,8 +331,8 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                 })}
                                 {filteredBills.length === 0 && (
                                     <tr>
-                                        <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#71717A]">
-                                            No hay proyectos de ley que coincidan con los filtros seleccionados.
+                                        <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#57534E]">
+                                            Sin proyectos que coincidan con los filtros.
                                         </td>
                                     </tr>
                                 )}

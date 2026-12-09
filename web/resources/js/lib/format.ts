@@ -80,7 +80,7 @@ export const FAMILY_LABELS: Record<string, string> = {
     reference: 'Remisiones',
     numbering: 'Numeración',
     wording: 'Redacción',
-    logic: 'Coherencia lógica',
+    logic: 'Lógica',
     outdated: 'Desactualización',
 };
 
@@ -121,19 +121,19 @@ export const KIND_LABELS: Record<string, string> = {
     missingWord: 'Palabra omitida',
     punctuation: 'Puntuación desequilibrada',
     heldUnconstitutional: 'Inconstitucional (TC)',
-    staleName: 'Órgano o término extinto',
-    expired: 'Plazo vencido vigente',
+    staleName: 'Órgano extinto',
+    expired: 'Plazo vencido',
     conflictingDefinition: 'Definición divergente',
     contradiction: 'Contradicción interna',
     wrongReference: 'Remisión errónea',
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
-    all: 'Todas las normas',
+    all: 'Todas',
     constitucion: 'Constitución',
-    codigos: 'Códigos y leyes troncales',
-    fiscal: 'Sistema tributario',
-    derogado: 'Derogadas (referencia)',
+    codigos: 'Códigos y leyes',
+    fiscal: 'Fiscal',
+    derogado: 'Derogadas',
 };
 
 export function labelForFamily(family: string): string {

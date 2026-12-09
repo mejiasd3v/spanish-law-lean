@@ -1,5 +1,6 @@
 import { Head } from '@inertiajs/react';
-import { useState } from 'react';
+import { type KeyboardEvent, useState } from 'react';
+import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
 import { boeActUrl, boeDocUrl } from '../../lib/format';
 import type { ConstitutionalReform, ProtectedPart, TheoremInfo } from '../../types';
@@ -27,232 +28,194 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
         setActiveEmergencies((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
     };
 
+    const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            setSelfEntrenched((prev) => !prev);
+        }
+    };
+
     const initiationBlocked = activeEmergencies.length > 0;
 
     return (
         <Layout>
-            <Head title="Título X de la Constitución (Arts. 166–169) · Derecho Español en Lean 4" />
+            <Head title="Título X CE · Derecho Español en Lean 4" />
 
-            {/* Editorial Header */}
+            {/* Header */}
             <header className="border-b border-[#E5E2DC] pb-8">
-                <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[#FECACA] bg-[#FEF2F2] px-3 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-[#991B1B] uppercase">
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                    <span className="font-mono font-semibold text-[#991B1B] uppercase">
                         Constitución Española · Título X
                     </span>
-                    <a
+                    <ExternalLink
                         href={boeActUrl(CE_BOE_ID, 'tx')}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-mono text-xs text-[#52525B] underline decoration-[#E5E2DC] underline-offset-4 hover:text-[#991B1B]"
+                        className="font-mono text-[#57534E] underline decoration-[#C8C2B8] underline-offset-4 hover:text-[#991B1B]"
                     >
-                        Arts. 166–169 CE ({CE_BOE_ID}) ↗
-                    </a>
+                        Arts. 166–169 CE
+                    </ExternalLink>
                 </div>
 
                 <h1 className="mt-3 font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
-                    La laguna de Gödel de la Constitución Española
+                    La laguna de Gödel del Título X
                 </h1>
-                <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#52525B]">
-                    El artículo 168 CE protege mediante procedimiento agravado el Título Preliminar, los Derechos
-                    Fundamentales (Cap. II, Sec. 1.ª del Título I) y la Corona (Título II), pero{' '}
-                    <strong className="font-semibold text-[#18181B]">no se menciona expresamente a sí mismo</strong>.
-                    Formalizamos ambas lecturas jurídicas en Lean 4 con cero axiomas adicionales.
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#57534E]">
+                    El artículo 168 exige el procedimiento agravado para blindar ciertos títulos, pero{' '}
+                    <strong className="font-semibold text-[#18181B]">no se menciona a sí mismo</strong>. Compara ambas
+                    interpretaciones formalizadas en Lean 4.
                 </p>
             </header>
 
-            {/* Interactive Reading Mode Toggle */}
-            <section className="mt-8">
-                <div className="grid gap-3 md:grid-cols-2">
+            {/* Reading Mode Tabs */}
+            <section aria-label="Comparación de lecturas del artículo 168" className="mt-8">
+                <div role="tablist" aria-label="Interpretación del Art. 168 CE" className="grid gap-3 md:grid-cols-2">
                     <button
+                        id="tab-literal"
                         type="button"
+                        role="tab"
+                        aria-selected={!selfEntrenched}
+                        aria-controls="panel-lectura"
                         onClick={() => setSelfEntrenched(false)}
-                        className={`rounded-lg border p-5 text-left transition ${
+                        onKeyDown={handleTabKeyDown}
+                        className={`pressable rounded-xl border p-5 text-left ${
                             !selfEntrenched
                                 ? 'border-[#991B1B] bg-[#FEF2F2] ring-1 ring-[#991B1B]'
-                                : 'border-[#E5E2DC] bg-white hover:border-[#D4D0C8]'
+                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#991B1B]">
-                                selfEntrenched = false
-                            </span>
-                            <span className="rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B]">
-                                Rodeo en 2 pasos
+                            <span className="font-serif text-2xl text-[#18181B]">Lectura literal</span>
+                            <span className="rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#991B1B]">
+                                Bypass 2 pasos
                             </span>
                         </div>
-                        <h2 className="mt-2 font-serif text-2xl text-[#18181B]">Lectura literal</h2>
-                        <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                            El Art. 168 solo blinda literalmente los títulos que enumera. Al no auto-protegerse, el Art.
-                            168 es reformable por la vía ordinaria del Art. 167.
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                            El Art. 168 solo protege lo que enumera y puede modificarse por vía ordinaria (Art. 167).
                         </p>
                     </button>
 
                     <button
+                        id="tab-entrenched"
                         type="button"
+                        role="tab"
+                        aria-selected={selfEntrenched}
+                        aria-controls="panel-lectura"
                         onClick={() => setSelfEntrenched(true)}
-                        className={`rounded-lg border p-5 text-left transition ${
+                        onKeyDown={handleTabKeyDown}
+                        className={`pressable rounded-xl border p-5 text-left ${
                             selfEntrenched
-                                ? 'border-[#15803D] bg-[#F0FDF4] ring-1 ring-[#15803D]'
-                                : 'border-[#E5E2DC] bg-white hover:border-[#D4D0C8]'
+                                ? 'border-[#166534] bg-[#F0FDF4] ring-1 ring-[#166534]'
+                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[#15803D]">
-                                selfEntrenched = true
-                            </span>
-                            <span className="rounded-full border border-[#BBF7D0] bg-white px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#15803D]">
-                                Teorema universal
+                            <span className="font-serif text-2xl text-[#18181B]">Lectura autorreferencial</span>
+                            <span className="rounded-full border border-[#BBF7D0] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#166534]">
+                                Blindaje total
                             </span>
                         </div>
-                        <h2 className="mt-2 font-serif text-2xl text-[#18181B]">Lectura autorreferencial</h2>
-                        <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                            El Art. 168 se considera implícitamente protegido por sí mismo (doctrina constitucional
-                            mayoritaria). Ninguna cadena finita de reformas por Art. 167 puede eludirlo.
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                            El Art. 168 se autoprotege: ninguna cadena por Art. 167 puede eludirlo.
                         </p>
                     </button>
                 </div>
 
-                {/* Live Formal Proof Visualization */}
+                {/* Live Formal Proof Panel */}
                 <div
-                    className={`mt-5 rounded-lg border p-6 ${
-                        !selfEntrenched ? 'border-[#FECACA] bg-white' : 'border-[#BBF7D0] bg-white'
+                    id="panel-lectura"
+                    role="tabpanel"
+                    aria-labelledby={selfEntrenched ? 'tab-entrenched' : 'tab-literal'}
+                    className={`card-surface mt-5 p-6 ${
+                        !selfEntrenched ? 'ring-1 ring-[#FECACA]' : 'ring-1 ring-[#BBF7D0]'
                     }`}
                 >
                     {!selfEntrenched ? (
                         <div>
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <p className="font-mono text-[11px] font-semibold tracking-wider text-[#991B1B] uppercase">
-                                        Demostración constructiva · Rodeo en dos pasos
-                                    </p>
-                                    <h3 className="mt-1 font-serif text-2xl text-[#18181B]">
-                                        Cadena válida de reformas por Art. 167 sin disolución ni referéndum obligatorio
-                                    </h3>
-                                </div>
-                                <code className="rounded bg-[#FEF2F2] px-2.5 py-1 font-mono text-xs text-[#991B1B]">
-                                    twoStepBypass_valid
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                <h2 className="font-serif text-2xl text-[#18181B]">
+                                    Rodeo válido en 2 pasos solo por Art. 167
+                                </h2>
+                                <code className="rounded bg-[#FEF2F2] px-2.5 py-1 font-mono text-xs font-semibold text-[#991B1B]">
+                                    literal_reading_two_step_loophole
                                 </code>
                             </div>
 
-                            <div className="mt-5 grid gap-4 md:grid-cols-2">
-                                <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/50 p-4">
-                                    <span className="font-mono text-[11px] font-semibold text-[#991B1B] uppercase">
-                                        Paso 1 · Art. 167 (ordinario)
-                                    </span>
-                                    <h4 className="mt-1.5 font-serif text-xl text-[#18181B]">
-                                        Reformar el propio artículo 168 CE
-                                    </h4>
-                                    <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
-                                        Dado que el Art. 168 no figura en su propia lista de materias protegidas, se
-                                        modifica mediante mayoría de 3/5 del Congreso y Senado (o 2/3 Congreso + mayoría
-                                        absoluta Senado), suprimiendo el blindaje del título objetivo.
+                            <div className="mt-4 grid gap-4 md:grid-cols-2">
+                                <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2]/60 p-4">
+                                    <p className="font-mono text-xs font-semibold text-[#991B1B]">Paso 1 · Art. 167</p>
+                                    <h3 className="mt-1 font-serif text-xl text-[#18181B]">Reformar el artículo 168</h3>
+                                    <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                                        Al no figurar en su propia lista, el Art. 168 se reforma por 3/5 (sin disolución
+                                        ni referéndum obligatorio) para quitar el blindaje.
                                     </p>
-                                    <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#991B1B]">
-                                        <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#FECACA]">
-                                            Sin disolución de Cortes
-                                        </span>
-                                        <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#FECACA]">
-                                            Referéndum solo si lo pide 1/10
-                                        </span>
-                                    </div>
                                 </div>
 
-                                <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/50 p-4">
-                                    <span className="font-mono text-[11px] font-semibold text-[#991B1B] uppercase">
-                                        Paso 2 · Art. 167 (ordinario)
-                                    </span>
-                                    <h4 className="mt-1.5 font-serif text-xl text-[#18181B]">
-                                        Reformar Título Preliminar, Derechos o Corona
-                                    </h4>
-                                    <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
-                                        Una vez desactivada la cláusula de agravación en el Paso 1, cualquier reforma
-                                        sobre los títulos antes blindados pasa a tramitarse por el cauce ordinario del
-                                        Art. 167, evitando la doble aprobación por 2/3, las elecciones y el referéndum
-                                        preceptivo.
+                                <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2]/60 p-4">
+                                    <p className="font-mono text-xs font-semibold text-[#991B1B]">Paso 2 · Art. 167</p>
+                                    <h3 className="mt-1 font-serif text-xl text-[#18181B]">
+                                        Reformar la materia antes blindada
+                                    </h3>
+                                    <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                                        Desactivada la protección, Título Preliminar, Derechos Fundamentales o Corona se
+                                        modifican por la vía ordinaria.
                                     </p>
-                                    <div className="mt-3 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#991B1B]">
-                                        <span className="rounded bg-white px-2 py-0.5 ring-1 ring-[#FECACA]">
-                                            Bypass formalmente válido en Lean
-                                        </span>
-                                    </div>
                                 </div>
                             </div>
                         </div>
                     ) : (
                         <div>
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <div>
-                                    <p className="font-mono text-[11px] font-semibold tracking-wider text-[#15803D] uppercase">
-                                        Teorema universal · Inducción sobre cadenas arbitrarias
-                                    </p>
-                                    <h3 className="mt-1 font-serif text-2xl text-[#18181B]">
-                                        Imposibilidad absoluta de eludir el Art. 168 por cualquier cadena Art. 167
-                                    </h3>
-                                </div>
-                                <code className="rounded bg-[#F0FDF4] px-2.5 py-1 font-mono text-xs text-[#15803D]">
-                                    no_art167_chain_bypasses_168
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                <h2 className="font-serif text-2xl text-[#18181B]">
+                                    Ninguna cadena Art. 167 elude el Art. 168
+                                </h2>
+                                <code className="rounded bg-[#F0FDF4] px-2.5 py-1 font-mono text-xs font-semibold text-[#166534]">
+                                    entrenched_reading_blocks_loophole
                                 </code>
                             </div>
 
-                            <div className="mt-4 rounded-md border border-[#BBF7D0] bg-[#F0FDF4]/60 p-4 text-sm leading-relaxed text-[#18181B]">
-                                <p>
-                                    Bajo <code className="font-mono text-xs text-[#15803D]">selfEntrenched = true</code>
-                                    , el predicado de autorización exige el procedimiento agravado del Art. 168 para
-                                    modificar tanto las materias enumeradas como el propio Art. 168. Por inducción sobre
-                                    la longitud de cualquier secuencia finita de reformas{' '}
-                                    <code className="font-mono text-xs">r₁, r₂, …, rₙ</code>:
-                                </p>
-                                <ul className="mt-3 space-y-1.5 text-xs text-[#52525B]">
-                                    <li>
-                                        • <strong>Invariante de estado:</strong> toda reforma válida vía Art. 167
-                                        preserva intacta la cláusula de protección del Art. 168.
-                                    </li>
-                                    <li>
-                                        • <strong>Clausura universal:</strong> ninguna cadena de 2, 10 ni <em>n</em>{' '}
-                                        pasos vía Art. 167 puede alcanzar Título Preliminar, Derechos Fundamentales ni
-                                        la Corona.
-                                    </li>
-                                    <li>
-                                        • <strong>Verificación sin axiomas:</strong> comprobado directamente en el
-                                        núcleo de Lean 4 (<code className="font-mono">0 sorry</code>).
-                                    </li>
-                                </ul>
-                            </div>
+                            <ul className="mt-4 space-y-2 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4]/60 p-4 text-sm leading-relaxed text-[#18181B]">
+                                <li>
+                                    <strong>Invariante:</strong> cada reforma por Art. 167 conserva intacto el Art. 168.
+                                </li>
+                                <li>
+                                    <strong>Clausura universal:</strong> demostrado por inducción para cualquier cadena
+                                    finita de reformas.
+                                </li>
+                            </ul>
                         </div>
                     )}
 
                     {/* Protected Parts Matrix */}
                     <div className="mt-6 border-t border-[#E5E2DC] pt-5">
-                        <h4 className="font-mono text-[11px] font-semibold tracking-wider text-[#52525B] uppercase">
-                            Estado de blindaje por bloque constitucional
-                        </h4>
+                        <h3 className="text-xs font-semibold tracking-wider text-[#57534E] uppercase">
+                            Protección por bloque constitucional
+                        </h3>
                         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {protectedParts.map((part) => {
                                 const reachableByTwoStep = !selfEntrenched && part.protectedBy168;
                                 return (
                                     <div
                                         key={part.id}
-                                        className="rounded-md border border-[#E5E2DC] bg-[#FAF9F6] p-3.5"
+                                        className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-3.5"
                                     >
                                         <div className="flex items-start justify-between gap-2">
                                             <span className="text-sm font-semibold text-[#18181B]">{part.title}</span>
                                             {part.protectedBy168 ? (
                                                 reachableByTwoStep ? (
-                                                    <span className="shrink-0 rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#991B1B]">
-                                                        Bypass 2 pasos
+                                                    <span className="shrink-0 rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2 py-0.5 text-xs font-semibold text-[#991B1B]">
+                                                        Bypass
                                                     </span>
                                                 ) : (
-                                                    <span className="shrink-0 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#15803D]">
-                                                        Blindado 168
+                                                    <span className="shrink-0 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-2 py-0.5 text-xs font-semibold text-[#166534]">
+                                                        Blindado
                                                     </span>
                                                 )
                                             ) : (
-                                                <span className="shrink-0 rounded-full border border-[#E5E2DC] bg-white px-2 py-0.5 font-mono text-[10px] text-[#52525B]">
+                                                <span className="shrink-0 rounded-full border border-[#D6D0C4] bg-white px-2 py-0.5 text-xs text-[#57534E]">
                                                     Art. 167
                                                 </span>
                                             )}
                                         </div>
-                                        <p className="mt-1 font-mono text-[11px] text-[#71717A]">{part.articles}</p>
+                                        <p className="mt-1 font-mono text-xs text-[#57534E]">{part.articles}</p>
                                     </div>
                                 );
                             })}
@@ -262,150 +225,156 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
             </section>
 
             {/* Art. 169 Emergency Lock & Art. 166 Initiative */}
-            <section className="mt-8 grid gap-6 lg:grid-cols-12">
-                <div className="rounded-lg border border-[#E5E2DC] bg-white p-6 lg:col-span-7">
+            <section
+                aria-label="Límites de iniciativa y estados excepcionales"
+                className="mt-8 grid gap-6 lg:grid-cols-12"
+            >
+                <div className="card-surface p-6 lg:col-span-7">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <p className="font-mono text-[11px] font-semibold tracking-wider text-[#991B1B] uppercase">
-                                Cláusula de bloqueo · Art. 169 CE
-                            </p>
-                            <h2 className="mt-1 font-serif text-2xl text-[#18181B]">
-                                Prohibición de iniciar reforma en estados excepcionales
-                            </h2>
-                        </div>
+                        <h2 className="font-serif text-2xl text-[#18181B]">Bloqueo de emergencia (Art. 169)</h2>
                         <span
-                            className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold ${
+                            role="status"
+                            aria-live="polite"
+                            className={`rounded-full border px-3 py-1 text-xs font-semibold ${
                                 initiationBlocked
                                     ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
-                                    : 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
+                                    : 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
                             }`}
                         >
-                            {initiationBlocked ? 'Iniciativa BLOQUEADA' : 'Iniciativa permitida'}
+                            {initiationBlocked ? '✕ Bloqueada' : '✓ Permitida'}
                         </span>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
-                        «No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los
-                        estados previstos en el artículo 116.» Activa cualquiera de los estados para verificar la guarda
-                        formal:
+                    <p className="mt-2 text-sm text-[#57534E]">
+                        No puede iniciarse una reforma en guerra ni bajo estados del artículo 116. Activa uno para
+                        probar la guarda:
                     </p>
 
-                    <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    <div
+                        role="group"
+                        aria-label="Estados excepcionales del artículo 169"
+                        className="mt-4 grid gap-2.5 sm:grid-cols-2"
+                    >
                         {EMERGENCY_STATES.map((st) => {
                             const active = activeEmergencies.includes(st.id);
                             return (
                                 <button
                                     key={st.id}
                                     type="button"
+                                    aria-pressed={active}
                                     onClick={() => toggleEmergency(st.id)}
-                                    className={`flex items-center justify-between rounded-md border px-3.5 py-2.5 text-left text-xs transition ${
+                                    className={`pressable flex min-h-11 items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-sm ${
                                         active
                                             ? 'border-[#991B1B] bg-[#FEF2F2] font-semibold text-[#991B1B]'
-                                            : 'border-[#E5E2DC] bg-[#FAF9F6] text-[#18181B] hover:border-[#D4D0C8]'
+                                            : 'border-[#D6D0C4] bg-[#FAF9F6] text-[#18181B] hover:border-[#9C958B]'
                                     }`}
                                 >
                                     <span>{st.label}</span>
-                                    <span className="font-mono text-[10px] opacity-80">{st.ref}</span>
+                                    <span className="font-mono text-xs text-[#57534E]">{st.ref}</span>
                                 </button>
                             );
                         })}
                     </div>
                 </div>
 
-                <div className="rounded-lg border border-[#E5E2DC] bg-white p-6 lg:col-span-5">
-                    <p className="font-mono text-[11px] font-semibold tracking-wider text-[#1E3A5F] uppercase">
-                        Legitimación activa · Art. 166 CE
+                <div className="card-surface p-6 lg:col-span-5">
+                    <h2 className="font-serif text-2xl text-[#18181B]">Iniciativa (Art. 166)</h2>
+                    <p className="mt-2 text-sm text-[#57534E]">
+                        Remite al Art. 87.1 y 87.2, excluyendo la iniciativa legislativa popular (87.3).
                     </p>
-                    <h2 className="mt-1 font-serif text-2xl text-[#18181B]">
-                        Exclusión de la iniciativa legislativa popular
-                    </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-[#52525B]">
-                        El artículo 166 remite únicamente a los apartados 1 y 2 del artículo 87 CE, excluyendo
-                        expresamente el apartado 3 (iniciativa popular con 500.000 firmas).
-                    </p>
-                    <ul className="mt-4 space-y-2 text-xs">
-                        <li className="flex items-center justify-between rounded bg-[#F0FDF4] px-3 py-1.5 text-[#15803D]">
+                    <ul className="mt-4 space-y-2 text-sm">
+                        <li className="flex items-center justify-between rounded-lg bg-[#F0FDF4] px-3.5 py-2 text-[#166534]">
                             <span>Gobierno, Congreso y Senado</span>
-                            <span className="font-mono font-semibold">Art. 87.1 · Sí</span>
+                            <span className="font-mono text-xs font-semibold">✓ 87.1</span>
                         </li>
-                        <li className="flex items-center justify-between rounded bg-[#F0FDF4] px-3 py-1.5 text-[#15803D]">
-                            <span>Asambleas de CC.AA.</span>
-                            <span className="font-mono font-semibold">Art. 87.2 · Sí</span>
+                        <li className="flex items-center justify-between rounded-lg bg-[#F0FDF4] px-3.5 py-2 text-[#166534]">
+                            <span>Asambleas autonómicas</span>
+                            <span className="font-mono text-xs font-semibold">✓ 87.2</span>
                         </li>
-                        <li className="flex items-center justify-between rounded bg-[#FEF2F2] px-3 py-1.5 text-[#991B1B]">
-                            <span>Iniciativa legislativa popular</span>
-                            <span className="font-mono font-semibold">Art. 87.3 · Excluida</span>
+                        <li className="flex items-center justify-between rounded-lg bg-[#FEF2F2] px-3.5 py-2 text-[#991B1B]">
+                            <span>Iniciativa popular</span>
+                            <span className="font-mono text-xs font-semibold">✕ 87.3</span>
                         </li>
                     </ul>
                 </div>
             </section>
 
-            {/* Enacted Constitutional Reforms Timeline */}
-            <section className="mt-10 rounded-lg border border-[#E5E2DC] bg-white p-6">
-                <p className="font-mono text-[11px] tracking-wider text-[#991B1B] uppercase">
-                    Historia constitucional · 1978–2026
-                </p>
-                <h2 className="mt-1 font-serif text-3xl text-[#18181B]">
-                    Las {reforms.length} reformas constitucionales promulgadas
+            {/* Enacted Constitutional Reforms */}
+            <section aria-labelledby="sec-reformas" className="card-surface mt-8 p-6">
+                <h2 id="sec-reformas" className="font-serif text-3xl text-[#18181B]">
+                    {reforms.length} reformas promulgadas (1978–2026)
                 </h2>
-                <p className="mt-1 text-sm text-[#52525B]">
-                    Todas se tramitaron por el procedimiento ordinario del artículo 167 CE; el artículo 168 nunca ha
-                    sido activado.
+                <p className="mt-1 text-sm text-[#57534E]">
+                    Todas se tramitaron por el artículo 167; el artículo 168 nunca se ha aplicado.
                 </p>
 
-                <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                     {reforms.map((reform) => (
                         <div
                             key={`${reform.year}-${reform.article}`}
-                            className="flex flex-col justify-between rounded-md border border-[#E5E2DC] bg-[#FAF9F6] p-4"
+                            className="flex flex-col justify-between rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-4"
                         >
                             <div>
-                                <div className="flex items-center justify-between gap-2">
+                                <div className="flex items-baseline justify-between gap-2">
                                     <span className="font-mono text-2xl font-semibold text-[#991B1B] tabular-nums">
                                         {reform.year}
                                     </span>
-                                    <span className="rounded-full border border-[#E5E2DC] bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B]">
-                                        {reform.procedure}
-                                    </span>
+                                    <span className="font-mono text-xs text-[#57534E]">{reform.procedure}</span>
                                 </div>
-                                <p className="mt-2 font-mono text-xs font-semibold text-[#18181B]">{reform.article}</p>
-                                <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">{reform.summary}</p>
+                                <p className="mt-1.5 font-mono text-xs font-semibold text-[#18181B]">
+                                    {reform.article}
+                                </p>
+                                <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">{reform.summary}</p>
                             </div>
-                            <div className="mt-4 border-t border-[#E5E2DC]/80 pt-2.5">
-                                <a
+                            <div className="mt-4 border-t border-[#E5E2DC] pt-2.5">
+                                <ExternalLink
                                     href={boeDocUrl(reform.boeId)}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="font-mono text-[11px] font-medium text-[#991B1B] hover:underline"
+                                    className="font-mono text-xs font-medium text-[#991B1B] hover:underline"
                                 >
-                                    {reform.boeId} ↗
-                                </a>
+                                    {reform.boeId}
+                                </ExternalLink>
                             </div>
                         </div>
                     ))}
                 </div>
             </section>
 
-            {/* Lean Theorems */}
-            <section className="mt-10 rounded-lg border border-[#E5E2DC] bg-white p-6">
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#15803D] uppercase">
-                    Teoremas formales · Módulo TitleX
-                </p>
-                <h2 className="mt-1 font-serif text-3xl text-[#18181B]">Pruebas verificadas en Lean 4</h2>
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                    {theorems.map((thm) => (
-                        <div key={thm.name} className="rounded-md border border-[#E5E2DC] bg-[#FAF9F6] p-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <code className="font-mono text-xs font-semibold text-[#18181B]">{thm.name}</code>
-                                <span className="rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-2 py-0.5 font-mono text-[10px] font-medium text-[#15803D]">
-                                    {thm.axioms}
-                                </span>
-                            </div>
-                            <p className="mt-1 font-mono text-[11px] text-[#71717A]">{thm.module}</p>
-                            <p className="mt-2 text-xs leading-relaxed text-[#52525B]">{thm.summary}</p>
+            {/* Collapsible Lean Theorems */}
+            <section aria-label="Teoremas en Lean 4" className="mt-8">
+                <details className="card-surface group overflow-hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 hover:bg-[#FAF9F6]">
+                        <div>
+                            <h2 className="font-serif text-2xl text-[#18181B]">
+                                Teoremas verificados ({theorems.length})
+                            </h2>
+                            <p className="mt-0.5 text-sm text-[#57534E]">
+                                Módulo <code className="font-mono text-xs text-[#18181B]">TitleX.Theorems</code> · 0
+                                axiomas extra.
+                            </p>
                         </div>
-                    ))}
-                </div>
+                        <span
+                            aria-hidden="true"
+                            className="shrink-0 rounded-md border border-[#D6D0C4] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] group-open:hidden"
+                        >
+                            Mostrar
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            className="hidden shrink-0 rounded-md border border-[#D6D0C4] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] group-open:inline"
+                        >
+                            Ocultar
+                        </span>
+                    </summary>
+
+                    <div className="grid gap-3 border-t border-[#E5E2DC] p-6 md:grid-cols-2">
+                        {theorems.map((thm) => (
+                            <div key={thm.name} className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-4">
+                                <code className="font-mono text-xs font-semibold text-[#166534]">{thm.name}</code>
+                                <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">{thm.summary}</p>
+                            </div>
+                        ))}
+                    </div>
+                </details>
             </section>
         </Layout>
     );
