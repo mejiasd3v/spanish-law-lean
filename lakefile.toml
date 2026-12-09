@@ -1,0 +1,21 @@
+name = "EsLaw"
+defaultTargets = ["EsLaw", "BillLint", "TitleX", "TaxCalc", "TaxMandate", "taxcalc"]
+
+[[lean_lib]]
+name = "EsLaw"
+
+[[lean_lib]]
+name = "BillLint"
+
+[[lean_lib]]
+name = "TitleX"
+
+[[lean_lib]]
+name = "TaxCalc"
+
+[[lean_lib]]
+name = "TaxMandate"
+
+[[lean_exe]]
+name = "taxcalc"
+root = "TaxCalc.Demo"

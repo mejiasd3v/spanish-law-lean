@@ -1,0 +1,12 @@
+node_modules
+public/build
+bootstrap/ssr
+storage/logs/*
+storage/framework/*
+.git
+.env
+.env.*
+!.env.example
+.air.toml
+tmp
+*.log

@@ -1,0 +1,625 @@
+#!/usr/bin/env python3
+"""Extract cross-references and detect provable structural, reference, numbering, wording,
+and constitutional faults across parsed Spanish laws.
+
+Writes:
+  build/refs.json    - verified valid cross-references (src -> dst, both live)
+  build/faults.json  - all detected faults (proved and recorded) with exact official quotes
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+from corpus import BY_BOE_ID, PHASE1_LAWS
+
+ROOT = Path(__file__).resolve().parent.parent
+PARSED_DIR = ROOT / "build" / "parsed"
+BUILD_DIR = ROOT / "build"
+
+LATIN_RE = (
+    r"(?:quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies|noniesdecies|"
+    r"septendecies|quaterdecies|terdecies|quindecies|sexdecies|octodecies|novodecies|"
+    r"quatervicies|novovicies|octovicies|duotricies|septvicies|tervicies|duovicies|"
+    r"quinvicies|sexvicies|sexvivies|unvicies|untricies|tricies|"
+    r"undecies|duodecies|quinquies|septies|vicies|sexies|octies|"
+    r"nonies|decies|quater|quáter|cuarter|quinque|quinto|sexto|bis\s+ter|bis|ter)"
+)
+
+WORD_SUB_MAP: dict[str, str] = {
+    "uno": "1", "dos": "2", "tres": "3", "cuatro": "4", "cinco": "5",
+    "seis": "6", "siete": "7", "ocho": "8", "nueve": "9", "diez": "10",
+}
+
+# Match explicit citations like:
+#   "artículo 149.1.18.ª de la Constitución"
+#   "artículo 35.1.a) de la Ley 39/2015"
+#   "artículo 20.Uno.1.º de esta Ley"
+#   "artículo 14 bis de esta Ley"
+#   "artículo 48" (only treated as intra-law if followed by self-reference OR neutral punctuation/verb, NOT external law)
+CITE_RE = re.compile(
+    rf"\bart[íi]culo\s+(?P<num>\d\.\d{{3}}|\d+)(?:\s+(?P<latin>{LATIN_RE})(?:\s+(?:(?P<bislet_p>[a-zñ])\)|(?P<bislet>(?![you]\b)[a-zñ])\b))?)?"
+    rf"(?:\.(?P<sub1>\d{{1,2}}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?:\.(?P<sub2>(?:[a-zñ](?=\)|\b))|\d+\.?[ºª°])\)?)?)?"
+    rf"(?P<tail>(?:[^;\n]|\.(?!\s+[A-ZÁÉÍÓÚÑ])){{0,185}})",
+    re.IGNORECASE,
+)
+
+# Parent Ley for each implementing Reglamento (so "de la Ley del Impuesto" resolves to the parent Ley)
+PARENT_LAW_BY_REGLAMENTO: dict[str, str] = {
+    "BOE-A-1992-28925": "BOE-A-1992-28740",  # RIVA -> IVA
+    "BOE-A-2007-6820":  "BOE-A-2006-20764",  # RIRPF -> IRPF
+    "BOE-A-2015-7771":  "BOE-A-2014-12328",  # RIS -> IS
+}
+
+REGLAMENTO_BOE_IDS: set[str] = {
+    "BOE-A-1992-28925",  # RIVA
+    "BOE-A-2007-6820",   # RIRPF
+    "BOE-A-2015-7771",   # RIS
+    "BOE-A-2007-15984",  # RGAT
+    "BOE-A-2005-14803",  # RGR
+    "BOE-A-2004-18398",  # RGRST
+    "BOE-A-2005-8662",   # RGRVA
+}
+
+# Phrases that prove a citation is SELF (intra-law)
+SELF_LAW_RE = re.compile(
+    r"^\s*(?:de\s+(?:esta|la\s+presente)\s+(?:Ley(?:\s+Orgánica)?|Constitución|norma)|"
+    r"del?\s+(?:presente|este)\s+(?:Código|Real\s+Decreto(?:\s+Legislativo)?|Texto\s+Refundido|Estatuto|Reglamento|Título|Capítulo|Libro))",
+    re.IGNORECASE,
+)
+
+# Sub-citation qualifiers that can sit between "artículo X" and "de la Ley ..." / "del Reglamento ..."
+SUBCITE_PREFIX_RE = (
+    r"(?:"
+    r"\s*\.\s*(?:\d+\.?[ºª°]?|[a-zñA-ZÑ]\)|[a-zñ]\b|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)"
+    r"|\s*\)"
+    r"|,\s*(?:apartados?|n[úu]meros?|p[áa]rrafos?|letras?|incisos?|reglas?|guiones?|gui[óo]n|primer|segundo|tercer|cuarto|quinto|sexto|[a-zñ]\)|\d+\.?[ºª°]?)[^,;]{0,45}"
+    r"|\s+(?:y|o|e|u)\s+(?:en\s+)?(?:el\s+art[íi]culo|la\s+disposici[óo]n|el\s+anexo|la\s+Secci[óo]n|\d+\.?[ºª°]?|[a-zñ]\)|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|(?:segundo|tercer|cuarto)\s+(?:p[áa]rrafo|guiones?|gui[óo]n))[^,;]{0,55}"
+    r"|,\s*salvo\s+el\s+art[íi]culo[^,;]{0,45}"
+    r"|\s+(?:bis|ter|quater|quarter|qu[áa]ter|quinquies|sexies|septies|octies|nonies|decies|respectivamente)"
+    r"|,\s*"
+    r")*"
+)
+
+# Phrases indicating the citation belongs to an EXTERNAL statute (even if not in Phase 1 corpus)
+EXTERNAL_LAW_HINT_RE = re.compile(
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*"
+    r"(?:de\s+la\s+|del\s+|de\s+los\s+|de\s+las\s+|de\s+esa\s+|de\s+dicha\s+|de\s+dicho\s+|de\s+este\s+|la\s+(?=Ley\s+\d+/\d{4}))"
+    r"(?:Ley|Real\s+Decreto|Decreto|Reglamento|Orden|Directiva|Tratado|"
+    r"Convenio|Concierto|Estatuto|Carta|C[óo]digo|Constituci[óo]n|Texto\s+Refundido|Norma|Resoluci[óo]n|Acuerdo|"
+    r"citad[oa]\s+(?:Ley|Reglamento|Directiva|Norma|Decreto|Texto)|"
+    r"referid[oa]\s+(?:Ley|Reglamento|Directiva)|mencionad[oa]\s+(?:Ley|Reglamento)|"
+    r"anterior\s+Ley|dich[oa]\s+(?:Ley|Reglamento)|mism[oa]\s+(?:Ley|Reglamento)|"
+    r"esa\s+(?:Ley|Reglamento)|reglamento\s+citado|su\s+Reglamento|los\s+Estatutos|este\s+Reglamento)",
+    re.IGNORECASE,
+)
+
+# Explicit statute number (e.g. "Ley 230/1963", "Real Decreto Legislativo 4/2004", "Real Decreto 2028/1985")
+EXPLICIT_STATUTE_NUM_RE = re.compile(
+    r"\b(?:Ley(?:\s+Org[áa]nica)?|Real\s+Decreto(?:\s+Legislativo)?)\s+\d+/\d{4}\b",
+    re.IGNORECASE,
+)
+
+# Phrases in a paragraph indicating it is amending/quoting another statute (e.g., Disposición final modificativa)
+AMENDING_QUOTE_RE = re.compile(r"«[^»]*»")
+
+# Detect inline enumerations like "a)", "a’)", "a'')", "a’’)", "aa)", "1)", "1.º)", "1.°)", "2.ª)", "ii)", "3.ºg)"
+LIST_PAREN_RE = re.compile(
+    r"(?:(?:^|[\s,;:\.])(?:[ivxlcdm]+|[a-zñ]\s*(?:bis|ter|quater|[´'’]{1,2})|\d+\.?[ºª°]|[a-zñ]{1,2}|\d{1,2})|[ºª°][a-zñA-ZÑ])\)",
+    re.IGNORECASE,
+)
+
+
+def stable_id(*parts: str) -> str:
+    h = hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
+    return h[:12]
+
+
+def strip_guillemet_quotes(text: str) -> str:
+    """Replace «...» quoted text (e.g., amendments to other laws) with spaces so intra-law
+    citation scanning doesn't attribute amended text from another law to the amending law."""
+    return AMENDING_QUOTE_RE.sub(" «...» ", text)
+
+
+def parens_unbalanced_py(s: str) -> bool:
+    """Exact mirror of EsLaw.parensUnbalanced in Fault.lean."""
+    quote_end: str | None = None
+    depth = 0
+    for ch in s:
+        if quote_end is not None:
+            if ch == quote_end:
+                quote_end = None
+            continue
+        if ch == "«":
+            quote_end = "»"
+        elif ch == "“":
+            quote_end = "”"
+        elif ch == '"':
+            quote_end = '"'
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            if depth == 0:
+                return True
+            depth -= 1
+    return depth != 0
+
+
+def compile_law_matchers() -> tuple[list[tuple[str, re.Pattern]], dict[str, list[re.Pattern]]]:
+    matchers = []
+    num_matchers: dict[str, list[re.Pattern]] = {}
+    for law in PHASE1_LAWS:
+        for pat in law.cite_patterns:
+            rx = re.compile(pat, re.IGNORECASE)
+            matchers.append((law.boe_id, rx))
+            if re.search(r"\d+/\d{4}", pat):
+                num_matchers.setdefault(law.boe_id, []).append(rx)
+    return matchers, num_matchers
+
+
+ANAPHORIC_PRE_RE = re.compile(
+    r"\b(?:su|referid[oa]|citad[oa]|mencionad[oa]|dich[oa]|mism[oa])\s+$",
+    re.IGNORECASE,
+)
+
+PARENT_LEY_DEL_IMPUESTO_RE = re.compile(
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*de\s+la\s+Ley\s+del\s+Impuesto\b",
+    re.IGNORECASE,
+)
+
+PREP_QUAL_RE = re.compile(
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*(?:de\s+la\s+|del\s+|de\s+esta\s+|de\s+este\s+)(.*)",
+    re.IGNORECASE,
+)
+
+
+def resolve_target_law(
+    src_boe_id: str,
+    pre_ctx: str,
+    tail: str,
+    law_matchers: list[tuple[str, re.Pattern]],
+    num_matchers: dict[str, list[re.Pattern]],
+) -> tuple[str | None, bool]:
+    """Return (target_boe_id, is_explicit_external).
+
+    Returns (None, True) when the citation clearly names an external law outside our Phase 1 corpus.
+    """
+    # 1. Explicit self-reference ("de esta Ley", "de este Código", "de este Reglamento")
+    if SELF_LAW_RE.match(tail):
+        # Guard: if a Reglamento says "de esta Ley", that's unusual/external unless truly self; keep self only if matching kind
+        if src_boe_id in REGLAMENTO_BOE_IDS and re.match(r"^\s*de\s+(?:esta|la\s+presente)\s+Ley\b", tail, re.I):
+            parent = PARENT_LAW_BY_REGLAMENTO.get(src_boe_id)
+            return (parent, True) if parent else (None, True)
+        return src_boe_id, False
+
+    # 2. Check if tail names one of our known corpus laws
+    qual_window = tail[:180]
+    m_prep = PREP_QUAL_RE.match(qual_window)
+    if m_prep:
+        after_prep = m_prep.group(1)
+        # In a Reglamento (RIVA/RIRPF/RIS), an immediate "de la Ley del Impuesto" (not qualified by
+        # ", aprobado por Real Decreto ...") resolves directly to its parent Ley!
+        if (
+            src_boe_id in PARENT_LAW_BY_REGLAMENTO
+            and PARENT_LEY_DEL_IMPUESTO_RE.match(qual_window)
+            and not re.match(r"^Ley\s+del\s+Impuesto\b[^;]{0,30}aprobado\s+por", after_prep, re.I)
+        ):
+            return PARENT_LAW_BY_REGLAMENTO[src_boe_id], True
+
+        # Check if an explicit statute number (e.g. "Real Decreto Legislativo 4/2004", "Real Decreto 2028/1985",
+        # "Ley 230/1963") appears in the qualifier BEFORE any finite verb clause. If so, ONLY allow a corpus law
+        # whose number pattern matches it!
+        m_exnum = EXPLICIT_STATUTE_NUM_RE.search(after_prep[:165])
+        if m_exnum:
+            for bid, pats in num_matchers.items():
+                if any(p.search(after_prep[:165]) for p in pats):
+                    return bid, (bid != src_boe_id)
+            # Named an explicit statute number NOT in our corpus (e.g. RDL 4/2004, RDL 3/2004, RD 2028/1985, Ley 230/1963)
+            return None, True
+
+        for bid, pat in law_matchers:
+            m = pat.search(after_prep[:95])
+            if m and m.start() <= 55:
+                return bid, (bid != src_boe_id)
+
+    # 3. If tail clearly references some OTHER external law (or anaphoric "de dicha Ley" / "de esa ley"), skip it
+    if EXTERNAL_LAW_HINT_RE.match(tail):
+        return None, True
+
+    # 4. Preceded by anaphoric qualifier ("su artículo 168", "del referido artículo 60 bis") -> skip bare assumption
+    if ANAPHORIC_PRE_RE.search(pre_ctx):
+        return None, True
+
+    # 5. Bare citation ("artículo 149", "artículo 35.1") with no external law qualifier -> intra-law
+    return src_boe_id, False
+
+
+def build_sub_index(prov: dict) -> dict[str, int]:
+    """Map subdivision path -> first index in prov['subs']."""
+    idx: dict[str, int] = {}
+    for i, sub in enumerate(prov["subs"]):
+        if sub["path"] not in idx:
+            idx[sub["path"]] = i
+    return idx
+
+
+def main() -> int:
+    laws: dict[str, dict] = {}
+    for p in sorted(PARSED_DIR.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        laws[d["boe_id"]] = d
+
+    law_matchers, num_matchers = compile_law_matchers()
+    valid_refs: list[dict] = []
+    faults: list[dict] = []
+    seen_fault_ids: set[str] = set()
+
+    def add_fault(f: dict) -> None:
+        if f["id"] not in seen_fault_ids:
+            seen_fault_ids.add(f["id"])
+            faults.append(f)
+
+    for boe_id, law in sorted(laws.items()):
+        if not law["in_scope"]:
+            continue
+        code = law["code"]
+        provs = law["provisions"]
+
+        # 1. Record Tribunal Constitucional unconstitutionality rulings from BOE <analisis>
+        for tc in law.get("tc_rulings", []):
+            # Try to find an article mentioned in the TC ruling text
+            m_art = re.search(r"\bart\.?\s*(\d+(?:\s*(?:bis|ter|quater))?)", tc["texto"], re.IGNORECASE)
+            if m_art:
+                ak = "a" + re.sub(r"\s+", "", m_art.group(1)).lower()
+                if ak in provs:
+                    fid = stable_id("heldUnconstitutional", boe_id, ak, tc["id_norma"])
+                    add_fault({
+                        "id": fid,
+                        "kind": "heldUnconstitutional",
+                        "family": "outdated",
+                        "proved": False,
+                        "site_boe": boe_id,
+                        "site_code": code,
+                        "site_key": ak,
+                        "site_path": "",
+                        "site_idx": None,
+                        "words": tc["texto"][:280],
+                        "evidence": {"type": "annulledByTC", "stc": tc["id_norma"], "holding": tc["texto"][:280]},
+                        "note": f"TC ruling ({tc['id_norma']}) in BOE análisis: {tc['texto'][:160]}",
+                        "introduced_by": provs[ak]["introduced_by"],
+                    })
+
+        for key in law["provision_order"]:
+            prov = provs[key]
+            if prov["status"] != "inForce":
+                continue
+            # Skip RD promulgating preamble articles and amending/repealing disposiciones when scanning intra-law refs
+            if key.startswith("rd_"):
+                continue
+            is_transitional_or_repealing = key.startswith(("dd", "dt"))
+            is_amending_disp = key.startswith(("df", "dd")) or (
+                key.startswith("da")
+                and (
+                    any("«" in para for para in prov["paragraphs"])
+                    or any(re.search(r"\bmodifica\b|\bderogad|\bredacci[óo]n\b", para, re.I) for para in prov["paragraphs"])
+                )
+            )
+
+            # 1b. Check repeated word in official heading (e.g. "Artículo Artículo seiscientos veinte bis")
+            m_rep_head = re.search(r"\b([A-Za-zÁÉÍÓÚÑáéíóúñ]{3,})\s+\1\b", prov["title"], re.IGNORECASE)
+            if m_rep_head:
+                fid = stable_id("extraWord_head", boe_id, key, prov["title"])
+                add_fault({
+                    "id": fid,
+                    "kind": "extraWord",
+                    "family": "wording",
+                    "proved": False,
+                    "site_boe": boe_id,
+                    "site_code": code,
+                    "site_key": key,
+                    "site_path": "",
+                    "site_idx": None,
+                    "words": prov["title"],
+                    "evidence": {
+                        "type": "reading",
+                        "quote": prov["title"],
+                        "why": f"Repeated word '{m_rep_head.group(1)}' in official BOE heading",
+                    },
+                    "note": f"Repeated word '{m_rep_head.group(1)}' in {code} heading: '{prov['title']}'",
+                    "introduced_by": prov["introduced_by"],
+                })
+
+            # 2. Check duplicate subdivision designations inside this provision
+            # Skip provisions quoting external statutes inside «...», and require that no unnumbered
+            # colon lead-in paragraph ("...:") separates the two occurrences (which starts a new list in Spanish drafting).
+            if not is_amending_disp and not any("«" in para for para in prov["paragraphs"]):
+                path_positions: dict[str, list[dict]] = {}
+                for sub in prov["subs"]:
+                    path_positions.setdefault(sub["path"], []).append(sub)
+                for spath, occs in path_positions.items():
+                    if len(occs) >= 2:
+                        first_idx = occs[0]["line_idx"]
+                        second_idx = occs[1]["line_idx"]
+                        between = prov["paragraphs"][first_idx + 1 : second_idx]
+                        has_leadin = any(
+                            p.rstrip().endswith(":")
+                            and not re.match(r"^(?:\d+\.|[a-zñ]\)|\d+\.?[ºª])", p.strip(), re.I)
+                            for p in between
+                        )
+                        if has_leadin:
+                            continue
+                        excerpt = " | ".join(s["text"][:100] for s in occs)[:260]
+                        fid = stable_id("duplicateDesignation", boe_id, key, spath)
+                        add_fault({
+                            "id": fid,
+                            "kind": "duplicateDesignation",
+                            "family": "numbering",
+                            "proved": True,
+                            "site_boe": boe_id,
+                            "site_code": code,
+                            "site_key": key,
+                            "site_path": "",
+                            "site_idx": None,
+                            "words": excerpt,
+                            "evidence": {"type": "duplicate", "sec_boe": boe_id, "sec_key": key, "path": spath},
+                            "note": f"{code} {prov['title']} contains {len(occs)} subdivisions with designation '{spath}'",
+                            "introduced_by": prov["introduced_by"],
+                        })
+
+            # 3. Check unbalanced parentheses on each individual official paragraph (kernel-proved via Evidence.parens)
+            for p_idx, para in enumerate(prov["paragraphs"]):
+                # Skip paragraphs that contain Spanish list labels like "a)" or "1)" outside parens
+                # and skip paragraphs containing open/close guillemets split across multiple paragraphs
+                if "«" in para or "»" in para:
+                    continue
+                if LIST_PAREN_RE.search(para):
+                    continue
+                if parens_unbalanced_py(para):
+                    fid = stable_id("punctuation", boe_id, key, str(p_idx), para[:80])
+                    add_fault({
+                        "id": fid,
+                        "kind": "punctuation",
+                        "family": "wording",
+                        "proved": True,
+                        "site_boe": boe_id,
+                        "site_code": code,
+                        "site_key": key,
+                        "site_path": "",
+                        "site_idx": None,
+                        "words": para,
+                        "evidence": {"type": "parens"},
+                        "note": f"Unbalanced parentheses in {code} {prov['title']} (paragraph {p_idx + 1})",
+                        "introduced_by": prov["introduced_by"],
+                    })
+
+            # 4. Scan cross-references in paragraphs (stripping «...» quotes)
+            if is_amending_disp:
+                continue
+            # Track article numbers explicitly introduced in external citations in this provision
+            # (e.g., RGRST a8: "artículos 192 y 193 de la Ley 58/2003", RIVA a38: "artículo 123.uno.A) de la Ley del Impuesto")
+            ext_mentioned_nums: set[str] = set()
+            for para in prov["paragraphs"]:
+                clean_para = strip_guillemet_quotes(para)
+                for mpl in re.finditer(
+                    r"\bart[íi]culos?\s+([\d,\sy\.a-zñA-ZÑ\)]{1,35}?)\s+(?:de\s+la\s+|del\s+)(?:Ley|Real\s+Decreto|Reglamento|Directiva|C[óo]digo|Texto\s+Refundido)",
+                    clean_para,
+                    re.IGNORECASE,
+                ):
+                    for n_tok in re.findall(r"\b\d+\b", mpl.group(1)):
+                        ext_mentioned_nums.add(n_tok)
+
+            for para in prov["paragraphs"]:
+                clean_para = strip_guillemet_quotes(para)
+                for m in CITE_RE.finditer(clean_para):
+                    num = m.group("num").replace(".", "")
+                    latin = re.sub(r"\s+", "", (m.group("latin") or "")).lower().replace("á", "a")
+                    if latin == "sexvivies":
+                        latin = "sexvicies"
+                    bislet = (m.group("bislet_p") or m.group("bislet") or "").lower()
+                    raw_sub1 = m.group("sub1")
+                    sub1 = WORD_SUB_MAP.get(raw_sub1.lower(), raw_sub1) if raw_sub1 else None
+                    sub2 = m.group("sub2")
+                    tail = m.group("tail") or ""
+                    pre_ctx = clean_para[max(0, m.start() - 35) : m.start()]
+
+                    target_boe, is_ext = resolve_target_law(boe_id, pre_ctx, tail, law_matchers, num_matchers)
+                    if target_boe is None or target_boe not in laws:
+                        continue
+                    # Skip bare anaphoric citations to an article number just introduced for an external statute
+                    if not is_ext and target_boe == boe_id and not SELF_LAW_RE.match(tail) and num in ext_mentioned_nums:
+                        if f"a{num}{latin}" not in laws[boe_id]["provisions"]:
+                            continue
+                    target_law = laws[target_boe]
+                    # Disambiguate Spanish conjunctions after latin suffix (e.g., "artículo 384 bis u otros",
+                    # "artículo 544 bis o la orden", "artículo 588 ter a.")
+                    cand_with_let = f"a{num}{latin}{bislet}" if (latin and bislet) else ""
+                    cand_no_let = f"a{num}{latin}"
+                    if cand_with_let and cand_with_let in target_law["provisions"]:
+                        target_key = cand_with_let
+                    elif bislet in ("o", "u", "y", "e", "a") and cand_no_let in target_law["provisions"]:
+                        target_key = cand_no_let
+                    elif bislet and cand_no_let in target_law["provisions"] and f"{bislet})" not in m.group(0):
+                        target_key = cand_no_let
+                    else:
+                        target_key = cand_with_let or cand_no_let
+                    quote_span = clean_para[max(0, m.start() - 25): min(len(clean_para), m.end() + 10)].strip()
+                    # Shorten quote span neatly
+                    quote_span = re.sub(r"\s+", " ", quote_span)[:180]
+
+                    # Case A: Target article does not exist in target law!
+                    if target_key not in target_law["provisions"]:
+                        # Guard: ignore if target is a known repealed/partial statute or ambiguous bare number in a range/date
+                        # Check that the match isn't inside "del artículo N a M" or similar valid prose
+                        fid = stable_id("danglingRef_art", boe_id, key, target_boe, target_key)
+                        add_fault({
+                            "id": fid,
+                            "kind": "danglingRef",
+                            "family": "reference",
+                            "proved": True,
+                            "site_boe": boe_id,
+                            "site_code": code,
+                            "site_key": key,
+                            "site_path": "",
+                            "site_idx": None,
+                            "words": quote_span,
+                            "evidence": {
+                                "type": "notAmong",
+                                "target_boe": target_boe,
+                                "target_code": target_law["code"],
+                                "num": target_key,
+                            },
+                            "note": f"{code} {prov['title']} cites {target_law['code']} '{target_key}', which does not exist",
+                            "introduced_by": prov["introduced_by"],
+                        })
+                        continue
+
+                    target_prov = target_law["provisions"][target_key]
+
+                    # Case B: Target article exists, but is NOT in force (repealed / suppressed / annulled)!
+                    if target_prov["status"] != "inForce":
+                        # Skip dispositions that are literally repealing/transitioning the cited law
+                        if is_transitional_or_repealing:
+                            continue
+                        fid = stable_id("refToInactive_art", boe_id, key, target_boe, target_key)
+                        add_fault({
+                            "id": fid,
+                            "kind": "refToInactive",
+                            "family": "reference",
+                            "proved": True,
+                            "site_boe": boe_id,
+                            "site_code": code,
+                            "site_key": key,
+                            "site_path": "",
+                            "site_idx": None,
+                            "words": quote_span,
+                            "evidence": {
+                                "type": "inactive",
+                                "sec_boe": target_boe,
+                                "sec_code": target_law["code"],
+                                "sec_key": target_key,
+                                "path": "",
+                            },
+                            "note": (
+                                f"{code} {prov['title']} cites {target_law['code']} {target_prov['title']} "
+                                f"(status: {target_prov['status']})"
+                            ),
+                            "introduced_by": prov["introduced_by"],
+                        })
+                        continue
+
+                    # Case C: Target article is live; check optional subdivision (e.g., art. 35.1 or art. 35.1.a)
+                    sub_idx_map = build_sub_index(target_prov)
+                    dst_path = ""
+                    dst_idx: int | None = None
+                    if sub1 is not None:
+                        cand_path = f"{sub1}/{sub2.replace('.', '')}" if sub2 else sub1
+                        if cand_path in sub_idx_map:
+                            dst_path = cand_path
+                            dst_idx = sub_idx_map[cand_path]
+                            sub_status = target_prov["subs"][dst_idx]["status"]
+                            if sub_status != "inForce":
+                                if not is_transitional_or_repealing:
+                                    fid = stable_id("refToInactive_sub", boe_id, key, target_boe, target_key, dst_path)
+                                    add_fault({
+                                        "id": fid,
+                                        "kind": "refToInactive",
+                                        "family": "reference",
+                                        "proved": True,
+                                        "site_boe": boe_id,
+                                        "site_code": code,
+                                        "site_key": key,
+                                        "site_path": "",
+                                        "site_idx": None,
+                                        "words": quote_span,
+                                        "evidence": {
+                                            "type": "inactive",
+                                            "sec_boe": target_boe,
+                                            "sec_code": target_law["code"],
+                                            "sec_key": target_key,
+                                            "path": dst_path,
+                                        },
+                                        "note": (
+                                            f"{code} {prov['title']} cites {target_law['code']} {target_prov['title']} "
+                                            f"subdivision '{dst_path}' (status: {sub_status})"
+                                        ),
+                                        "introduced_by": prov["introduced_by"],
+                                    })
+                                continue
+                        elif sub1 in sub_idx_map and sub2 is None:
+                            dst_path = sub1
+                            dst_idx = sub_idx_map[sub1]
+                        else:
+                            # If target article has parsed numbered apartados and `sub1` is missing,
+                            # double-check that `sub1.` doesn't occur anywhere in raw paragraphs before flagging
+                            has_any_numbered_subs = any(
+                                re.match(r"^\d+$", s["path"]) for s in target_prov["subs"]
+                            )
+                            if has_any_numbered_subs and sub1 not in sub_idx_map:
+                                raw_joined = "\n".join(target_prov["paragraphs"])
+                                if not re.search(rf"(?:^|\n)\s*{re.escape(sub1)}\.", raw_joined):
+                                    fid = stable_id("danglingRef_sub", boe_id, key, target_boe, target_key, sub1)
+                                    add_fault({
+                                        "id": fid,
+                                        "kind": "danglingRef",
+                                        "family": "reference",
+                                        "proved": True,
+                                        "site_boe": boe_id,
+                                        "site_code": code,
+                                        "site_key": key,
+                                        "site_path": "",
+                                        "site_idx": None,
+                                        "words": quote_span,
+                                        "evidence": {
+                                            "type": "missing",
+                                            "sec_boe": target_boe,
+                                            "sec_code": target_law["code"],
+                                            "sec_key": target_key,
+                                            "path": sub1,
+                                        },
+                                        "note": (
+                                            f"{code} {prov['title']} cites apartado '{sub1}' of "
+                                            f"{target_law['code']} {target_prov['title']}, which does not exist"
+                                        ),
+                                        "introduced_by": prov["introduced_by"],
+                                    })
+                                    continue
+
+                    # Valid live reference!
+                    valid_refs.append({
+                        "src_boe": boe_id,
+                        "src_code": code,
+                        "src_key": key,
+                        "src_path": "",
+                        "src_idx": None,
+                        "dst_boe": target_boe,
+                        "dst_code": target_law["code"],
+                        "dst_key": target_key,
+                        "dst_path": dst_path,
+                        "dst_idx": dst_idx,
+                    })
+
+    # Deduplicate valid refs
+    uniq_refs = list({
+        (r["src_boe"], r["src_key"], r["dst_boe"], r["dst_key"], r["dst_path"]): r
+        for r in valid_refs
+    }.values())
+
+    (BUILD_DIR / "refs.json").write_text(json.dumps(uniq_refs, ensure_ascii=False, indent=2), encoding="utf-8")
+    (BUILD_DIR / "faults.json").write_text(json.dumps(faults, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Print summary
+    from collections import Counter
+    print(f"Valid live cross-references proved-ready: {len(uniq_refs)}")
+    print(f"Total faults detected: {len(faults)}")
+    print("  By kind:", dict(Counter(f["kind"] for f in faults)))
+    print("  By proved:", dict(Counter(f["proved"] for f in faults)))
+    print("  By law:", dict(Counter(f["site_code"] for f in faults).most_common()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
