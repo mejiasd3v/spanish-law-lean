@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
 import {
@@ -57,8 +57,6 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
 
     return (
         <Layout>
-            <Head title={`${fault.site_code} ${provisionLabel} · Errores BOE`} />
-
             {/* Breadcrumb */}
             <nav aria-label="Ruta de navegación" className="flex flex-wrap items-center gap-1.5 text-xs text-[#4B5563]">
                 <Link href="/" className="hover:text-[#1B3B6F] hover:underline">
