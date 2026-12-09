@@ -132,23 +132,23 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
         <Layout>
             <Head title="Errores en el BOE · Derecho Español en Lean 4" />
 
-            <header className="border-b border-[#E5E2DC] pb-8">
+            <header className="border-b border-[#E4E4DF] pb-8">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="max-w-2xl">
-                        <h1 className="font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
+                        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111827] sm:text-5xl">
                             Errores en el BOE
                         </h1>
-                        <p className="mt-2 text-base leading-relaxed text-[#57534E]">
+                        <p className="mt-2 text-base leading-relaxed text-[#4B5563]">
                             {formatInt(summary.faults_proved_in_lean)} demostrados en Lean 4 y{' '}
                             {formatInt(summary.faults_recorded)} procedentes de metadatos del BOE y auditorías
                             semánticas.
                         </p>
                     </div>
                     <div role="status" aria-live="polite" className="card-surface px-4 py-2.5 text-right">
-                        <p className="text-xs font-medium text-[#57534E]">Mostrando</p>
-                        <p className="font-mono text-xl font-semibold text-[#18181B] tabular-nums">
+                        <p className="text-xs font-medium text-[#4B5563]">Mostrando</p>
+                        <p className="font-mono text-xl font-semibold text-[#111827] tabular-nums">
                             {formatInt(filteredFaults.length)}
-                            <span className="text-sm font-normal text-[#57534E]">
+                            <span className="text-sm font-normal text-[#4B5563]">
                                 {' '}
                                 / {formatInt(summary.faults_total)}
                             </span>
@@ -158,12 +158,12 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
 
                 {/* Single Unified Family Distribution + Filter */}
                 <div className="card-surface mt-6 p-4">
-                    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#EFECE6]" aria-hidden="true">
+                    <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[#EFEEEA]" aria-hidden="true">
                         {DISTRIBUTION_ORDER.map((fam) => {
                             const count = summary.by_family[fam] ?? 0;
                             if (count === 0) return null;
                             const pct = (count / totalByFamily) * 100;
-                            const color = FAMILY_COLORS[fam]?.bar ?? 'bg-[#57534E]';
+                            const color = FAMILY_COLORS[fam]?.bar ?? 'bg-[#4B5563]';
                             return (
                                 <div
                                     key={fam}
@@ -187,8 +187,8 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                             onClick={() => setFamily('all')}
                             className={`pressable inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
                                 family === 'all'
-                                    ? 'border-[#991B1B] bg-[#991B1B] text-white'
-                                    : 'border-[#D6D0C4] bg-[#FAF9F6] text-[#57534E] hover:border-[#9C958B] hover:text-[#18181B]'
+                                    ? 'border-[#1B3B6F] bg-[#1B3B6F] text-white'
+                                    : 'border-[#D5D8DE] bg-[#F7F7F5] text-[#4B5563] hover:border-[#9CA3AF] hover:text-[#111827]'
                             }`}
                         >
                             <span>Todas</span>
@@ -197,7 +197,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                         {DISTRIBUTION_ORDER.map((fam) => {
                             const count = summary.by_family[fam] ?? 0;
                             const active = family === fam;
-                            const dot = FAMILY_COLORS[fam]?.dot ?? 'bg-[#57534E]';
+                            const dot = FAMILY_COLORS[fam]?.dot ?? 'bg-[#4B5563]';
                             return (
                                 <button
                                     key={fam}
@@ -206,8 +206,8 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                     onClick={() => setFamily(active ? 'all' : fam)}
                                     className={`pressable inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
                                         active
-                                            ? 'border-[#991B1B] bg-[#991B1B] text-white'
-                                            : 'border-[#D6D0C4] bg-white text-[#57534E] hover:border-[#9C958B] hover:text-[#18181B]'
+                                            ? 'border-[#1B3B6F] bg-[#1B3B6F] text-white'
+                                            : 'border-[#D5D8DE] bg-white text-[#4B5563] hover:border-[#9CA3AF] hover:text-[#111827]'
                                     }`}
                                 >
                                     <span
@@ -227,7 +227,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
             <section aria-label="Filtros de búsqueda" className="card-surface mt-6 p-4 sm:p-5">
                 <div className="grid gap-3 md:grid-cols-12">
                     <div className="md:col-span-5">
-                        <label htmlFor="faults-search" className="block text-xs font-medium text-[#57534E]">
+                        <label htmlFor="faults-search" className="block text-xs font-medium text-[#4B5563]">
                             Buscar
                         </label>
                         <input
@@ -236,19 +236,19 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                             value={q}
                             onChange={(e) => setQ(e.target.value)}
                             placeholder="Norma, artículo, cita o BOE-A-..."
-                            className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-3 py-2 text-sm text-[#18181B] placeholder:text-[#57534E] focus:bg-white"
+                            className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-3 py-2 text-sm text-[#111827] placeholder:text-[#4B5563] focus:bg-white"
                         />
                     </div>
 
                     <div className="md:col-span-3">
-                        <label htmlFor="faults-kind" className="block text-xs font-medium text-[#57534E]">
+                        <label htmlFor="faults-kind" className="block text-xs font-medium text-[#4B5563]">
                             Tipo
                         </label>
                         <select
                             id="faults-kind"
                             value={kind}
                             onChange={(e) => setKind(e.target.value)}
-                            className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-white px-3 py-2 text-sm text-[#18181B]"
+                            className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-white px-3 py-2 text-sm text-[#111827]"
                         >
                             <option value="all">Todos ({kindsList.length})</option>
                             {kindsList.map(([k, count]) => (
@@ -260,14 +260,14 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                     </div>
 
                     <div className="md:col-span-2">
-                        <label htmlFor="faults-law" className="block text-xs font-medium text-[#57534E]">
+                        <label htmlFor="faults-law" className="block text-xs font-medium text-[#4B5563]">
                             Norma
                         </label>
                         <select
                             id="faults-law"
                             value={law}
                             onChange={(e) => setLaw(e.target.value)}
-                            className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-white px-3 py-2 text-sm text-[#18181B]"
+                            className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-white px-3 py-2 text-sm text-[#111827]"
                         >
                             <option value="all">Todas</option>
                             {lawsWithFaults.map((c) => (
@@ -279,14 +279,14 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                     </div>
 
                     <div className="md:col-span-2">
-                        <label htmlFor="faults-sort" className="block text-xs font-medium text-[#57534E]">
+                        <label htmlFor="faults-sort" className="block text-xs font-medium text-[#4B5563]">
                             Ordenar
                         </label>
                         <select
                             id="faults-sort"
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value as SortMode)}
-                            className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-white px-3 py-2 text-sm text-[#18181B]"
+                            className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-white px-3 py-2 text-sm text-[#111827]"
                         >
                             <option value="proved_first">Probados primero</option>
                             <option value="law_asc">Norma (A–Z)</option>
@@ -296,11 +296,11 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                     </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E2DC] pt-3.5">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4DF] pt-3.5">
                     <div
                         role="group"
                         aria-label="Filtrar por tipo de verificación"
-                        className="inline-flex rounded-lg border border-[#D6D0C4] bg-[#FAF9F6] p-1 text-xs"
+                        className="inline-flex rounded-lg border border-[#D5D8DE] bg-[#F7F7F5] p-1 text-xs"
                     >
                         {(
                             [
@@ -316,8 +316,8 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                 onClick={() => setProved(val)}
                                 className={`min-h-8 rounded-md px-3 py-1 font-medium transition-colors ${
                                     proved === val
-                                        ? 'bg-white text-[#18181B] shadow-[0_1px_2px_rgba(24,24,27,0.06)] ring-1 ring-[#D6D0C4]'
-                                        : 'text-[#57534E] hover:text-[#18181B]'
+                                        ? 'bg-white text-[#1B3B6F] shadow-[0_1px_2px_rgba(17,24,39,0.06)] ring-1 ring-[#C7D7EE]'
+                                        : 'text-[#4B5563] hover:text-[#111827]'
                                 }`}
                             >
                                 {label}
@@ -329,7 +329,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                         <button
                             type="button"
                             onClick={resetAll}
-                            className="pressable min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2]"
+                            className="pressable min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#1B3B6F] hover:bg-[#EEF3FA]"
                         >
                             Limpiar filtros
                         </button>
@@ -341,9 +341,9 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
             <section aria-label="Resultados de errores" className="mt-6 space-y-4">
                 {filteredFaults.map((fault) => {
                     const famStyle = FAMILY_COLORS[fault.family] ?? {
-                        badge: 'border-[#E5E2DC] bg-[#FAF9F6] text-[#57534E]',
-                        bar: 'bg-[#57534E]',
-                        dot: 'bg-[#57534E]',
+                        badge: 'border-[#E4E4DF] bg-[#F7F7F5] text-[#4B5563]',
+                        bar: 'bg-[#4B5563]',
+                        dot: 'bg-[#4B5563]',
                     };
                     return (
                         <article key={fault.id} className="card-surface p-5 sm:p-6">
@@ -351,20 +351,20 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                 <div className="flex flex-wrap items-baseline gap-2">
                                     <Link
                                         href={`/errores/${fault.id}`}
-                                        className="font-mono text-sm font-semibold text-[#991B1B] hover:underline"
+                                        className="font-mono text-sm font-semibold text-[#1B3B6F] hover:underline"
                                     >
                                         {fault.site_code} · {formatProvisionKey(fault.site_key)}
                                         {fault.site_path ? `.${fault.site_path}` : ''}
                                     </Link>
-                                    <span className="font-mono text-xs text-[#57534E]">{fault.site_boe}</span>
+                                    <span className="font-mono text-xs text-[#4B5563]">{fault.site_boe}</span>
                                 </div>
 
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     <span
                                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                                             fault.proved
-                                                ? 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
-                                                : 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
+                                                ? 'border-[#B4DEC9] bg-[#E6F4EF] text-[#116149]'
+                                                : 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]'
                                         }`}
                                     >
                                         {fault.proved ? 'Probado en Lean' : 'Registro BOE'}
@@ -377,42 +377,42 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                 </div>
                             </div>
 
-                            <h2 className="mt-2.5 text-base leading-snug font-medium text-[#18181B]">
-                                <Link href={`/errores/${fault.id}`} className="hover:text-[#991B1B]">
+                            <h2 className="mt-2.5 text-base leading-snug font-medium text-[#111827]">
+                                <Link href={`/errores/${fault.id}`} className="hover:text-[#1B3B6F]">
                                     {fault.note}
                                 </Link>
                             </h2>
 
                             {fault.words && (
-                                <blockquote className="mt-3 line-clamp-3 rounded-r-md border-l-2 border-[#D6D0C4] bg-[#FAF9F6] py-2 pr-3 pl-3.5 font-serif text-base leading-relaxed italic text-[#57534E]">
+                                <blockquote className="mt-3 line-clamp-3 rounded-r-md border-l-2 border-[#C7D7EE] bg-[#F7F7F5] py-2 pr-3 pl-3.5 font-serif text-base leading-relaxed italic text-[#374151]">
                                     «{fault.words}»
                                 </blockquote>
                             )}
 
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E2DC] pt-3 text-xs">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4DF] pt-3 text-xs">
                                 <div className="flex flex-wrap items-center gap-4">
                                     <Link
                                         href={`/errores/${fault.id}`}
-                                        className="font-semibold text-[#991B1B] hover:text-[#7F1D1D] hover:underline"
+                                        className="font-semibold text-[#1B3B6F] hover:text-[#142C54] hover:underline"
                                     >
                                         Ver ficha →
                                     </Link>
                                     <ExternalLink
                                         href={boeActUrl(fault.site_boe, fault.site_key)}
-                                        className="text-[#57534E] hover:text-[#18181B] hover:underline"
+                                        className="text-[#4B5563] hover:text-[#111827] hover:underline"
                                     >
                                         Texto en BOE
                                     </ExternalLink>
                                     {fault.introduced_by && (
                                         <ExternalLink
                                             href={boeDocUrl(fault.introduced_by)}
-                                            className="font-mono text-[#57534E] hover:text-[#991B1B] hover:underline"
+                                            className="font-mono text-[#4B5563] hover:text-[#1B3B6F] hover:underline"
                                         >
                                             Origen: {fault.introduced_by}
                                         </ExternalLink>
                                     )}
                                 </div>
-                                <span className="text-[#57534E]">{labelForKind(fault.kind)}</span>
+                                <span className="text-[#4B5563]">{labelForKind(fault.kind)}</span>
                             </div>
                         </article>
                     );
@@ -420,12 +420,12 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
 
                 {filteredFaults.length === 0 && (
                     <div className="card-surface p-10 text-center">
-                        <p className="font-serif text-2xl text-[#18181B]">Sin coincidencias</p>
-                        <p className="mt-1 text-sm text-[#57534E]">Ningún fallo coincide con los filtros activos.</p>
+                        <p className="font-serif text-2xl font-medium text-[#111827]">Sin coincidencias</p>
+                        <p className="mt-1 text-sm text-[#4B5563]">Ningún fallo coincide con los filtros activos.</p>
                         <button
                             type="button"
                             onClick={resetAll}
-                            className="pressable mt-4 min-h-10 rounded-lg bg-[#18181B] px-4 py-2 text-sm font-medium text-white hover:bg-[#27272A]"
+                            className="pressable mt-4 min-h-10 rounded-lg bg-[#1B3B6F] px-4 py-2 text-sm font-medium text-white hover:bg-[#142C54]"
                         >
                             Restablecer filtros
                         </button>

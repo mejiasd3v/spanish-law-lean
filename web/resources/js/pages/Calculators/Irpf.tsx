@@ -250,45 +250,45 @@ export default function IrpfCalculator({
             <Head title="Calculadora IRPF · Derecho Español en Lean 4" />
 
             {/* Breadcrumb */}
-            <nav aria-label="Ruta de navegación" className="flex items-center gap-1.5 text-xs text-[#57534E]">
-                <Link href="/" className="hover:text-[#991B1B] hover:underline">
+            <nav aria-label="Ruta de navegación" className="flex items-center gap-1.5 text-xs text-[#4B5563]">
+                <Link href="/" className="hover:text-[#1B3B6F] hover:underline">
                     Inicio
                 </Link>
                 <span aria-hidden="true">/</span>
-                <Link href="/calculadoras" className="hover:text-[#991B1B] hover:underline">
+                <Link href="/calculadoras" className="hover:text-[#1B3B6F] hover:underline">
                     Calculadoras
                 </Link>
                 <span aria-hidden="true">/</span>
-                <span aria-current="page" className="font-mono font-medium text-[#18181B]">
+                <span aria-current="page" className="font-mono font-medium text-[#111827]">
                     IRPF
                 </span>
             </nav>
 
             {/* Header */}
-            <header className="mt-3 border-b border-[#E5E2DC] pb-6">
+            <header className="mt-3 border-b border-[#E4E4DF] pb-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <div>
-                        <h1 className="font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
+                        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111827] sm:text-5xl">
                             Calculadora de IRPF
                         </h1>
-                        <p className="mt-1.5 text-sm text-[#57534E]">
+                        <p className="mt-1.5 text-sm text-[#4B5563]">
                             <ExternalLink
                                 href={boeActUrl(IRPF_BOE_ID)}
-                                className="font-medium text-[#18181B] underline decoration-[#C8C2B8] underline-offset-4 hover:text-[#991B1B]"
+                                className="font-medium text-[#111827] underline decoration-[#CDD2DA] underline-offset-4 hover:text-[#1B3B6F]"
                             >
                                 Ley 35/2006 (BOE)
                             </ExternalLink>{' '}
                             · Aritmética exacta verificada contra Lean 4.
                         </p>
                     </div>
-                    <div role="status" aria-live="polite" className="min-h-6 font-mono text-xs text-[#57534E]">
+                    <div role="status" aria-live="polite" className="min-h-6 font-mono text-xs text-[#4B5563]">
                         {loading ? 'Recalculando…' : ''}
                     </div>
                 </div>
 
                 {/* Presets */}
                 <div className="mt-5">
-                    <p id="presets-label" className="text-xs font-semibold text-[#57534E]">
+                    <p id="presets-label" className="text-xs font-semibold text-[#4B5563]">
                         Escenarios rápidos
                     </p>
                     <div role="group" aria-labelledby="presets-label" className="mt-2 flex flex-wrap gap-2">
@@ -302,8 +302,8 @@ export default function IrpfCalculator({
                                     onClick={() => setInput(preset.input)}
                                     className={`pressable min-h-10 rounded-lg border px-3 py-1.5 text-left text-xs ${
                                         active
-                                            ? 'border-[#991B1B] bg-[#991B1B] text-white'
-                                            : 'border-[#D6D0C4] bg-white text-[#18181B] hover:border-[#991B1B]/50 hover:bg-[#FAF9F6]'
+                                            ? 'border-[#1B3B6F] bg-[#1B3B6F] text-white'
+                                            : 'border-[#D5D8DE] bg-white text-[#111827] hover:border-[#1B3B6F]/50 hover:bg-[#F7F7F5]'
                                     }`}
                                 >
                                     <span className="block font-semibold">{preset.label}</span>
@@ -317,21 +317,21 @@ export default function IrpfCalculator({
             {/* KPI Summary */}
             <section aria-label="Resumen de liquidación" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="card-surface p-4">
-                    <p className="text-xs font-medium text-[#57534E]">Cuota íntegra</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-[#18181B] tabular-nums">
+                    <p className="text-xs font-medium text-[#4B5563]">Cuota íntegra</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
                         {formatCents(result.totalTaxCents)}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-[#57534E] tabular-nums">
-                        Neto: <strong className="text-[#18181B]">{formatCents(result.netIncomeCents)}</strong>
+                    <p className="mt-1 font-mono text-xs text-[#4B5563] tabular-nums">
+                        Neto: <strong className="text-[#111827]">{formatCents(result.netIncomeCents)}</strong>
                     </p>
                 </div>
 
                 <div className="card-surface p-4">
-                    <p className="text-xs font-medium text-[#57534E]">Tipo efectivo</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-[#1E3A5F] tabular-nums">
+                    <p className="text-xs font-medium text-[#4B5563]">Tipo efectivo</p>
+                    <p className="mt-1 font-mono text-2xl font-semibold text-[#1B3B6F] tabular-nums">
                         {formatBps(result.effectiveRateGrossBps)}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-[#57534E] tabular-nums">
+                    <p className="mt-1 font-mono text-xs text-[#4B5563] tabular-nums">
                         Sobre bases: {formatBps(result.effectiveRateBasesBps)}
                     </p>
                 </div>
@@ -339,49 +339,49 @@ export default function IrpfCalculator({
                 <div
                     className={`rounded-xl border p-4 transition-colors ${
                         isHighMarginal
-                            ? 'border-[#B91C1C] bg-[#FEF2F2]'
-                            : 'border-[#E5E2DC] bg-white shadow-[0_1px_2px_rgba(24,24,27,0.04)]'
+                            ? 'border-[#A61C1C] bg-[#FCEAEA]'
+                            : 'border-[#E4E4DF] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]'
                     }`}
                 >
                     <div className="flex items-center justify-between gap-2">
                         <p
-                            className={`text-xs font-medium ${isHighMarginal ? 'font-semibold text-[#991B1B]' : 'text-[#57534E]'}`}
+                            className={`text-xs font-medium ${isHighMarginal ? 'font-semibold text-[#A61C1C]' : 'text-[#4B5563]'}`}
                         >
                             Marginal (+100 €)
                         </p>
                         {result.inArt20Taper && (
-                            <span className="rounded-full bg-[#991B1B] px-2 py-0.5 font-mono text-xs font-semibold text-white">
+                            <span className="rounded-full bg-[#A61C1C] px-2 py-0.5 font-mono text-xs font-semibold text-white">
                                 Art. 20
                             </span>
                         )}
                     </div>
                     <p
                         className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
-                            isHighMarginal ? 'text-[#991B1B]' : 'text-[#18181B]'
+                            isHighMarginal ? 'text-[#A61C1C]' : 'text-[#111827]'
                         }`}
                     >
                         {formatBps(result.marginalRateBps)}
                     </p>
-                    <p className={`mt-1 text-xs ${isHighMarginal ? 'text-[#7F1D1D]' : 'text-[#57534E]'}`}>
+                    <p className={`mt-1 text-xs ${isHighMarginal ? 'text-[#7F1515]' : 'text-[#4B5563]'}`}>
                         {result.inArt20Taper ? 'Tramo de retirada Art. 20' : 'Por cada 100 € adicionales'}
                     </p>
                 </div>
 
                 <div className="card-surface p-4">
-                    <p className="text-xs font-medium text-[#57534E]">Declaración (Art. 96)</p>
+                    <p className="text-xs font-medium text-[#4B5563]">Declaración (Art. 96)</p>
                     <p className="mt-1.5">
                         <span
                             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                                 result.mustFile
-                                    ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]'
-                                    : 'border-[#BBF7D0] bg-[#F0FDF4] text-[#166534]'
+                                    ? 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]'
+                                    : 'border-[#B4DEC9] bg-[#E6F4EF] text-[#116149]'
                             }`}
                         >
                             <span aria-hidden="true">{result.mustFile ? '!' : '✓'}</span>
                             {result.mustFile ? 'Obligado' : 'Exento'}
                         </span>
                     </p>
-                    <p className="mt-1.5 text-xs text-[#57534E]">
+                    <p className="mt-1.5 text-xs text-[#4B5563]">
                         {input.payers >= 2
                             ? `${input.payers} pagadores · 2.º: ${formatEuros(input.secondPayer)}`
                             : '1 pagador · umbral 22.000 €'}
@@ -392,7 +392,7 @@ export default function IrpfCalculator({
             {fetchError && (
                 <div
                     role="alert"
-                    className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+                    className="mt-4 rounded-lg border border-[#F5C2C2] bg-[#FCEAEA] px-4 py-3 text-sm text-[#A61C1C]"
                 >
                     {fetchError}
                 </div>
@@ -402,20 +402,20 @@ export default function IrpfCalculator({
             <div className="mt-6 grid gap-6 lg:grid-cols-12">
                 {/* Input Form */}
                 <aside className="card-surface p-5 lg:col-span-4">
-                    <h2 className="font-serif text-2xl text-[#18181B]">Datos anuales</h2>
+                    <h2 className="font-serif text-2xl font-medium text-[#111827]">Datos anuales</h2>
 
                     <form onSubmit={(e) => e.preventDefault()} className="mt-5 space-y-6">
                         <fieldset className="space-y-4">
-                            <legend className="text-xs font-semibold tracking-wider text-[#57534E] uppercase">
+                            <legend className="text-xs font-semibold tracking-wider text-[#4B5563] uppercase">
                                 Ingresos y cotizaciones
                             </legend>
 
                             <div>
                                 <div className="flex items-baseline justify-between gap-2">
-                                    <label htmlFor="irpf-salary" className="text-sm font-medium text-[#18181B]">
+                                    <label htmlFor="irpf-salary" className="text-sm font-medium text-[#111827]">
                                         Salario bruto (€)
                                     </label>
-                                    <span className="font-mono text-sm font-semibold text-[#991B1B] tabular-nums">
+                                    <span className="font-mono text-sm font-semibold text-[#1B3B6F] tabular-nums">
                                         {formatEuros(input.salary)}
                                     </span>
                                 </div>
@@ -438,19 +438,19 @@ export default function IrpfCalculator({
                                     step={100}
                                     value={input.salary}
                                     onChange={(e) => updateField('salary', Number(e.target.value))}
-                                    className="mt-2.5 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-3 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                    className="mt-2.5 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-3 py-2 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                 />
                             </div>
 
                             <div>
                                 <div className="flex items-center justify-between gap-2">
-                                    <label htmlFor="irpf-ss" className="text-sm font-medium text-[#18181B]">
+                                    <label htmlFor="irpf-ss" className="text-sm font-medium text-[#111827]">
                                         Seguridad Social (€)
                                     </label>
                                     <button
                                         type="button"
                                         onClick={estimateSs}
-                                        className="rounded px-1.5 py-0.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2] hover:underline"
+                                        className="rounded px-1.5 py-0.5 text-xs font-semibold text-[#1B3B6F] hover:bg-[#EEF3FA] hover:underline"
                                     >
                                         Estimar 6,47 %
                                     </button>
@@ -462,13 +462,13 @@ export default function IrpfCalculator({
                                     step={50}
                                     value={input.ss}
                                     onChange={(e) => updateField('ss', Number(e.target.value))}
-                                    className="mt-1.5 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-3 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                    className="mt-1.5 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-3 py-2 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label htmlFor="irpf-other" className="block text-xs font-medium text-[#18181B]">
+                                    <label htmlFor="irpf-other" className="block text-xs font-medium text-[#111827]">
                                         Otros general (€)
                                     </label>
                                     <input
@@ -478,11 +478,11 @@ export default function IrpfCalculator({
                                         step={100}
                                         value={input.other}
                                         onChange={(e) => updateField('other', Number(e.target.value))}
-                                        className="mt-1.5 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-3 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1.5 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-3 py-2 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="irpf-savings" className="block text-xs font-medium text-[#18181B]">
+                                    <label htmlFor="irpf-savings" className="block text-xs font-medium text-[#111827]">
                                         Ahorro (€)
                                     </label>
                                     <input
@@ -492,19 +492,19 @@ export default function IrpfCalculator({
                                         step={100}
                                         value={input.savings}
                                         onChange={(e) => updateField('savings', Number(e.target.value))}
-                                        className="mt-1.5 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-3 py-2 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1.5 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-3 py-2 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                             </div>
                         </fieldset>
 
-                        <fieldset className="border-t border-[#E5E2DC] pt-4">
-                            <legend className="text-xs font-semibold tracking-wider text-[#57534E] uppercase">
+                        <fieldset className="border-t border-[#E4E4DF] pt-4">
+                            <legend className="text-xs font-semibold tracking-wider text-[#4B5563] uppercase">
                                 Situación personal
                             </legend>
                             <div className="mt-3 grid grid-cols-3 gap-2.5">
                                 <div>
-                                    <label htmlFor="irpf-age" className="block text-xs font-medium text-[#57534E]">
+                                    <label htmlFor="irpf-age" className="block text-xs font-medium text-[#4B5563]">
                                         Edad
                                     </label>
                                     <input
@@ -514,11 +514,11 @@ export default function IrpfCalculator({
                                         max={110}
                                         value={input.age}
                                         onChange={(e) => updateField('age', Number(e.target.value))}
-                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="irpf-children" className="block text-xs font-medium text-[#57534E]">
+                                    <label htmlFor="irpf-children" className="block text-xs font-medium text-[#4B5563]">
                                         Hijos
                                     </label>
                                     <input
@@ -528,11 +528,11 @@ export default function IrpfCalculator({
                                         max={12}
                                         value={input.children}
                                         onChange={(e) => updateField('children', Number(e.target.value))}
-                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="irpf-under3" className="block text-xs font-medium text-[#57534E]">
+                                    <label htmlFor="irpf-under3" className="block text-xs font-medium text-[#4B5563]">
                                         &lt; 3 años
                                     </label>
                                     <input
@@ -542,19 +542,19 @@ export default function IrpfCalculator({
                                         max={input.children}
                                         value={input.under3}
                                         onChange={(e) => updateField('under3', Number(e.target.value))}
-                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                             </div>
                         </fieldset>
 
-                        <fieldset className="border-t border-[#E5E2DC] pt-4">
-                            <legend className="text-xs font-semibold tracking-wider text-[#57534E] uppercase">
+                        <fieldset className="border-t border-[#E4E4DF] pt-4">
+                            <legend className="text-xs font-semibold tracking-wider text-[#4B5563] uppercase">
                                 Pagadores (Art. 96)
                             </legend>
                             <div className="mt-3 grid grid-cols-2 gap-3">
                                 <div>
-                                    <label htmlFor="irpf-payers" className="block text-xs font-medium text-[#57534E]">
+                                    <label htmlFor="irpf-payers" className="block text-xs font-medium text-[#4B5563]">
                                         N.º pagadores
                                     </label>
                                     <input
@@ -564,13 +564,13 @@ export default function IrpfCalculator({
                                         max={10}
                                         value={input.payers}
                                         onChange={(e) => updateField('payers', Number(e.target.value))}
-                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white"
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
                                 <div>
                                     <label
                                         htmlFor="irpf-second-payer"
-                                        className="block text-xs font-medium text-[#57534E]"
+                                        className="block text-xs font-medium text-[#4B5563]"
                                     >
                                         2.º y sig. (€)
                                     </label>
@@ -583,12 +583,12 @@ export default function IrpfCalculator({
                                         value={input.secondPayer}
                                         onChange={(e) => updateField('secondPayer', Number(e.target.value))}
                                         aria-describedby="second-payer-hint"
-                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-[#FAF9F6] px-2.5 py-1.5 font-mono text-sm text-[#18181B] tabular-nums focus:bg-white disabled:cursor-not-allowed disabled:opacity-55"
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white disabled:cursor-not-allowed disabled:opacity-55"
                                     />
                                 </div>
                             </div>
                             {input.payers < 2 && (
-                                <p id="second-payer-hint" className="mt-1.5 text-xs text-[#57534E]">
+                                <p id="second-payer-hint" className="mt-1.5 text-xs text-[#4B5563]">
                                     Se activa a partir de 2 pagadores.
                                 </p>
                             )}
@@ -607,16 +607,18 @@ export default function IrpfCalculator({
 
                     {/* Article-by-Article Breakdown */}
                     <section className="card-surface overflow-hidden">
-                        <div className="border-b border-[#E5E2DC] px-5 py-4">
-                            <h2 className="font-serif text-2xl text-[#18181B]">Liquidación por artículos</h2>
+                        <div className="border-b border-[#E4E4DF] px-5 py-4">
+                            <h2 className="font-serif text-2xl font-medium text-[#111827]">
+                                Liquidación por artículos
+                            </h2>
                         </div>
 
                         <div className="overflow-x-auto">
-                            <table className="min-w-full divide-y divide-[#E5E2DC] text-sm">
+                            <table className="min-w-full divide-y divide-[#E4E4DF] text-sm">
                                 <caption className="sr-only">
                                     Desglose paso a paso de la liquidación del IRPF según la Ley 35/2006
                                 </caption>
-                                <thead className="bg-[#FAF9F6] text-xs font-semibold text-[#57534E]">
+                                <thead className="bg-[#F7F7F5] text-xs font-semibold text-[#4B5563]">
                                     <tr>
                                         <th scope="col" className="px-4 py-2.5 text-left">
                                             Precepto
@@ -629,39 +631,39 @@ export default function IrpfCalculator({
                                         </th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#E5E2DC]/70">
+                                <tbody className="divide-y divide-[#E4E4DF]/70">
                                     {ledgerRows.map((row) => (
                                         <tr
                                             key={row.label}
                                             className={
                                                 row.highlight === 'crimson'
-                                                    ? 'bg-[#FEF2F2]/80'
+                                                    ? 'bg-[#FCEAEA]/80'
                                                     : row.highlight === 'bold'
-                                                      ? 'bg-[#FAF9F6] font-medium'
+                                                      ? 'bg-[#F7F7F5] font-medium'
                                                       : ''
                                             }
                                         >
                                             <td className="px-4 py-2.5 whitespace-nowrap">
                                                 <ExternalLink
                                                     href={boeActUrl(IRPF_BOE_ID, row.anchor)}
-                                                    className="font-mono text-xs font-semibold text-[#991B1B] underline decoration-[#FECACA] underline-offset-4 hover:text-[#7F1D1D]"
+                                                    className="font-mono text-xs font-semibold text-[#1B3B6F] underline decoration-[#C7D7EE] underline-offset-4 hover:text-[#142C54]"
                                                 >
                                                     {row.article}
                                                 </ExternalLink>
                                             </td>
                                             <td className="px-4 py-2.5">
-                                                <div className="text-sm text-[#18181B]">{row.label}</div>
+                                                <div className="text-sm text-[#111827]">{row.label}</div>
                                                 {row.detail && (
-                                                    <div className="text-xs text-[#57534E]">{row.detail}</div>
+                                                    <div className="text-xs text-[#4B5563]">{row.detail}</div>
                                                 )}
                                             </td>
                                             <td
                                                 className={`px-4 py-2.5 text-right font-mono text-sm whitespace-nowrap tabular-nums ${
                                                     row.highlight === 'crimson'
-                                                        ? 'font-semibold text-[#991B1B]'
+                                                        ? 'font-semibold text-[#A61C1C]'
                                                         : row.highlight === 'bold'
-                                                          ? 'font-semibold text-[#18181B]'
-                                                          : 'text-[#18181B]'
+                                                          ? 'font-semibold text-[#111827]'
+                                                          : 'text-[#111827]'
                                                 }`}
                                             >
                                                 {row.sign === '-' && row.amountCents > 0 ? '− ' : ''}
@@ -680,35 +682,35 @@ export default function IrpfCalculator({
             {/* Collapsible Formal Verification Summary */}
             <section aria-label="Verificación en Lean 4" className="mt-8">
                 <details className="card-surface group overflow-hidden">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 hover:bg-[#FAF9F6]">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 hover:bg-[#F7F7F5]">
                         <div>
-                            <h2 className="font-serif text-2xl text-[#18181B]">
+                            <h2 className="font-serif text-2xl font-medium text-[#111827]">
                                 Verificación formal en Lean 4 ({theorems.length} teoremas)
                             </h2>
-                            <p className="mt-0.5 text-sm text-[#57534E]">
+                            <p className="mt-0.5 text-sm text-[#4B5563]">
                                 Motor Go contrastado al céntimo contra{' '}
-                                <code className="font-mono text-xs text-[#18181B]">TaxCalc</code> (0 axiomas extra).
+                                <code className="font-mono text-xs text-[#111827]">TaxCalc</code> (0 axiomas extra).
                             </p>
                         </div>
                         <span
                             aria-hidden="true"
-                            className="shrink-0 rounded-md border border-[#D6D0C4] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] group-open:hidden"
+                            className="shrink-0 rounded-md border border-[#D5D8DE] bg-white px-2.5 py-1 text-xs font-medium text-[#4B5563] group-open:hidden"
                         >
                             Mostrar
                         </span>
                         <span
                             aria-hidden="true"
-                            className="hidden shrink-0 rounded-md border border-[#D6D0C4] bg-white px-2.5 py-1 text-xs font-medium text-[#57534E] group-open:inline"
+                            className="hidden shrink-0 rounded-md border border-[#D5D8DE] bg-white px-2.5 py-1 text-xs font-medium text-[#4B5563] group-open:inline"
                         >
                             Ocultar
                         </span>
                     </summary>
 
-                    <div className="grid gap-3 border-t border-[#E5E2DC] p-6 md:grid-cols-2">
+                    <div className="grid gap-3 border-t border-[#E4E4DF] p-6 md:grid-cols-2">
                         {theorems.map((thm) => (
-                            <div key={thm.name} className="rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-4">
-                                <code className="font-mono text-xs font-semibold text-[#166534]">{thm.name}</code>
-                                <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">{thm.summary}</p>
+                            <div key={thm.name} className="rounded-lg border border-[#E4E4DF] bg-[#F7F7F5] p-4">
+                                <code className="font-mono text-xs font-semibold text-[#116149]">{thm.name}</code>
+                                <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">{thm.summary}</p>
                             </div>
                         ))}
                     </div>

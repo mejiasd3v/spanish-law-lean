@@ -174,12 +174,12 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
     return (
         <figure className="card-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-serif text-2xl text-[#18181B]">Tipo marginal frente a tipo efectivo</h2>
+                <h2 className="font-serif text-2xl font-medium text-[#111827]">Tipo marginal frente a tipo efectivo</h2>
 
                 <div
                     role="group"
                     aria-label="Rango del gráfico"
-                    className="inline-flex rounded-lg border border-[#D6D0C4] bg-[#FAF9F6] p-1 text-xs"
+                    className="inline-flex rounded-lg border border-[#D5D8DE] bg-[#F7F7F5] p-1 text-xs"
                 >
                     <button
                         type="button"
@@ -190,8 +190,8 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                         }}
                         className={`min-h-8 rounded-md px-3 py-1 font-medium transition-colors ${
                             zoom === 'taper'
-                                ? 'bg-white text-[#991B1B] shadow-[0_1px_2px_rgba(24,24,27,0.06)] ring-1 ring-[#D6D0C4]'
-                                : 'text-[#57534E] hover:text-[#18181B]'
+                                ? 'bg-white text-[#1B3B6F] shadow-[0_1px_2px_rgba(17,24,39,0.06)] ring-1 ring-[#C7D7EE]'
+                                : 'text-[#4B5563] hover:text-[#111827]'
                         }`}
                     >
                         0–65k €
@@ -205,8 +205,8 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                         }}
                         className={`min-h-8 rounded-md px-3 py-1 font-medium transition-colors ${
                             zoom === 'full'
-                                ? 'bg-white text-[#991B1B] shadow-[0_1px_2px_rgba(24,24,27,0.06)] ring-1 ring-[#D6D0C4]'
-                                : 'text-[#57534E] hover:text-[#18181B]'
+                                ? 'bg-white text-[#1B3B6F] shadow-[0_1px_2px_rgba(17,24,39,0.06)] ring-1 ring-[#C7D7EE]'
+                                : 'text-[#4B5563] hover:text-[#111827]'
                         }`}
                     >
                         0–350k €
@@ -214,32 +214,32 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                 </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] px-3.5 py-2 text-xs">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E4E4DF] bg-[#F7F7F5] px-3.5 py-2 text-xs">
                 <div className="flex flex-wrap items-center gap-4">
-                    <span className="inline-flex items-center gap-2 font-medium text-[#18181B]">
+                    <span className="inline-flex items-center gap-2 font-medium text-[#111827]">
                         <svg aria-hidden="true" width="18" height="4" viewBox="0 0 18 4">
-                            <line x1="0" y1="2" x2="18" y2="2" stroke="#B91C1C" strokeWidth="2.5" />
+                            <line x1="0" y1="2" x2="18" y2="2" stroke="#A61C1C" strokeWidth="2.5" />
                         </svg>
                         Marginal (+100 €)
                     </span>
-                    <span className="inline-flex items-center gap-2 font-medium text-[#18181B]">
+                    <span className="inline-flex items-center gap-2 font-medium text-[#111827]">
                         <svg aria-hidden="true" width="18" height="4" viewBox="0 0 18 4">
                             <line
                                 x1="0"
                                 y1="2"
                                 x2="18"
                                 y2="2"
-                                stroke="#1E3A5F"
+                                stroke="#1B3B6F"
                                 strokeWidth="2.2"
                                 strokeDasharray="5 3"
                             />
                         </svg>
                         Efectivo
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-[#991B1B]">
+                    <span className="inline-flex items-center gap-1.5 text-[#A61C1C]">
                         <span
                             aria-hidden="true"
-                            className="h-2.5 w-2.5 rounded-xs border border-[#FECACA] bg-[#FEE2E2]"
+                            className="h-2.5 w-2.5 rounded-xs border border-[#F5C2C2] bg-[#FCEAEA]"
                         />
                         Retirada Art. 20
                     </span>
@@ -250,14 +250,14 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                         aria-live="polite"
                         className="flex flex-wrap items-center gap-3 font-mono text-xs tabular-nums"
                     >
-                        <span className="text-[#57534E]">
+                        <span className="text-[#4B5563]">
                             {hoverPoint ? 'Punto' : 'Salario'}:{' '}
-                            <strong className="text-[#18181B]">{formatEuros(activeReadout.grossEuros)}</strong>
+                            <strong className="text-[#111827]">{formatEuros(activeReadout.grossEuros)}</strong>
                         </span>
-                        <span className="text-[#991B1B]">
+                        <span className="text-[#A61C1C]">
                             Marg: <strong>{formatBps(activeReadout.marginalRateBps)}</strong>
                         </span>
-                        <span className="text-[#1E3A5F]">
+                        <span className="text-[#1B3B6F]">
                             Efec: <strong>{formatBps(activeReadout.effectiveRateBps)}</strong>
                         </span>
                     </div>
@@ -279,8 +279,8 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                 >
                     <defs>
                         <linearGradient id="irpfEffectiveFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#1E3A5F" stopOpacity="0.10" />
-                            <stop offset="100%" stopColor="#1E3A5F" stopOpacity="0.01" />
+                            <stop offset="0%" stopColor="#1B3B6F" stopOpacity="0.11" />
+                            <stop offset="100%" stopColor="#1B3B6F" stopOpacity="0.01" />
                         </linearGradient>
                     </defs>
 
@@ -292,14 +292,14 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 y={PAD.top}
                                 width={Math.max(4, xOf(Math.min(taperBand.end, maxX)) - xOf(taperBand.start))}
                                 height={PLOT_H}
-                                fill="#FEE2E2"
-                                fillOpacity={inArt20Taper ? 0.65 : 0.45}
+                                fill="#FCEAEA"
+                                fillOpacity={inArt20Taper ? 0.85 : 0.6}
                             />
                             <text
                                 x={xOf((taperBand.start + Math.min(taperBand.end, maxX)) / 2)}
                                 y={PAD.top + 14}
                                 textAnchor="middle"
-                                className="fill-[#991B1B] font-mono text-[11px] font-semibold"
+                                className="fill-[#A61C1C] font-mono text-[11px] font-semibold"
                             >
                                 Art. 20 ({Math.round(taperBand.peakBps / 100)}%)
                             </text>
@@ -316,14 +316,14 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                     x2={WIDTH - PAD.right}
                                     y1={y}
                                     y2={y}
-                                    stroke={pct === 0 ? '#C8C2B8' : '#EFECE6'}
+                                    stroke={pct === 0 ? '#CDD2DA' : '#EAEAE5'}
                                     strokeWidth={1}
                                 />
                                 <text
                                     x={PAD.left - 8}
                                     y={y + 4}
                                     textAnchor="end"
-                                    className="fill-[#57534E] font-mono text-[11px]"
+                                    className="fill-[#4B5563] font-mono text-[11px]"
                                 >
                                     {pct}%
                                 </text>
@@ -336,12 +336,12 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                         const x = xOf(euros);
                         return (
                             <g key={euros}>
-                                <line x1={x} x2={x} y1={PAD.top + PLOT_H} y2={PAD.top + PLOT_H + 5} stroke="#C8C2B8" />
+                                <line x1={x} x2={x} y1={PAD.top + PLOT_H} y2={PAD.top + PLOT_H + 5} stroke="#CDD2DA" />
                                 <text
                                     x={x}
                                     y={HEIGHT - 10}
                                     textAnchor="middle"
-                                    className="fill-[#57534E] font-mono text-[11px]"
+                                    className="fill-[#4B5563] font-mono text-[11px]"
                                 >
                                     {euros === 0 ? '0 €' : `${euros / 1000}k €`}
                                 </text>
@@ -355,7 +355,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                         <path
                             d={effectivePath}
                             fill="none"
-                            stroke="#1E3A5F"
+                            stroke="#1B3B6F"
                             strokeWidth={2.2}
                             strokeDasharray="6 4"
                             strokeLinejoin="round"
@@ -364,7 +364,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
 
                     {/* Marginal rate solid line */}
                     {marginalPath && (
-                        <path d={marginalPath} fill="none" stroke="#B91C1C" strokeWidth={2.4} strokeLinejoin="round" />
+                        <path d={marginalPath} fill="none" stroke="#A61C1C" strokeWidth={2.4} strokeLinejoin="round" />
                     )}
 
                     {/* Hover / keyboard focus hairline */}
@@ -375,7 +375,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 x2={xOf(hoverPoint.grossEuros)}
                                 y1={PAD.top}
                                 y2={PAD.top + PLOT_H}
-                                stroke="#57534E"
+                                stroke="#4B5563"
                                 strokeWidth={1.25}
                                 strokeDasharray="3 3"
                             />
@@ -383,7 +383,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 cx={xOf(hoverPoint.grossEuros)}
                                 cy={yOf(hoverPoint.marginalRateBps)}
                                 r={4.5}
-                                fill="#B91C1C"
+                                fill="#A61C1C"
                                 stroke="#FFFFFF"
                                 strokeWidth={1.5}
                             />
@@ -391,7 +391,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 cx={xOf(hoverPoint.grossEuros)}
                                 cy={yOf(hoverPoint.effectiveRateBps)}
                                 r={4}
-                                fill="#1E3A5F"
+                                fill="#1B3B6F"
                                 stroke="#FFFFFF"
                                 strokeWidth={1.5}
                             />
@@ -406,14 +406,14 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 x2={pinX}
                                 y1={PAD.top}
                                 y2={PAD.top + PLOT_H}
-                                stroke="#18181B"
+                                stroke="#111827"
                                 strokeWidth={1.5}
                             />
                             <circle
                                 cx={pinX}
                                 cy={yOf(currentPoint.marginalRateBps)}
                                 r={5}
-                                fill="#991B1B"
+                                fill="#A61C1C"
                                 stroke="#FFFFFF"
                                 strokeWidth={2}
                             />
@@ -421,7 +421,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 cx={pinX}
                                 cy={yOf(currentPoint.effectiveRateBps)}
                                 r={4.5}
-                                fill="#1E3A5F"
+                                fill="#1B3B6F"
                                 stroke="#FFFFFF"
                                 strokeWidth={2}
                             />
@@ -431,7 +431,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 width={84}
                                 height={20}
                                 rx={4}
-                                fill="#18181B"
+                                fill="#111827"
                             />
                             <text
                                 x={Math.min(Math.max(pinX, PAD.left + 42), WIDTH - PAD.right - 42)}
@@ -446,18 +446,18 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                 </svg>
             </div>
 
-            <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
+            <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B5563]">
                 <span>Haz clic en la gráfica (o usa las flechas y Enter) para fijar un salario.</span>
             </figcaption>
 
-            <details className="mt-3 border-t border-[#E5E2DC] pt-3">
-                <summary className="cursor-pointer text-xs font-medium text-[#57534E] hover:text-[#18181B]">
+            <details className="mt-3 border-t border-[#E4E4DF] pt-3">
+                <summary className="cursor-pointer text-xs font-medium text-[#4B5563] hover:text-[#111827]">
                     Ver valores de la curva en tabla
                 </summary>
                 <div className="mt-2 overflow-x-auto">
-                    <table className="min-w-full divide-y divide-[#E5E2DC] text-xs">
+                    <table className="min-w-full divide-y divide-[#E4E4DF] text-xs">
                         <caption className="sr-only">Puntos representativos de la curva del IRPF</caption>
-                        <thead className="bg-[#FAF9F6] font-semibold text-[#57534E]">
+                        <thead className="bg-[#F7F7F5] font-semibold text-[#4B5563]">
                             <tr>
                                 <th scope="col" className="px-3 py-2 text-left">
                                     Salario bruto
@@ -473,17 +473,17 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E5E2DC]/70 font-mono tabular-nums">
+                        <tbody className="divide-y divide-[#E4E4DF]/70 font-mono tabular-nums">
                             {summaryRows.map((p) => (
                                 <tr key={p.grossEuros}>
-                                    <td className="px-3 py-2 text-[#18181B]">{formatEuros(p.grossEuros)}</td>
-                                    <td className="px-3 py-2 text-right text-[#18181B]">
+                                    <td className="px-3 py-2 text-[#111827]">{formatEuros(p.grossEuros)}</td>
+                                    <td className="px-3 py-2 text-right text-[#111827]">
                                         {formatCents(p.totalTaxCents)}
                                     </td>
-                                    <td className="px-3 py-2 text-right text-[#1E3A5F]">
+                                    <td className="px-3 py-2 text-right text-[#1B3B6F]">
                                         {formatBps(p.effectiveRateBps)}
                                     </td>
-                                    <td className="px-3 py-2 text-right font-semibold text-[#991B1B]">
+                                    <td className="px-3 py-2 text-right font-semibold text-[#A61C1C]">
                                         {formatBps(p.marginalRateBps)}
                                     </td>
                                 </tr>

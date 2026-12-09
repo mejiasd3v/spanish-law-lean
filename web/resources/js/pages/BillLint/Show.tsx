@@ -64,12 +64,12 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
             <Head title="BillLint · Derecho Español en Lean 4" />
 
             {/* Header */}
-            <header className="border-b border-[#E5E2DC] pb-8">
-                <p className="font-mono text-xs font-semibold text-[#92400E] uppercase">Linter legislativo · Lean 4</p>
-                <h1 className="mt-2 font-serif text-4xl tracking-tight text-[#18181B] sm:text-5xl">
+            <header className="border-b border-[#E4E4DF] pb-8">
+                <p className="font-mono text-xs font-semibold text-[#1B3B6F] uppercase">Linter legislativo · Lean 4</p>
+                <h1 className="mt-2 font-serif text-4xl font-medium tracking-tight text-[#111827] sm:text-5xl">
                     BillLint previo al BOE
                 </h1>
-                <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#57534E]">
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4B5563]">
                     Comprueba proyectos de ley antes de publicarse: numeraciones duplicadas, saltos, remisiones rotas y
                     contradicciones.
                 </p>
@@ -88,17 +88,17 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                         onKeyDown={handleTabKeyDown}
                         className={`pressable rounded-xl border p-5 text-left ${
                             mode === 'original'
-                                ? 'border-[#991B1B] bg-[#FEF2F2] ring-1 ring-[#991B1B]'
-                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
+                                ? 'border-[#A61C1C] bg-[#FCEAEA] ring-1 ring-[#A61C1C]'
+                                : 'border-[#D5D8DE] bg-white hover:border-[#9CA3AF]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif text-2xl text-[#18181B]">Borrador original</span>
-                            <span className="rounded-full border border-[#FECACA] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#991B1B] tabular-nums">
+                            <span className="font-serif text-2xl font-medium text-[#111827]">Borrador original</span>
+                            <span className="rounded-full border border-[#F5C2C2] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#A61C1C] tabular-nums">
                                 {originalFaults.length} defectos
                             </span>
                         </div>
-                        <p className="mt-1.5 text-sm text-[#57534E]">
+                        <p className="mt-1.5 text-sm text-[#4B5563]">
                             Anteproyecto con las siete clases de error más frecuentes del BOE.
                         </p>
                     </button>
@@ -113,17 +113,17 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                         onKeyDown={handleTabKeyDown}
                         className={`pressable rounded-xl border p-5 text-left ${
                             mode === 'revised'
-                                ? 'border-[#166534] bg-[#F0FDF4] ring-1 ring-[#166534]'
-                                : 'border-[#D6D0C4] bg-white hover:border-[#9C958B]'
+                                ? 'border-[#116149] bg-[#E6F4EF] ring-1 ring-[#116149]'
+                                : 'border-[#D5D8DE] bg-white hover:border-[#9CA3AF]'
                         }`}
                     >
                         <div className="flex items-center justify-between gap-2">
-                            <span className="font-serif text-2xl text-[#18181B]">Texto revisado</span>
-                            <span className="rounded-full border border-[#BBF7D0] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#166534] tabular-nums">
+                            <span className="font-serif text-2xl font-medium text-[#111827]">Texto revisado</span>
+                            <span className="rounded-full border border-[#B4DEC9] bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#116149] tabular-nums">
                                 {revisedFaults.length} defectos
                             </span>
                         </div>
-                        <p className="mt-1.5 text-sm text-[#57534E]">
+                        <p className="mt-1.5 text-sm text-[#4B5563]">
                             Enmiendas aplicadas y verificadas con{' '}
                             <code className="font-mono text-xs">revised_passes</code>.
                         </p>
@@ -142,42 +142,44 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                 <article key={`${fault.kind}-${fault.site}-${idx}`} className="card-surface p-5">
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FEF2F2] font-mono text-xs font-semibold text-[#991B1B]">
+                                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#FCEAEA] font-mono text-xs font-semibold text-[#A61C1C]">
                                                 {idx + 1}
                                             </span>
-                                            <span className="rounded-full border border-[#FECACA] bg-[#FEF2F2] px-2.5 py-0.5 text-xs font-semibold text-[#991B1B]">
+                                            <span className="rounded-full border border-[#F5C2C2] bg-[#FCEAEA] px-2.5 py-0.5 text-xs font-semibold text-[#A61C1C]">
                                                 {labelForKind(fault.kind)}
                                             </span>
                                         </div>
-                                        <span className="font-mono text-xs text-[#57534E]">
-                                            <strong className="text-[#18181B]">{fault.site}</strong>
+                                        <span className="font-mono text-xs text-[#4B5563]">
+                                            <strong className="text-[#111827]">{fault.site}</strong>
                                             {fault.target ? ` → ${fault.target}` : ''}
                                         </span>
                                     </div>
 
-                                    <p className="mt-3 text-sm leading-relaxed font-medium text-[#18181B]">
+                                    <p className="mt-3 text-sm leading-relaxed font-medium text-[#111827]">
                                         {fault.message}
                                     </p>
 
-                                    <p className="mt-2.5 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2 text-sm text-[#18181B]">
-                                        <span className="font-semibold text-[#166534]">Enmienda: </span>
+                                    <p className="mt-2.5 rounded-lg border border-[#B4DEC9] bg-[#E6F4EF] px-3.5 py-2 text-sm text-[#111827]">
+                                        <span className="font-semibold text-[#116149]">Enmienda: </span>
                                         {fault.fix}
                                     </p>
                                 </article>
                             ))}
                         </div>
                     ) : (
-                        <div className="card-surface p-6 ring-1 ring-[#BBF7D0]">
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-1 text-xs font-semibold text-[#166534]">
+                        <div className="card-surface p-6 ring-1 ring-[#B4DEC9]">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B4DEC9] bg-[#E6F4EF] px-3 py-1 text-xs font-semibold text-[#116149]">
                                 <span aria-hidden="true">✓</span> 0 defectos
                             </span>
-                            <h2 className="mt-3 font-serif text-3xl text-[#18181B]">Texto listo para tramitación</h2>
-                            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+                            <h2 className="mt-3 font-serif text-3xl font-medium text-[#111827]">
+                                Texto listo para tramitación
+                            </h2>
+                            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4B5563]">
                                 Todas las remisiones resuelven a preceptos en vigor, la numeración es correlativa y no
                                 quedan contradicciones.
                             </p>
 
-                            <pre className="mt-4 overflow-x-auto rounded-lg border border-[#E5E2DC] bg-[#FAF9F6] p-4 font-mono text-xs leading-relaxed text-[#18181B]">
+                            <pre className="mt-4 overflow-x-auto rounded-lg border border-[#E4E4DF] bg-[#F7F7F5] p-4 font-mono text-xs leading-relaxed text-[#111827]">
                                 <code>{`theorem revised_passes : BillLint.lint corpus revisedBill = [] := by\n  decide +kernel`}</code>
                             </pre>
                         </div>
@@ -189,10 +191,10 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
             <section aria-labelledby="sec-proyectos" className="mt-14">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h2 id="sec-proyectos" className="font-serif text-3xl text-[#18181B]">
+                        <h2 id="sec-proyectos" className="font-serif text-3xl font-medium text-[#111827]">
                             Proyectos de Ley ({formatInt(bills.length)})
                         </h2>
-                        <p className="mt-1 text-sm text-[#57534E]">
+                        <p className="mt-1 text-sm text-[#4B5563]">
                             XV Legislatura · Cortes Generales y Senado Open Data.
                         </p>
                     </div>
@@ -207,7 +209,7 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                             value={billQuery}
                             onChange={(e) => setBillQuery(e.target.value)}
                             placeholder="Buscar expediente, título o comisión…"
-                            className="min-h-10 w-full rounded-lg border border-[#C8C2B8] bg-white px-3.5 py-2 text-sm text-[#18181B] placeholder:text-[#57534E]"
+                            className="min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-white px-3.5 py-2 text-sm text-[#111827] placeholder:text-[#4B5563]"
                         />
                     </div>
                 </div>
@@ -230,8 +232,8 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                 onClick={() => setProcFilter(val)}
                                 className={`pressable min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
                                     procFilter === val
-                                        ? 'border-[#991B1B] bg-[#991B1B] text-white'
-                                        : 'border-[#D6D0C4] bg-white text-[#57534E] hover:border-[#9C958B] hover:text-[#18181B]'
+                                        ? 'border-[#1B3B6F] bg-[#1B3B6F] text-white'
+                                        : 'border-[#D5D8DE] bg-white text-[#4B5563] hover:border-[#9CA3AF] hover:text-[#111827]'
                                 }`}
                             >
                                 {label}
@@ -239,18 +241,18 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                         ))}
                     </div>
 
-                    <span role="status" aria-live="polite" className="font-mono text-xs text-[#57534E] tabular-nums">
+                    <span role="status" aria-live="polite" className="font-mono text-xs text-[#4B5563] tabular-nums">
                         {formatInt(filteredBills.length)} de {formatInt(bills.length)}
                     </span>
                 </div>
 
                 <div className="card-surface mt-4 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="min-w-full divide-y divide-[#E5E2DC] text-left text-sm">
+                        <table className="min-w-full divide-y divide-[#E4E4DF] text-left text-sm">
                             <caption className="sr-only">
                                 Proyectos de Ley de la XV Legislatura procedentes de datos abiertos del Senado
                             </caption>
-                            <thead className="bg-[#FAF9F6] text-xs font-semibold text-[#57534E]">
+                            <thead className="bg-[#F7F7F5] text-xs font-semibold text-[#4B5563]">
                                 <tr>
                                     <th scope="col" className="px-4 py-3">
                                         Expediente
@@ -269,41 +271,41 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#E5E2DC]">
+                            <tbody className="divide-y divide-[#E4E4DF]">
                                 {filteredBills.map((bill) => {
                                     const isVeto = bill.situacion.toLowerCase().includes('veto');
                                     return (
-                                        <tr key={bill.key} className="transition-colors hover:bg-[#FAF9F6]">
-                                            <td className="px-4 py-3.5 align-top font-mono text-xs font-semibold whitespace-nowrap text-[#991B1B]">
+                                        <tr key={bill.key} className="transition-colors hover:bg-[#F7F7F5]">
+                                            <td className="px-4 py-3.5 align-top font-mono text-xs font-semibold whitespace-nowrap text-[#1B3B6F]">
                                                 {bill.expediente}
                                             </td>
                                             <td className="px-4 py-3.5 align-top">
-                                                <p className="text-sm leading-snug font-medium text-[#18181B]">
+                                                <p className="text-sm leading-snug font-medium text-[#111827]">
                                                     {bill.titulo}
                                                 </p>
                                                 {bill.comision && (
-                                                    <p className="mt-1 text-xs text-[#57534E]">{bill.comision}</p>
+                                                    <p className="mt-1 text-xs text-[#4B5563]">{bill.comision}</p>
                                                 )}
                                             </td>
                                             <td className="px-4 py-3.5 align-top">
                                                 <div className="flex flex-col items-start gap-1">
                                                     {bill.procedimiento && (
-                                                        <span className="font-mono text-xs text-[#57534E]">
+                                                        <span className="font-mono text-xs text-[#4B5563]">
                                                             {bill.procedimiento}
                                                         </span>
                                                     )}
                                                     <span
                                                         className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
                                                             isVeto
-                                                                ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
-                                                                : 'border-[#D6D0C4] bg-white text-[#57534E]'
+                                                                ? 'border-[#F5C2C2] bg-[#FCEAEA] text-[#A61C1C]'
+                                                                : 'border-[#D5D8DE] bg-white text-[#4B5563]'
                                                         }`}
                                                     >
                                                         {bill.situacion}
                                                     </span>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap text-[#57534E] tabular-nums">
+                                            <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap text-[#4B5563] tabular-nums">
                                                 {bill.fecha}
                                             </td>
                                             <td className="px-4 py-3.5 text-right align-top font-mono text-xs whitespace-nowrap">
@@ -311,7 +313,7 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                                     {bill.url && (
                                                         <ExternalLink
                                                             href={bill.url}
-                                                            className="font-medium text-[#991B1B] hover:underline"
+                                                            className="font-medium text-[#1B3B6F] hover:underline"
                                                         >
                                                             Ficha
                                                         </ExternalLink>
@@ -319,7 +321,7 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                                     {bill.xmlUrl && (
                                                         <ExternalLink
                                                             href={bill.xmlUrl}
-                                                            className="text-[#57534E] hover:text-[#18181B] hover:underline"
+                                                            className="text-[#4B5563] hover:text-[#111827] hover:underline"
                                                         >
                                                             XML
                                                         </ExternalLink>
@@ -331,7 +333,7 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
                                 })}
                                 {filteredBills.length === 0 && (
                                     <tr>
-                                        <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#57534E]">
+                                        <td colSpan={5} className="px-4 py-8 text-center text-sm text-[#4B5563]">
                                             Sin proyectos que coincidan con los filtros.
                                         </td>
                                     </tr>

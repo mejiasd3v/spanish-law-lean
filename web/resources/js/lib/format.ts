@@ -86,29 +86,29 @@ export const FAMILY_LABELS: Record<string, string> = {
 
 export const FAMILY_COLORS: Record<string, { bar: string; badge: string; dot: string }> = {
     reference: {
-        bar: 'bg-[#991B1B]',
-        badge: 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]',
-        dot: 'bg-[#991B1B]',
+        bar: 'bg-[#A61C1C]',
+        badge: 'border-[#F5C2C2] bg-[#FCEAEA] text-[#A61C1C]',
+        dot: 'bg-[#A61C1C]',
     },
     numbering: {
-        bar: 'bg-[#C2410C]',
-        badge: 'border-[#FED7AA] bg-[#FFF7ED] text-[#9A3412]',
-        dot: 'bg-[#C2410C]',
+        bar: 'bg-[#B45309]',
+        badge: 'border-[#F5D3A8] bg-[#FEF4E6] text-[#9A3412]',
+        dot: 'bg-[#B45309]',
     },
     wording: {
-        bar: 'bg-[#1E3A5F]',
-        badge: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1E3A5F]',
-        dot: 'bg-[#1E3A5F]',
+        bar: 'bg-[#1B3B6F]',
+        badge: 'border-[#C7D7EE] bg-[#EEF3FA] text-[#1B3B6F]',
+        dot: 'bg-[#1B3B6F]',
     },
     logic: {
-        bar: 'bg-[#6D28D9]',
-        badge: 'border-[#DDD6FE] bg-[#F5F3FF] text-[#5B21B6]',
-        dot: 'bg-[#6D28D9]',
+        bar: 'bg-[#0F5C6E]',
+        badge: 'border-[#B8DCE4] bg-[#EDF7F9] text-[#0F5C6E]',
+        dot: 'bg-[#0F5C6E]',
     },
     outdated: {
-        bar: 'bg-[#B45309]',
-        badge: 'border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]',
-        dot: 'bg-[#B45309]',
+        bar: 'bg-[#92621A]',
+        badge: 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]',
+        dot: 'bg-[#92621A]',
     },
 };
 
