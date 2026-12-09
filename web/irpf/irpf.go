@@ -33,28 +33,28 @@ type IrpfInput struct {
 // IrpfResult holds the complete itemized IRPF settlement in exact euro cents
 // and basis points, plus Spanish-formatted display strings.
 type IrpfResult struct {
-	GrossWorkCents          int64  `json:"grossWorkCents"`
-	OtherGeneralCents       int64  `json:"otherGeneralCents"`
-	SavingsCents            int64  `json:"savingsCents"`
-	SocialSecurityCents     int64  `json:"socialSecurityCents"`
-	Art19ExpensesCents      int64  `json:"art19ExpensesCents"`
-	Art20ReductionCents     int64  `json:"art20ReductionCents"`
-	BaseGeneralCents        int64  `json:"baseGeneralCents"`
-	BaseSavingsCents        int64  `json:"baseSavingsCents"`
-	MinimoTotalCents        int64  `json:"minimoTotalCents"`
-	MinimoGeneralCents      int64  `json:"minimoGeneralCents"`
-	MinimoSavingsCents      int64  `json:"minimoSavingsCents"`
-	StateGeneralTaxCents    int64  `json:"stateGeneralTaxCents"`
-	RegionalGeneralTaxCents int64  `json:"regionalGeneralTaxCents"`
-	StateSavingsTaxCents    int64  `json:"stateSavingsTaxCents"`
-	RegionalSavingsTaxCents int64  `json:"regionalSavingsTaxCents"`
-	TotalTaxCents           int64  `json:"totalTaxCents"`
-	NetIncomeCents          int64  `json:"netIncomeCents"`
-	EffectiveRateGrossBps   int64  `json:"effectiveRateGrossBps"`
-	EffectiveRateBasesBps   int64  `json:"effectiveRateBasesBps"`
-	MarginalRateBps         int64  `json:"marginalRateBps"`
-	MustFile                bool   `json:"mustFile"`
-	InArt20Taper            bool   `json:"inArt20Taper"`
+	GrossWorkCents          int64 `json:"grossWorkCents"`
+	OtherGeneralCents       int64 `json:"otherGeneralCents"`
+	SavingsCents            int64 `json:"savingsCents"`
+	SocialSecurityCents     int64 `json:"socialSecurityCents"`
+	Art19ExpensesCents      int64 `json:"art19ExpensesCents"`
+	Art20ReductionCents     int64 `json:"art20ReductionCents"`
+	BaseGeneralCents        int64 `json:"baseGeneralCents"`
+	BaseSavingsCents        int64 `json:"baseSavingsCents"`
+	MinimoTotalCents        int64 `json:"minimoTotalCents"`
+	MinimoGeneralCents      int64 `json:"minimoGeneralCents"`
+	MinimoSavingsCents      int64 `json:"minimoSavingsCents"`
+	StateGeneralTaxCents    int64 `json:"stateGeneralTaxCents"`
+	RegionalGeneralTaxCents int64 `json:"regionalGeneralTaxCents"`
+	StateSavingsTaxCents    int64 `json:"stateSavingsTaxCents"`
+	RegionalSavingsTaxCents int64 `json:"regionalSavingsTaxCents"`
+	TotalTaxCents           int64 `json:"totalTaxCents"`
+	NetIncomeCents          int64 `json:"netIncomeCents"`
+	EffectiveRateGrossBps   int64 `json:"effectiveRateGrossBps"`
+	EffectiveRateBasesBps   int64 `json:"effectiveRateBasesBps"`
+	MarginalRateBps         int64 `json:"marginalRateBps"`
+	MustFile                bool  `json:"mustFile"`
+	InArt20Taper            bool  `json:"inArt20Taper"`
 
 	// Formatted Spanish euro & percentage helpers matching TaxCalc/Money.lean.
 	TotalTaxFormatted           string `json:"totalTaxFormatted"`
@@ -485,48 +485,48 @@ func Presets() []IrpfPreset {
 	return []IrpfPreset{
 		{
 			ID:       "smi",
-			Label:    "SMI 15.876 €",
-			Subtitle: "Cuota 0,00 € verificada por smi_worker_zero_tax",
+			Label:    "SMI · 15.876 €",
+			Subtitle: "Cuota 0,00 €",
 			Input: IrpfInput{
 				Salary: 15876, SS: 1024, Age: 35, Payers: 1,
 			},
 		},
 		{
 			ID:       "taper",
-			Label:    "Salto marginal Art. 20 (18.400 €)",
-			Subtitle: "Tipo marginal efectivo del 66,00% (+100 € → +66 € IRPF)",
+			Label:    "Pico Art. 20 · 18.400 €",
+			Subtitle: "Marginal del 66 %",
 			Input: IrpfInput{
 				Salary: 18400, SS: 1000, Age: 35, Payers: 1,
 			},
 		},
 		{
 			ID:       "single35k",
-			Label:    "Soltero 35.000 €",
-			Subtitle: "Perfil salarial medio sin descendientes",
+			Label:    "Soltero · 35.000 €",
+			Subtitle: "Sin hijos",
 			Input: IrpfInput{
 				Salary: 35000, SS: 2258, Age: 35, Payers: 1,
 			},
 		},
 		{
 			ID:       "family60k",
-			Label:    "Familia 60.000 € + 2 hijos",
-			Subtitle: "1 menor de 3 años y 10.000 € en base del ahorro",
+			Label:    "Familia · 60.000 €",
+			Subtitle: "2 hijos + 10k ahorro",
 			Input: IrpfInput{
 				Salary: 60000, SS: 3600, Savings: 10000, Children: 2, Under3: 1, Age: 40, Payers: 1,
 			},
 		},
 		{
 			ID:       "high350k",
-			Label:    "Renta alta 350.000 € + 80k ahorro",
-			Subtitle: "Tramo máximo general (47%) y ahorro (23%)",
+			Label:    "Renta alta · 350.000 €",
+			Subtitle: "Tramo máximo + 80k ahorro",
 			Input: IrpfInput{
 				Salary: 350000, SS: 3800, Savings: 80000, Age: 48, Payers: 1,
 			},
 		},
 		{
 			ID:       "senior78",
-			Label:    "Mayor de 75 años (28.000 €)",
-			Subtitle: "Mínimo del contribuyente de 8.100 € (Art. 57)",
+			Label:    "+75 años · 28.000 €",
+			Subtitle: "Mínimo 8.100 €",
 			Input: IrpfInput{
 				Salary: 28000, SS: 0, Age: 78, Payers: 1,
 			},
@@ -584,6 +584,12 @@ func Theorems() []TheoremInfo {
 			Module:  "TaxCalc.Theorems",
 			Axioms:  "Ninguno (decide +kernel)",
 			Summary: "Verifica la ecuación de calibración del SMI (15.876 € brutos, 1.024 € SS): base general = 5.550 € = mínimo personal, cuota = 0,00 € y exento de declarar (Art. 96).",
+		},
+		{
+			Name:    "universal_positive_irpf_above_minimo",
+			Module:  "TaxCalc.Theorems",
+			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Summary: "Complemento positivo universal: para todo contribuyente y cualquier escala autonómica, si la base liquidable general supera el mínimo personal y familiar en ≥ 1,00 €, la cuota estatal (Art. 63) y total son estrictamente positivas.",
 		},
 	}
 }

@@ -114,6 +114,19 @@ def AllRatesLe (maxBps : RateBps) : List Bracket → Prop
 def AllRatesLe100 (scale : List Bracket) : Prop :=
   AllRatesLe 10000 scale
 
+/-- Every bracket rate in `scale` is at least `minBps` basis points. -/
+def AllRatesGe (minBps : RateBps) : List Bracket → Prop
+  | [] => True
+  | b :: rest => minBps ≤ b.rateBps ∧ AllRatesGe minBps rest
+
+/-- `scale` ends with an open-ended top bracket (`upTo = none`). -/
+def HasOpenTop : List Bracket → Prop
+  | [] => False
+  | b :: rest =>
+    match b.upTo with
+    | none => True
+    | some _ => HasOpenTop rest
+
 instance decValidScaleFrom (lower : Cents) : (s : List Bracket) → Decidable (ValidScaleFrom lower s)
   | [] => isTrue trivial
   | ⟨none, _⟩ :: rest =>
@@ -133,5 +146,16 @@ instance decAllRatesLe (maxBps : RateBps) : (s : List Bracket) → Decidable (Al
 
 instance decAllRatesLe100 (s : List Bracket) : Decidable (AllRatesLe100 s) :=
   decAllRatesLe 10000 s
+
+instance decAllRatesGe (minBps : RateBps) : (s : List Bracket) → Decidable (AllRatesGe minBps s)
+  | [] => isTrue trivial
+  | b :: rest =>
+    let _ := decAllRatesGe minBps rest
+    show Decidable (minBps ≤ b.rateBps ∧ AllRatesGe minBps rest) from inferInstance
+
+instance decHasOpenTop : (s : List Bracket) → Decidable (HasOpenTop s)
+  | [] => isFalse (by intro h; exact h)
+  | ⟨none, _⟩ :: _ => isTrue trivial
+  | ⟨some _, _⟩ :: rest => decHasOpenTop rest
 
 end TaxCalc

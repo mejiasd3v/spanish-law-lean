@@ -42,6 +42,7 @@ import TaxMandate.Theorems
 #print axioms TaxCalc.art20_taper_elevated_marginal_rate
 #print axioms TaxCalc.smi_worker_zero_tax
 #print axioms TaxCalc.boe_scales_valid
+#print axioms TaxCalc.universal_positive_irpf_above_minimo
 #print axioms TaxMandate.Corpus.allMandateLocs_inForce
 #print axioms TaxMandate.Corpus.mandateRefs_sound
 #print axioms TaxMandate.universal_typical_wage_earner_mandate

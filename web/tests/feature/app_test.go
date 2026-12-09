@@ -80,6 +80,22 @@ func TestTitleXAndBillLintPagesRender(t *testing.T) {
 		AssertProp("bills.0.expediente", "621/000001")
 }
 
+func TestTaxMandatePageRendersVerifiedChainAndScenarios(t *testing.T) {
+	client := tests.New(t)
+
+	assertInertiaPage(t, client, "/deber-tributario", "TaxMandate/Show").
+		AssertProp("stats.locsInForce", 110).
+		AssertProp("stats.refsSound", 27).
+		AssertProp("stats.statutes", 7).
+		AssertProp("tiers.0.boeId", "BOE-A-1978-31229").
+		AssertProp("scenarios.0.id", "typical_median").
+		AssertProp("scenarios.0.irpfCents", 308556).
+		AssertProp("scenarios.0.hasBindingMandate", true).
+		AssertProp("scenarios.4.id", "emigrant").
+		AssertProp("scenarios.4.hasBindingMandate", false).
+		AssertProp("theorems.0.module", "TaxMandate.Corpus")
+}
+
 func TestAPISummaryAndFaultsFiltering(t *testing.T) {
 	client := tests.New(t)
 

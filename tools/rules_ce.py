@@ -3,10 +3,10 @@
 for all 184 preceptos of the Constitución Española (`EsLaw.Const.CE`).
 
 - Every `Norm.quote` is copied verbatim from `build/parsed/BOE-A-1978-31229.json`.
-- Core constitutional articles — Título Preliminar (Arts. 1–9), key Title I rights
-  (Arts. 10, 14, 15, 24, 49, 53), and Título X constitutional reform (Arts. 166–169) —
-  carry hand-curated multi-rule Hohfeldian specifications.
-- All remaining 165 CE preceptos (Titles I–IX and Disposiciones) receive deterministic
+- Core constitutional articles — Título Preliminar (Arts. 1–9), key Title I rights & duties
+  (Arts. 10, 14, 15, 24, 31, 49, 53), fiscal taxing power (Art. 133), and Título X
+  constitutional reform (Arts. 166–169) — carry hand-curated multi-rule Hohfeldian specifications.
+- All remaining 163 CE preceptos (Titles I–IX and Disposiciones) receive deterministic
   Hohfeldian classification with verified intra-CE cross-reference `Loc`s.
 - Every `Coverage` has kernel-checked `cov_<key>_ok` and `cov_<key>_complete` theorems
   proved via `by decide +kernel` (zero `sorry`, zero `native_decide`, zero `axiom`).
@@ -448,6 +448,43 @@ def build_curated_specs() -> dict[str, dict[str, list[dict]]]:
                 },
             ],
         },
+        "a31": {
+            "1": [
+                {
+                    "para_idx": 0,
+                    "kind": "duty",
+                    "who": "Todos",
+                    "what": "contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad",
+                    "cond": ["de acuerdo con su capacidad económica"],
+                    "scope": "sistema tributario",
+                },
+                {
+                    "para_idx": 0,
+                    "kind": "prohibition",
+                    "who": "El sistema tributario / legislador",
+                    "what": "en ningún caso tendrá alcance confiscatorio",
+                    "scope": "sistema tributario",
+                },
+            ],
+            "2": [
+                {
+                    "para_idx": 1,
+                    "kind": "duty",
+                    "who": "Los poderes públicos (gasto público)",
+                    "what": "realizar una asignación equitativa de los recursos públicos y responder en su programación y ejecución a los criterios de eficiencia y economía",
+                },
+            ],
+            "3": [
+                {
+                    "para_idx": 2,
+                    "kind": "prohibition",
+                    "who": "Los poderes públicos",
+                    "what": "sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley (reserva de ley)",
+                    "cond": ["con arreglo a la ley"],
+                    "scope": "prestaciones personales o patrimoniales de carácter público",
+                },
+            ],
+        },
         "a49": {
             "1": [
                 {
@@ -494,6 +531,48 @@ def build_curated_specs() -> dict[str, dict[str, list[dict]]]:
                     "who": "legislación positiva, práctica judicial y poderes públicos",
                     "what": "serán informados por los principios rectores del Capítulo tercero del Título I, que solo podrán alegarse ante la Jurisdicción ordinaria conforme a las leyes que los desarrollen",
                     "scope": "Capítulo tercero del Título I",
+                },
+            ],
+        },
+        # -------------------- TÍTULO VII: POTESTAD TRIBUTARIA (Art. 133) --------------------
+        "a133": {
+            "1": [
+                {
+                    "para_idx": 0,
+                    "kind": "power",
+                    "who": "El Estado (mediante ley)",
+                    "what": "ostenta en exclusiva la potestad originaria para establecer los tributos mediante ley",
+                    "cond": ["mediante ley"],
+                    "scope": "potestad tributaria originaria",
+                },
+            ],
+            "2": [
+                {
+                    "para_idx": 1,
+                    "kind": "power",
+                    "who": "Las Comunidades Autónomas y las Corporaciones locales",
+                    "what": "podrán establecer y exigir tributos de acuerdo con la Constitución y las leyes",
+                    "cond": ["de acuerdo con la Constitución y las leyes"],
+                    "scope": "potestad tributaria derivada",
+                },
+            ],
+            "3": [
+                {
+                    "para_idx": 2,
+                    "kind": "duty",
+                    "who": "El legislador (Cortes Generales)",
+                    "what": "todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en virtud de ley",
+                    "cond": ["en virtud de ley"],
+                    "scope": "beneficios fiscales estatales",
+                },
+            ],
+            "4": [
+                {
+                    "para_idx": 3,
+                    "kind": "prohibition",
+                    "who": "Las administraciones públicas",
+                    "what": "sólo podrán contraer obligaciones financieras y realizar gastos de acuerdo con las leyes",
+                    "cond": ["de acuerdo con las leyes"],
                 },
             ],
         },

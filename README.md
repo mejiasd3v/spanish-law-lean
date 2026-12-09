@@ -1,10 +1,10 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Spanish Law in Lean 4 (`EsLaw`, `BillLint`, `TitleX`, `TaxCalc`)
+# Spanish Law in Lean 4 (`EsLaw`, `BillLint`, `TitleX`, `TaxCalc`, `TaxMandate`)
 
 Formal structural, cross-reference, semantic, fiscal, and constitutional verification of **Spanish legislation in force** in **Lean 4**, modelled on [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) and generated directly from the official **BOE Open Data** consolidated legislation API (`boe.es/datosabiertos`).
 
-Every structural, reference, rule-coverage, bill-linting, tax-calculation, and constitutional-amendment theorem is checked directly by **Lean 4's kernel (`v4.36.0`)** with zero `sorry`, zero `native_decide`, and zero custom axioms (`tools/audit.sh`).
+Every structural, reference, rule-coverage, bill-linting, tax-calculation, tax-mandate, and constitutional-amendment theorem is checked directly by **Lean 4's kernel (`v4.36.0`)** with zero `sorry`, zero `native_decide`, and zero custom axioms (`tools/audit.sh`).
 
 ---
 
@@ -14,9 +14,10 @@ Every structural, reference, rule-coverage, bill-linting, tax-calculation, and c
 |---|---|---|
 | **`EsLaw` Structure** (`EsLaw/Const/CE.lean`, `EsLaw/Laws/*.lean`) | **32 Spanish statutes** (Constitución Española + 14 core codes + **16 Spanish tax statutes & reglamentos** + 2 repealed citation targets) + verified per-law `Index` | **9,931** provisions (**9,290** in force), **29,678** subdivisions |
 | **`EsLaw.Refs`** (`EsLaw/Refs/*.lean`) | Every live cross-reference proved sound (`Ref.all_sound`) | **4,538** live cross-references |
-| **`EsLaw.Rules.CE`** (`EsLaw/Rules/CE.lean`) | Complete Hohfeldian `Norm` decomposition + verbatim BOE quotes + `Coverage.ok` & `Coverage.complete` proofs for the entire Constitución Española | **184 / 184** CE preceptos, **542** items, **570** `Norm` rules, **58** verified intra-CE `Loc` refs |
+| **`EsLaw.Rules.CE`** (`EsLaw/Rules/CE.lean`) | Complete Hohfeldian `Norm` decomposition + verbatim BOE quotes + `Coverage.ok` & `Coverage.complete` proofs for the entire Constitución Española | **184 / 184** CE preceptos, **542** items, **571** `Norm` rules, **58** verified intra-CE `Loc` refs |
 | **`EsLaw.Faults`** (`EsLaw/Faults.lean`) | Structural, reference, numbering, wording, logic, and outdated faults | **243** faults (**36** proved in Lean's kernel, **207** recorded from BOE/TC & semantic checks) |
-| **`TaxCalc`** (`TaxCalc/`, `lake exe taxcalc`) | Executable & formally verified **Spanish IRPF (Ley 35/2006)** calculator grounded in live 2026 BOE XML | Exact integer euro-cent arithmetic, universal monotonicity & non-confiscatoriness proofs, plus axiom-free proof of the **66.00%** Art. 20 effective marginal-rate spike |
+| **`TaxCalc`** (`TaxCalc/`, `lake exe taxcalc`) | Executable & formally verified **Spanish IRPF (Ley 35/2006)** calculator grounded in live 2026 BOE XML | Exact integer euro-cent arithmetic, universal monotonicity, non-confiscatoriness, strict positivity above minimum, plus axiom-free proof of the **66.00%** Art. 20 effective marginal-rate spike |
+| **`TaxMandate`** (`TaxMandate/`) | Formal deontic & BOE-grounded proof of Spain's legal mandate to pay taxes (CE → CC → LGT → LIRPF/RIRPF & LIVA → LGT/CP enforcement) plus sharp boundary disproofs | **110** live BOE `Loc`s & **27** sound `Ref`s across **7** statutes; proves `universal_typical_wage_earner_mandate`, `typical_median_spaniard_mandate`, `universal_iva_consumer_mandate`, and disproves citizenship-alone taxation, zero-capacity taxation, under-€22k "no IRPF", and sovereign-citizen opt-out |
 | **`BillLint`** (`BillLint/`) | Pre-enactment linter for Spanish *Proyectos de Ley* (`DemoOriginal` → 7 proved defects; `DemoRevised` → `[]` proved) + Cortes Generales bill fetcher | **7 → 0** faults proved by `decide +kernel`; 22 XV Legislatura bills fetched |
 | **`TitleX`** (`TitleX/`) | Formal analysis of Title X CE (Arts. 166–169): Spain's counterpart to Kurt Gödel's 1947 constitutional loophole | Proves `literal_reading_two_step_loophole`, `entrenched_reading_blocks_loophole`, `art169_emergency_lock`, `no_popular_initiative`, and all 4 enacted reforms (1992, 2011, 2024, 2026) |
 
@@ -53,7 +54,7 @@ lake exe taxcalc --salary 45000 --ss 2900 --savings 5000 --children 2 --age 40
 ```
 
 Machine-checked theorems in [TaxCalc/Theorems.lean](TaxCalc/Theorems.lean):
-- `applyScale_monotone`, `applyScale_le_base`, `cuotaGeneral_zero_below_minimo`, `totalTax_le_taxableBases` (universal non-confiscatoriness), `minimo_monotone_in_children` / `totalTax_antitone_in_children`
+- `applyScale_monotone`, `applyScale_le_base`, `cuotaGeneral_zero_below_minimo`, `universal_positive_irpf_above_minimo`, `totalTax_le_taxableBases` (universal non-confiscatoriness), `minimo_monotone_in_children` / `totalTax_antitone_in_children`
 - `boe_scales_valid` & `boe_tables_exact_milestones` (every cumulative quota figure in BOE Arts. 63, 66, 74, 76 verified to the exact cent)
 - `smi_worker_zero_tax` (verifies the RDL 4/2024 SMI zero-tax equation)
 - `art20_taper_elevated_marginal_rate` (proves `+100 €` gross at `18.400 € → 18.500 €` increases IRPF by **`+66,00 €`** = **`66,00%`** effective marginal rate due to the Art. 20 reduction clawback, exceeding the 47% top statutory bracket on €300k+)
@@ -75,7 +76,7 @@ python3 tools/gen_lean.py
 python3 tools/export_results.py
 python3 tools/build_explorer.py
 
-# 3. Verify all proofs across EsLaw, BillLint, TitleX, and TaxCalc, and audit the trust base
+# 3. Verify all proofs across EsLaw, BillLint, TitleX, TaxCalc, and TaxMandate, and audit the trust base
 lake build
 tools/audit.sh
 

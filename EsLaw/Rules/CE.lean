@@ -1339,7 +1339,7 @@ noncomputable def cov_a30 : Coverage := {
 theorem cov_a30_ok : cov_a30.ok = true := by decide +kernel
 theorem cov_a30_complete : cov_a30.complete = true := by decide +kernel
 
-/-- Artículo 31 (`BOE-A-1978-31229/a31`) -/
+/-- Artículo 31 (`BOE-A-1978-31229/a31`) [curated Hohfeldian rules] -/
 noncomputable def cov_a31 : Coverage := {
   sec := CE.«a31»,
   items := [
@@ -1347,9 +1347,18 @@ noncomputable def cov_a31 : Coverage := {
       loc := ⟨CE.«a31», "1", some 0⟩,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
-          what := "Todos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y p...",
+          kind := .duty,
+          who := "Todos",
+          what := "contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad",
+          cond := ["de acuerdo con su capacidad económica"],
+          scope := "sistema tributario",
+          quote := "1. Todos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad que, en ningún caso, tendrá alcance confiscatorio."
+        },
+        {
+          kind := .prohibition,
+          who := "El sistema tributario / legislador",
+          what := "en ningún caso tendrá alcance confiscatorio",
+          scope := "sistema tributario",
           quote := "1. Todos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad que, en ningún caso, tendrá alcance confiscatorio."
         }
       ]
@@ -1358,9 +1367,9 @@ noncomputable def cov_a31 : Coverage := {
       loc := ⟨CE.«a31», "2", some 1⟩,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
-          what := "El gasto público realizará una asignación equitativa de los recursos públicos, y su programación y ejecución responderán a los criterios de eficiencia y economía.",
+          kind := .duty,
+          who := "Los poderes públicos (gasto público)",
+          what := "realizar una asignación equitativa de los recursos públicos y responder en su programación y ejecución a los criterios de eficiencia y economía",
           quote := "2. El gasto público realizará una asignación equitativa de los recursos públicos, y su programación y ejecución responderán a los criterios de eficiencia y economía."
         }
       ]
@@ -1369,9 +1378,11 @@ noncomputable def cov_a31 : Coverage := {
       loc := ⟨CE.«a31», "3", some 2⟩,
       rules := [
         {
-          kind := .permission,
-          who := "El legislador (la ley)",
-          what := "Sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley.",
+          kind := .prohibition,
+          who := "Los poderes públicos",
+          what := "sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley (reserva de ley)",
+          cond := ["con arreglo a la ley"],
+          scope := "prestaciones personales o patrimoniales de carácter público",
           quote := "3. Sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley."
         }
       ]
@@ -5344,7 +5355,7 @@ noncomputable def cov_a132 : Coverage := {
 theorem cov_a132_ok : cov_a132.ok = true := by decide +kernel
 theorem cov_a132_complete : cov_a132.complete = true := by decide +kernel
 
-/-- Artículo 133 (`BOE-A-1978-31229/a133`) -/
+/-- Artículo 133 (`BOE-A-1978-31229/a133`) [curated Hohfeldian rules] -/
 noncomputable def cov_a133 : Coverage := {
   sec := CE.«a133»,
   items := [
@@ -5352,9 +5363,11 @@ noncomputable def cov_a133 : Coverage := {
       loc := ⟨CE.«a133», "1", some 0⟩,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
-          what := "La potestad originaria para establecer los tributos corresponde exclusivamente al Estado, mediante ley.",
+          kind := .power,
+          who := "El Estado (mediante ley)",
+          what := "ostenta en exclusiva la potestad originaria para establecer los tributos mediante ley",
+          cond := ["mediante ley"],
+          scope := "potestad tributaria originaria",
           quote := "1. La potestad originaria para establecer los tributos corresponde exclusivamente al Estado, mediante ley."
         }
       ]
@@ -5363,9 +5376,11 @@ noncomputable def cov_a133 : Coverage := {
       loc := ⟨CE.«a133», "2", some 1⟩,
       rules := [
         {
-          kind := .permission,
-          who := "Las Comunidades Autónomas",
-          what := "Las Comunidades Autónomas y las Corporaciones locales podrán establecer y exigir tributos, de acuerdo con la Constitución y las leyes.",
+          kind := .power,
+          who := "Las Comunidades Autónomas y las Corporaciones locales",
+          what := "podrán establecer y exigir tributos de acuerdo con la Constitución y las leyes",
+          cond := ["de acuerdo con la Constitución y las leyes"],
+          scope := "potestad tributaria derivada",
           quote := "2. Las Comunidades Autónomas y las Corporaciones locales podrán establecer y exigir tributos, de acuerdo con la Constitución y las leyes."
         }
       ]
@@ -5375,8 +5390,10 @@ noncomputable def cov_a133 : Coverage := {
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
-          what := "Todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en virtud de ley.",
+          who := "El legislador (Cortes Generales)",
+          what := "todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en virtud de ley",
+          cond := ["en virtud de ley"],
+          scope := "beneficios fiscales estatales",
           quote := "3. Todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en virtud de ley."
         }
       ]
@@ -5385,9 +5402,10 @@ noncomputable def cov_a133 : Coverage := {
       loc := ⟨CE.«a133», "4", some 3⟩,
       rules := [
         {
-          kind := .permission,
-          who := "Constitución Española",
-          what := "Las administraciones públicas sólo podrán contraer obligaciones financieras y realizar gastos de acuerdo con las leyes.",
+          kind := .prohibition,
+          who := "Las administraciones públicas",
+          what := "sólo podrán contraer obligaciones financieras y realizar gastos de acuerdo con las leyes",
+          cond := ["de acuerdo con las leyes"],
           quote := "4. Las administraciones públicas sólo podrán contraer obligaciones financieras y realizar gastos de acuerdo con las leyes."
         }
       ]
