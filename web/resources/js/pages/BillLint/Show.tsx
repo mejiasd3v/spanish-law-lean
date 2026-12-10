@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { type KeyboardEvent, useMemo, useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
@@ -61,8 +60,6 @@ export default function BillLintShow({ originalFaults, revisedFaults, bills }: B
 
     return (
         <Layout>
-            <Head title="BillLint · Derecho Español en Lean 4" />
-
             {/* Header */}
             <header className="border-b border-[#E4E4DF] pb-8">
                 <p className="font-mono text-xs font-semibold text-[#1B3B6F] uppercase">Linter legislativo · Lean 4</p>

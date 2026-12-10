@@ -1,9 +1,11 @@
 package faults
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
@@ -26,6 +28,14 @@ func readFilters(r *web.Request) map[string]string {
 func Index(r *web.Request) *web.Response {
 	corpus := services.From(r).Corpus
 
+	head.Merge(r, head.Head{
+		Title: "Errores en el BOE: remisiones rotas y preceptos derogados",
+		Description: fmt.Sprintf(
+			"%d errores en %d leyes españolas vigentes: remisiones a artículos inexistentes o derogados, numeración duplicada, pesetas y órganos extintos. %d probados en Lean 4.",
+			corpus.Summary.FaultsTotal, corpus.Summary.LawsModelled, corpus.Summary.FaultsProvedInLean,
+		),
+	})
+
 	return inertia.Render("Faults/Index", inertia.Props{
 		"faults":  corpus.Faults,
 		"summary": corpus.Summary,
@@ -44,9 +54,11 @@ func Show(r *web.Request) *web.Response {
 	}
 
 	var law any
-	if found, ok := corpus.LawByCode(fault.SiteCode); ok {
+	found, hasLaw := corpus.LawByCode(fault.SiteCode)
+	if hasLaw {
 		law = found
 	}
+	head.Merge(r, faultHead(r, fault, found.Name))
 
 	return inertia.Render("Faults/Show", inertia.Props{
 		"fault":         fault,

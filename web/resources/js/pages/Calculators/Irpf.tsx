@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import IrpfCurveChart from '../../components/IrpfCurveChart';
@@ -247,8 +247,6 @@ export default function IrpfCalculator({
 
     return (
         <Layout>
-            <Head title="Calculadora IRPF · Derecho Español en Lean 4" />
-
             {/* Breadcrumb */}
             <nav aria-label="Ruta de navegación" className="flex items-center gap-1.5 text-xs text-[#4B5563]">
                 <Link href="/" className="hover:text-[#1B3B6F] hover:underline">

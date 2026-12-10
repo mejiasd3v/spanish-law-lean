@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import ExternalLink from '../components/ExternalLink';
 import Layout from '../components/Layout';
@@ -51,8 +51,6 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
 
     return (
         <Layout>
-            <Head title="Derecho Español en Lean 4" />
-
             {/* Hero */}
             <section className="border-b border-[#E4E4DF] pb-10">
                 <p className="font-mono text-xs font-semibold tracking-wider text-[#1B3B6F] uppercase">

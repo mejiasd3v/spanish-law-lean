@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
 import { boeActUrl } from '../../lib/format';
@@ -14,8 +14,6 @@ export default function CalculatorsIndex({ calculators }: CalculatorsIndexProps)
 
     return (
         <Layout>
-            <Head title="Calculadoras · Derecho Español en Lean 4" />
-
             <header className="border-b border-[#E4E4DF] pb-8">
                 <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111827] sm:text-5xl">
                     Calculadoras verificadas

@@ -25,6 +25,9 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ]),
+    ssr: {
+        noExternal: true,
+    },
     server: {
         host: 'localhost',
         watch: { ignored: ['**/storage/**'] },

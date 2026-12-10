@@ -1,6 +1,8 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# Spanish Law in Lean 4 (`EsLaw`, `BillLint`, `TitleX`, `TaxCalc`, `TaxMandate`)
+# Ley Probada: Spanish Law in Lean 4 (`EsLaw`, `BillLint`, `TitleX`, `TaxCalc`, `TaxMandate`)
+
+Live at **[leyprobada.mejiasdev.com](https://leyprobada.mejiasdev.com)**.
 
 Formal structural, cross-reference, semantic, fiscal, and constitutional verification of **Spanish legislation in force** in **Lean 4**, modelled on [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) and generated directly from the official **BOE Open Data** consolidated legislation API (`boe.es/datosabiertos`).
 

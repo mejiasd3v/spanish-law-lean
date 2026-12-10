@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import { type KeyboardEvent, useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
@@ -39,8 +38,6 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
 
     return (
         <Layout>
-            <Head title="Título X CE · Derecho Español en Lean 4" />
-
             {/* Header */}
             <header className="border-b border-[#E4E4DF] pb-8">
                 <div className="flex flex-wrap items-center gap-3 text-xs">

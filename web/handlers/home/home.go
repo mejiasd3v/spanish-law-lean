@@ -1,6 +1,11 @@
 package home
 
 import (
+	"fmt"
+
+	"go.laravel.com/config"
+	"go.laravel.com/head"
+	"go.laravel.com/head/jsonld"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
 
@@ -10,6 +15,16 @@ import (
 
 func Show(r *web.Request) *web.Response {
 	corpus := services.From(r).Corpus
+
+	head.Merge(r, head.Head{
+		Title:         "Ley Probada · Leyes del BOE verificadas en Lean 4",
+		TitleTemplate: "%s",
+		Description: fmt.Sprintf(
+			"Verificamos %d leyes españolas del BOE con pruebas formales en Lean 4: %d errores detectados, calculadora de IRPF exacta y análisis de la Constitución.",
+			corpus.Summary.LawsModelled, corpus.Summary.FaultsTotal,
+		),
+		Schemas: []head.Schema{jsonld.WebSite{Name: config.From(r).App.Name, URL: r.Root() + "/"}},
+	})
 
 	return inertia.Render("Home", inertia.Props{
 		"summary":        corpus.Summary,
