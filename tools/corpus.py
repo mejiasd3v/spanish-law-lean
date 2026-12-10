@@ -335,3 +335,32 @@ PHASE1_LAWS: list[LawSpec] = [
 
 BY_CODE = {law.code: law for law in PHASE1_LAWS}
 BY_BOE_ID = {law.boe_id: law for law in PHASE1_LAWS}
+
+
+def load_parsed_laws(parsed_dir) -> dict[str, dict]:
+    """Load build/parsed/<BOE-ID>.json for every registry law, keyed and ordered by BOE id.
+
+    Generated outputs must depend only on the registry and the cached BOE snapshot, so stray
+    files left in build/parsed/ (for example from parsing an unregistered BOE id) are ignored.
+    """
+    import json
+    import sys
+    from pathlib import Path
+
+    parsed_dir = Path(parsed_dir)
+    laws: dict[str, dict] = {}
+    missing: list[str] = []
+    for boe_id in sorted(BY_BOE_ID):
+        path = parsed_dir / f"{boe_id}.json"
+        if not path.exists():
+            missing.append(boe_id)
+            continue
+        laws[boe_id] = json.loads(path.read_text(encoding="utf-8"))
+    if missing:
+        raise FileNotFoundError(
+            f"Missing parsed laws in {parsed_dir}: {', '.join(missing)}. Run tools/boe_parse.py first."
+        )
+    stray = sorted(p.stem for p in parsed_dir.glob("*.json") if p.stem not in BY_BOE_ID)
+    if stray:
+        print(f"Ignoring {len(stray)} unregistered parsed file(s): {', '.join(stray)}", file=sys.stderr)
+    return laws

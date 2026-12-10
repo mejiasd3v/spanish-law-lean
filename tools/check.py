@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-from corpus import BY_BOE_ID, PHASE1_LAWS
+from corpus import BY_BOE_ID, PHASE1_LAWS, load_parsed_laws
 
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
@@ -248,10 +248,7 @@ def build_sub_index(prov: dict) -> dict[str, int]:
 
 
 def main() -> int:
-    laws: dict[str, dict] = {}
-    for p in sorted(PARSED_DIR.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        laws[d["boe_id"]] = d
+    laws = load_parsed_laws(PARSED_DIR)
 
     law_matchers, num_matchers = compile_law_matchers()
     valid_refs: list[dict] = []

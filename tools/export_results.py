@@ -9,6 +9,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from corpus import load_parsed_laws
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
 BUILD_DIR = ROOT / "build"
@@ -17,7 +19,7 @@ RESULTS_DIR = ROOT / "results"
 
 def main() -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    laws = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(PARSED_DIR.glob("*.json"))]
+    laws = list(load_parsed_laws(PARSED_DIR).values())
     refs = json.loads((BUILD_DIR / "refs.json").read_text(encoding="utf-8"))
     faults = json.loads((BUILD_DIR / "faults.json").read_text(encoding="utf-8"))
     sem_path = BUILD_DIR / "semantic_faults.json"

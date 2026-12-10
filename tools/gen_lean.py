@@ -17,6 +17,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from corpus import load_parsed_laws
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
 BUILD_DIR = ROOT / "build"
@@ -298,10 +300,7 @@ def gen_faults_module(faults: list[dict], laws_by_boe: dict[str, dict]) -> str:
 
 
 def main() -> int:
-    laws_by_boe: dict[str, dict] = {}
-    for p in sorted(PARSED_DIR.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        laws_by_boe[d["boe_id"]] = d
+    laws_by_boe = load_parsed_laws(PARSED_DIR)
 
     refs = json.loads((BUILD_DIR / "refs.json").read_text(encoding="utf-8"))
     faults = json.loads((BUILD_DIR / "faults.json").read_text(encoding="utf-8"))

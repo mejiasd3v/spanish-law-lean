@@ -32,8 +32,10 @@ def main() -> int:
     bills_src = BUILD_DIR / "congreso_bills.json"
     if bills_src.exists():
         shutil.copy2(bills_src, WEB_DATA / "bills.json")
-    else:
-        (WEB_DATA / "bills.json").write_text("[]\n", encoding="utf-8")
+    elif not (WEB_DATA / "bills.json").exists():
+        # Keep the committed bills.json when the bill cache is absent (for example on a clean clone).
+        # The web app decodes bills.json into a struct, so the placeholder must be an object.
+        (WEB_DATA / "bills.json").write_text("{}\n", encoding="utf-8")
 
     # Build compact corpus.json with per-law stats
     refs = json.loads((BUILD_DIR / "refs.json").read_text(encoding="utf-8"))

@@ -22,6 +22,8 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from corpus import load_parsed_laws
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
 BUILD_DIR = ROOT / "build"
@@ -779,10 +781,7 @@ def load_existing_ref_to_inactive() -> set[tuple[str, str, str]]:
 
 
 def main() -> int:
-    laws: dict[str, dict] = {}
-    for p in sorted(PARSED_DIR.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        laws[d["boe_id"]] = d
+    laws = load_parsed_laws(PARSED_DIR)
 
     existing_ref_to_inactive = load_existing_ref_to_inactive()
     faults: list[dict] = []
