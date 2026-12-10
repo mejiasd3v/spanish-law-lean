@@ -10,7 +10,7 @@ in **Lean 4**, generated directly from official BOE Open Data consolidated XML.
 - **Subdivisions**: 29,776
 - **Cross-references proved live in Lean**: 4,589
 - **Total faults detected**: 252 (26 proved by Lean's kernel, 226 recorded from BOE/TC metadata)
-- **BOE snapshot**: consolidated texts last updated between 2025-12-18 and 2026-12-04 (per-law dates in `results/boe_snapshot.json`)
+- **BOE snapshot**: consolidated texts last updated between 2025-12-18 and 2026-12-04 (per-law dates in `data/boe-snapshot.manifest.json`)
 
 Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).
 Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.

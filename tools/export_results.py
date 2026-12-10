@@ -228,7 +228,7 @@ def main() -> int:
         f"- **Subdivisions**: {total_subs:,}",
         f"- **Cross-references proved live in Lean**: {len(refs):,}",
         f"- **Total faults detected**: {len(faults)} ({summary['faults_proved_in_lean']} proved by Lean's kernel, {summary['faults_recorded']} recorded from BOE/TC metadata)",
-        f"- **BOE snapshot**: consolidated texts last updated between {summary['snapshot']['oldest_boe_update']} and {summary['snapshot']['newest_boe_update']} (per-law dates in `results/boe_snapshot.json`)",
+        f"- **BOE snapshot**: consolidated texts last updated between {summary['snapshot']['oldest_boe_update']} and {summary['snapshot']['newest_boe_update']} (per-law dates in `data/boe-snapshot.manifest.json`)",
         "",
         "Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).",
         "Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.",

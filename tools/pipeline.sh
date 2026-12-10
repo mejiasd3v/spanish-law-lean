@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Regenerate every derived file from the cached BOE snapshot in data/boe/, offline.
+# Regenerate every derived file from the pinned BOE snapshot, offline.
 #
-#   tools/pipeline.sh           regenerate in place
-#   tools/pipeline.sh --check   regenerate, then fail if any committed generated file changed
+#   tools/pipeline.sh           regenerate in place (repacks the snapshot if data/boe/ was refreshed)
+#   tools/pipeline.sh --check   fail if data/boe/ differs from the pinned snapshot, or if any
+#                               committed generated file differs from its regenerated version
 #
-# Inputs: data/boe/<BOE-ID>/{metadatos,analisis,texto}.xml for each law in tools/corpus.py
-# (pinned by results/boe_snapshot.json), and optionally build/congreso_bills.json.
+# Inputs: data/boe/<BOE-ID>/{metadatos,analisis,texto}.xml for each law in tools/corpus.py, unpacked
+# from data/boe-snapshot.tar.xz when data/boe/ is absent; optionally build/congreso_bills.json.
 # This script makes no network requests. It does not run lake build; run that separately.
 set -euo pipefail
 
@@ -20,8 +21,8 @@ esac
 
 # Every file or directory the pipeline writes that is committed to git.
 GENERATED=(
-  EsLaw.lean EsLaw/Const EsLaw/Laws EsLaw/Refs EsLaw/Refs.lean EsLaw/Faults.lean EsLaw/Rules/CE.lean
-  REPORT.md results
+  EsLaw.lean EsLaw/Const EsLaw/Laws EsLaw/Refs EsLaw/Refs.lean EsLaw/Faults.lean EsLaw/Rules
+  REPORT.md results data/boe-snapshot.tar.xz data/boe-snapshot.manifest.json
   web/data/summary.json web/data/faults.jsonl web/data/corpus.json web/data/bills.json
 )
 
@@ -34,17 +35,26 @@ if [[ $check -eq 1 ]]; then
     git status --short -- "${GENERATED[@]}" >&2
     exit 2
   fi
-  python3 tools/boe_snapshot.py --verify
 fi
 
 run() { echo "==> $*"; "$@"; }
+if [[ ! -d data/boe ]]; then
+  run python3 tools/snapshot.py unpack
+elif [[ $check -eq 1 ]]; then
+  run python3 tools/snapshot.py verify
+elif ! python3 tools/snapshot.py verify >/dev/null 2>&1; then
+  echo "data/boe/ differs from the pinned snapshot; repacking it (commit data/boe-snapshot.*)."
+  run python3 tools/snapshot.py pack
+fi
 run python3 tools/boe_parse.py
 run python3 tools/check.py
 run python3 tools/semantic_check.py
-run python3 tools/rules_ce.py
+# Rules generators and checks owned by the rules lane; run those present in this checkout.
+for tool in rules_ce rules_gen rules_check; do
+  if [[ -f tools/$tool.py ]]; then run python3 "tools/$tool.py"; fi
+done
 run python3 tools/gen_lean.py
 run python3 tools/export_results.py
-run python3 tools/boe_snapshot.py
 run python3 tools/build_explorer.py
 run python3 tools/sync_web_data.py
 

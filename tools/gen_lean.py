@@ -352,8 +352,11 @@ def main() -> int:
     # 4. Generate root EsLaw.lean
     root_imports = ["import EsLaw.Kernel"]
     root_imports.extend(f"import EsLaw.{m}" for m in law_modules)
-    if (ESLAW_DIR / "Rules" / "CE.lean").exists():
-        root_imports.append("import EsLaw.Rules.CE")
+    # Every rules module (generated or hand-written) under EsLaw/Rules/, so regeneration never drops one
+    root_imports.extend(
+        f"import EsLaw.Rules.{p.relative_to(ESLAW_DIR / 'Rules').with_suffix('').as_posix().replace('/', '.')}"
+        for p in sorted((ESLAW_DIR / "Rules").rglob("*.lean"))
+    )
     root_imports.append("import EsLaw.Refs")
     root_imports.append("import EsLaw.Faults")
     (ROOT / "EsLaw.lean").write_text("\n".join(root_imports) + "\n", encoding="utf-8")
