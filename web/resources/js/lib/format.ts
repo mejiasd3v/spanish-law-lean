@@ -1,7 +1,9 @@
 import type { BoeSnapshot, Fault } from '../types';
 
+// es-ES omits the separator in 4-digit numbers by default; 'always' keeps 4.538 next to 29.678.
 const INT_FORMATTER = new Intl.NumberFormat('es-ES', {
     maximumFractionDigits: 0,
+    useGrouping: 'always',
 });
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat('es-ES', {

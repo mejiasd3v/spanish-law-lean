@@ -18,7 +18,7 @@ func TestPagesRenderServerSideHeadWithCanonicalURLs(t *testing.T) {
 	client := newSEOClient(t)
 
 	client.Get("/").AssertOK().
-		AssertTitle("Ley Probada · Leyes del BOE verificadas en Lean 4").
+		AssertTitle("Ley Probada · Leyes del BOE revisadas con Lean 4").
 		AssertLink("canonical", "http://example.com/").
 		AssertMeta("og:image", "http://example.com/og.png").
 		AssertSchema("WebSite")

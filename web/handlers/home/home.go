@@ -17,7 +17,7 @@ func Show(r *web.Request) *web.Response {
 	corpus := services.From(r).Corpus
 
 	head.Merge(r, head.Head{
-		Title:         "Ley Probada · Leyes del BOE verificadas en Lean 4",
+		Title:         "Ley Probada · Leyes del BOE revisadas con Lean 4",
 		TitleTemplate: "%s",
 		Description: fmt.Sprintf(
 			"%d leyes españolas del BOE modeladas en Lean 4: %d errores detectados, %d de ellos probados por el núcleo de Lean, calculadora de IRPF exacta y análisis de la Constitución.",
