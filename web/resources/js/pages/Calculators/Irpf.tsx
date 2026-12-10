@@ -4,7 +4,42 @@ import ExternalLink from '../../components/ExternalLink';
 import IrpfCurveChart from '../../components/IrpfCurveChart';
 import Layout from '../../components/Layout';
 import { boeActUrl, formatBps, formatCents, formatEuros } from '../../lib/format';
-import type { CurvePoint, IrpfInput, IrpfPreset, IrpfResult, TheoremInfo } from '../../types';
+import type {
+    CurvePoint,
+    IrpfInput as IrpfInputBase,
+    IrpfPreset as IrpfPresetBase,
+    IrpfResult as IrpfResultBase,
+    TheoremInfo,
+} from '../../types';
+
+type Disability = 'none' | 'moderate' | 'assistance' | 'severe';
+
+// Fields added by web/irpf for the 2026 model (ascendants, disability, DA 61.ª).
+interface IrpfInput extends IrpfInputBase {
+    asc65: number;
+    asc75: number;
+    disability: Disability;
+}
+
+interface IrpfResult extends IrpfResultBase {
+    da61AmountCents: number;
+    da61LimitCents: number;
+    da61DeductionCents: number;
+    cuotaResultanteCents: number;
+    effectiveRateResultanteBps: number;
+    marginalResultanteBps: number;
+}
+
+interface IrpfPreset extends IrpfPresetBase {
+    input: IrpfInput;
+}
+
+const DISABILITY_OPTIONS: Array<{ value: Disability; label: string }> = [
+    { value: 'none', label: 'Sin discapacidad' },
+    { value: 'moderate', label: 'Del 33 % al 64 %' },
+    { value: 'assistance', label: 'Del 33 % al 64 %, con ayuda o movilidad reducida' },
+    { value: 'severe', label: 'Del 65 % o más' },
+];
 
 interface IrpfPageProps {
     initialInput: IrpfInput;
@@ -31,6 +66,9 @@ function inputsEqual(a: IrpfInput, b: IrpfInput): boolean {
         a.children === b.children &&
         a.under3 === b.under3 &&
         a.age === b.age &&
+        a.asc65 === b.asc65 &&
+        a.asc75 === b.asc75 &&
+        a.disability === b.disability &&
         a.payers === b.payers &&
         a.secondPayer === b.secondPayer
     );
@@ -70,6 +108,9 @@ export default function IrpfCalculator({
                 children: String(input.children),
                 under3: String(input.under3),
                 age: String(input.age),
+                asc65: String(input.asc65),
+                asc75: String(input.asc75),
+                disability: input.disability,
                 payers: String(input.payers),
                 secondPayer: String(input.secondPayer),
             });
@@ -106,7 +147,7 @@ export default function IrpfCalculator({
         };
     }, [input]);
 
-    const updateField = <K extends keyof IrpfInput>(field: K, raw: number) => {
+    const updateField = <K extends Exclude<keyof IrpfInput, 'disability'>>(field: K, raw: number) => {
         const value = Number.isFinite(raw) ? Math.max(0, Math.round(raw)) : 0;
         setInput((prev) => {
             const next = { ...prev, [field]: value };
@@ -115,6 +156,12 @@ export default function IrpfCalculator({
             }
             if (field === 'under3' && value > next.children) {
                 next.children = value;
+            }
+            if (field === 'asc65' && next.asc75 > value) {
+                next.asc75 = value;
+            }
+            if (field === 'asc75' && value > next.asc65) {
+                next.asc65 = value;
             }
             if (field === 'payers' && value < 1) {
                 next.payers = 1;
@@ -132,9 +179,10 @@ export default function IrpfCalculator({
     };
 
     const sliderMax = Math.max(100000, Math.ceil(input.salary / 50000) * 50000);
-    const isHighMarginal = result.inArt20Taper || result.marginalRateBps >= 5000;
+    const isHighMarginal = result.inArt20Taper || result.marginalResultanteBps >= 5000;
+    const inDa61Taper = result.da61AmountCents > 0 && result.da61AmountCents < 59089;
 
-    // Art. 19.2.a (SS capped at gross) + Art. 19.2.f (other general expenses, up to 2,000 €)
+    // Art. 19.2.a (SS capped at gross) + Art. 19.2.f (2.000 € plus any disability increase)
     const appliedSsCents = Math.min(result.grossWorkCents, result.socialSecurityCents);
     const otherArt19Cents = Math.max(0, result.art19ExpensesCents - appliedSsCents);
 
@@ -164,7 +212,7 @@ export default function IrpfCalculator({
             article: 'Art. 19.2.f',
             anchor: 'a19',
             label: 'Otros gastos deducibles',
-            detail: 'Hasta 2.000 €',
+            detail: input.disability === 'none' ? '2.000 €' : '2.000 € más el incremento por discapacidad',
             amountCents: otherArt19Cents,
             sign: '-',
         },
@@ -193,14 +241,14 @@ export default function IrpfCalculator({
             highlight: 'bold',
         },
         {
-            article: 'Art. 46',
-            anchor: 'a46',
+            article: 'Art. 50',
+            anchor: 'a50',
             label: 'Base liquidable del ahorro',
             amountCents: result.baseSavingsCents,
             sign: '=',
         },
         {
-            article: 'Arts. 57–60',
+            article: 'Arts. 57 a 60',
             anchor: 'a57',
             label: 'Mínimo personal y familiar',
             detail: `${formatCents(result.minimoGeneralCents)} general · ${formatCents(result.minimoSavingsCents)} ahorro`,
@@ -214,10 +262,10 @@ export default function IrpfCalculator({
             sign: '+',
         },
         {
-            article: 'Art. 74',
-            anchor: 'a74',
+            article: 'Art. 65',
+            anchor: 'a65',
             label: 'Cuota autonómica general',
-            detail: 'Escala de referencia',
+            detail: 'Escala del Art. 65 como referencia, no la de tu comunidad',
             amountCents: result.regionalGeneralTaxCents,
             sign: '+',
         },
@@ -240,6 +288,29 @@ export default function IrpfCalculator({
             anchor: 'a62',
             label: 'Cuota íntegra total',
             amountCents: result.totalTaxCents,
+            sign: '=',
+        },
+        {
+            article: 'DA 61.ª',
+            anchor: 'da-15',
+            label: 'Deducción por rendimientos del trabajo',
+            detail:
+                result.da61AmountCents === 0
+                    ? 'No aplica: trabajo desde 20.048,45 € o más de 6.500 € de otras rentas'
+                    : result.da61DeductionCents < result.da61AmountCents
+                      ? `${formatCents(result.da61AmountCents)}, limitada a la cuota que corresponde al trabajo`
+                      : inDa61Taper
+                        ? 'En tramo de retirada: baja 0,20 € por cada euro bruto'
+                        : undefined,
+            amountCents: result.da61DeductionCents,
+            sign: '-',
+        },
+        {
+            article: 'DA 61.ª',
+            anchor: 'da-15',
+            label: 'Cuota tras deducciones',
+            detail: 'Antes de retenciones y de las deducciones que el modelo no incluye',
+            amountCents: result.cuotaResultanteCents,
             sign: '=',
             highlight: 'bold',
         },
@@ -276,7 +347,8 @@ export default function IrpfCalculator({
                             >
                                 Ley 35/2006 (BOE)
                             </ExternalLink>{' '}
-                            · Aritmética exacta verificada contra Lean 4.
+                            · Tributación individual, ejercicio 2026. Cálculo al céntimo contrastado con el modelo
+                            verificado en Lean 4. Es una estimación: lee el alcance abajo.
                         </p>
                     </div>
                     <div role="status" aria-live="polite" className="min-h-6 font-mono text-xs text-[#4B5563]">
@@ -315,23 +387,22 @@ export default function IrpfCalculator({
             {/* KPI Summary */}
             <section aria-label="Resumen de liquidación" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="card-surface p-4">
-                    <p className="text-xs font-medium text-[#4B5563]">Cuota íntegra</p>
+                    <p className="text-xs font-medium text-[#4B5563]">Cuota 2026</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
-                        {formatCents(result.totalTaxCents)}
+                        {formatCents(result.cuotaResultanteCents)}
                     </p>
                     <p className="mt-1 font-mono text-xs text-[#4B5563] tabular-nums">
-                        Neto: <strong className="text-[#111827]">{formatCents(result.netIncomeCents)}</strong>
+                        Íntegra: {formatCents(result.totalTaxCents)} · Neto:{' '}
+                        <strong className="text-[#111827]">{formatCents(result.netIncomeCents)}</strong>
                     </p>
                 </div>
 
                 <div className="card-surface p-4">
                     <p className="text-xs font-medium text-[#4B5563]">Tipo efectivo</p>
                     <p className="mt-1 font-mono text-2xl font-semibold text-[#1B3B6F] tabular-nums">
-                        {formatBps(result.effectiveRateGrossBps)}
+                        {formatBps(result.effectiveRateResultanteBps)}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-[#4B5563] tabular-nums">
-                        Sobre bases: {formatBps(result.effectiveRateBasesBps)}
-                    </p>
+                    <p className="mt-1 font-mono text-xs text-[#4B5563] tabular-nums">Sobre ingresos brutos</p>
                 </div>
 
                 <div
@@ -358,10 +429,12 @@ export default function IrpfCalculator({
                             isHighMarginal ? 'text-[#A61C1C]' : 'text-[#111827]'
                         }`}
                     >
-                        {formatBps(result.marginalRateBps)}
+                        {formatBps(result.marginalResultanteBps)}
                     </p>
                     <p className={`mt-1 text-xs ${isHighMarginal ? 'text-[#7F1515]' : 'text-[#4B5563]'}`}>
-                        {result.inArt20Taper ? 'Tramo de retirada Art. 20' : 'Por cada 100 € adicionales'}
+                        {result.inArt20Taper || inDa61Taper
+                            ? `Retirada de reducciones · sobre cuota íntegra: ${formatBps(result.marginalRateBps)}`
+                            : 'Por cada 100 € adicionales'}
                     </p>
                 </div>
 
@@ -448,6 +521,7 @@ export default function IrpfCalculator({
                                     <button
                                         type="button"
                                         onClick={estimateSs}
+                                        title="Aproximación: 6,47 % del bruto hasta 58.914 €. Usa el importe de tu certificado de retenciones."
                                         className="rounded px-1.5 py-0.5 text-xs font-semibold text-[#1B3B6F] hover:bg-[#EEF3FA] hover:underline"
                                     >
                                         Estimar 6,47 %
@@ -467,7 +541,7 @@ export default function IrpfCalculator({
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
                                     <label htmlFor="irpf-other" className="block text-xs font-medium text-[#111827]">
-                                        Otros general (€)
+                                        Otras rentas generales (€)
                                     </label>
                                     <input
                                         id="irpf-other"
@@ -481,7 +555,7 @@ export default function IrpfCalculator({
                                 </div>
                                 <div>
                                     <label htmlFor="irpf-savings" className="block text-xs font-medium text-[#111827]">
-                                        Ahorro (€)
+                                        Rentas del ahorro (€)
                                     </label>
                                     <input
                                         id="irpf-savings"
@@ -494,6 +568,9 @@ export default function IrpfCalculator({
                                     />
                                 </div>
                             </div>
+                            <p className="text-xs text-[#4B5563]">
+                                Importes netos: el modelo no resta gastos ni reducciones a otras rentas ni al ahorro.
+                            </p>
                         </fieldset>
 
                         <fieldset className="border-t border-[#E4E4DF] pt-4">
@@ -543,6 +620,59 @@ export default function IrpfCalculator({
                                         className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
                                     />
                                 </div>
+                            </div>
+                            <p className="mt-1.5 text-xs text-[#4B5563]">
+                                Hijos con derecho a mínimo. Si lo compartes con el otro progenitor, la ley lo reparte a
+                                partes iguales (Art. 61) y aquí se aplica entero.
+                            </p>
+                            <div className="mt-3 grid grid-cols-2 gap-3">
+                                <div>
+                                    <label htmlFor="irpf-asc65" className="block text-xs font-medium text-[#4B5563]">
+                                        Ascendientes &gt; 65 años
+                                    </label>
+                                    <input
+                                        id="irpf-asc65"
+                                        type="number"
+                                        min={0}
+                                        max={4}
+                                        value={input.asc65}
+                                        onChange={(e) => updateField('asc65', Number(e.target.value))}
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
+                                    />
+                                </div>
+                                <div>
+                                    <label htmlFor="irpf-asc75" className="block text-xs font-medium text-[#4B5563]">
+                                        De ellos, &gt; 75 años
+                                    </label>
+                                    <input
+                                        id="irpf-asc75"
+                                        type="number"
+                                        min={0}
+                                        max={input.asc65}
+                                        value={input.asc75}
+                                        onChange={(e) => updateField('asc75', Number(e.target.value))}
+                                        className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 font-mono text-sm text-[#111827] tabular-nums focus:bg-white"
+                                    />
+                                </div>
+                            </div>
+                            <div className="mt-3">
+                                <label htmlFor="irpf-disability" className="block text-xs font-medium text-[#4B5563]">
+                                    Tu grado de discapacidad
+                                </label>
+                                <select
+                                    id="irpf-disability"
+                                    value={input.disability}
+                                    onChange={(e) =>
+                                        setInput((prev) => ({ ...prev, disability: e.target.value as Disability }))
+                                    }
+                                    className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-2.5 py-1.5 text-sm text-[#111827] focus:bg-white"
+                                >
+                                    {DISABILITY_OPTIONS.map((opt) => (
+                                        <option key={opt.value} value={opt.value}>
+                                            {opt.label}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </fieldset>
 
@@ -602,6 +732,10 @@ export default function IrpfCalculator({
                         inArt20Taper={result.inArt20Taper}
                         onSelectSalary={(euros) => updateField('salary', euros)}
                     />
+                    <p className="-mt-3 text-xs text-[#4B5563]">
+                        La curva muestra la cuota íntegra, antes de la deducción de la DA 61.ª. El recuadro de tipo
+                        marginal sí la incluye.
+                    </p>
 
                     {/* Article-by-Article Breakdown */}
                     <section className="card-surface overflow-hidden">
@@ -677,6 +811,65 @@ export default function IrpfCalculator({
                 </div>
             </div>
 
+            {/* Scope and limits */}
+            <section aria-labelledby="irpf-scope" className="card-surface mt-8 p-6">
+                <h2 id="irpf-scope" className="font-serif text-2xl font-medium text-[#111827]">
+                    Qué calcula y qué no
+                </h2>
+                <div className="mt-4 grid gap-6 text-sm leading-relaxed text-[#4B5563] md:grid-cols-2">
+                    <div>
+                        <h3 className="font-semibold text-[#111827]">Incluye (ejercicio 2026)</h3>
+                        <ul className="mt-2 list-disc space-y-1 pl-5">
+                            <li>Tributación individual de un residente en territorio común.</li>
+                            <li>
+                                Rendimientos del trabajo: Seguridad Social, 2.000 € de otros gastos con el incremento
+                                por discapacidad (Art. 19) y reducción del Art. 20.
+                            </li>
+                            <li>
+                                Mínimo del contribuyente por edad, por descendientes y menores de 3 años, por
+                                ascendientes y por tu propia discapacidad (Arts. 57 a 60).
+                            </li>
+                            <li>Escalas general estatal (Art. 63) y del ahorro (Arts. 66 y 76).</li>
+                            <li>Deducción por rendimientos del trabajo de la DA 61.ª (hasta 590,89 €).</li>
+                            <li>Umbrales de obligación de declarar del Art. 96.2 y 96.3.a.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 className="font-semibold text-[#111827]">No incluye</h3>
+                        <ul className="mt-2 list-disc space-y-1 pl-5">
+                            <li>
+                                La escala autonómica de tu comunidad: se usa la del Art. 65 (residentes en el
+                                extranjero) como referencia. Tu cuota real puede ser mayor o menor.
+                            </li>
+                            <li>
+                                Deducciones autonómicas, deducciones estatales del Art. 68 y deducciones por maternidad
+                                y familia numerosa (Arts. 81 y 81 bis).
+                            </li>
+                            <li>Tributación conjunta (Arts. 82 a 84), País Vasco y Navarra.</li>
+                            <li>
+                                Aportaciones a planes de pensiones y otras reducciones de la base (Arts. 51 a 55), y
+                                pensiones compensatorias o anualidades por alimentos.
+                            </li>
+                            <li>
+                                Cálculo de rendimientos de capital, inmuebles, actividades económicas y ganancias: las
+                                otras rentas y el ahorro se introducen ya netos.
+                            </li>
+                            <li>
+                                El reparto del mínimo por descendientes entre progenitores (Art. 61), la discapacidad de
+                                hijos o ascendientes y los límites de rentas de 8.000 € de los Arts. 58 y 59.
+                            </li>
+                            <li>
+                                Retenciones e ingresos a cuenta: el resultado no es la cantidad a pagar o a devolver.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <p className="mt-4 text-xs text-[#4B5563]">
+                    La obligación de declarar supone que el ahorro tiene retención y que las otras rentas son del tipo
+                    del Art. 96.2.c. Para tu declaración, usa los datos fiscales de la Agencia Tributaria.
+                </p>
+            </section>
+
             {/* Collapsible Formal Verification Summary */}
             <section aria-label="Verificación en Lean 4" className="mt-8">
                 <details className="card-surface group overflow-hidden">
@@ -686,8 +879,9 @@ export default function IrpfCalculator({
                                 Verificación formal en Lean 4 ({theorems.length} teoremas)
                             </h2>
                             <p className="mt-0.5 text-sm text-[#4B5563]">
-                                Motor Go contrastado al céntimo contra{' '}
-                                <code className="font-mono text-xs text-[#111827]">TaxCalc</code> (0 axiomas extra).
+                                El motor de esta página coincide al céntimo con{' '}
+                                <code className="font-mono text-xs text-[#111827]">TaxCalc</code> en un conjunto fijo de
+                                casos generados por Lean.
                             </p>
                         </div>
                         <span
