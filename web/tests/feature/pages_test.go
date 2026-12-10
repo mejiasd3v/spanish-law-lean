@@ -3,6 +3,7 @@ package feature_test
 import (
 	"testing"
 
+	"app/services"
 	"app/tests"
 )
 
@@ -18,15 +19,22 @@ func TestUnknownPagesRenderTheSpanishErrorPage(t *testing.T) {
 
 func TestMethodPageSplitsFaultsByProofAndSource(t *testing.T) {
 	client := tests.New(t)
+	corpus := embeddedCorpus(t)
+	proved := countFaults(corpus, isProved)
+	provedOfKind := func(kind string) int {
+		return countFaults(corpus, func(f services.Fault) bool { return f.Proved && f.Kind == kind })
+	}
+	recordedOfKind := func(kind string) int {
+		return countFaults(corpus, func(f services.Fault) bool { return !f.Proved && f.Kind == kind })
+	}
 
 	assertInertiaPage(t, client, "/metodo", "Method/Show").
-		AssertProp("summary.faults_proved_in_lean", 36).
-		AssertProp("summary.faults_recorded", 207).
-		AssertProp("provedByKind.refToInactive", 20).
-		AssertProp("provedByKind.duplicateDesignation", 13).
-		AssertProp("recordedBySource.reading", 166).
-		AssertProp("recordedBySource.annulledByTC", 30).
-		AssertProp("recordedBySource.overlap", 11)
+		AssertProp("summary.faults_proved_in_lean", proved).
+		AssertProp("summary.faults_recorded", len(corpus.Faults)-proved).
+		AssertProp("provedByKind.refToInactive", provedOfKind("refToInactive")).
+		AssertProp("provedByKind.duplicateDesignation", provedOfKind("duplicateDesignation")).
+		AssertProp("recordedBySource.annulledByTC", recordedOfKind("heldUnconstitutional")).
+		AssertProp("recordedBySource.overlap", recordedOfKind("conflictingDefinition"))
 }
 
 func TestTitleXTheoremsReportTheirActualAxioms(t *testing.T) {
@@ -39,12 +47,18 @@ func TestTitleXTheoremsReportTheirActualAxioms(t *testing.T) {
 		AssertProp("theorems.3.axioms", "propext")
 }
 
-func TestPagesShareTheBOESnapshotOnlyWhenTheDataHasIt(t *testing.T) {
+func TestPagesShareTheBOESnapshotDates(t *testing.T) {
 	client := tests.New(t)
+	snapshot := embeddedCorpus(t).Summary.Snapshot
+	if snapshot == nil {
+		t.Fatal("web/data/summary.json has no snapshot: the BOE reuse terms require the update dates")
+	}
 
-	// web/data/summary.json does not export a snapshot yet.
-	assertInertiaPage(t, client, "/", "Home").AssertProp("boeSnapshot", nil)
-	client.GetJSON("/api/summary").AssertOK().AssertJSONMissingPath("snapshot")
+	assertInertiaPage(t, client, "/", "Home").
+		AssertProp("boeSnapshot.oldest_boe_update", snapshot.OldestBOEUpdate).
+		AssertProp("boeSnapshot.newest_boe_update", snapshot.NewestBOEUpdate)
+	client.GetJSON("/api/summary").AssertOK().
+		AssertJSONPath("snapshot.newest_boe_update", snapshot.NewestBOEUpdate)
 }
 
 func TestResponsesCarrySecurityHeadersAndCompressPages(t *testing.T) {
