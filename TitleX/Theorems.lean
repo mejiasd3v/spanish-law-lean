@@ -44,7 +44,10 @@ theorem standardArt168Record_valid : standardArt168Record.valid := by
 
 /-- **Theorem 1 (`no_popular_initiative`)**: Under Art. 166 CE (remitting to Art. 87.1–2 and
     excluding Art. 87.3), popular legislative initiative (`iniciativaPopular`) can never
-    initiate any valid constitutional reform step under either Art. 167 or Art. 168. -/
+    initiate any valid constitutional reform step under either Art. 167 or Art. 168.
+    True by construction: `validInitiative .iniciativaPopular = false` encodes Art. 166 directly,
+    so the theorem restates the encoding (the encoding itself is checked against the BOE text
+    by `tools/audit_grounding.py`). -/
 theorem no_popular_initiative
     (env : EmergencyState) (s₁ s₂ : ConstState) (act : ReformAction)
     (hPop : act.initiative = .iniciativaPopular) :
@@ -56,9 +59,11 @@ theorem no_popular_initiative
 
 /-! ## Theorem 2: Art. 169 + Art. 116 — Emergency & Wartime Lock -/
 
-/-- **Theorem 2 (`art169_emergency_lock`)**: Under Art. 169 CE, whenever the constitutional
-    environment is not normal (`war`, `alarma`, `excepcion`, or `sitio`), no valid
-    constitutional reform step exists under either Art. 167 or Art. 168. -/
+/-- **Theorem 2 (`art169_emergency_lock`)**: Under Art. 169 CE, if the reform would be
+    initiated in wartime or under an Art. 116 state (`war`, `alarma`, `excepcion`, or `sitio`),
+    no valid constitutional reform step exists under either Art. 167 or Art. 168.
+    True by construction (`ValidStep` requires `env = .normal`). Art. 169 bars only the
+    initiation; the model does not represent an emergency declared mid-procedure. -/
 theorem art169_emergency_lock
     (env : EmergencyState) (hEmerg : env ≠ .normal)
     (s₁ s₂ : ConstState) (act : ReformAction) :
@@ -331,7 +336,10 @@ theorem entrenchedInvariant_reachableOnly167
     Art. 168 (`ce1978Entrenched`, where `selfEntrenched = true`), **NO finite sequence of
     `art167`-only steps of ANY length** can ever weaken `protectedParts`, disable
     `selfEntrenched`, or modify `tituloPreliminar`, `derechosFundamentales`, `laCorona`,
-    `tituloX`, or `totalRevision`. -/
+    `tituloX`, or `totalRevision`. The hypothesis is satisfiable by non-trivial paths
+    (`historical_reforms_chain_valid true`), and the conclusion fails under the literal
+    reading (`literal_and_entrenched_readings_diverge`). The result is conditional on the
+    doctrinal assumption `selfEntrenched = true`; it says nothing about paths that use Art. 168. -/
 theorem entrenched_reading_blocks_loophole :
     ∀ s₂ : ConstState, ReachableOnly167 ce1978Entrenched s₂ →
       s₂.protectedParts = ce1978ProtectedParts ∧
@@ -372,6 +380,18 @@ theorem art168_permits_any_part_amendment (b : Bool) (p : Part) :
   refine ⟨act, s₂, ?_, rfl, rfl, ?_⟩
   · refine ⟨rfl, rfl, fun _ => rfl, standardArt168Record_valid, rfl⟩
   · cases p <;> rfl
+
+/-- Non-vacuity of the `selfEntrenched` parameter: some state is reachable by Art. 167 alone
+    under the literal reading but not under the self-entrenched reading. So the two readings
+    of Art. 168.1 give different models, and Theorems 4 and 5 are not both trivially true. -/
+theorem literal_and_entrenched_readings_diverge :
+    ∃ s : ConstState,
+      ReachableOnly167 ce1978Literal s ∧ ¬ ReachableOnly167 ce1978Entrenched s := by
+  obtain ⟨s, hReach, _, hProt⟩ := literal_loophole_laCorona
+  refine ⟨s, hReach, fun h => ?_⟩
+  have := (entrenched_reading_blocks_loophole s h).2.2.2.2.2.2.2
+  rw [hProt] at this
+  cases this
 
 /-! ## Theorem 6: Validity of Spain's Four Historical Constitutional Reforms (1992–2026) -/
 
@@ -423,7 +443,8 @@ theorem reform2026_valid (s : ConstState) (hOther : s.requiresArt168 .otherPart 
     1992 (Art. 13.2, `BOE-A-1992-20403`), 2011 (Art. 135, `BOE-A-2011-15210`),
     2024 (Art. 49, `BOE-A-2024-3099`), and 2026 (Art. 69.3, `BOE-A-2026-10881`) —
     were each valid single-step `art167` transitions from `ce1978 b` under both interpretive
-    readings (`b = false` and `b = true`). -/
+    readings (`b = false` and `b = true`). The vote tallies in `TitleX.Articles` are not in the
+    BOE corpus and were not verified; the BOE ids and amended articles are (`tools/audit_grounding.py`). -/
 theorem historical_reforms_valid (b : Bool) :
     (ValidStep .normal (ce1978 b) reform1992_art13.action
         (reform1992_art13.action.effect.apply (ce1978 b)) ∧

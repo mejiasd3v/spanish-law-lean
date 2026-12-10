@@ -98,8 +98,9 @@ def ce1978 (selfEntrenched : Bool) : ConstState :=
 def ce1978Literal : ConstState := ce1978 false
 
 /-- Self-entrenched reading of the 1978 Constitution (`selfEntrenched = true`):
-    majority Spanish constitutional doctrine holding that Title X itself cannot be
-    weakened through the ordinary Art. 167 procedure. -/
+    the doctrinal position that Title X itself cannot be weakened through the ordinary
+    Art. 167 procedure. The text of Art. 168.1 does not say this; it is an interpretive
+    assumption of the model. -/
 def ce1978Entrenched : ConstState := ce1978 true
 
 /-- Standard parliamentary seat count of the Congreso de los Diputados (LOREG Art. 162.1). -/
@@ -129,7 +130,11 @@ def standardArt168Record : Art168Record :=
     finalSenado        := ⟨178, senadoSeats⟩
     referendumRatified := true }
 
-/-- Record of an enacted historical reform of the *Constitución Española*. -/
+/-- Record of an enacted historical reform of the *Constitución Española*.
+    `boeId` and `articleNum` are checked against the BOE amendment record of the consolidated
+    Constitution by `tools/audit_grounding.py`. The chamber vote tallies are NOT in the BOE
+    corpus and are not verified; only the fact that they clear the Art. 167 thresholds matters
+    to the theorems. -/
 structure HistoricalReform where
   year       : Nat
   boeId      : String

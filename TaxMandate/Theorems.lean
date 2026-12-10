@@ -8,7 +8,9 @@ Machine-checked Lean 4 theorems formally answering:
 **"Does a binding legal mandate exist requiring the typical Spanish person to pay taxes?"**
 
 All proofs are checked directly by Lean 4's kernel in pure Lean 4 core with no custom axioms
-and zero unverified gaps (`tools/audit.sh`).
+(`tools/audit.sh`). Read every result through the model in `TaxMandate.Kernel` ("What
+'mandate' means in this model"): a mandate is a defined predicate over in-force flags,
+hand-written statutory tests, and a `TaxCalc` quota, limited to IRPF and IVA.
 
 ## Summary of Proved Results
 
@@ -41,11 +43,13 @@ and zero unverified gaps (`tools/audit.sh`).
    €22,000 you don't pay IRPF"* — `taperWorker18400` (`€18,400` gross, 1 payer) is exempt from
    filing under Art. 96.2.a (`mustFileReturn = false`) YET still bears a **1.336,68 €** IRPF
    mandate via mandatory source withholding (Art. 99 LIRPF, LGT Arts. 23 & 35.2.h).
-9. `sovereign_citizen_defenses_ineffective`: Proves invariance under ignorance of law (CC Art. 6.1),
-   unilateral opt-out (CE Art. 9.1, CC Art. 6.2, LGT Art. 18), and private contracts excluding tax
-   (LGT Art. 17.5, LIVA Art. 88.Uno).
-10. `no_tax_without_formal_law` & `no_mandate_without_statutory_chain`: Proves the constitutional
-    *reserva de ley* boundary (Arts. 31.3 & 133.1 CE; Art. 8 LGT).
+9. `mandate_independent_of_subject_claims` (formerly `sovereign_citizen_defenses_ineffective`):
+   the model's mandate does not depend on claimed ignorance of law, unilateral opt-out, or
+   private contracts excluding tax. True by construction (no predicate reads `Person.claims`);
+   it records the modeling decision based on CC Art. 6.1, LGT Arts. 17.5 & 18, LIVA Art. 88.Uno.
+10. `no_tax_without_formal_law` & `no_mandate_without_statutory_chain`: the *reserva de ley*
+    boundary (Arts. 31.3 & 133.1 CE; Art. 8 LGT) and the dependency on the statutory chain.
+    Both follow directly from the definition of `LegalOrder.hasFoundation`.
 11. `foral_resident_common_irpf_carveout_but_iva` & `canarias_irpf_yes_iva_no`: Proves Spain's
     exact territorial carve-outs (País Vasco/Navarra foral IRPF under DA 1.ª CE / Art. 4.2 LIRPF;
     Canarias/Ceuta/Melilla exclusion from IVA under Art. 3.Dos LIVA).
@@ -65,7 +69,10 @@ Uses `TaxCalc.universal_positive_irpf_above_minimo` (proved in `TaxCalc/Theorems
 whenever `baseGeneral ≥ minimoPersonalFamiliar + 1,00 €`, independent of regional scale. -/
 
 /-- General legal & economic characterization of a **typical Spanish working resident** in
-    common-regime Spain (approx. 93% of Spain's population, governed directly by Ley 35/2006):
+    common-regime Spain (governed directly by Ley 35/2006). Note that the last clause is the
+    condition under which `TaxCalc` yields a positive quota, so "typical" here includes
+    "has a general base above the personal and family minimum"; a witness is
+    `isTypicalSpanishWageEarner_typicalMedianSpaniard`:
     - Habitually resides in common-regime Spanish territory (`daysInSpain > 183`, Art. 9.1.a);
     - Not a reciprocally exempt foreign diplomat (`Art. 9.2`);
     - Gross work income exceeds the Art. 96.2.a filing threshold (`> 22.000 €`);
@@ -135,6 +142,16 @@ theorem universal_typical_wage_earner_mandate (p : Person)
     , enforceable     := hEnf
     }
   exact ⟨hTrackA, hTrackA.toDirect, hTrackA.toDirect.toBinding⟩
+
+/-- The `euros 22000` in `IsTypicalSpanishWageEarner` is the Art. 96.2.a limit and the largest
+    value of `TaxCalc.workFilingThreshold`, so every typical wage earner is above the filing
+    threshold that `TaxCalc` applies to them (one payer or several). -/
+theorem IsTypicalSpanishWageEarner.above_workFilingThreshold {p : Person}
+    (h : IsTypicalSpanishWageEarner p) :
+    p.taxpayer.grossWorkIncome > workFilingThreshold p.taxpayer := by
+  have h22 := h.2.2.2.1
+  unfold workFilingThreshold
+  split <;> (dsimp only [Cents, euros] at *; omega)
 
 /-- **Theorem 3 (`single_adult_above_22k_has_mandate`)**:
     Pure-income universal corollary requiring no manual tax calculation: **EVERY** single adult
@@ -217,7 +234,10 @@ def typicalMedianSpaniard : Person :=
   }
 
 /-- **Theorem 4 (`typical_median_spaniard_mandate`)**:
-    Constructive, kernel-verified proof that `typicalMedianSpaniard` bears **BOTH**:
+    Constructive, kernel-verified proof that `typicalMedianSpaniard` bears **BOTH** (the
+    autonomous half uses `TaxCalc`'s reference regional scale, which copies the State scale;
+    actual regional scales differ by Autonomous Community, so the 3.085,56 € figure is exact
+    only for that reference scale; the INE wage and median age inputs were not verified):
     1. A direct IRPF filing-and-payment mandate with exact *cuota íntegra* **`3.085,56 €`**
        (`1.542,78 €` state + `1.542,78 €` autonomous, effective gross rate `13,21%`, `mustFileReturn = true`);
     2. An indirect IVA statutory mandate to bear **`2.100,00 €`** on taxable consumption
@@ -262,14 +282,21 @@ theorem typical_median_spaniard_mandate :
          hCalc.2.2.2.2.2.1, hCalc.2.2.2.2.2.2.1, hCalc.2.2.2.2.2.2.2,
          hMand.1, hIva, hMand.2⟩
 
+/-- Non-vacuity of `IsTypicalSpanishWageEarner`: the median profile satisfies it, so
+    `universal_typical_wage_earner_mandate` is not vacuously true. -/
+theorem isTypicalSpanishWageEarner_typicalMedianSpaniard :
+    IsTypicalSpanishWageEarner typicalMedianSpaniard :=
+  ⟨rfl, by decide, Or.inl rfl, by decide, by decide +kernel⟩
+
 /-! ## Part IV: Universal Indirect-Tax Mandate (IVA — Art. 88.Uno LIVA & Art. 35.2.g LGT) -/
 
 /-- **Theorem 5 (`universal_iva_consumer_mandate`)**:
-    For **EVERY** person acquiring non-exempt retail goods/services in Península or Baleares
-    (both common-regime AND foral País Vasco/Navarra — >95% of Spain's population), at any
-    statutory VAT rate `≥ 4.00%` (super-reduced 4%, reduced 10%, or general 21%, Arts. 90–91
-    LIVA) and annual taxable spend `≥ 1,00 €`, Art. 88.Uno LIVA & Art. 35.2.g LGT impose a
-    binding indirect tax mandate — **regardless of income (even at €0 income!)**. -/
+    For **EVERY** person whose `territory` is in the IVA zone (Península/Baleares, common or
+    foral) with `annualTaxableConsumptionCents ≥ 1,00 €` and `vatRateBps ≥ 400` (any rate from
+    4%, not only the legal 4%/10%/21% of Arts. 90–91 LIVA), the model's indirect IVA mandate
+    holds, regardless of income. The proof is arithmetic positivity of
+    `consumption × rate`; the legal content is the encoding of Art. 88.Uno LIVA (the recipient
+    must bear VAT that the supplier charges). -/
 theorem universal_iva_consumer_mandate (p : Person)
     (hZone : ivaAppliesInTerritory p.territory = true)
     (hRate : 400 ≤ p.vatRateBps)
@@ -312,8 +339,9 @@ def emigrantSpaniard : Person :=
 /-- **Theorem 6a (`spanish_nationality_alone_not_sufficient`)**:
     Disproves the claim *"Spanish citizenship alone requires paying Spanish taxes"*:
     unlike US citizenship-based taxation, `emigrantSpaniard` is a Spanish citizen earning
-    €100,000/year who is **NOT** an IRPF *contribuyente* (Arts. 8–9 LIRPF) and bears **NO**
-    Spanish tax mandate! -/
+    €100,000/year abroad who is **NOT** an IRPF *contribuyente* (Arts. 8–9 LIRPF) and bears no
+    IRPF or IVA mandate in this model. (IRNR on Spanish-source income and other taxes are not
+    modeled, so this is not a claim that such a person can owe no Spanish tax at all.) -/
 theorem spanish_nationality_alone_not_sufficient :
     emigrantSpaniard.isSpanishNational = true ∧
     isIrpfContribuyente emigrantSpaniard = false ∧
@@ -451,8 +479,11 @@ def worker18400 : Person :=
     Formally refutes the widespread Spanish misconception *"I earn under €22,000 from one
     employer so I don't have to pay IRPF"*:
     - Under Art. 96.2.a LIRPF, `mustFileReturn = false` (`¬ HasIrpfFilingAndPaymentMandate`);
-    - YET exact IRPF quota is **`1.336,68 € > 0`**, so `HasDirectIrpfPaymentMandate` STILL holds
-      via mandatory employer withholding (Art. 99 LIRPF, Arts. 74–76 RIRPF, LGT Arts. 23 & 35.2.h)! -/
+    - YET the IRPF *cuota íntegra* computed by `TaxCalc` (reference regional scale) is
+      **`1.336,68 € > 0`**, so `HasDirectIrpfPaymentMandate` STILL holds via the model's
+      withholding track (Art. 99 LIRPF, Arts. 74–76 RIRPF, LGT Arts. 23 & 35.2.h).
+    The model does not compute the RIRPF withholding amount or later deductions; it treats a
+    positive cuota íntegra plus a withholding employer as a duty to bear withholding. -/
 theorem below_22k_exempt_from_filing_but_owes_irpf :
     mustFileReturn worker18400.taxpayer = false ∧
     ¬ HasIrpfFilingAndPaymentMandate spain2026Order worker18400 ∧
@@ -509,12 +540,13 @@ theorem two_payer_18400_must_file_and_pay :
     , enforceable     := ⟨spain2026Order_enforcement_inForce, hPos⟩
     }
 
-/-- **Theorem 9 (`sovereign_citizen_defenses_ineffective`)**:
-    Formally disproves ignorance-of-law, unilateral opt-out, and private-contract tax-exclusion
-    defenses (CE Art. 9.1, CC Arts. 6.1–6.2, LGT Arts. 17.5 & 18, LIVA Art. 88.Uno):
-    for **EVERY** `ord : LegalOrder`, `p : Person`, and `c : SubjectClaims`, modifying `p.claims`
-    has **zero legal effect** on whether a binding tax mandate holds. -/
-theorem sovereign_citizen_defenses_ineffective (ord : LegalOrder) (p : Person) (c : SubjectClaims) :
+/-- **Theorem 9 (`mandate_independent_of_subject_claims`)**:
+    For **EVERY** `ord : LegalOrder`, `p : Person`, and `c : SubjectClaims`, replacing `p.claims`
+    does not change whether the model's binding tax mandate holds.
+    True by construction: no predicate in `TaxMandate.Kernel` reads `Person.claims`. The theorem
+    records a modeling decision based on CE Art. 9.1, CC Arts. 6.1–6.2, LGT Arts. 17.5 & 18,
+    and LIVA Art. 88.Uno; it does not derive those rules from the corpus. -/
+theorem mandate_independent_of_subject_claims (ord : LegalOrder) (p : Person) (c : SubjectClaims) :
     HasBindingTaxMandate ord { p with claims := c } ↔ HasBindingTaxMandate ord p := by
   constructor
   · intro h
@@ -564,8 +596,15 @@ theorem typical_spaniard_opt_out_fails :
       , declaredUnilateralOptOut    := true
       , privateContractExcludingTax := true }
     HasBindingTaxMandate spain2026Order { typicalMedianSpaniard with claims := optOutClaims } :=
-  (sovereign_citizen_defenses_ineffective spain2026Order typicalMedianSpaniard _).2
+  (mandate_independent_of_subject_claims spain2026Order typicalMedianSpaniard _).2
     typical_median_spaniard_mandate.2.2.2.2.2.2.2.2.2.2
+
+/-- Deprecated name of `mandate_independent_of_subject_claims`: the old name claimed a legal
+    disproof, but the result holds by construction of the model. -/
+@[deprecated mandate_independent_of_subject_claims (since := "2026-12-10")]
+theorem sovereign_citizen_defenses_ineffective (ord : LegalOrder) (p : Person) (c : SubjectClaims) :
+    HasBindingTaxMandate ord { p with claims := c } ↔ HasBindingTaxMandate ord p :=
+  mandate_independent_of_subject_claims ord p c
 
 /-- **Theorem 10a (`no_tax_without_formal_law`)**:
     Constitutional *reserva de ley* guard (Arts. 31.3 & 133.1 CE; Art. 8 LGT):
@@ -661,13 +700,15 @@ theorem canarias_irpf_yes_iva_no :
 
 /-! ## Part VII: Coercive Enforcement & Criminal Sanctions (Arts. 161, 167, 191 LGT; Art. 305 CP) -/
 
-/-- **Theorem 12 (`unpaid_tax_triggers_apremio_and_sanction`)**:
-    For every strictly positive unpaid tax debt under `spain2026Order`, coercive administrative
-    enforcement (*período ejecutivo*, *providencia de apremio*, *embargo* — Arts. 161 & 167 LGT)
-    AND a non-trivial Art. 191 LGT proportional sanction (50%–150%) trigger; and whenever evaded
-    tax exceeds `120.000 €` in a tax period, criminal tax fraud (Art. 305.1 CP: 1–5 years prison
-    + 1×–6× fine) also triggers. -/
-theorem unpaid_tax_triggers_apremio_and_sanction
+/-- **Theorem 12 (`unpaid_quota_meets_enforcement_thresholds`)**:
+    For every strictly positive amount under `spain2026Order`: the model's apremio predicate
+    holds (enforcement provisions in force and amount `> 0`), `classifyLgtArt191` assigns a
+    non-`none` severity band, and amounts above `120.000 €` meet the Art. 305.1 CP amount
+    threshold. These are amount thresholds only. The theorem does NOT show that a sanction or a
+    crime follows from non-payment: Art. 191.1 LGT excludes regularization under Art. 27 LGT and
+    Art. 161.1.b LGT, Art. 183.1 LGT requires dolo or culpa, and Art. 305.1 CP requires
+    *defraudación*, not mere non-payment. -/
+theorem unpaid_quota_meets_enforcement_thresholds
     (unpaid : Cents) (hPos : 0 < unpaid) (conceal fraud : Bool) :
     triggersApremioAndEmbargo spain2026Order unpaid ∧
     classifyLgtArt191 unpaid conceal fraud ≠ .none ∧
@@ -687,6 +728,16 @@ theorem unpaid_tax_triggers_apremio_and_sanction
   · intro hCrim
     exact ⟨spain2026Order_enforcement_inForce, hCrim⟩
 
+/-- Deprecated name of `unpaid_quota_meets_enforcement_thresholds`: the old name said that
+    every unpaid debt "triggers" a sanction, which Arts. 191.1 and 183.1 LGT contradict. -/
+@[deprecated unpaid_quota_meets_enforcement_thresholds (since := "2026-12-10")]
+theorem unpaid_tax_triggers_apremio_and_sanction
+    (unpaid : Cents) (hPos : 0 < unpaid) (conceal fraud : Bool) :
+    triggersApremioAndEmbargo spain2026Order unpaid ∧
+    classifyLgtArt191 unpaid conceal fraud ≠ .none ∧
+    (unpaid > euros 120000 → triggersCriminalTaxFraud spain2026Order unpaid) :=
+  unpaid_quota_meets_enforcement_thresholds unpaid hPos conceal fraud
+
 /-! ## Part VIII: Master Flagship Theorem -/
 
 /-- **Master Theorem (`spanish_tax_mandate_main_theorem`)**:
@@ -695,7 +746,8 @@ theorem unpaid_tax_triggers_apremio_and_sanction
     and exact euro-cent IRPF computation (`TaxCalc`):
 
     1. **BOE Corpus Integrity**: All 110 provisions across CE, CC, LGT, LIRPF, RIRPF, LIVA, and CP
-       are live (`.inForce`) and all 27 statutory cross-references along the chain are sound.
+       are live (`.inForce`), and both ends of all 27 author-asserted links along the chain
+       exist and are in force (`Ref.ok`; the links are not parsed citations).
     2. **Positive Existence (Concrete Median Spaniard)**: `typicalMedianSpaniard` owes exact IRPF
        (`3.085,56 €`) + IVA (`2.100,00 €`) under a coercively enforceable legal mandate.
     3. **Positive Existence (Universal Class)**: **Every** typical common-regime Spanish working
@@ -709,10 +761,13 @@ theorem unpaid_tax_triggers_apremio_and_sanction
        resident with NO tax mandate at all (Art. 31.1 CE economic-capacity principle).
     7. **Disproof of the "Under €22,000 = No IRPF" Myth**: `worker18400` is exempt from filing
        (Art. 96.2.a) YET still bears a `1.336,68 €` direct IRPF mandate via withholding (Art. 99).
-    8. **Disproof of Sovereign-Citizen / Opt-Out Defenses**: Ignorance, unilateral opt-out, and
-       private contracts cannot defeat the tax mandate (CE Art. 9.1, CC Art. 6, LGT Arts. 17.5 & 18).
+    8. **Opt-Out Claims Are Irrelevant in the Model**: ignorance, unilateral opt-out, and private
+       contracts do not change the model's mandate (by construction; CE Art. 9.1, CC Art. 6,
+       LGT Arts. 17.5 & 18).
     9. **Constitutional Ceilings**: No mandate exists without formal statute (*reserva de ley*,
-       Arts. 31.3 & 133.1 CE), and IRPF never exceeds taxable bases (non-confiscatoriness, Art. 31.1 CE). -/
+       Arts. 31.3 & 133.1 CE; by definition of `hasFoundation`), and computed IRPF never exceeds
+       the taxable bases (a weak, necessary-only reading of non-confiscatoriness, Art. 31.1 CE).
+    The universal clauses (3) and (4) are non-vacuous: (2) and `smiResident` instantiate them. -/
 theorem spanish_tax_mandate_main_theorem :
     -- (1) BOE Corpus & cross-reference integrity
     (allMandateLocs.all EsLaw.Loc.inForce = true ∧
@@ -759,7 +814,7 @@ theorem spanish_tax_mandate_main_theorem :
   · exact ⟨worker18400, below_22k_exempt_from_filing_but_owes_irpf.1,
            below_22k_exempt_from_filing_but_owes_irpf.2.2.2.2.1⟩
   · intro p c
-    exact sovereign_citizen_defenses_ineffective spain2026Order p c
+    exact mandate_independent_of_subject_claims spain2026Order p c
   · intro ord p hNoLaw
     exact no_tax_without_formal_law ord p hNoLaw
   · exact totalTax_le_taxableBases

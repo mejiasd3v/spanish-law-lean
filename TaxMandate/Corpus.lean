@@ -233,12 +233,26 @@ noncomputable def spain2026Order : LegalOrder :=
   , irpfInForce         := irpfLocs.all Loc.inForce
   , ivaInForce          := ivaLocs.all Loc.inForce
   , enforcementInForce  := enforcementLocs.all Loc.inForce
-  , statutoryBasis      := .formalLaw
+  , statutoryBasis      := .formalLaw  -- assumption: not computed from the corpus
   }
 
 /-- Kernel-checked theorem: every one of the 110 BOE provisions and subdivisions in the
     Spanish tax mandate chain exists and has status `.inForce` in the 2026 BOE corpus. -/
 theorem allMandateLocs_inForce : allMandateLocs.all Loc.inForce = true := by
+  decide +kernel
+
+/-- Kernel-checked: every one of the 110 provisions is also in force *in context*: no recorded
+ancestor subdivision of any cited path is repealed or suppressed (`EsLaw.Loc.inForceDeep`).
+`Loc.inForce` alone does not check ancestors. -/
+theorem allMandateLocs_inForceDeep : allMandateLocs.all Loc.inForceDeep = true := by
+  decide +kernel
+
+/-- Why `inForceDeep` exists: the generated corpus records Art. 20.Uno.21.º.a LIVA as in force
+while its parent Art. 20.Uno.21.º is suppressed, so `Loc.inForce` accepts it and
+`Loc.inForceDeep` rejects it. -/
+theorem inForce_without_live_ancestor_witness :
+    let l : Loc := ⟨IVA.«a20», "1/21º/a", some 74⟩
+    l.inForce = true ∧ l.inForceDeep = false := by
   decide +kernel
 
 /-- Soundness corollary via `EsLaw.Loc.inForce_live`: every provision in `allMandateLocs`
@@ -272,7 +286,10 @@ theorem spain2026Order_enforcement_inForce : spain2026Order.enforcementInForce =
 /-! ## Normative Chain Cross-References (`Ref`) & Kernel-Checked Soundness -/
 
 /-- Explicit inter- and intra-statute normative links connecting the Constitution -> LGT ->
-    LIRPF/RIRPF & LIVA -> Coercive Enforcement & Sanctions. -/
+    LIRPF/RIRPF & LIVA -> Coercive Enforcement & Sanctions.
+    These links are written by hand (author-asserted), not parsed from the citing text.
+    `Ref.ok` checks only that both ends exist and are in force; 9 of the 27 sources name
+    their destination article in the BOE text (`tools/audit_grounding.py` reports this). -/
 noncomputable def mandateRefs : List Ref :=
   [ -- LGT grounded in CE Art. 149.1.14.ª and Art. 133.1
     ⟨loc_lgt_a1_1,    loc_ce_a149_14⟩
@@ -323,7 +340,9 @@ theorem mandateRefs_sound :
 /-! ## Verbatim Hohfeldian Rules (`EsLaw.Norm`) for the Key Mandate Provisions -/
 
 /-- Curated Hohfeldian `Norm` items with verbatim BOE quotes documenting the exact textual
-    mandate across CE, CC, LGT, LIRPF, LIVA, and CP. -/
+    mandate across CE, CC, LGT, LIRPF, LIVA, and CP. Lean checks that each `Loc` is in force;
+    `tools/audit_grounding.py` checks that each quote occurs verbatim in the BOE text of that
+    `Loc` (an `...` marks an omission). -/
 noncomputable def keyMandateItems : List Item :=
   [ { loc := loc_ce_a9_1
       rules := [{ kind := .duty
@@ -354,7 +373,7 @@ noncomputable def keyMandateItems : List Item :=
       rules := [{ kind := .effect
                   who := "Los obligados por ley"
                   what := "Statutory obligations expressly established by special laws are legally enforceable"
-                  quote := "Las obligaciones derivadas de la ley no se presumen. Sólo son exigibles las expresamente determinadas en este Código o en leyes especiales, y se regirán por los preceptos de la ley que las hubiere establecido." }] }
+                  quote := "Las obligaciones derivadas de la ley no se presumen. Sólo son exigibles las expresamente determinadas en este Código o en leyes especiales, y se regirán por los preceptos de la ley que las hubiere establecido; y, en lo que ésta no hubiere previsto, por las disposiciones del presente libro." }] }
   , { loc := loc_lgt_a17_5
       rules := [{ kind := .prohibition
                   who := "Los particulares"
@@ -404,14 +423,14 @@ noncomputable def keyMandateItems : List Item :=
   , { loc := loc_lgt_a191_1
       rules := [{ kind := .penalty
                   who := "El obligado tributario que deje de ingresar"
-                  what := "Failure to pay tax due on a self-assessment constitutes a sanctionable tax infringement (50%–150% fine)"
-                  quote := "1. Constituye infracción tributaria dejar de ingresar dentro del plazo establecido en la normativa de cada tributo la totalidad o parte de la deuda tributaria que debiera resultar de la correcta autoliquidación del tributo." }] }
+                  what := "Failure to pay tax due on a self-assessment constitutes a tax infringement (50%–150% fine), unless regularized under Art. 27 LGT or covered by Art. 161.1.b LGT; Art. 183.1 LGT also requires dolo or culpa"
+                  quote := "1. Constituye infracción tributaria dejar de ingresar dentro del plazo establecido en la normativa de cada tributo la totalidad o parte de la deuda tributaria que debiera resultar de la correcta autoliquidación del tributo, salvo que se regularice con arreglo al artículo 27 o proceda la aplicación del párrafo b) del apartado 1 del artículo 161, ambos de esta ley." }] }
   , { loc := loc_cp_a305_1
       rules := [{ kind := .penalty
                   who := "Quien defraude a la Hacienda Pública > 120.000 €"
-                  what := "Criminal tax fraud punishable by 1–5 years imprisonment and fine of 1x–6x evaded quota"
+                  what := "Criminal tax fraud (defraudación, not mere non-payment) above 120.000 € per tax and period, punishable by 1–5 years imprisonment and a fine of 1x–6x, unless regularized under Art. 305.4 CP"
                   amt := "> 120.000 €"
-                  quote := "1. El que, por acción u omisión, defraude a la Hacienda Pública estatal, autonómica, foral o local, eludiendo el pago de tributos ... siempre que la cuantía de la cuota defraudada ... exceda de ciento veinte mil euros será castigado con la pena de prisión de uno a cinco años y multa del tanto al séxtuplo de la citada cuantía." }] }
+                  quote := "1. El que, por acción u omisión, defraude a la Hacienda Pública estatal, autonómica, foral o local, eludiendo el pago de tributos ... siempre que la cuantía de la cuota defraudada ... exceda de ciento veinte mil euros será castigado con la pena de prisión de uno a cinco años y multa del tanto al séxtuplo de la citada cuantía, salvo que hubiere regularizado su situación tributaria en los términos del apartado 4 del presente artículo." }] }
   ]
 
 /-- Kernel-checked theorem: every `Item` in `keyMandateItems` sits on a live BOE `Loc` and
