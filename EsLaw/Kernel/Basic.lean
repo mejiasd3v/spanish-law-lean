@@ -56,8 +56,8 @@ def count (s : Sec) (path : String) : Nat :=
 
 /-- Every recorded ancestor of subdivision `path` is in force: for `"1/21º/a"`, the entries
 `"1"` and `"1/21º"` (when present in `s.subs`). `Sec.live` and `Loc.inForce` check only the
-entry itself; the parsed BOE corpus contains in-force entries under a suppressed parent
-(for example Art. 20.Uno.21.º LIVA), so callers that need "in force in context" use this. -/
+entry itself, and a parsed law can record an in-force entry under a suppressed parent, so
+callers that need "in force in context" use this. -/
 def ancestorsLive (s : Sec) (path : String) : Bool :=
   s.subs.all fun x => !((x.1.toList ++ ['/']).isPrefixOf path.toList) || x.2 == .inForce
 

@@ -247,11 +247,12 @@ ancestor subdivision of any cited path is repealed or suppressed (`EsLaw.Loc.inF
 theorem allMandateLocs_inForceDeep : allMandateLocs.all Loc.inForceDeep = true := by
   decide +kernel
 
-/-- Why `inForceDeep` exists: the generated corpus records Art. 20.Uno.21.º.a LIVA as in force
-while its parent Art. 20.Uno.21.º is suppressed, so `Loc.inForce` accepts it and
-`Loc.inForceDeep` rejects it. -/
+/-- Why `inForceDeep` exists: `Loc.inForce` accepts a subdivision marked in force under a
+suppressed parent, and `Loc.inForceDeep` rejects it. The witness is a synthetic provision, not
+corpus data. -/
 theorem inForce_without_live_ancestor_witness :
-    let l : Loc := ⟨IVA.«a20», "1/21º/a", some 74⟩
+    let s : Sec := ⟨"synthetic/a1", .inForce, [("1", .suppressed), ("1/a", .inForce)]⟩
+    let l : Loc := ⟨s, "1/a", some 1⟩
     l.inForce = true ∧ l.inForceDeep = false := by
   decide +kernel
 
