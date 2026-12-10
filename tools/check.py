@@ -125,6 +125,130 @@ LIST_PAREN_RE = re.compile(
 )
 
 
+# Court rulings in BOE <analisis>: which provisions of THIS law the operative part annuls.
+RULING_NEGATIVE_RE = re.compile(r"\bno\s+(?:es|son)\s+inconstitucional", re.IGNORECASE)
+# A ";" segment that starts another kind of finding ends the list of annulled provisions
+RULING_OTHER_FINDING_RE = re.compile(
+    r"^\s*(?:y\s+)?(?:contrari|no\s+conforme|conforme|la\s+constitucionalidad|que\s+no|desestim)", re.IGNORECASE
+)
+# After the first provision mentioned, these phrases end the operative list (amending norm, effects, the ruling)
+RULING_CUT_RE = re.compile(
+    r"\by\s+la\s+constitucionalidad\b|,?\s*en\s+(?:la|su)\s+redacci[óo]n\b|\bpor\s+Sentencia\b|"
+    r",?\s*con\s+(?:los|el)\s+(?:efectos|alcance)\b|\bsegún\b|\binterpretad",
+    re.IGNORECASE,
+)
+_SUF = r"(?:\s*\.?\s*(bis|ter|qu[áa]ter|quinquies|sexies))?"
+RULING_ART_RE = re.compile(rf"\barts?\.\s*(\d+){_SUF}", re.IGNORECASE)
+# Further list items: ", 11.1 i)", " y 34.2", " y del inciso del 122 quater". A bare "y 7" is an apartado, not an article.
+RULING_ART_ITEM_RE = re.compile(
+    r"(?:,\s*|\s+y\s+(?:del?\s+)?(?:(?:inciso|p[áa]rrafo)\s+(?:indicado\s+)?del?\s+)?)"
+    r"(\d+)(?:(?=\.\d)|\s+(bis|ter|qu[áa]ter|quinquies|sexies))",
+    re.IGNORECASE,
+)
+RULING_SUBDESIG_RE = re.compile(r"(?:\.\s*\d+|\.?\s?[a-zñ]\)|\.\s*p[áa]rrafo\s+\d+)*", re.IGNORECASE)
+RULING_DISP_RE = re.compile(
+    r"\bdisposici[óo]n(es)?\s+(adicional|transitoria|final|derogatoria)(?:es|s)?\s+(\d+)"
+    r"((?:\.\d+)*(?:\s*(?:,|y)\s*(?:(?:adicional|transitoria|final|derogatoria)(?:es|s)?\s+)?\d+(?:\.\d+)*)*)",
+    re.IGNORECASE,
+)
+DISP_PREFIX = {"adicional": "da", "transitoria": "dt", "final": "df", "derogatoria": "dd"}
+EXTERNAL_AFTER_RE = re.compile(
+    r"^[\s\.\d\)a-zñ]{0,12}?\s*(?:de\s+la\s+Ley|del\s+Real\s+Decreto|de\s+la\s+Ley\s+Org)", re.IGNORECASE
+)
+
+
+def _ruling_segment_targets(seg: str, continues_art_list: bool) -> list[tuple[int, str]]:
+    if continues_art_list and re.match(r"^\s*\d", seg):
+        seg = "arts. " + seg.lstrip()  # "arts. 439.6.c) y 7; 655 bis.1 y 2": the list goes on after ";"
+    firsts = [m.start() for m in (RULING_ART_RE.search(seg), RULING_DISP_RE.search(seg)) if m]
+    if not firsts:
+        return []
+    cut = RULING_CUT_RE.search(seg, min(firsts))
+    op = seg[: cut.start()] if cut else seg
+    found: list[tuple[int, str]] = []
+
+    def add(pos: int, end: int, key: str) -> None:
+        if not EXTERNAL_AFTER_RE.match(op[end:]):
+            found.append((pos, key))
+
+    def suffix(raw: str | None) -> str:
+        return (raw or "").lower().replace("á", "a")
+
+    for m in RULING_ART_RE.finditer(op):
+        add(m.start(), m.end(), f"a{m.group(1)}{suffix(m.group(2))}")
+        pos = m.end()
+        while True:
+            pos += RULING_SUBDESIG_RE.match(op, pos).end() - pos
+            it = RULING_ART_ITEM_RE.match(op, pos)
+            if not it:
+                break
+            add(it.start(1), it.end(), f"a{it.group(1)}{suffix(it.group(2))}")
+            pos = it.end()
+    for m in RULING_DISP_RE.finditer(op):
+        plural, kind = bool(m.group(1)), m.group(2).lower()
+        add(m.start(), m.end(3), f"{DISP_PREFIX[kind]}{m.group(3)}")
+        for it in re.finditer(r"(?:,|y)\s*(?:(adicional|transitoria|final|derogatoria)(?:es|s)?\s+)?(\d+)", m.group(4), re.IGNORECASE):
+            # "disposición transitoria 7.3 y 4" (singular) continues with apartado 4, not a new disposición
+            if it.group(1) or plural:
+                kind = (it.group(1) or kind).lower()
+                add(m.start(4) + it.start(2), m.start(4) + it.end(2), f"{DISP_PREFIX[kind]}{it.group(2)}")
+    return found
+
+
+def ruling_targets(texto: str) -> list[str]:
+    """Provision keys annulled by a court ruling text from BOE <analisis>, in order of mention.
+
+    'la inconstitucionalidad y nulidad de los arts. 10.8, 11.1 i) y del inciso del 122 quater' -> [a10, a11, a122quater]
+    'de las disposiciones adicional 15 y transitoria 16.3' -> [da15, dt16]
+    Mentions qualified by another statute ('la disposición adicional 4 de la Ley 8/1989') are skipped.
+    """
+    if RULING_NEGATIVE_RE.search(texto):
+        return []
+    keys: list[str] = []
+    continues = False
+    for i, seg in enumerate(texto.split(";")):
+        if i > 0 and RULING_OTHER_FINDING_RE.match(seg):
+            break
+        found = _ruling_segment_targets(seg, continues)
+        continues = bool(found) and found[-1][1].startswith("a")
+        for _, k in sorted(found):
+            if k not in keys:
+                keys.append(k)
+    return keys
+
+
+def clip_words(text: str, start: int, end: int, max_len: int) -> str:
+    """text[start:end] widened/narrowed to whole words, whitespace-collapsed, at most max_len chars."""
+    start, end = max(0, start), min(len(text), end)
+    if start > 0 and text[start - 1].isalnum() and start < len(text) and text[start].isalnum():
+        nxt = re.search(r"\s", text[start:end])
+        start = start + nxt.end() if nxt else start
+    if end < len(text) and text[end - 1].isalnum() and text[end].isalnum():
+        prev = text.rfind(" ", start, end)
+        end = prev if prev > start else end
+    out = re.sub(r"\s+", " ", text[start:end]).strip()
+    if len(out) > max_len:
+        cut = out.rfind(" ", 0, max_len)
+        out = out[: cut if cut > 0 else max_len].rstrip(" ,;:")
+    return out
+
+
+# Where each fault kind's evidence comes from (additive "source" field in faults.jsonl)
+SOURCE_BY_KIND = {
+    "danglingRef": "reference_resolution",
+    "refToInactive": "reference_resolution",
+    "duplicateDesignation": "structure_check",
+    "designationGap": "structure_check",
+    "punctuation": "text_pattern",
+    "extraWord": "text_pattern",
+    "figureSlip": "text_pattern",
+    "staleName": "text_pattern",
+    "expired": "text_pattern",
+    "conflictingDefinition": "definition_comparison",
+    "circular": "definition_comparison",
+}
+
+
 def stable_id(*parts: str) -> str:
     h = hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
     return h[:12]
@@ -352,10 +476,9 @@ def main() -> int:
 
         # 1. Record Tribunal Constitucional unconstitutionality rulings from BOE <analisis>
         for tc in law.get("tc_rulings", []):
-            # Try to find an article mentioned in the TC ruling text
-            m_art = re.search(r"\bart\.?\s*(\d+(?:\s*(?:bis|ter|quater))?)", tc["texto"], re.IGNORECASE)
-            if m_art:
-                ak = "a" + re.sub(r"\s+", "", m_art.group(1)).lower()
+            is_ts = bool(re.search(r"Sentencia\s+del\s+TS\b", tc["texto"]))
+            court = "Tribunal Supremo" if is_ts else "Tribunal Constitucional"
+            for ak in ruling_targets(tc["texto"]):
                 if ak in provs:
                     fid = stable_id("heldUnconstitutional", boe_id, ak, tc["id_norma"])
                     add_fault({
@@ -368,9 +491,10 @@ def main() -> int:
                         "site_key": ak,
                         "site_path": "",
                         "site_idx": None,
-                        "words": tc["texto"][:280],
-                        "evidence": {"type": "annulledByTC", "stc": tc["id_norma"], "holding": tc["texto"][:280]},
-                        "note": f"TC ruling ({tc['id_norma']}) in BOE análisis: {tc['texto'][:160]}",
+                        "words": tc["texto"].strip(" ,"),
+                        "evidence": {"type": "annulledByTC", "stc": tc["id_norma"], "holding": tc["texto"].strip(" ,")},
+                        "source": "ts_ruling" if is_ts else "tc_ruling",
+                        "note": f"{court} ruling ({tc['id_norma']}) in BOE análisis: {tc['texto'].strip(' ,')}",
                         "introduced_by": provs[ak]["introduced_by"],
                     })
 
@@ -433,7 +557,7 @@ def main() -> int:
                         )
                         if has_leadin:
                             continue
-                        excerpt = " | ".join(s["text"][:100] for s in occs)[:260]
+                        excerpt = clip_words(" | ".join(clip_words(s["text"], 0, 100, 100) for s in occs), 0, 260, 260)
                         fid = stable_id("duplicateDesignation", boe_id, key, spath)
                         add_fault({
                             "id": fid,
@@ -539,9 +663,7 @@ def main() -> int:
                         target_key = cand_no_let
                     else:
                         target_key = cand_with_let or cand_no_let
-                    quote_span = clean_para[max(0, m.start() - 25): min(len(clean_para), m.end() + 10)].strip()
-                    # Shorten quote span neatly
-                    quote_span = re.sub(r"\s+", " ", quote_span)[:180]
+                    quote_span = clip_words(clean_para, m.start() - 25, m.end() + 10, 180)
 
                     # Case A: Target article does not exist in target law!
                     if target_key not in target_law["provisions"]:
@@ -712,6 +834,8 @@ def main() -> int:
     }.values())
 
     (BUILD_DIR / "refs.json").write_text(json.dumps(uniq_refs, ensure_ascii=False, indent=2), encoding="utf-8")
+    for f in faults:
+        f.setdefault("source", SOURCE_BY_KIND.get(f["kind"], "text_pattern"))
     (BUILD_DIR / "faults.json").write_text(json.dumps(faults, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Out-of-corpus statutes, ranked by how often the corpus cites them

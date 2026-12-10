@@ -161,7 +161,7 @@ noncomputable def «a48» : Sec := ⟨"BOE-A-2015-10566/a48", .inForce, [("1", .
 noncomputable def «a49» : Sec := ⟨"BOE-A-2015-10566/a49", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce), ("f", .inForce), ("g", .inForce), ("h", .inForce), ("h/1º", .inForce), ("h/2º", .inForce)]⟩
 
 /-- Artículo 50 (BOE block `a50`, introduced by `BOE-A-2021-21653`) -/
-noncomputable def «a50» : Sec := ⟨"BOE-A-2015-10566/a50", .inForce, [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("1", .inForce), ("2", .inForce), ("2/d", .inForce), ("2/e", .inForce)]⟩
+noncomputable def «a50» : Sec := ⟨"BOE-A-2015-10566/a50", .inForce, [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/c/1", .inForce), ("2/c/2", .inForce), ("2/d", .inForce), ("2/e", .inForce)]⟩
 
 /-- Artículo 51 (BOE block `a51`, introduced by `BOE-A-2015-10566`) -/
 noncomputable def «a51» : Sec := ⟨"BOE-A-2015-10566/a51", .inForce, [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce)]⟩
@@ -266,7 +266,7 @@ noncomputable def «a82» : Sec := ⟨"BOE-A-2015-10566/a82", .inForce, [("1", .
 noncomputable def «a83» : Sec := ⟨"BOE-A-2015-10566/a83", .inForce, [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce)]⟩
 
 /-- Artículo 84 (BOE block `a84`, introduced by `BOE-A-2020-17339`) -/
-noncomputable def «a84» : Sec := ⟨"BOE-A-2015-10566/a84", .inForce, [("1", .inForce), ("1/a", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("3/g", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a84» : Sec := ⟨"BOE-A-2015-10566/a84", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/a/1", .inForce), ("1/a/2", .inForce), ("1/a/3", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 
 /-- Artículo 84 bis (BOE block `a8-2`, introduced by `BOE-A-2024-15936`) -/
 noncomputable def «a84bis» : Sec := ⟨"BOE-A-2015-10566/a84bis", .inForce, [("1", .inForce), ("2", .inForce)]⟩
@@ -356,7 +356,7 @@ noncomputable def «a108quater» : Sec := ⟨"BOE-A-2015-10566/a108quater", .inF
 noncomputable def «a108quinquies» : Sec := ⟨"BOE-A-2015-10566/a108quinquies", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 
 /-- Artículo 108 sexies (BOE block `a1-6`, introduced by `BOE-A-2020-17339`) -/
-noncomputable def «a108sexies» : Sec := ⟨"BOE-A-2015-10566/a108sexies", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("5", .inForce), ("5/a", .inForce), ("5/b", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("8/a", .inForce), ("8/i", .inForce), ("8/b", .inForce), ("9", .inForce), ("10", .inForce)]⟩
+noncomputable def «a108sexies» : Sec := ⟨"BOE-A-2015-10566/a108sexies", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("5", .inForce), ("5/a", .inForce), ("5/b", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("8/a", .inForce), ("8/b", .inForce), ("9", .inForce), ("10", .inForce)]⟩
 
 /-- Artículo 109 (BOE block `a109`, introduced by `BOE-A-2015-10566`) -/
 noncomputable def «a109» : Sec := ⟨"BOE-A-2015-10566/a109", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
@@ -679,7 +679,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2015-10566/", [indexPart], by decide +kernel⟩
 
-/-- 219 provisions and 1207 subdivisions. -/
-theorem size : all.length = 219 ∧ (all.map (fun s => s.subs.length)).sum = 1207 := by decide +kernel
+/-- 219 provisions and 1206 subdivisions. -/
+theorem size : all.length = 219 ∧ (all.map (fun s => s.subs.length)).sum = 1206 := by decide +kernel
 
 end EsLaw.Laws.LRJSP

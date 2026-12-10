@@ -200,7 +200,7 @@ noncomputable def «a42» : Sec := ⟨"BOE-A-2007-15984/a42", .inForce, [("1", .
 noncomputable def «a42bis» : Sec := ⟨"BOE-A-2007-15984/a42bis", .inForce, [("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 
 /-- Artículo 42 ter (BOE block `a42ter`, introduced by `BOE-A-2023-8576`) -/
-noncomputable def «a42ter» : Sec := ⟨"BOE-A-2007-15984/a42ter", .inForce, [("1", .inForce), ("1/i", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("7/a", .inForce), ("7/b", .inForce), ("7/c", .inForce), ("7/d", .inForce), ("7/e", .inForce), ("7/f", .inForce)]⟩
+noncomputable def «a42ter» : Sec := ⟨"BOE-A-2007-15984/a42ter", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("7/a", .inForce), ("7/b", .inForce), ("7/c", .inForce), ("7/d", .inForce), ("7/e", .inForce), ("7/f", .inForce)]⟩
 
 /-- Artículo 42 quater (BOE block `a4-3`, introduced by `BOE-A-2023-8576`) -/
 noncomputable def «a42quater» : Sec := ⟨"BOE-A-2007-15984/a42quater", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("4", .inForce), ("5", .inForce), ("5/a", .inForce), ("5/b", .inForce), ("5/c", .inForce), ("5/d", .inForce), ("6", .inForce), ("7", .inForce)]⟩
@@ -817,7 +817,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2007-15984/", [indexPart], by decide +kernel⟩
 
-/-- 265 provisions and 1653 subdivisions. -/
-theorem size : all.length = 265 ∧ (all.map (fun s => s.subs.length)).sum = 1653 := by decide +kernel
+/-- 265 provisions and 1652 subdivisions. -/
+theorem size : all.length = 265 ∧ (all.map (fun s => s.subs.length)).sum = 1652 := by decide +kernel
 
 end EsLaw.Laws.RGAT

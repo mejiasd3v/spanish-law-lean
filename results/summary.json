@@ -3,28 +3,28 @@
   "laws_in_scope": 30,
   "provisions_total": 9931,
   "provisions_in_force": 9290,
-  "subdivisions_total": 29785,
-  "valid_refs_proved": 4588,
-  "faults_total": 243,
-  "faults_proved_in_lean": 36,
-  "faults_recorded": 207,
+  "subdivisions_total": 29776,
+  "valid_refs_proved": 4589,
+  "faults_total": 252,
+  "faults_proved_in_lean": 26,
+  "faults_recorded": 226,
   "by_family": {
-    "outdated": 195,
+    "outdated": 216,
     "reference": 22,
-    "numbering": 13,
+    "numbering": 3,
     "wording": 2,
-    "logic": 11
+    "logic": 9
   },
   "by_kind": {
-    "heldUnconstitutional": 30,
+    "heldUnconstitutional": 51,
     "refToInactive": 20,
     "danglingRef": 2,
-    "duplicateDesignation": 13,
+    "duplicateDesignation": 3,
     "extraWord": 1,
     "punctuation": 1,
     "staleName": 162,
     "expired": 3,
-    "conflictingDefinition": 11
+    "conflictingDefinition": 9
   },
   "by_law": {
     "LECrim": 45,
@@ -32,29 +32,31 @@
     "LOTC": 1,
     "LOPJ": 10,
     "ISD": 5,
-    "IIEE": 2,
-    "RIVA": 7,
+    "IIEE": 3,
+    "RIVA": 3,
     "ITPAJD": 9,
     "CP": 4,
-    "LJCA": 11,
-    "LEC": 12,
+    "LJCA": 14,
+    "LEC": 16,
     "RGRST": 1,
     "RGRVA": 4,
-    "IRPF": 6,
-    "RGAT": 15,
+    "IRPF": 7,
+    "RGAT": 14,
     "RIRPF": 2,
-    "LRJSP": 28,
+    "IS": 12,
+    "LPACAP": 5,
     "ET": 3,
-    "LCSP": 7,
+    "LCSP": 9,
+    "LOPDGDD": 1,
     "IP": 5,
     "IVA": 6,
     "LGT": 10,
     "IRNR": 17,
     "RGR": 5,
-    "IS": 10,
-    "LPACAP": 2,
+    "LRJSP": 25,
     "RIS": 2
   },
+  "lean_modules": 90,
   "snapshot": {
     "oldest_boe_update": "2025-12-18",
     "newest_boe_update": "2026-12-04"
@@ -67,7 +69,7 @@
       "unresolved_external_numbered": 338,
       "unresolved_external_named": 340,
       "unresolved_anaphoric": 112,
-      "valid_subdivision_coarsened_to_article": 63,
+      "valid_subdivision_coarsened_to_article": 62,
       "outcomes": {
         "dropped_number_of_external_list": 3,
         "fault_dangling_article": 1,
@@ -83,8 +85,8 @@
         "unresolved_anaphoric": 112,
         "unresolved_external_name": 340,
         "unresolved_external_number": 338,
-        "valid": 5181,
-        "valid_subdivision_coarsened_to_article": 63
+        "valid": 5182,
+        "valid_subdivision_coarsened_to_article": 62
       },
       "forms_not_attempted": {
         "abbreviated_art": 11,
@@ -112,7 +114,7 @@
         "parenthesized_number": 6,
         "primed_letter": 162
       },
-      "provisions_with_repeated_subdivision_path": 53,
+      "provisions_with_repeated_subdivision_path": 48,
       "status_unknown": {
         "provisions": 0,
         "subdivisions": 0

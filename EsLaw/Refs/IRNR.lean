@@ -46,6 +46,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.IRNR.«a31», "", none⟩, ⟨EsLaw.Laws.IRNR.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IRNR.«a31», "", none⟩, ⟨EsLaw.Laws.IRNR.«a5», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IRNR.«a31», "", none⟩, ⟨EsLaw.Laws.IRNR.«a14», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IRNR.«a31», "", none⟩, ⟨EsLaw.Laws.IRNR.«a14», "1/d", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.IRNR.«a31», "", none⟩, ⟨EsLaw.Laws.IRNR.«a25», "2", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.IRNR.«a34», "", none⟩, ⟨EsLaw.Laws.IRNR.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IRNR.«a36», "", none⟩, ⟨EsLaw.Laws.IRNR.«a31», "", none⟩⟩,
@@ -73,5 +74,5 @@ noncomputable def refs_0 : List Ref := [
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 57
+noncomputable def count : Nat := 58
 end EsLaw.Refs.IRNR

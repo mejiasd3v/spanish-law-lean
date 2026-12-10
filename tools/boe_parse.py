@@ -253,7 +253,35 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
         st = classify_inactive_text(rest) or whole_status
         subs.append({"path": path, "status": st, "text": line, "line_idx": idx})
 
+    prev_line = last_line = ""  # previous non-empty paragraph, to detect list lead-ins ending with ":"
+    prev_idx = last_idx = -1
+
     def push_apartado(raw_num: str, num_val: int, line: str, rest: str, idx: int) -> None:
+        # A numbered list introduced by a ":" lead-in inside a letter or apartado is nested under it
+        # (LRJSP art. 84.1.a) "se clasifican en: 1. ... 2. ... 3. ..."; RIVA art. 13.4 "los siguientes extremos: 1. ...").
+        # It continues while the numbers are consecutive.
+        if stack and stack[-1][0] == "nested_ap" and num_val == int(stack[-1][2]) + 1:
+            stack.pop()
+            emit("nested_ap", raw_num, num_val, line, rest, idx)
+            return
+        while stack and stack[-1][0] == "nested_ap":
+            stack.pop()
+        # Lead-in is the current item's own line ("a) ... se clasifican en:"), or an unnumbered continuation
+        # paragraph of a letter/ordinal. An unnumbered lead-in after an apartado usually starts a new list
+        # at the same level (LECrim art. 175 "La cédula del emplazamiento contendrá ...:"), so it does not nest.
+        own_line = bool(subs) and subs[-1]["line_idx"] == prev_idx
+        if (
+            num_val == 1
+            and prev_line.rstrip().endswith(":")
+            and stack
+            and stack[0][0] != "letra"
+            and (
+                (own_line and stack[-1][0] in ("letra", "apartado", "ordinal", "sub_upper"))
+                or stack[-1][0] in ("letra", "ordinal", "sub_upper")
+            )
+        ):
+            emit("nested_ap", raw_num, num_val, line, rest, idx)
+            return
         # If a top-level lettered heading (`a) Se consideran faltas muy graves:`) preceded any apartado,
         # nest numbered items underneath that letter (`a/1`, `a/2`, like LOPJ art. 536).
         if stack and stack[0][0] == "letra":
@@ -326,6 +354,8 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
     for idx, line in enumerate(cleaned):
         if not line:
             continue
+        prev_line, last_line = last_line, line
+        prev_idx, last_idx = last_idx, idx
 
         # 0. Compound word-apartado + numeric (`Dos.1. ...`)
         m_cwn = COMPOUND_WORD_AP_NUM_RE.match(line)
@@ -398,6 +428,9 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
         m_let = LETRA_RE.match(line)
         if m_let:
             ch = m_let.group(1)
+            nxt = next((ln for ln in cleaned[idx + 1 :] if ln), "")
+            if ch.lower() == "i" and not m_let.group(2) and re.match(r"^ii\)", nxt, re.IGNORECASE):
+                continue  # roman list "i) ... ii) ..." (LCSP art. 336.1.b), not the letter i)
             suf = (m_let.group(2) or m_let.group(3) or "").lower()
             rest = m_let.group(4)
             push_letra(ch, f"{ch}{suf}", line, rest, idx)

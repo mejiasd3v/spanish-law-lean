@@ -9,6 +9,11 @@ and the SHA-256 of each cached XML file.
 Usage:
     python3 tools/boe_snapshot.py            # write results/boe_snapshot.json from data/boe/
     python3 tools/boe_snapshot.py --verify   # exit 1 if data/boe/ differs from the manifest
+    python3 tools/boe_snapshot.py --remote   # warn (exit 0) for laws the BOE has updated since the cache
+
+--verify is offline and fails: generated files must match the cached snapshot.
+--remote makes one read-only metadatos request per law and only warns: a cache older than the
+BOE's current consolidated text is expected until someone deliberately refreshes the snapshot.
 """
 
 from __future__ import annotations
@@ -18,6 +23,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 from corpus import PHASE1_LAWS
@@ -47,9 +53,30 @@ def snapshot_entries(data_dir: Path = DATA_DIR) -> tuple[list[dict], list[str]]:
     return entries, missing
 
 
+def remote_staleness(entries: list[dict]) -> int:
+    from boe_fetch import BOE_API_BASE, fetch_xml
+
+    stale = 0
+    for e in entries:
+        try:
+            xml = fetch_xml(f"{BOE_API_BASE}/{e['boe_id']}/metadatos").decode("utf-8")
+        except OSError as exc:
+            print(f"WARNING: could not reach the BOE for {e['boe_id']}: {exc}", file=sys.stderr)
+            continue
+        m = re.search(r"<fecha_actualizacion>([^<]*)</fecha_actualizacion>", xml)
+        remote = m.group(1) if m else ""
+        if remote and remote > e.get("fecha_actualizacion", ""):
+            stale += 1
+            print(f"WARNING: cache older than BOE: {e['code']} ({e['boe_id']}) cached {e.get('fecha_actualizacion')}, BOE {remote}")
+        time.sleep(0.15)  # gentle rate-limiting, as in boe_fetch.py
+    print(f"{stale} of {len(entries)} cached laws are older than the BOE's current consolidated text (warning only).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--verify", action="store_true", help="Compare data/boe/ against the committed manifest")
+    parser.add_argument("--remote", action="store_true", help="Warn about laws the BOE has updated since the cache")
     args = parser.parse_args()
 
     entries, missing = snapshot_entries()
@@ -57,6 +84,9 @@ def main() -> int:
         print(f"Missing cached BOE XML ({len(missing)} files), e.g. {missing[0]}.", file=sys.stderr)
         print("Fetch the snapshot with tools/boe_fetch.py (note: the BOE serves only the latest text).", file=sys.stderr)
         return 1
+
+    if args.remote:
+        return remote_staleness(entries)
 
     if not args.verify:
         MANIFEST.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

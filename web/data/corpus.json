@@ -53,7 +53,7 @@
     "provisions_in_force": 890,
     "subdivisions": 2812,
     "refs_proved": 434,
-    "faults": 12
+    "faults": 16
   },
   {
     "code": "LECrim",
@@ -81,7 +81,7 @@
     "provisions_in_force": 156,
     "subdivisions": 648,
     "refs_proved": 60,
-    "faults": 2
+    "faults": 5
   },
   {
     "code": "LRJSP",
@@ -93,9 +93,9 @@
     "boe_last_update": "2026-12-04",
     "provisions": 219,
     "provisions_in_force": 218,
-    "subdivisions": 1207,
+    "subdivisions": 1206,
     "refs_proved": 31,
-    "faults": 28
+    "faults": 25
   },
   {
     "code": "ET",
@@ -135,9 +135,9 @@
     "boe_last_update": "2026-12-04",
     "provisions": 430,
     "provisions_in_force": 430,
-    "subdivisions": 2141,
+    "subdivisions": 2140,
     "refs_proved": 421,
-    "faults": 7
+    "faults": 9
   },
   {
     "code": "LOPDGDD",
@@ -149,9 +149,9 @@
     "boe_last_update": "2026-10-08",
     "provisions": 144,
     "provisions_in_force": 144,
-    "subdivisions": 521,
+    "subdivisions": 520,
     "refs_proved": 54,
-    "faults": 0
+    "faults": 1
   },
   {
     "code": "LJCA",
@@ -165,7 +165,7 @@
     "provisions_in_force": 183,
     "subdivisions": 683,
     "refs_proved": 97,
-    "faults": 11
+    "faults": 14
   },
   {
     "code": "LOPJ",
@@ -221,7 +221,7 @@
     "provisions_in_force": 222,
     "subdivisions": 1412,
     "refs_proved": 245,
-    "faults": 6
+    "faults": 7
   },
   {
     "code": "RIRPF",
@@ -263,7 +263,7 @@
     "provisions_in_force": 142,
     "subdivisions": 858,
     "refs_proved": 194,
-    "faults": 7
+    "faults": 3
   },
   {
     "code": "IS",
@@ -275,9 +275,9 @@
     "boe_last_update": "2026-11-23",
     "provisions": 213,
     "provisions_in_force": 213,
-    "subdivisions": 1289,
+    "subdivisions": 1285,
     "refs_proved": 267,
-    "faults": 10
+    "faults": 12
   },
   {
     "code": "RIS",
@@ -346,7 +346,7 @@
     "provisions": 75,
     "provisions_in_force": 72,
     "subdivisions": 321,
-    "refs_proved": 57,
+    "refs_proved": 58,
     "faults": 17
   },
   {
@@ -361,7 +361,7 @@
     "provisions_in_force": 137,
     "subdivisions": 780,
     "refs_proved": 130,
-    "faults": 2
+    "faults": 3
   },
   {
     "code": "RGAT",
@@ -373,9 +373,9 @@
     "boe_last_update": "2026-10-28",
     "provisions": 265,
     "provisions_in_force": 260,
-    "subdivisions": 1653,
+    "subdivisions": 1652,
     "refs_proved": 343,
-    "faults": 15
+    "faults": 14
   },
   {
     "code": "RGR",
@@ -401,7 +401,7 @@
     "boe_last_update": "2025-12-18",
     "provisions": 44,
     "provisions_in_force": 44,
-    "subdivisions": 172,
+    "subdivisions": 171,
     "refs_proved": 44,
     "faults": 1
   },

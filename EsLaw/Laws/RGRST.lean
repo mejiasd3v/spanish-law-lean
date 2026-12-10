@@ -74,7 +74,7 @@ noncomputable def «a14» : Sec := ⟨"BOE-A-2004-18398/a14", .inForce, []⟩
 noncomputable def «a15» : Sec := ⟨"BOE-A-2004-18398/a15", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/c/1ª", .inForce), ("3/c/2ª", .inForce), ("3/c/3ª", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 
 /-- Artículo 16 (BOE block `a16`, introduced by `BOE-A-2017-15840`) -/
-noncomputable def «a16» : Sec := ⟨"BOE-A-2004-18398/a16", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/i", .inForce), ("3/c", .inForce), ("4", .inForce)]⟩
+noncomputable def «a16» : Sec := ⟨"BOE-A-2004-18398/a16", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("4", .inForce)]⟩
 
 /-- Artículo 17 (BOE block `a17`, introduced by `BOE-A-2004-18398`) -/
 noncomputable def «a17» : Sec := ⟨"BOE-A-2004-18398/a17", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
@@ -154,7 +154,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2004-18398/", [indexPart], by decide +kernel⟩
 
-/-- 44 provisions and 172 subdivisions. -/
-theorem size : all.length = 44 ∧ (all.map (fun s => s.subs.length)).sum = 172 := by decide +kernel
+/-- 44 provisions and 171 subdivisions. -/
+theorem size : all.length = 44 ∧ (all.map (fun s => s.subs.length)).sum = 171 := by decide +kernel
 
 end EsLaw.Laws.RGRST

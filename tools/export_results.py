@@ -167,6 +167,7 @@ def main() -> int:
         "by_family": dict(Counter(f["family"] for f in faults)),
         "by_kind": dict(Counter(f["kind"] for f in faults)),
         "by_law": dict(Counter(f["site_code"] for f in faults)),
+        "lean_modules": sum(1 for p in ROOT.rglob("*.lean") if not any(part.startswith(".") for part in p.relative_to(ROOT).parts)),
     }
     boe_dates = sorted(d for d in (boe_date(l.get("fecha_actualizacion", "")) for l in laws) if d)
     summary["snapshot"] = {
@@ -237,11 +238,18 @@ def main() -> int:
         "| Family | Kind | Count | Basis |",
         "|---|---|---:|---|",
     ]
-    kind_meta = {}
+    source_label = {
+        "tc_ruling": "Recorded: Tribunal Constitucional ruling (BOE análisis)",
+        "ts_ruling": "Recorded: Tribunal Supremo ruling (BOE análisis)",
+        "text_pattern": "Recorded: text pattern (reading)",
+        "definition_comparison": "Recorded: definition comparison (reading)",
+        "structure_check": "Recorded: structure check",
+        "reference_resolution": "Recorded: reference check",
+    }
+    kind_meta: Counter = Counter()
     for f in faults:
-        kind_meta[(f["family"], f["kind"], "Proved in Lean" if f["proved"] else "Official record / reading")] = (
-            kind_meta.get((f["family"], f["kind"], "Proved in Lean" if f["proved"] else "Official record / reading"), 0) + 1
-        )
+        basis = "Proved in Lean" if f["proved"] else source_label.get(f.get("source", ""), "Recorded")
+        kind_meta[(f["family"], f["kind"], basis)] += 1
     for (fam, kind, basis), cnt in sorted(kind_meta.items()):
         report_lines.append(f"| `{fam}` | `{kind}` | {cnt} | {basis} |")
 
