@@ -311,7 +311,7 @@ export default function TaxMandateShow({ tiers, scenarios, theorems, stats }: Ta
                         </h3>
                         <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">
                             Activa las objeciones habituales (invarianza probada en{' '}
-                            <code className="font-mono">sovereign_citizen_defenses_ineffective</code>) y compáralas con
+                            <code className="font-mono">mandate_independent_of_subject_claims</code>) y compáralas con
                             la única guarda constitucional real (<code className="font-mono">reserva de ley</code>):
                         </p>
 

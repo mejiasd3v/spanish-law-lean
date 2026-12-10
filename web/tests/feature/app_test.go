@@ -91,6 +91,10 @@ func TestTaxMandatePageRendersVerifiedChainAndScenarios(t *testing.T) {
 		AssertProp("scenarios.0.id", "typical_median").
 		AssertProp("scenarios.0.irpfCents", 308556).
 		AssertProp("scenarios.0.hasBindingMandate", true).
+		// 18.400 €: cuota íntegra 1.336,68 € minus the 2026 DA 61.ª deduction, as proved in
+		// TaxMandate.below_22k_exempt_from_filing_but_owes_irpf.
+		AssertProp("scenarios.1.id", "under_22k_single").
+		AssertProp("scenarios.1.irpfCents", 100699).
 		AssertProp("scenarios.4.id", "emigrant").
 		AssertProp("scenarios.4.hasBindingMandate", false).
 		AssertProp("theorems.0.module", "TaxMandate.Corpus")
