@@ -5,11 +5,14 @@ import {
     boeActUrl,
     boeDocUrl,
     FAMILY_COLORS,
+    faultSummary,
     formatInt,
     formatProvisionKey,
     labelForCategory,
     labelForFamily,
     labelForKind,
+    proofLabel,
+    recordedSource,
 } from '../../lib/format';
 import type { CorpusLaw, Fault } from '../../types';
 
@@ -54,6 +57,7 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
     const evidenceEntries = Object.entries(fault.evidence ?? {}).filter(
         ([, val]) => val !== null && val !== undefined && val !== '',
     );
+    const fromTCAnalysis = fault.evidence?.type === 'annulledByTC';
 
     return (
         <Layout>
@@ -82,7 +86,7 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                                 : 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]'
                         }`}
                     >
-                        {fault.proved ? 'Probado en Lean 4' : 'Registro BOE / semántico'}
+                        {proofLabel(fault)}
                     </span>
                     <span
                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${famStyle.badge}`}
@@ -99,7 +103,9 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                     {fault.site_path ? ` (apdo. ${fault.site_path})` : ''}
                 </h1>
                 {law && <p className="mt-1 text-base text-[#4B5563]">{law.name}</p>}
-                <p className="mt-4 max-w-2xl text-base leading-relaxed font-medium text-[#111827]">{fault.note}</p>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed font-medium text-[#111827]">
+                    {faultSummary(fault)}
+                </p>
             </header>
 
             <div className="mt-8 grid gap-8 lg:grid-cols-12">
@@ -108,7 +114,9 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                     {/* Verbatim BOE Quote first */}
                     <section className="card-surface p-6">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <h2 className="font-serif text-2xl font-medium text-[#111827]">Texto literal en el BOE</h2>
+                            <h2 className="font-serif text-2xl font-medium text-[#111827]">
+                                {fromTCAnalysis ? 'Extracto del análisis del BOE' : 'Texto literal en el BOE'}
+                            </h2>
                             <span className="font-mono text-xs text-[#4B5563]">
                                 {fault.site_boe} · {fault.site_key}
                             </span>
@@ -152,6 +160,8 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                                                         {formatProvisionKey(text)}{' '}
                                                         <span className="text-[#4B5563]">({text})</span>
                                                     </span>
+                                                ) : key === 'why' ? (
+                                                    <span lang="en">{text}</span>
                                                 ) : (
                                                     <span className={key === 'type' ? 'font-mono text-xs' : ''}>
                                                         {text}
@@ -172,25 +182,30 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                         }`}
                     >
                         <h2 className={`text-sm font-semibold ${fault.proved ? 'text-[#116149]' : 'text-[#854D0E]'}`}>
-                            {fault.proved ? 'Verificado mecánicamente en Lean 4' : 'Registro oficial o semántico'}
+                            {fault.proved ? 'Probado por el núcleo de Lean 4' : 'Registrado, sin prueba en Lean'}
                         </h2>
                         <p className="mt-1.5 text-sm leading-relaxed text-[#111827]">
                             {fault.proved ? (
                                 <>
-                                    Demostrado sin axiomas extra mediante{' '}
+                                    El núcleo de Lean comprueba el defecto con{' '}
                                     <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-xs text-[#116149]">
                                         decide +kernel
                                     </code>{' '}
-                                    sobre el XML consolidado del BOE.
+                                    sobre el modelo del texto consolidado que el proyecto genera a partir del XML del
+                                    BOE. Teorema en <code className="font-mono text-xs">EsLaw/Faults.lean</code>.
                                 </>
                             ) : (
                                 <>
-                                    Procede de metadatos oficiales del BOE (p. ej. sentencias del Tribunal
-                                    Constitucional) o de reglas semánticas reproducibles, separado de los teoremas del
-                                    núcleo Lean.
+                                    Fuente: {recordedSource(fault)} Lean solo comprueba que el registro está bien
+                                    formado, no que el defecto exista.
                                 </>
                             )}
                         </p>
+                        {fault.note && (
+                            <p className="mt-3 border-t border-black/10 pt-3 text-xs leading-relaxed text-[#4B5563]">
+                                Nota original del análisis, en inglés: <span lang="en">{fault.note}</span>
+                            </p>
+                        )}
                     </section>
                 </div>
 
@@ -274,7 +289,7 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
             {relatedFaults.length > 0 && (
                 <section aria-labelledby="sec-relacionados" className="mt-12 border-t border-[#E4E4DF] pt-8">
                     <h2 id="sec-relacionados" className="font-serif text-3xl font-medium text-[#111827]">
-                        Más hallazgos en {fault.site_code}
+                        Hallazgos relacionados
                     </h2>
                     <div className="mt-4 grid gap-4 md:grid-cols-2">
                         {relatedFaults.slice(0, 4).map((rf) => (
@@ -288,11 +303,11 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                                             rf.proved ? 'text-[#116149]' : 'text-[#854D0E]'
                                         }`}
                                     >
-                                        {rf.proved ? 'Lean 4' : 'BOE'}
+                                        {proofLabel(rf)}
                                     </span>
                                 </div>
                                 <p className="mt-2 line-clamp-2 text-sm text-[#111827] group-hover:text-[#1B3B6F]">
-                                    {rf.note}
+                                    {faultSummary(rf)}
                                 </p>
                                 <p className="mt-2 text-xs text-[#4B5563]">{labelForKind(rf.kind)}</p>
                             </Link>

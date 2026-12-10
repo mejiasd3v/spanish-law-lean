@@ -11,9 +11,6 @@ import (
 	"go.laravel.com/middleware"
 	"go.laravel.com/web"
 
-	"app/commands"
-	"app/jobs"
-	"app/listeners"
 	"app/resources"
 	"app/routes"
 	"app/services"
@@ -31,6 +28,7 @@ func Options() laravel.Options {
 			m.Proxies = []string{"*"}
 			m.Replace(middleware.TrustHosts{Hosts: []string{"*"}})
 
+			m.Global.Append(responseHeaders(cfg.App.Env == config.Production), web.MiddlewareFunc(compress))
 			m.Web.Append(web.MiddlewareFunc(canonicalHost))
 			m.Web.Append(inertia.Middleware{
 				Share:     share,
@@ -40,11 +38,6 @@ func Options() laravel.Options {
 		Views: resources.Views,
 		Head:  siteHead,
 
-		Commands:  commands.All,
-		Schedule:  commands.Schedule,
-		Listeners: listeners.All,
-		Jobs:      jobs.All,
-
 		Services: laravel.BuildServices(services.New),
 	}
 }
@@ -53,6 +46,8 @@ func share(r *web.Request) (inertia.Props, error) {
 	return inertia.Props{
 		"name":   config.From(r).App.Name,
 		"status": r.Session().Get("status"),
+		// The footer states the BOE update dates, as the BOE reuse conditions require.
+		"boeSnapshot": services.From(r).Corpus.Summary.Snapshot,
 	}, nil
 }
 

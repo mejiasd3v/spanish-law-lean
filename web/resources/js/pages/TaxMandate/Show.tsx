@@ -92,6 +92,7 @@ export default function TaxMandateShow({ tiers, scenarios, theorems, stats }: Ta
     };
 
     const effectiveMandate = !withoutFormalLaw && scenario.hasBindingMandate;
+    const median = scenarios.find((s) => s.id === 'typical_median');
 
     return (
         <Layout>
@@ -116,9 +117,10 @@ export default function TaxMandateShow({ tiers, scenarios, theorems, stats }: Ta
                     ¿Existe un mandato legal que obligue al español típico a pagar impuestos?
                 </h1>
                 <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#4B5563]">
-                    <strong className="font-semibold text-[#111827]">Veredicto probado en Lean 4: SÍ</strong> — mediante
-                    una cadena normativa ininterrumpida de {stats.locsInForce} preceptos vigentes en {stats.statutes}{' '}
-                    leyes del BOE (CE → CC → LGT → LIRPF/RIRPF y LIVA → apremio, sanciones y delito fiscal), pero con{' '}
+                    <strong className="font-semibold text-[#111827]">Veredicto probado en Lean 4: SÍ.</strong> Lo
+                    sostiene una cadena normativa ininterrumpida de {stats.locsInForce} preceptos vigentes en{' '}
+                    {stats.statutes} leyes del BOE (CE → CC → LGT → LIRPF/RIRPF y LIVA → apremio, sanciones y delito
+                    fiscal), pero con{' '}
                     <strong className="font-semibold text-[#111827]">límites jurídicos nítidos</strong> que refutan
                     tanto la tesis «ciudadano soberano» como los mitos sobre ciudadanía, SMI y umbral de 22.000 €.
                 </p>
@@ -138,13 +140,15 @@ export default function TaxMandateShow({ tiers, scenarios, theorems, stats }: Ta
                         </dd>
                         <dd className="mt-0.5 text-xs text-[#4B5563]">Ref.all_sound en {stats.statutes} leyes</dd>
                     </div>
-                    <div className="p-4">
-                        <dt className="text-xs font-medium text-[#4B5563]">Español mediano</dt>
-                        <dd className="mt-1 font-mono text-2xl font-semibold text-[#1B3B6F] tabular-nums">
-                            3.085,56 €
-                        </dd>
-                        <dd className="mt-0.5 text-xs text-[#4B5563]">IRPF + 2.100,00 € IVA</dd>
-                    </div>
+                    {median && (
+                        <div className="p-4">
+                            <dt className="text-xs font-medium text-[#4B5563]">Español mediano</dt>
+                            <dd className="mt-1 font-mono text-2xl font-semibold text-[#1B3B6F] tabular-nums">
+                                {median.irpfFormatted}
+                            </dd>
+                            <dd className="mt-0.5 text-xs text-[#4B5563]">IRPF + {median.ivaFormatted} IVA</dd>
+                        </div>
+                    )}
                     <div className="p-4">
                         <dt className="text-xs font-medium text-[#4B5563]">Fronteras probadas</dt>
                         <dd className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">

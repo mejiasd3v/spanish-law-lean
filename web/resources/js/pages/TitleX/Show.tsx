@@ -48,7 +48,7 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
                         href={boeActUrl(CE_BOE_ID, 'tx')}
                         className="font-mono text-[#4B5563] underline decoration-[#CDD2DA] underline-offset-4 hover:text-[#1B3B6F]"
                     >
-                        Arts. 166–169 CE
+                        Arts. 166-169 CE
                     </ExternalLink>
                 </div>
 
@@ -305,7 +305,7 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
             {/* Enacted Constitutional Reforms */}
             <section aria-labelledby="sec-reformas" className="card-surface mt-8 p-6">
                 <h2 id="sec-reformas" className="font-serif text-3xl font-medium text-[#111827]">
-                    {reforms.length} reformas promulgadas (1978–2026)
+                    {reforms.length} reformas promulgadas (1978-2026)
                 </h2>
                 <p className="mt-1 text-sm text-[#4B5563]">
                     Todas se tramitaron por el artículo 167; el artículo 168 nunca se ha aplicado.
@@ -351,8 +351,8 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
                                 Teoremas verificados ({theorems.length})
                             </h2>
                             <p className="mt-0.5 text-sm text-[#4B5563]">
-                                Módulo <code className="font-mono text-xs text-[#111827]">TitleX.Theorems</code> · 0
-                                axiomas extra.
+                                Módulo <code className="font-mono text-xs text-[#111827]">TitleX.Theorems</code> · sin{' '}
+                                <code className="font-mono text-xs">sorry</code> ni axiomas propios.
                             </p>
                         </div>
                         <span
@@ -374,6 +374,9 @@ export default function TitleXShow({ reforms, theorems, protectedParts }: TitleX
                             <div key={thm.name} className="rounded-lg border border-[#E4E4DF] bg-[#F7F7F5] p-4">
                                 <code className="font-mono text-xs font-semibold text-[#116149]">{thm.name}</code>
                                 <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">{thm.summary}</p>
+                                <p className="mt-2 text-xs text-[#4B5563]">
+                                    Axiomas: <span className="font-mono">{thm.axioms}</span>
+                                </p>
                             </div>
                         ))}
                     </div>

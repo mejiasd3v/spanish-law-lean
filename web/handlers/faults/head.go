@@ -22,7 +22,7 @@ var kindLabels = map[string]string{
 	"missingWord":           "Palabra omitida",
 	"punctuation":           "Puntuación desequilibrada",
 	"heldUnconstitutional":  "Inconstitucional (TC)",
-	"staleName":             "Órgano extinto",
+	"staleName":             "Denominación obsoleta",
 	"expired":               "Plazo vencido",
 	"conflictingDefinition": "Definición divergente",
 	"contradiction":         "Contradicción interna",
@@ -63,7 +63,7 @@ func faultHead(r *web.Request, f services.Fault, lawName string) head.Head {
 		where = lawName + ", " + provision
 	}
 
-	verdict := "Registrado a partir del BOE."
+	verdict := "Registrado, sin prueba en Lean."
 	if f.Proved {
 		verdict = "Probado en Lean 4."
 	}

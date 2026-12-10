@@ -18,7 +18,7 @@ func TestPagesRenderServerSideHeadWithCanonicalURLs(t *testing.T) {
 	client := newSEOClient(t)
 
 	client.Get("/").AssertOK().
-		AssertTitle("Ley Probada · Leyes del BOE verificadas en Lean 4").
+		AssertTitle("Ley Probada · Leyes del BOE revisadas con Lean 4").
 		AssertLink("canonical", "http://example.com/").
 		AssertMeta("og:image", "http://example.com/og.png").
 		AssertSchema("WebSite")
@@ -48,5 +48,6 @@ func TestRobotsAndSitemapListEveryPublicPage(t *testing.T) {
 	client.Get("/sitemap.xml").AssertOK().
 		AssertHeaderContains("Content-Type", "application/xml").
 		AssertSee("<loc>http://example.com/calculadoras/irpf</loc>").
+		AssertSee("<loc>http://example.com/metodo</loc>").
 		AssertSee("<loc>http://example.com/errores/21e14cf3e56a</loc>")
 }

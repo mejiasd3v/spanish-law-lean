@@ -17,11 +17,11 @@ func Show(r *web.Request) *web.Response {
 	corpus := services.From(r).Corpus
 
 	head.Merge(r, head.Head{
-		Title:         "Ley Probada · Leyes del BOE verificadas en Lean 4",
+		Title:         "Ley Probada · Leyes del BOE revisadas con Lean 4",
 		TitleTemplate: "%s",
 		Description: fmt.Sprintf(
-			"Verificamos %d leyes españolas del BOE con pruebas formales en Lean 4: %d errores detectados, calculadora de IRPF exacta y análisis de la Constitución.",
-			corpus.Summary.LawsModelled, corpus.Summary.FaultsTotal,
+			"%d leyes españolas del BOE modeladas en Lean 4: %d errores detectados, %d de ellos probados por el núcleo de Lean, calculadora de IRPF exacta y análisis de la Constitución.",
+			corpus.Summary.LawsModelled, corpus.Summary.FaultsTotal, corpus.Summary.FaultsProvedInLean,
 		),
 		Schemas: []head.Schema{jsonld.WebSite{Name: config.From(r).App.Name, URL: r.Root() + "/"}},
 	})

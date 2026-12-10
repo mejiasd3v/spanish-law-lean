@@ -16,6 +16,7 @@ var staticPaths = []string{
 	"/deber-tributario",
 	"/titulo-x",
 	"/linter",
+	"/metodo",
 }
 
 func Robots(r *web.Request) *web.Response {

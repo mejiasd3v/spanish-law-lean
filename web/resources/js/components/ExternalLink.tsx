@@ -8,7 +8,14 @@ interface ExternalLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>
 
 export default function ExternalLink({ href, children, hideArrow = false, className, ...props }: ExternalLinkProps) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={className} {...props}>
+        // `relative` keeps the absolutely positioned sr-only hint inside scroll containers.
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={className ? `relative ${className}` : 'relative'}
+            {...props}
+        >
             {children}
             {!hideArrow && (
                 <span aria-hidden="true" className="ml-0.5 inline-block">
