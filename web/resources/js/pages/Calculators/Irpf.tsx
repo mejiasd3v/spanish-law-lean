@@ -470,9 +470,9 @@ export default function IrpfCalculator({
             )}
 
             {/* Main Grid */}
-            <div className="mt-6 grid gap-6 lg:grid-cols-12">
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
                 {/* Input Form */}
-                <aside className="card-surface p-5 lg:col-span-4">
+                <aside className="card-surface min-w-0 p-5 lg:col-span-4">
                     <h2 className="font-serif text-2xl font-medium text-[#111827]">Datos anuales</h2>
 
                     <form onSubmit={(e) => e.preventDefault()} className="mt-5 space-y-6">
@@ -725,7 +725,7 @@ export default function IrpfCalculator({
                 </aside>
 
                 {/* Chart + Article Breakdown */}
-                <div className="space-y-6 lg:col-span-8">
+                <div className="min-w-0 space-y-6 lg:col-span-8">
                     <IrpfCurveChart
                         curve={curve}
                         currentSalary={input.salary}
