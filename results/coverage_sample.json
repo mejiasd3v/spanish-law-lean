@@ -1,0 +1,1530 @@
+{
+ "seed": 1,
+ "per_ambito": 120,
+ "strata": {
+  "Estatal": {
+   "pool": 6834,
+   "fetched": 120,
+   "errors": 0,
+   "preceptos": {
+    "n": 120,
+    "mean": 23.28,
+    "median": 16,
+    "p90": 47,
+    "max": 175,
+    "stderr": 2.14,
+    "ci95_low": 19.09,
+    "ci95_high": 27.48
+   },
+   "versions": {
+    "n": 120,
+    "mean": 34.66,
+    "median": 24,
+    "p90": 77,
+    "max": 288,
+    "stderr": 3.25,
+    "ci95_low": 28.28,
+    "ci95_high": 41.03
+   },
+   "bytes": {
+    "n": 120,
+    "mean": 171190.88,
+    "median": 51550,
+    "p90": 275594,
+    "max": 4123517,
+    "stderr": 44405.42,
+    "ci95_low": 84156.25,
+    "ci95_high": 258225.5
+   },
+   "zero_precepto_texts": 2,
+   "rows": [
+    {
+     "boe_id": "BOE-A-2014-7685",
+     "preceptos": 18,
+     "versions": 21,
+     "bytes": 28410
+    },
+    {
+     "boe_id": "BOE-A-2016-11954",
+     "preceptos": 12,
+     "versions": 14,
+     "bytes": 135088
+    },
+    {
+     "boe_id": "BOE-A-2014-13621",
+     "preceptos": 29,
+     "versions": 41,
+     "bytes": 137481
+    },
+    {
+     "boe_id": "BOE-A-2021-3239",
+     "preceptos": 28,
+     "versions": 40,
+     "bytes": 74380
+    },
+    {
+     "boe_id": "BOE-A-1991-30910",
+     "preceptos": 11,
+     "versions": 27,
+     "bytes": 101420
+    },
+    {
+     "boe_id": "BOE-A-2003-20695",
+     "preceptos": 33,
+     "versions": 50,
+     "bytes": 222452
+    },
+    {
+     "boe_id": "BOE-A-2026-24003",
+     "preceptos": 7,
+     "versions": 10,
+     "bytes": 275594
+    },
+    {
+     "boe_id": "BOE-A-2026-24190",
+     "preceptos": 47,
+     "versions": 60,
+     "bytes": 112285
+    },
+    {
+     "boe_id": "BOE-A-2016-2177",
+     "preceptos": 11,
+     "versions": 13,
+     "bytes": 11915
+    },
+    {
+     "boe_id": "BOE-A-2020-1995",
+     "preceptos": 20,
+     "versions": 26,
+     "bytes": 40894
+    },
+    {
+     "boe_id": "BOE-A-1996-16484",
+     "preceptos": 16,
+     "versions": 23,
+     "bytes": 21881
+    },
+    {
+     "boe_id": "BOE-A-1976-10593",
+     "preceptos": 8,
+     "versions": 16,
+     "bytes": 16681
+    },
+    {
+     "boe_id": "BOE-A-2016-11952",
+     "preceptos": 16,
+     "versions": 18,
+     "bytes": 23066
+    },
+    {
+     "boe_id": "BOE-A-2006-278",
+     "preceptos": 29,
+     "versions": 35,
+     "bytes": 77737
+    },
+    {
+     "boe_id": "BOE-A-1986-30377",
+     "preceptos": 0,
+     "versions": 3,
+     "bytes": 5598
+    },
+    {
+     "boe_id": "BOE-A-2014-457",
+     "preceptos": 8,
+     "versions": 25,
+     "bytes": 444172
+    },
+    {
+     "boe_id": "BOE-A-2006-8149",
+     "preceptos": 4,
+     "versions": 6,
+     "bytes": 9694
+    },
+    {
+     "boe_id": "BOE-A-2026-24809",
+     "preceptos": 13,
+     "versions": 24,
+     "bytes": 91552
+    },
+    {
+     "boe_id": "BOE-A-2000-21432",
+     "preceptos": 67,
+     "versions": 93,
+     "bytes": 221673
+    },
+    {
+     "boe_id": "BOE-A-2024-1867",
+     "preceptos": 9,
+     "versions": 16,
+     "bytes": 57920
+    },
+    {
+     "boe_id": "BOE-A-1994-15565",
+     "preceptos": 19,
+     "versions": 38,
+     "bytes": 129804
+    },
+    {
+     "boe_id": "BOE-A-2021-2981",
+     "preceptos": 11,
+     "versions": 13,
+     "bytes": 21710
+    },
+    {
+     "boe_id": "BOE-A-2014-2749",
+     "preceptos": 70,
+     "versions": 96,
+     "bytes": 135454
+    },
+    {
+     "boe_id": "BOE-A-2004-1898",
+     "preceptos": 30,
+     "versions": 44,
+     "bytes": 79524
+    },
+    {
+     "boe_id": "BOE-A-1982-28915",
+     "preceptos": 85,
+     "versions": 138,
+     "bytes": 166695
+    },
+    {
+     "boe_id": "BOE-A-1995-27963",
+     "preceptos": 12,
+     "versions": 14,
+     "bytes": 20778
+    },
+    {
+     "boe_id": "BOE-A-2013-13811",
+     "preceptos": 30,
+     "versions": 60,
+     "bytes": 105472
+    },
+    {
+     "boe_id": "BOE-A-2009-16730",
+     "preceptos": 0,
+     "versions": 3,
+     "bytes": 35769
+    },
+    {
+     "boe_id": "BOE-A-1971-444",
+     "preceptos": 61,
+     "versions": 89,
+     "bytes": 303255
+    },
+    {
+     "boe_id": "BOE-A-2000-21833",
+     "preceptos": 31,
+     "versions": 64,
+     "bytes": 119548
+    },
+    {
+     "boe_id": "BOE-A-1999-20638",
+     "preceptos": 38,
+     "versions": 58,
+     "bytes": 48446
+    },
+    {
+     "boe_id": "BOE-A-2007-22439",
+     "preceptos": 59,
+     "versions": 101,
+     "bytes": 185449
+    },
+    {
+     "boe_id": "BOE-A-2021-9721",
+     "preceptos": 11,
+     "versions": 16,
+     "bytes": 25589
+    },
+    {
+     "boe_id": "BOE-A-2006-20113",
+     "preceptos": 30,
+     "versions": 41,
+     "bytes": 61251
+    },
+    {
+     "boe_id": "BOE-A-2007-21501",
+     "preceptos": 12,
+     "versions": 17,
+     "bytes": 20093
+    },
+    {
+     "boe_id": "BOE-A-2015-8741",
+     "preceptos": 26,
+     "versions": 43,
+     "bytes": 243601
+    },
+    {
+     "boe_id": "BOE-A-2021-4570",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 11954
+    },
+    {
+     "boe_id": "BOE-A-2021-1916",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 32745
+    },
+    {
+     "boe_id": "BOE-A-1989-6150",
+     "preceptos": 15,
+     "versions": 28,
+     "bytes": 44097
+    },
+    {
+     "boe_id": "BOE-A-2018-9466",
+     "preceptos": 19,
+     "versions": 35,
+     "bytes": 140620
+    },
+    {
+     "boe_id": "BOE-A-2012-15656",
+     "preceptos": 8,
+     "versions": 11,
+     "bytes": 18112
+    },
+    {
+     "boe_id": "BOE-A-1991-19977",
+     "preceptos": 2,
+     "versions": 7,
+     "bytes": 27327
+    },
+    {
+     "boe_id": "BOE-A-1908-5579",
+     "preceptos": 16,
+     "versions": 22,
+     "bytes": 12868
+    },
+    {
+     "boe_id": "BOE-A-2011-13172",
+     "preceptos": 10,
+     "versions": 13,
+     "bytes": 14123
+    },
+    {
+     "boe_id": "BOE-A-2010-5983",
+     "preceptos": 19,
+     "versions": 25,
+     "bytes": 83737
+    },
+    {
+     "boe_id": "BOE-A-2024-4862",
+     "preceptos": 14,
+     "versions": 16,
+     "bytes": 35676
+    },
+    {
+     "boe_id": "BOE-A-2018-15614",
+     "preceptos": 30,
+     "versions": 35,
+     "bytes": 53850
+    },
+    {
+     "boe_id": "BOE-A-2014-3329",
+     "preceptos": 19,
+     "versions": 23,
+     "bytes": 156746
+    },
+    {
+     "boe_id": "BOE-A-2003-13615",
+     "preceptos": 99,
+     "versions": 133,
+     "bytes": 213122
+    },
+    {
+     "boe_id": "BOE-A-2013-6658",
+     "preceptos": 9,
+     "versions": 12,
+     "bytes": 26167
+    },
+    {
+     "boe_id": "BOE-A-2004-6426",
+     "preceptos": 21,
+     "versions": 44,
+     "bytes": 110481
+    },
+    {
+     "boe_id": "BOE-A-2001-11052",
+     "preceptos": 40,
+     "versions": 62,
+     "bytes": 149981
+    },
+    {
+     "boe_id": "BOE-A-2004-16360",
+     "preceptos": 7,
+     "versions": 10,
+     "bytes": 9538
+    },
+    {
+     "boe_id": "BOE-A-2001-679",
+     "preceptos": 30,
+     "versions": 36,
+     "bytes": 74217
+    },
+    {
+     "boe_id": "BOE-A-1991-6824",
+     "preceptos": 5,
+     "versions": 8,
+     "bytes": 70381
+    },
+    {
+     "boe_id": "BOE-A-2006-7319",
+     "preceptos": 35,
+     "versions": 56,
+     "bytes": 87094
+    },
+    {
+     "boe_id": "BOE-A-2001-21090",
+     "preceptos": 17,
+     "versions": 20,
+     "bytes": 26070
+    },
+    {
+     "boe_id": "BOE-A-1980-9427",
+     "preceptos": 5,
+     "versions": 8,
+     "bytes": 6712
+    },
+    {
+     "boe_id": "BOE-A-2024-24949",
+     "preceptos": 12,
+     "versions": 18,
+     "bytes": 518174
+    },
+    {
+     "boe_id": "BOE-A-2013-13756",
+     "preceptos": 37,
+     "versions": 56,
+     "bytes": 844607
+    },
+    {
+     "boe_id": "BOE-A-2009-18734",
+     "preceptos": 15,
+     "versions": 18,
+     "bytes": 34896
+    },
+    {
+     "boe_id": "BOE-A-2014-7576",
+     "preceptos": 15,
+     "versions": 26,
+     "bytes": 180122
+    },
+    {
+     "boe_id": "BOE-A-2014-8260",
+     "preceptos": 3,
+     "versions": 7,
+     "bytes": 40650
+    },
+    {
+     "boe_id": "BOE-A-2020-13026",
+     "preceptos": 10,
+     "versions": 12,
+     "bytes": 34013
+    },
+    {
+     "boe_id": "BOE-A-2020-5315",
+     "preceptos": 37,
+     "versions": 43,
+     "bytes": 158016
+    },
+    {
+     "boe_id": "BOE-A-2010-11412",
+     "preceptos": 8,
+     "versions": 11,
+     "bytes": 27581
+    },
+    {
+     "boe_id": "BOE-A-2011-8222",
+     "preceptos": 30,
+     "versions": 38,
+     "bytes": 48391
+    },
+    {
+     "boe_id": "BOE-A-2009-14828",
+     "preceptos": 14,
+     "versions": 29,
+     "bytes": 462251
+    },
+    {
+     "boe_id": "BOE-A-2006-22169",
+     "preceptos": 12,
+     "versions": 21,
+     "bytes": 4123517
+    },
+    {
+     "boe_id": "BOE-A-1998-17580",
+     "preceptos": 12,
+     "versions": 16,
+     "bytes": 20124
+    },
+    {
+     "boe_id": "BOE-A-2011-17970",
+     "preceptos": 23,
+     "versions": 35,
+     "bytes": 50412
+    },
+    {
+     "boe_id": "BOE-A-1988-10612",
+     "preceptos": 11,
+     "versions": 13,
+     "bytes": 10817
+    },
+    {
+     "boe_id": "BOE-A-2007-15788",
+     "preceptos": 10,
+     "versions": 21,
+     "bytes": 38477
+    },
+    {
+     "boe_id": "BOE-A-2001-24965",
+     "preceptos": 175,
+     "versions": 288,
+     "bytes": 1329345
+    },
+    {
+     "boe_id": "BOE-A-2006-21819",
+     "preceptos": 37,
+     "versions": 44,
+     "bytes": 51550
+    },
+    {
+     "boe_id": "BOE-A-2007-14331",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 16619
+    },
+    {
+     "boe_id": "BOE-A-2025-1942",
+     "preceptos": 32,
+     "versions": 55,
+     "bytes": 157015
+    },
+    {
+     "boe_id": "BOE-A-1981-12774",
+     "preceptos": 38,
+     "versions": 44,
+     "bytes": 37931
+    },
+    {
+     "boe_id": "BOE-A-2009-18735",
+     "preceptos": 13,
+     "versions": 22,
+     "bytes": 47021
+    },
+    {
+     "boe_id": "BOE-A-2001-2343",
+     "preceptos": 9,
+     "versions": 11,
+     "bytes": 14446
+    },
+    {
+     "boe_id": "BOE-A-1999-16218",
+     "preceptos": 15,
+     "versions": 38,
+     "bytes": 121834
+    },
+    {
+     "boe_id": "BOE-A-2014-12652",
+     "preceptos": 92,
+     "versions": 115,
+     "bytes": 199151
+    },
+    {
+     "boe_id": "BOE-A-2014-3656",
+     "preceptos": 4,
+     "versions": 6,
+     "bytes": 10511
+    },
+    {
+     "boe_id": "BOE-A-2015-8625",
+     "preceptos": 23,
+     "versions": 42,
+     "bytes": 3103322
+    },
+    {
+     "boe_id": "BOE-A-2015-14280",
+     "preceptos": 4,
+     "versions": 6,
+     "bytes": 5136
+    },
+    {
+     "boe_id": "BOE-A-1996-11844",
+     "preceptos": 7,
+     "versions": 11,
+     "bytes": 61402
+    },
+    {
+     "boe_id": "BOE-A-2015-8565",
+     "preceptos": 36,
+     "versions": 38,
+     "bytes": 54457
+    },
+    {
+     "boe_id": "BOE-A-2003-19626",
+     "preceptos": 13,
+     "versions": 15,
+     "bytes": 19467
+    },
+    {
+     "boe_id": "BOE-A-2017-7761",
+     "preceptos": 36,
+     "versions": 51,
+     "bytes": 67910
+    },
+    {
+     "boe_id": "BOE-A-2011-13170",
+     "preceptos": 7,
+     "versions": 13,
+     "bytes": 26485
+    },
+    {
+     "boe_id": "BOE-A-2005-15219",
+     "preceptos": 3,
+     "versions": 11,
+     "bytes": 12932
+    },
+    {
+     "boe_id": "BOE-A-2014-10157",
+     "preceptos": 16,
+     "versions": 18,
+     "bytes": 35879
+    },
+    {
+     "boe_id": "BOE-A-2026-7296",
+     "preceptos": 60,
+     "versions": 77,
+     "bytes": 204289
+    },
+    {
+     "boe_id": "BOE-A-2024-10460",
+     "preceptos": 15,
+     "versions": 22,
+     "bytes": 48386
+    },
+    {
+     "boe_id": "BOE-A-1997-582",
+     "preceptos": 27,
+     "versions": 80,
+     "bytes": 274365
+    },
+    {
+     "boe_id": "BOE-A-2019-2441",
+     "preceptos": 26,
+     "versions": 28,
+     "bytes": 34429
+    },
+    {
+     "boe_id": "BOE-A-2021-17912",
+     "preceptos": 32,
+     "versions": 49,
+     "bytes": 148185
+    },
+    {
+     "boe_id": "BOE-A-1954-88",
+     "preceptos": 16,
+     "versions": 19,
+     "bytes": 15583
+    },
+    {
+     "boe_id": "BOE-A-2005-1080",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 7838
+    },
+    {
+     "boe_id": "BOE-A-2015-8443",
+     "preceptos": 12,
+     "versions": 16,
+     "bytes": 42753
+    },
+    {
+     "boe_id": "BOE-A-1993-10256",
+     "preceptos": 10,
+     "versions": 13,
+     "bytes": 16498
+    },
+    {
+     "boe_id": "BOE-A-1990-2728",
+     "preceptos": 7,
+     "versions": 17,
+     "bytes": 320714
+    },
+    {
+     "boe_id": "BOE-A-1990-26309",
+     "preceptos": 26,
+     "versions": 54,
+     "bytes": 58736
+    },
+    {
+     "boe_id": "BOE-A-2005-21524",
+     "preceptos": 19,
+     "versions": 26,
+     "bytes": 30332
+    },
+    {
+     "boe_id": "BOE-A-2026-3802",
+     "preceptos": 5,
+     "versions": 8,
+     "bytes": 11356
+    },
+    {
+     "boe_id": "BOE-A-2001-6699",
+     "preceptos": 18,
+     "versions": 25,
+     "bytes": 40808
+    },
+    {
+     "boe_id": "BOE-A-1969-532",
+     "preceptos": 17,
+     "versions": 22,
+     "bytes": 22039
+    },
+    {
+     "boe_id": "BOE-A-2026-14432",
+     "preceptos": 68,
+     "versions": 92,
+     "bytes": 161972
+    },
+    {
+     "boe_id": "BOE-A-2024-3794",
+     "preceptos": 23,
+     "versions": 27,
+     "bytes": 97333
+    },
+    {
+     "boe_id": "BOE-A-2005-1498",
+     "preceptos": 11,
+     "versions": 14,
+     "bytes": 17670
+    },
+    {
+     "boe_id": "BOE-A-2003-3004",
+     "preceptos": 6,
+     "versions": 12,
+     "bytes": 49552
+    },
+    {
+     "boe_id": "BOE-A-2008-1541",
+     "preceptos": 26,
+     "versions": 47,
+     "bytes": 530209
+    },
+    {
+     "boe_id": "BOE-A-2023-16158",
+     "preceptos": 41,
+     "versions": 56,
+     "bytes": 153265
+    },
+    {
+     "boe_id": "BOE-A-2019-2980",
+     "preceptos": 28,
+     "versions": 37,
+     "bytes": 68929
+    },
+    {
+     "boe_id": "BOE-A-1977-20499",
+     "preceptos": 3,
+     "versions": 8,
+     "bytes": 7028
+    },
+    {
+     "boe_id": "BOE-A-2023-25882",
+     "preceptos": 13,
+     "versions": 20,
+     "bytes": 562280
+    },
+    {
+     "boe_id": "BOE-A-2021-12611",
+     "preceptos": 10,
+     "versions": 14,
+     "bytes": 25059
+    },
+    {
+     "boe_id": "BOE-A-2003-19800",
+     "preceptos": 26,
+     "versions": 33,
+     "bytes": 35088
+    },
+    {
+     "boe_id": "BOE-A-2020-7432",
+     "preceptos": 54,
+     "versions": 79,
+     "bytes": 255566
+    },
+    {
+     "boe_id": "BOE-A-2023-2027",
+     "preceptos": 35,
+     "versions": 44,
+     "bytes": 120233
+    }
+   ]
+  },
+  "Autonómico": {
+   "pool": 3180,
+   "fetched": 120,
+   "errors": 0,
+   "preceptos": {
+    "n": 120,
+    "mean": 58.77,
+    "median": 35,
+    "p90": 150,
+    "max": 364,
+    "stderr": 5.9,
+    "ci95_low": 47.21,
+    "ci95_high": 70.32
+   },
+   "versions": {
+    "n": 120,
+    "mean": 90.2,
+    "median": 51,
+    "p90": 219,
+    "max": 624,
+    "stderr": 10.13,
+    "ci95_low": 70.34,
+    "ci95_high": 110.06
+   },
+   "bytes": {
+    "n": 120,
+    "mean": 196359.55,
+    "median": 82296,
+    "p90": 416143,
+    "max": 3983576,
+    "stderr": 40114.97,
+    "ci95_low": 117734.21,
+    "ci95_high": 274984.89
+   },
+   "zero_precepto_texts": 0,
+   "rows": [
+    {
+     "boe_id": "BOE-A-2012-2266",
+     "preceptos": 36,
+     "versions": 44,
+     "bytes": 54760
+    },
+    {
+     "boe_id": "BOE-A-2020-4558",
+     "preceptos": 12,
+     "versions": 19,
+     "bytes": 44746
+    },
+    {
+     "boe_id": "BOE-A-1997-14172",
+     "preceptos": 12,
+     "versions": 16,
+     "bytes": 15459
+    },
+    {
+     "boe_id": "BORM-s-2015-90554",
+     "preceptos": 9,
+     "versions": 15,
+     "bytes": 24508
+    },
+    {
+     "boe_id": "BOE-A-2003-21193",
+     "preceptos": 10,
+     "versions": 17,
+     "bytes": 28060
+    },
+    {
+     "boe_id": "BOE-A-1983-18199",
+     "preceptos": 6,
+     "versions": 8,
+     "bytes": 6425
+    },
+    {
+     "boe_id": "BOE-A-2018-11414",
+     "preceptos": 5,
+     "versions": 6,
+     "bytes": 19371
+    },
+    {
+     "boe_id": "BOE-A-2012-4377",
+     "preceptos": 22,
+     "versions": 27,
+     "bytes": 28700
+    },
+    {
+     "boe_id": "BOE-A-2018-16345",
+     "preceptos": 216,
+     "versions": 283,
+     "bytes": 581855
+    },
+    {
+     "boe_id": "BOE-A-1997-1342",
+     "preceptos": 18,
+     "versions": 28,
+     "bytes": 33819
+    },
+    {
+     "boe_id": "BOE-A-1980-21392",
+     "preceptos": 2,
+     "versions": 4,
+     "bytes": 3951
+    },
+    {
+     "boe_id": "BOE-A-2011-7840",
+     "preceptos": 65,
+     "versions": 91,
+     "bytes": 159772
+    },
+    {
+     "boe_id": "BOE-A-2016-6997",
+     "preceptos": 29,
+     "versions": 36,
+     "bytes": 67726
+    },
+    {
+     "boe_id": "BOE-A-2026-6643",
+     "preceptos": 179,
+     "versions": 219,
+     "bytes": 416143
+    },
+    {
+     "boe_id": "BOA-d-1991-90001",
+     "preceptos": 83,
+     "versions": 153,
+     "bytes": 320381
+    },
+    {
+     "boe_id": "BOE-A-2013-13232",
+     "preceptos": 37,
+     "versions": 63,
+     "bytes": 73924
+    },
+    {
+     "boe_id": "BOE-A-2014-11996",
+     "preceptos": 60,
+     "versions": 86,
+     "bytes": 465262
+    },
+    {
+     "boe_id": "BOE-A-2023-7735",
+     "preceptos": 64,
+     "versions": 83,
+     "bytes": 160043
+    },
+    {
+     "boe_id": "BOE-A-2019-7841",
+     "preceptos": 168,
+     "versions": 225,
+     "bytes": 338629
+    },
+    {
+     "boe_id": "BOE-A-2018-11066",
+     "preceptos": 53,
+     "versions": 65,
+     "bytes": 143923
+    },
+    {
+     "boe_id": "BOE-A-2024-4784",
+     "preceptos": 364,
+     "versions": 446,
+     "bytes": 1185621
+    },
+    {
+     "boe_id": "BOE-A-2015-10202",
+     "preceptos": 21,
+     "versions": 30,
+     "bytes": 33351
+    },
+    {
+     "boe_id": "BOE-A-2004-19122",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 8560
+    },
+    {
+     "boe_id": "BOE-A-1984-25226",
+     "preceptos": 28,
+     "versions": 38,
+     "bytes": 36192
+    },
+    {
+     "boe_id": "BOE-A-2020-9448",
+     "preceptos": 4,
+     "versions": 6,
+     "bytes": 10784
+    },
+    {
+     "boe_id": "BOE-A-2001-15386",
+     "preceptos": 16,
+     "versions": 20,
+     "bytes": 43601
+    },
+    {
+     "boe_id": "BOE-A-2014-13367",
+     "preceptos": 46,
+     "versions": 111,
+     "bytes": 217322
+    },
+    {
+     "boe_id": "BOE-A-1996-22199",
+     "preceptos": 58,
+     "versions": 79,
+     "bytes": 233602
+    },
+    {
+     "boe_id": "BOE-A-2008-2989",
+     "preceptos": 10,
+     "versions": 12,
+     "bytes": 12707
+    },
+    {
+     "boe_id": "BOE-A-2022-20715",
+     "preceptos": 25,
+     "versions": 32,
+     "bytes": 41902
+    },
+    {
+     "boe_id": "BOE-A-1984-12724",
+     "preceptos": 14,
+     "versions": 19,
+     "bytes": 14924
+    },
+    {
+     "boe_id": "BOE-A-2013-11691",
+     "preceptos": 29,
+     "versions": 41,
+     "bytes": 67790
+    },
+    {
+     "boe_id": "BOE-A-1995-8733",
+     "preceptos": 79,
+     "versions": 116,
+     "bytes": 139758
+    },
+    {
+     "boe_id": "BOE-A-2003-10298",
+     "preceptos": 127,
+     "versions": 181,
+     "bytes": 255763
+    },
+    {
+     "boe_id": "BOE-A-2019-3490",
+     "preceptos": 12,
+     "versions": 21,
+     "bytes": 22582
+    },
+    {
+     "boe_id": "BOE-A-2013-8087",
+     "preceptos": 13,
+     "versions": 16,
+     "bytes": 21979
+    },
+    {
+     "boe_id": "BOE-A-2000-14001",
+     "preceptos": 15,
+     "versions": 27,
+     "bytes": 39835
+    },
+    {
+     "boe_id": "BOE-A-2005-14442",
+     "preceptos": 60,
+     "versions": 97,
+     "bytes": 168325
+    },
+    {
+     "boe_id": "BOE-A-2012-2858",
+     "preceptos": 52,
+     "versions": 70,
+     "bytes": 104566
+    },
+    {
+     "boe_id": "BOE-A-2011-2493",
+     "preceptos": 81,
+     "versions": 112,
+     "bytes": 154477
+    },
+    {
+     "boe_id": "BOE-A-2010-733",
+     "preceptos": 78,
+     "versions": 117,
+     "bytes": 182758
+    },
+    {
+     "boe_id": "BOE-A-2006-9896",
+     "preceptos": 40,
+     "versions": 48,
+     "bytes": 94345
+    },
+    {
+     "boe_id": "BOE-A-2001-3494",
+     "preceptos": 236,
+     "versions": 601,
+     "bytes": 1795938
+    },
+    {
+     "boe_id": "BOE-A-2018-1683",
+     "preceptos": 70,
+     "versions": 87,
+     "bytes": 162879
+    },
+    {
+     "boe_id": "BOE-A-2006-2",
+     "preceptos": 38,
+     "versions": 51,
+     "bytes": 55974
+    },
+    {
+     "boe_id": "BOE-A-1991-9704",
+     "preceptos": 34,
+     "versions": 65,
+     "bytes": 84769
+    },
+    {
+     "boe_id": "BOE-A-1984-657",
+     "preceptos": 16,
+     "versions": 27,
+     "bytes": 21084
+    },
+    {
+     "boe_id": "BOE-A-1984-2420",
+     "preceptos": 24,
+     "versions": 36,
+     "bytes": 35728
+    },
+    {
+     "boe_id": "BOE-A-2005-11281",
+     "preceptos": 69,
+     "versions": 93,
+     "bytes": 140968
+    },
+    {
+     "boe_id": "BOE-A-2026-9798",
+     "preceptos": 209,
+     "versions": 261,
+     "bytes": 425280
+    },
+    {
+     "boe_id": "BOE-A-2017-12907",
+     "preceptos": 282,
+     "versions": 376,
+     "bytes": 663856
+    },
+    {
+     "boe_id": "BOE-A-2012-3948",
+     "preceptos": 17,
+     "versions": 20,
+     "bytes": 22929
+    },
+    {
+     "boe_id": "BOE-A-2003-5702",
+     "preceptos": 84,
+     "versions": 149,
+     "bytes": 228388
+    },
+    {
+     "boe_id": "BOE-A-1986-27016",
+     "preceptos": 12,
+     "versions": 15,
+     "bytes": 18161
+    },
+    {
+     "boe_id": "BOE-A-1984-3139",
+     "preceptos": 1,
+     "versions": 4,
+     "bytes": 5266
+    },
+    {
+     "boe_id": "BOE-A-2019-4295",
+     "preceptos": 9,
+     "versions": 11,
+     "bytes": 14455
+    },
+    {
+     "boe_id": "BOE-A-2001-23925",
+     "preceptos": 5,
+     "versions": 7,
+     "bytes": 7283
+    },
+    {
+     "boe_id": "BOE-A-2002-21675",
+     "preceptos": 81,
+     "versions": 113,
+     "bytes": 133153
+    },
+    {
+     "boe_id": "BOE-A-1996-25660",
+     "preceptos": 68,
+     "versions": 79,
+     "bytes": 79165
+    },
+    {
+     "boe_id": "BOE-A-2023-23216",
+     "preceptos": 62,
+     "versions": 76,
+     "bytes": 128062
+    },
+    {
+     "boe_id": "BOE-A-2009-7698",
+     "preceptos": 150,
+     "versions": 255,
+     "bytes": 363103
+    },
+    {
+     "boe_id": "BOE-A-2006-21909",
+     "preceptos": 8,
+     "versions": 21,
+     "bytes": 44214
+    },
+    {
+     "boe_id": "BOE-A-2002-5341",
+     "preceptos": 10,
+     "versions": 12,
+     "bytes": 12959
+    },
+    {
+     "boe_id": "BOE-A-2003-21191",
+     "preceptos": 12,
+     "versions": 17,
+     "bytes": 26400
+    },
+    {
+     "boe_id": "BON-n-2008-90013",
+     "preceptos": 202,
+     "versions": 624,
+     "bytes": 3983576
+    },
+    {
+     "boe_id": "BOE-A-2001-10676",
+     "preceptos": 131,
+     "versions": 176,
+     "bytes": 314368
+    },
+    {
+     "boe_id": "BOE-A-1990-1720",
+     "preceptos": 2,
+     "versions": 4,
+     "bytes": 5785
+    },
+    {
+     "boe_id": "BOE-A-1985-10246",
+     "preceptos": 18,
+     "versions": 22,
+     "bytes": 22736
+    },
+    {
+     "boe_id": "BOE-A-2002-12608",
+     "preceptos": 7,
+     "versions": 9,
+     "bytes": 9121
+    },
+    {
+     "boe_id": "BOE-A-1999-12226",
+     "preceptos": 14,
+     "versions": 21,
+     "bytes": 31313
+    },
+    {
+     "boe_id": "BOE-A-2016-3831",
+     "preceptos": 18,
+     "versions": 23,
+     "bytes": 24614
+    },
+    {
+     "boe_id": "BOE-A-2011-7709",
+     "preceptos": 62,
+     "versions": 95,
+     "bytes": 158235
+    },
+    {
+     "boe_id": "BOE-A-2020-4559",
+     "preceptos": 6,
+     "versions": 9,
+     "bytes": 19621
+    },
+    {
+     "boe_id": "BOE-A-2022-10454",
+     "preceptos": 14,
+     "versions": 24,
+     "bytes": 182726
+    },
+    {
+     "boe_id": "BOE-A-1999-13022",
+     "preceptos": 115,
+     "versions": 185,
+     "bytes": 256715
+    },
+    {
+     "boe_id": "BOE-A-2002-16661",
+     "preceptos": 30,
+     "versions": 37,
+     "bytes": 37541
+    },
+    {
+     "boe_id": "BOE-A-2016-4171",
+     "preceptos": 148,
+     "versions": 181,
+     "bytes": 389867
+    },
+    {
+     "boe_id": "BOE-A-2016-3191",
+     "preceptos": 195,
+     "versions": 353,
+     "bytes": 747473
+    },
+    {
+     "boe_id": "BOE-A-1995-14602",
+     "preceptos": 61,
+     "versions": 88,
+     "bytes": 92911
+    },
+    {
+     "boe_id": "BOE-A-2022-22470",
+     "preceptos": 147,
+     "versions": 196,
+     "bytes": 383323
+    },
+    {
+     "boe_id": "BOE-A-2016-8270",
+     "preceptos": 7,
+     "versions": 10,
+     "bytes": 27305
+    },
+    {
+     "boe_id": "BOE-A-1993-21947",
+     "preceptos": 59,
+     "versions": 106,
+     "bytes": 150420
+    },
+    {
+     "boe_id": "BOE-A-2023-6378",
+     "preceptos": 50,
+     "versions": 58,
+     "bytes": 140253
+    },
+    {
+     "boe_id": "BOE-A-2011-7339",
+     "preceptos": 25,
+     "versions": 32,
+     "bytes": 83489
+    },
+    {
+     "boe_id": "BOE-A-2025-18966",
+     "preceptos": 87,
+     "versions": 109,
+     "bytes": 275489
+    },
+    {
+     "boe_id": "BOE-A-1998-19870",
+     "preceptos": 9,
+     "versions": 13,
+     "bytes": 25327
+    },
+    {
+     "boe_id": "BOE-A-1999-21488",
+     "preceptos": 89,
+     "versions": 126,
+     "bytes": 127530
+    },
+    {
+     "boe_id": "BOE-A-2022-10043",
+     "preceptos": 43,
+     "versions": 59,
+     "bytes": 79237
+    },
+    {
+     "boe_id": "BOE-A-2015-3331",
+     "preceptos": 19,
+     "versions": 27,
+     "bytes": 60616
+    },
+    {
+     "boe_id": "BOE-A-2012-3404",
+     "preceptos": 35,
+     "versions": 50,
+     "bytes": 96594
+    },
+    {
+     "boe_id": "BOE-A-2015-1116",
+     "preceptos": 109,
+     "versions": 143,
+     "bytes": 438012
+    },
+    {
+     "boe_id": "BOE-A-2011-6874",
+     "preceptos": 186,
+     "versions": 276,
+     "bytes": 365111
+    },
+    {
+     "boe_id": "BOE-A-2013-13518",
+     "preceptos": 94,
+     "versions": 146,
+     "bytes": 163511
+    },
+    {
+     "boe_id": "BOE-A-1998-19940",
+     "preceptos": 22,
+     "versions": 32,
+     "bytes": 32239
+    },
+    {
+     "boe_id": "BOE-A-1994-10719",
+     "preceptos": 51,
+     "versions": 133,
+     "bytes": 284059
+    },
+    {
+     "boe_id": "BOE-A-1998-7342",
+     "preceptos": 10,
+     "versions": 12,
+     "bytes": 12943
+    },
+    {
+     "boe_id": "BOE-A-2011-2107",
+     "preceptos": 47,
+     "versions": 82,
+     "bytes": 130350
+    },
+    {
+     "boe_id": "BOE-A-2015-1061",
+     "preceptos": 11,
+     "versions": 14,
+     "bytes": 24006
+    },
+    {
+     "boe_id": "BOE-A-2004-12770",
+     "preceptos": 24,
+     "versions": 32,
+     "bytes": 36963
+    },
+    {
+     "boe_id": "BOE-A-2015-5330",
+     "preceptos": 106,
+     "versions": 150,
+     "bytes": 206036
+    },
+    {
+     "boe_id": "BOE-A-2025-13560",
+     "preceptos": 33,
+     "versions": 40,
+     "bytes": 47186
+    },
+    {
+     "boe_id": "BOE-A-1985-2526",
+     "preceptos": 8,
+     "versions": 10,
+     "bytes": 6085
+    },
+    {
+     "boe_id": "BOE-A-2013-8989",
+     "preceptos": 49,
+     "versions": 70,
+     "bytes": 122520
+    },
+    {
+     "boe_id": "BOE-A-2002-9332",
+     "preceptos": 34,
+     "versions": 62,
+     "bytes": 84298
+    },
+    {
+     "boe_id": "BOE-A-2013-452",
+     "preceptos": 106,
+     "versions": 163,
+     "bytes": 248903
+    },
+    {
+     "boe_id": "BOE-A-2012-9063",
+     "preceptos": 25,
+     "versions": 37,
+     "bytes": 40363
+    },
+    {
+     "boe_id": "BOE-A-2011-11429",
+     "preceptos": 12,
+     "versions": 15,
+     "bytes": 22278
+    },
+    {
+     "boe_id": "BOE-A-1990-645",
+     "preceptos": 98,
+     "versions": 159,
+     "bytes": 120781
+    },
+    {
+     "boe_id": "BOE-A-2018-8849",
+     "preceptos": 18,
+     "versions": 30,
+     "bytes": 54419
+    },
+    {
+     "boe_id": "BOJA-b-2013-90011",
+     "preceptos": 45,
+     "versions": 70,
+     "bytes": 58959
+    },
+    {
+     "boe_id": "BOE-A-2017-2356",
+     "preceptos": 195,
+     "versions": 398,
+     "bytes": 1647534
+    },
+    {
+     "boe_id": "BOE-A-2019-5480",
+     "preceptos": 71,
+     "versions": 91,
+     "bytes": 96836
+    },
+    {
+     "boe_id": "BOE-A-2012-4768",
+     "preceptos": 48,
+     "versions": 57,
+     "bytes": 58302
+    },
+    {
+     "boe_id": "BOE-A-2001-14244",
+     "preceptos": 26,
+     "versions": 45,
+     "bytes": 49297
+    },
+    {
+     "boe_id": "BOE-A-2022-8642",
+     "preceptos": 33,
+     "versions": 44,
+     "bytes": 101758
+    },
+    {
+     "boe_id": "BOE-A-2013-8990",
+     "preceptos": 32,
+     "versions": 42,
+     "bytes": 170106
+    },
+    {
+     "boe_id": "BOE-A-2017-2420",
+     "preceptos": 34,
+     "versions": 53,
+     "bytes": 120184
+    },
+    {
+     "boe_id": "BOE-A-1997-18131",
+     "preceptos": 8,
+     "versions": 10,
+     "bytes": 10442
+    },
+    {
+     "boe_id": "BORM-s-2001-90004",
+     "preceptos": 121,
+     "versions": 201,
+     "bytes": 452969
+    },
+    {
+     "boe_id": "BOE-A-2002-14187",
+     "preceptos": 43,
+     "versions": 60,
+     "bytes": 82296
+    }
+   ]
+  }
+ },
+ "corpus": {
+  "laws": 32,
+  "preceptos": 9887,
+  "versions": 20778,
+  "bytes": 49276815
+ },
+ "generated_at": "2026-12-10T22:49:24Z",
+ "catalog_fetched_at": "2026-12-10T22:42:37Z"
+}
