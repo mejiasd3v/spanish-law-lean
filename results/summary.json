@@ -3,8 +3,8 @@
   "laws_in_scope": 30,
   "provisions_total": 9931,
   "provisions_in_force": 9290,
-  "subdivisions_total": 29778,
-  "valid_refs_proved": 6346,
+  "subdivisions_total": 29776,
+  "valid_refs_proved": 6345,
   "faults_total": 253,
   "faults_proved_in_lean": 35,
   "faults_recorded": 218,
@@ -68,7 +68,7 @@
       "unresolved_external_numbered": 469,
       "unresolved_external_named": 494,
       "unresolved_anaphoric": 201,
-      "valid_subdivision_coarsened_to_article": 67,
+      "valid_subdivision_coarsened_to_article": 69,
       "outcomes": {
         "dropped_number_of_external_list": 8,
         "fault_dangling_article": 1,
@@ -86,8 +86,8 @@
         "unresolved_bare_missing_article": 9,
         "unresolved_external_name": 494,
         "unresolved_external_number": 469,
-        "valid": 7165,
-        "valid_subdivision_coarsened_to_article": 67
+        "valid": 7163,
+        "valid_subdivision_coarsened_to_article": 69
       },
       "forms_not_attempted": {
         "abbreviated_art": 11,
