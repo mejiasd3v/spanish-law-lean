@@ -1,8 +1,9 @@
 import TaxCalc.Irpf
 import TaxCalc.Theorems
+import TaxCalc.Liquidacion
 
 /-!
-# TaxMandate.Kernel — Formal Deontic & Statutory Model of Spanish Tax Obligations
+# TaxMandate.Kernel — Statutory Model of Spanish Tax Obligations
 
 Pure Lean 4 formalization of the legal mandate to pay taxes under Spanish positive law
 (*Constitución Española*, *Código Civil*, *Ley 58/2003 General Tributaria*, *Ley 35/2006
@@ -23,6 +24,17 @@ This module defines the normative preconditions without assuming the conclusion:
   and `HasBindingTaxMandate`: constructive witnesses requiring constitutional authority,
   formal statutory enactment, concrete strictly positive tax liability, coercive enforcement,
   and constitutional non-confiscatoriness (Art. 31.1 CE).
+
+## What "mandate" means in this model
+
+A "mandate" is a defined `Prop`, not a deontic operator: it is the conjunction of (a) Boolean
+in-force flags computed from the BOE corpus, (b) statutory tests written by hand in Lean
+(residence under Art. 9 LIRPF, territory, filing thresholds), and (c) a strictly positive
+quota computed by `TaxCalc`. The model has no obligation/permission/prohibition operators, no
+notion of violation, and no culpability. It covers only IRPF (common regime) and IVA; IRNR,
+foral IRPF, IGIC, IPSI, and other taxes are outside it, so "no mandate" below always means
+"no IRPF or IVA mandate in this model". The `Norm` items in `TaxMandate.Corpus` carry deontic
+labels and verbatim quotes as documentation; Lean does not read their text.
 -/
 
 namespace TaxMandate
@@ -211,10 +223,14 @@ def isIrpfContribuyente (p : Person) : Bool :=
 def irpfTaxableEventOccurred (p : Person) : Bool :=
   p.taxpayer.grossWorkIncome + p.taxpayer.otherGeneralIncome + p.taxpayer.savingsIncome > 0
 
-/-- Exact IRPF *cuota íntegra* (state + autonomous, general + savings) under Ley 35/2006
-    (Arts. 19, 20, 56–60, 62–63, 66, 73–74, 76), computed in exact euro cents by `TaxCalc`. -/
+/-- IRPF amount due for tax year 2026, in euro cents: the *cuota íntegra* (state + autonomous,
+    general + savings; Ley 35/2006 Arts. 19, 20, 56–60, 62–63, 66, 73–74, 76) minus the
+    DA 61.ª work-income deduction (RDL 5/2026), as computed by `TaxCalc.computeLiquidacion`.
+    Before this audit it was the cuota íntegra alone, which overstated the amount due for
+    work income below 20.048,45 €. Deductions that `TaxCalc` omits (Art. 68, regional
+    deductions, Arts. 81 and 81 bis) could lower it further. -/
 def irpfQuotaDue (p : Person) : Cents :=
-  (computeIrpf p.taxpayer).totalTax
+  (computeLiquidacion p.taxpayer).cuotaResultante
 
 /-- **Arts. 96 & 97.1 Ley 35/2006**: Direct statutory obligation to file an IRPF return
     (*declaración*) and self-assess/pay (*autoliquidar e ingresar*) the resulting tax debt. -/
@@ -259,7 +275,11 @@ inductive LgtSanctionBand where
   | muyGrave100To150Pct
   deriving DecidableEq, Repr, Inhabited
 
-/-- Classify Art. 191 LGT administrative sanction severity for an unpaid tax quota. -/
+/-- Severity band that Art. 191 LGT would assign to an unpaid self-assessed quota, by amount,
+    concealment, and fraud only. Not modeled: the Art. 191.1 exceptions (regularization under
+    Art. 27 LGT, Art. 161.1.b LGT), the culpability requirement of Art. 183.1 LGT, the
+    Art. 179.2 exclusions, and the cases that are never `leve` (false invoices, unpaid
+    withholdings, Art. 191.2–3 letters a–c). So `≠ .none` does not mean a sanction is due. -/
 def classifyLgtArt191 (unpaidCents : Cents) (withConcealment withFraud : Bool) : LgtSanctionBand :=
   if unpaidCents == 0 then
     .none
@@ -277,9 +297,12 @@ def classifyLgtArt191 (unpaidCents : Cents) (withConcealment withFraud : Bool) :
 def triggersApremioAndEmbargo (ord : LegalOrder) (unpaidCents : Cents) : Prop :=
   ord.enforcementInForce = true ∧ unpaidCents > 0
 
-/-- **Art. 305.1 Código Penal (LO 10/1995)**: Criminal tax fraud (*delito contra la Hacienda
-    Pública*: 1–5 years imprisonment + fine of 1×–6× evaded quota) triggers when defrauded tax
-    in a tax period strictly exceeds **120.000,00 €**. -/
+/-- **Art. 305.1 Código Penal (LO 10/1995)**: amount threshold of criminal tax fraud
+    (*delito contra la Hacienda Pública*: 1–5 years imprisonment + fine of 1×–6×): the
+    defrauded quota per tax and period exceeds **120.000,00 €**. Only the amount is modeled.
+    The offence also needs *defraudación* (deceit or concealment, not mere non-payment of a
+    declared debt) and lapses on regularization under Art. 305.4 CP; callers must pass a
+    defrauded amount, not an unpaid one. -/
 def triggersCriminalTaxFraud (ord : LegalOrder) (defraudedCents : Cents) : Prop :=
   ord.enforcementInForce = true ∧ defraudedCents > euros 120000
 

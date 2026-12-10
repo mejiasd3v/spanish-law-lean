@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Constitución Española. (BOE-A-1978-31229)
 ELI: https://www.boe.es/eli/es/c/1978/12/27/(1)
+BOE consolidated text last updated: 2026-11-04.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Const.CE

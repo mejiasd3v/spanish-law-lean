@@ -13,7 +13,7 @@ export default defineConfig({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        ignorePatterns: ['**/*.md', 'resources/views/**', 'data/**'],
     },
     plugins: lazyPlugins(() => [
         laravel({
@@ -25,6 +25,9 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ]),
+    ssr: {
+        noExternal: true,
+    },
     server: {
         host: 'localhost',
         watch: { ignored: ['**/storage/**'] },

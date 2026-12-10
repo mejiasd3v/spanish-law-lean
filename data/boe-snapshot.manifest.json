@@ -1,0 +1,260 @@
+{
+  "laws": [
+    {
+      "boe_id": "BOE-A-1882-6036",
+      "code": "LECrim",
+      "fecha_actualizacion": "20260409T114649Z",
+      "metadatos_sha256": "165b12f75711cb4fb58eda97e9461e7d22a70c50ee961686f521b23a05a9dcec",
+      "analisis_sha256": "dc534d8889201234678438db13612f6f5716291416a965a6ee9f8e4b1de04d2c",
+      "texto_sha256": "5694b1c3a8052d0ff202ea2a6cfcd8cf01b04f09bb22cff6d834722d42091fcf"
+    },
+    {
+      "boe_id": "BOE-A-1889-4763",
+      "code": "CC",
+      "fecha_actualizacion": "20260907T125934Z",
+      "metadatos_sha256": "9ec233e3fb435486f819bdbf68096558522c1dca4ded369ad4cc5ee39244bc06",
+      "analisis_sha256": "41fa02bde6917fb66239f52d282fb78c96aeef920c5f7be7d779820afe0d184d",
+      "texto_sha256": "11bfe708d8cc5839d4c5bce97092c386a9ced055ea839463f754131ffc787750"
+    },
+    {
+      "boe_id": "BOE-A-1978-31229",
+      "code": "CE",
+      "fecha_actualizacion": "20261104T091715Z",
+      "metadatos_sha256": "1c84b1115d2d35df116cf6395b3b8c910fb7a6b6ee7736e07100bd143305334f",
+      "analisis_sha256": "cfbe19a89441645f42589a7eec72c4cf7f951fb0fa6c20ecebc24f98bdcf40d8",
+      "texto_sha256": "f4cf08f1255614b88bcb848ad72faf41e3a10c0b7cbd4dcb98a8198cb2e9048a"
+    },
+    {
+      "boe_id": "BOE-A-1979-23709",
+      "code": "LOTC",
+      "fecha_actualizacion": "20260612T095630Z",
+      "metadatos_sha256": "3aad07f104b5410af261136b7b792a75a05cf336281de00fd1db45a92fb70745",
+      "analisis_sha256": "6b3114f1dd965fcd66c028d74a994d4024d9e349b7338bfab840dcbe11df4b7a",
+      "texto_sha256": "ea3b690ac67da0abd9de330e1c35b351486a25005f82cc247bf75b142ba14c9d"
+    },
+    {
+      "boe_id": "BOE-A-1985-12666",
+      "code": "LOPJ",
+      "fecha_actualizacion": "20261203T093411Z",
+      "metadatos_sha256": "a348a2e26ec5e77092d529b27a2a2990ce59bafc3df1506acb4e256200e212f9",
+      "analisis_sha256": "3e493be22fc1469689472f61ea455c6df6ceccc95ccf1b4980f80437d5bfe719",
+      "texto_sha256": "1a30e16c1dadd8604607b056e720f991c4aa3a2a62ab7c8b5f5c24c4094e0aa5"
+    },
+    {
+      "boe_id": "BOE-A-1987-28141",
+      "code": "ISD",
+      "fecha_actualizacion": "20260115T110639Z",
+      "metadatos_sha256": "1449951344de57b979f30c7c6a1949e2a30ecfffba9f4acbd2ac751737eb9d12",
+      "analisis_sha256": "0d12b1e59cc0102d421602b7b16b102ace9dea3b1cfe3a8caf708c221a9ee342",
+      "texto_sha256": "44c8cd18ffabe331a949b21f383828c3f49d9dda0e888d4fc103ca23946837a9"
+    },
+    {
+      "boe_id": "BOE-A-1991-14392",
+      "code": "IP",
+      "fecha_actualizacion": "20260327T073517Z",
+      "metadatos_sha256": "9003077fb9ee006e0b81eac4640c5b3e42030523a464ed5d9df86466e15bf781",
+      "analisis_sha256": "0d19c52fcc64c1764b4e5985d88d57b0b46eb96b088520ad5222c4a01b03183e",
+      "texto_sha256": "d0f0da15238d4be5a28940fca16c5bf22a0b6bac6b094f06b742cb0092747208"
+    },
+    {
+      "boe_id": "BOE-A-1992-26318",
+      "code": "LRJPAC1992",
+      "fecha_actualizacion": "20261014T112052Z",
+      "metadatos_sha256": "35c38278e56ecbc75410ceda7edfdcc469b145bda312756eb2a65dff8f0308aa",
+      "analisis_sha256": "4c252f04c2d33ca4ee4fa3c67570d9bedb758fb3706c7fc73f2f8d44eaf517a9",
+      "texto_sha256": "ed1ab4f7d2aeea4c92b96f338dcb83581ecd7a7882e30046fc7b89f5b65e1a01"
+    },
+    {
+      "boe_id": "BOE-A-1992-28740",
+      "code": "IVA",
+      "fecha_actualizacion": "20261204T075646Z",
+      "metadatos_sha256": "8ee176e9fff3cf0d74879079b20fb0119955f17d64bb530b4a84bf4f39baadaa",
+      "analisis_sha256": "6085e5755b96cf45e19fc9ebdcb0f18f654f89d0d219535d973e78ba2435a4cd",
+      "texto_sha256": "4489e2ce41e68400a08df44164793eaba9a96cf7a4321ad0b23e41a757d6935f"
+    },
+    {
+      "boe_id": "BOE-A-1992-28741",
+      "code": "IIEE",
+      "fecha_actualizacion": "20261201T071328Z",
+      "metadatos_sha256": "48757a8d0cf26695dc2ad027580c3701e987ffb5116ea1bf122cf5420ee3d0d6",
+      "analisis_sha256": "0bc3f055709d8f3558576489eb0e2878aad9497ae08687b192374b75938d6c98",
+      "texto_sha256": "5717c414a48aa4254467d0148504ff538110f50b451851a6a59089d52e2c2612"
+    },
+    {
+      "boe_id": "BOE-A-1992-28925",
+      "code": "RIVA",
+      "fecha_actualizacion": "20261125T131013Z",
+      "metadatos_sha256": "4a2740838e1b4e42504f137c59d8042b236d13355cbdeb89b5e6ce64910f5eb2",
+      "analisis_sha256": "bd1460e798aae2b90a81626a2132f0f5c6cdcc368b29396b5f1896d2493b876b",
+      "texto_sha256": "fd1b24c08196862ea9aa19701b824978e2014e14df5db90bdd6b32828a0bcd75"
+    },
+    {
+      "boe_id": "BOE-A-1993-25359",
+      "code": "ITPAJD",
+      "fecha_actualizacion": "20261201T121300Z",
+      "metadatos_sha256": "153ae22b0e9ca90b36e9815c84a75e7624f46e9a8a90420fbb9bd0642d66efb5",
+      "analisis_sha256": "9cae03d330723336e14d6d777809006f8ed9f9a559c76da00eb9fd3b78055670",
+      "texto_sha256": "9969b94555cc2cedebe50a0ae1f88674f43b857589588ce9063b98e9aab1bbcb"
+    },
+    {
+      "boe_id": "BOE-A-1995-25444",
+      "code": "CP",
+      "fecha_actualizacion": "20260409T115613Z",
+      "metadatos_sha256": "b8f8fda009631408e76eaded32560a6a323f5e81aef4df8799def7948ea97182",
+      "analisis_sha256": "b90970eb43e6dfc9678aae55b6ac5e7f525bb4c3f8a0cac932e1aec423e6491c",
+      "texto_sha256": "073f5c8ce332fdde637f93dcb70e335d520caf8f7dd65eb89f521446ff2bf542"
+    },
+    {
+      "boe_id": "BOE-A-1997-25336",
+      "code": "LGob",
+      "fecha_actualizacion": "20261014T075533Z",
+      "metadatos_sha256": "c72c7bdf8cbcc1e0a8b27d4e5ec1f908c20eea9d4d7bfddf55f05cf30b089845",
+      "analisis_sha256": "fee58b82155ee74b9319bb0bd7f95a34b3f35857f843556262382ae9b029f3f0",
+      "texto_sha256": "f9a147b06884d18295b234948fa20f3bc2ecd2b73c3edd126452e8e590c2d91a"
+    },
+    {
+      "boe_id": "BOE-A-1998-16718",
+      "code": "LJCA",
+      "fecha_actualizacion": "20260305T102624Z",
+      "metadatos_sha256": "3df6f9d2030ea2bb7693fb7ec21c3998d304625c9ebae0190f9f8534c66d4f7c",
+      "analisis_sha256": "791554d29b79fbd63eee843243f725b4d0f532971de88abc559693b121a91e0a",
+      "texto_sha256": "4945fe0ec20ccc6b93cbcbbfb9c0f8affd2536471201b70f45a5af7f59a2fd46"
+    },
+    {
+      "boe_id": "BOE-A-1999-23750",
+      "code": "LOPD1999",
+      "fecha_actualizacion": "20260626T073728Z",
+      "metadatos_sha256": "75ddf1dbe44606d8a4199bfc7e4cb95ff20a46dee3b1a892ed240ba2aff748b8",
+      "analisis_sha256": "18b24ce0d730d40450cc01405bca5415e61cf0975060ab6d6048c870a70cb7e5",
+      "texto_sha256": "d1f16424f396e5d3b9d8d5aab05a8cd0f0445e2ce9b76bb521caf14a3ef35a43"
+    },
+    {
+      "boe_id": "BOE-A-2000-323",
+      "code": "LEC",
+      "fecha_actualizacion": "20261130T134005Z",
+      "metadatos_sha256": "6a24ca7664150e2dee80849eb1e91b526f50b5f90acfc22a62402c4c4c22ceb1",
+      "analisis_sha256": "18ca6b7176e44a92fee71bf5984e5e3dbf8ad6be66542f812471d6598a505d41",
+      "texto_sha256": "0f9ffb495af07a8dee7d111dccfc48ffa603cfcece6b64bc161877272af92cb2"
+    },
+    {
+      "boe_id": "BOE-A-2003-23186",
+      "code": "LGT",
+      "fecha_actualizacion": "20261201T065646Z",
+      "metadatos_sha256": "774cc058dd8bbf9a941299ae753dc5e2d87b781c6435919505e16642ef9eb391",
+      "analisis_sha256": "03edc5abab5fa80c243fdc476fb31f9227168e55c5e0427d744d35565989476b",
+      "texto_sha256": "1f38f645f2592ae07c90eb11ed546b22eb4a55736ecaa25b258d7804c66aa245"
+    },
+    {
+      "boe_id": "BOE-A-2004-18398",
+      "code": "RGRST",
+      "fecha_actualizacion": "20251218T204007Z",
+      "metadatos_sha256": "ce8c08896193d56a9a9b9e3e9b871a05d768ddae4d62d0be687036fa13a9e290",
+      "analisis_sha256": "f0cc66312b375c87937cc6b3b6a2cbfbaa8bca81f9d3fb99e50dbf841992e099",
+      "texto_sha256": "457da1787cc7744de1884da11d8a4b5b1f5aa68a3fd6a0a9fa70896a2443b26c"
+    },
+    {
+      "boe_id": "BOE-A-2004-4527",
+      "code": "IRNR",
+      "fecha_actualizacion": "20260623T065146Z",
+      "metadatos_sha256": "1f538219d8f3b79b1696bf301dfe302c2722d0c7d30ecba0ce126708c8934b8a",
+      "analisis_sha256": "c9618971f2d248d5a3203845a6f99da66798e338efb6456af4cc0134051ce943",
+      "texto_sha256": "56ac9b2d4eac5859eb248c04d6f1d98b88189aade1f3ad4993e06a138aec26c8"
+    },
+    {
+      "boe_id": "BOE-A-2005-14803",
+      "code": "RGR",
+      "fecha_actualizacion": "20261116T074056Z",
+      "metadatos_sha256": "51e150d7b08cbbdab5712db53e2505a356548b769a29ab482e594efb64d0837d",
+      "analisis_sha256": "7e722546b3e62154804c05cda4a92ed89f0b769084926dc11709fdabc5791f9b",
+      "texto_sha256": "a9b9e99e8ffe3f8494854795072e409b1a7863d108d0c034820d385bae776107"
+    },
+    {
+      "boe_id": "BOE-A-2005-8662",
+      "code": "RGRVA",
+      "fecha_actualizacion": "20251218T210508Z",
+      "metadatos_sha256": "d1b991cc7833a89c6379028f24873c6b4b7f6544a5654e1afbacc445bde9622e",
+      "analisis_sha256": "60c38920cb012e8a11ce3522dfa4e312631ca520cc8f1fa8cc258ffe64eb6d21",
+      "texto_sha256": "1bd96400f04b0f9a855cea89c6b0717d5a6541046a81b99d2672cb4c08799c93"
+    },
+    {
+      "boe_id": "BOE-A-2006-20764",
+      "code": "IRPF",
+      "fecha_actualizacion": "20261125T115541Z",
+      "metadatos_sha256": "a1c0c0eb53b6660259413430826296d2940651a65762b31c58b980dcf6f7b61d",
+      "analisis_sha256": "35a51541574b004a1157223c59c314af07c67a5d49d308d8d6fe604b89321507",
+      "texto_sha256": "aee7d4f18cae2084377671b3b10be93b4847a22c099c2745394c44a1db788ed9"
+    },
+    {
+      "boe_id": "BOE-A-2007-15984",
+      "code": "RGAT",
+      "fecha_actualizacion": "20261028T073454Z",
+      "metadatos_sha256": "b7694f0216a035a0f8d8ff1fb3ecd87d884ddf37d3561b6ddc199159f28fb3f1",
+      "analisis_sha256": "01563ef4f6d133dfa34144622fd3c6d5f02f41bf71865db131fab54c3bc7877f",
+      "texto_sha256": "b9b28f846de05a5711a5be7a9879f8fda7ca4fbec5e603af5bd0b1ccf2f1c234"
+    },
+    {
+      "boe_id": "BOE-A-2007-6820",
+      "code": "RIRPF",
+      "fecha_actualizacion": "20261125T122145Z",
+      "metadatos_sha256": "5aa96a57952a4557441fb30ead7caf4ba9b4a236942c4d140dafa299f38676d2",
+      "analisis_sha256": "c407e85d62defbec752d4c8b968122506ba896d7dae9adb365a728863b3f3817",
+      "texto_sha256": "95163726a3db89e6aa82d43b490937663af3a18f774afb4ac2d6522bcd8f2e93"
+    },
+    {
+      "boe_id": "BOE-A-2014-12328",
+      "code": "IS",
+      "fecha_actualizacion": "20261123T113712Z",
+      "metadatos_sha256": "c59856c19051e84e3242499e76463e3a979b753034db1a6015e51c94568b02a1",
+      "analisis_sha256": "e004699195d9e5964ce09425d16bccf6b33b1de79c4340983b8462435102d78a",
+      "texto_sha256": "54c11b7893327e5cbb6696a2968f59d501c754221d95c7d3fc894671fad2acf5"
+    },
+    {
+      "boe_id": "BOE-A-2015-10565",
+      "code": "LPACAP",
+      "fecha_actualizacion": "20261119T090452Z",
+      "metadatos_sha256": "4ca1a0d77e9f2ae8d671175bd8180af92e67ba621655e54988b9af88da69cd92",
+      "analisis_sha256": "05531b3fe8209a520164e856870c397627898c0123d71c237747c348db08193d",
+      "texto_sha256": "82c39ae4324777720a905113853706a21ec7fdf2ffba3df06195ff55d8a7ca87"
+    },
+    {
+      "boe_id": "BOE-A-2015-10566",
+      "code": "LRJSP",
+      "fecha_actualizacion": "20261204T103313Z",
+      "metadatos_sha256": "e0410ffc6d189c6a483d5a65637fe038b28164a44ddc76de2a16bf64e1e618c1",
+      "analisis_sha256": "552c7820ac72d791568669ba7bb4d37507535f099117dca73b337b4dd87b4848",
+      "texto_sha256": "f4a23da1691bd5254b675a4d3c0aebf223c880e094453d14ef380bb5eb208b05"
+    },
+    {
+      "boe_id": "BOE-A-2015-11430",
+      "code": "ET",
+      "fecha_actualizacion": "20261204T104227Z",
+      "metadatos_sha256": "d0c7ae12709050ad00c901785f66e7b977d105f8225ebf759a658743e45b970e",
+      "analisis_sha256": "31310584ab19e7a2b401964b8c98f6500aaae31a8baad9d0d83894ef21304a0d",
+      "texto_sha256": "f43b86c19fe278a4137cec4e57aabc8ac646535e6ff01f507b259830780c66f0"
+    },
+    {
+      "boe_id": "BOE-A-2015-7771",
+      "code": "RIS",
+      "fecha_actualizacion": "20260529T070759Z",
+      "metadatos_sha256": "4e73bad336b795e2ee7f65685b56b3833205d1891b39ef595876aed4217df8da",
+      "analisis_sha256": "e9db7e3ece9a1c86bc5857601b1ea948095d8ede254268974c25136b7734179a",
+      "texto_sha256": "05c5b3de24c045ab2b36068770b8e2be3f574cd5250e696c96b7778ac93c63f7"
+    },
+    {
+      "boe_id": "BOE-A-2017-12902",
+      "code": "LCSP",
+      "fecha_actualizacion": "20261204T080354Z",
+      "metadatos_sha256": "f414a84ca0c66c589cc6a5c1db3d6778373d1ae7201c95781881de5bf0535ae4",
+      "analisis_sha256": "f13066b9bfb5351ad44fb16895446be4336d7426bdb970a1907387fe630a9cc7",
+      "texto_sha256": "0c052dd56b2ac43d0e502ddbf0069d038a6894f3c45165edaf73045fd82fd05b"
+    },
+    {
+      "boe_id": "BOE-A-2018-16673",
+      "code": "LOPDGDD",
+      "fecha_actualizacion": "20261008T073957Z",
+      "metadatos_sha256": "9a1a33b2da2c5144e4050f5a24d0fbe6edb15e629836fde0d9f7b46e3283c219",
+      "analisis_sha256": "260c094379f22044860af80f5d304e508749fcfcc6e6ef1360abce4e3af55cea",
+      "texto_sha256": "18144157087656060bd9210224675d22f3c77c3e180d57ea66436fc195ef54a7"
+    }
+  ]
+}

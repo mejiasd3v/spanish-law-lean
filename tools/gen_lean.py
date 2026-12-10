@@ -17,6 +17,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from corpus import boe_date, load_parsed_laws
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
 BUILD_DIR = ROOT / "build"
@@ -69,6 +71,8 @@ def gen_law_module(law: dict) -> str:
         "",
         f"/-! {law['title']} ({boe_id})",
         f"ELI: {law['url_eli']}",
+        f"BOE consolidated text last updated: {boe_date(law.get('fecha_actualizacion', '')) or 'unknown'}.",
+        "Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.",
         f"Generated from official BOE Open Data consolidated XML. -/",
         "",
         f"namespace EsLaw.{module}",
@@ -277,8 +281,11 @@ def gen_faults_module(faults: list[dict], laws_by_boe: dict[str, dict]) -> str:
             f"  introducedBy := {lean_str(f['introduced_by'])}",
             "}",
             f"theorem {fname}_ok : {fname}.ok = true := by decide +kernel",
-            "",
         ])
+        if etype == "parens":
+            # Fault.ok does not tie the proved characters to `words`; Fault.counted does.
+            lines.append(f"theorem {fname}_counted : {fname}.counted := by simp only [Fault.counted, {fname}]")
+        lines.append("")
 
     proved_list = ", ".join(proved_names)
     recorded_list = ", ".join(recorded_names)
@@ -298,10 +305,7 @@ def gen_faults_module(faults: list[dict], laws_by_boe: dict[str, dict]) -> str:
 
 
 def main() -> int:
-    laws_by_boe: dict[str, dict] = {}
-    for p in sorted(PARSED_DIR.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        laws_by_boe[d["boe_id"]] = d
+    laws_by_boe = load_parsed_laws(PARSED_DIR)
 
     refs = json.loads((BUILD_DIR / "refs.json").read_text(encoding="utf-8"))
     faults = json.loads((BUILD_DIR / "faults.json").read_text(encoding="utf-8"))
@@ -351,8 +355,11 @@ def main() -> int:
     # 4. Generate root EsLaw.lean
     root_imports = ["import EsLaw.Kernel"]
     root_imports.extend(f"import EsLaw.{m}" for m in law_modules)
-    if (ESLAW_DIR / "Rules" / "CE.lean").exists():
-        root_imports.append("import EsLaw.Rules.CE")
+    # Every rules module (generated or hand-written) under EsLaw/Rules/, so regeneration never drops one
+    root_imports.extend(
+        f"import EsLaw.Rules.{p.relative_to(ESLAW_DIR / 'Rules').with_suffix('').as_posix().replace('/', '.')}"
+        for p in sorted((ESLAW_DIR / "Rules").rglob("*.lean"))
+    )
     root_imports.append("import EsLaw.Refs")
     root_imports.append("import EsLaw.Faults")
     (ROOT / "EsLaw.lean").write_text("\n".join(root_imports) + "\n", encoding="utf-8")

@@ -27,6 +27,18 @@ export interface Summary {
     by_family: Record<string, number>;
     by_kind: Record<string, number>;
     by_law: Record<string, number>;
+    snapshot?: BoeSnapshot | null;
+}
+
+export interface BoeSnapshot {
+    oldest_boe_update: string;
+    newest_boe_update: string;
+}
+
+export interface SharedProps {
+    name: string;
+    boeSnapshot: BoeSnapshot | null;
+    [key: string]: unknown;
 }
 
 export interface CorpusLaw {
@@ -41,6 +53,7 @@ export interface CorpusLaw {
     subdivisions: number;
     refs_proved: number;
     faults: number;
+    boe_last_update?: string;
 }
 
 export interface CalculatorMeta {

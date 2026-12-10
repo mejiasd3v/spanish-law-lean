@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 29/1987, de 18 de diciembre, del Impuesto sobre Sucesiones y Donaciones. (BOE-A-1987-28141)
 ELI: https://www.boe.es/eli/es/l/1987/12/18/29
+BOE consolidated text last updated: 2026-01-15.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.ISD
@@ -135,7 +137,7 @@ noncomputable def «a40» : Sec := ⟨"BOE-A-1987-28141/a40", .inForce, [("1", .
 noncomputable def «da1» : Sec := ⟨"BOE-A-1987-28141/da1", .inForce, []⟩
 
 /-- Disposición adicional segunda (BOE block `segunda`, introduced by `BOE-A-2021-11473`) -/
-noncomputable def «da2» : Sec := ⟨"BOE-A-1987-28141/da2", .inForce, [("Uno", .inForce), ("Uno/1", .inForce), ("Uno/1/a", .inForce), ("Uno/1/b", .inForce), ("Uno/1/c", .inForce), ("Uno/1/d", .inForce), ("Uno/1/e", .inForce), ("Uno/2", .inForce), ("Uno/3", .inForce), ("Dos", .inForce)]⟩
+noncomputable def «da2» : Sec := ⟨"BOE-A-1987-28141/da2", .inForce, [("Uno", .inForce), ("Uno/1", .inForce), ("Uno/1/a", .inForce), ("Uno/1/b", .inForce), ("Uno/1/c", .inForce), ("Uno/1/d", .inForce), ("Uno/1/e", .inForce), ("Uno/2", .inForce), ("Uno/3", .inForce), ("Uno/3/1º", .inForce), ("Uno/3/2º", .inForce), ("Dos", .inForce)]⟩
 
 /-- Disposición transitoria primera (BOE block `primera-2`, introduced by `BOE-A-1987-28141`) -/
 noncomputable def «dt1» : Sec := ⟨"BOE-A-1987-28141/dt1", .inForce, []⟩
@@ -179,7 +181,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-1987-28141/", [indexPart], by decide +kernel⟩
 
-/-- 53 provisions and 138 subdivisions. -/
-theorem size : all.length = 53 ∧ (all.map (fun s => s.subs.length)).sum = 138 := by decide +kernel
+/-- 53 provisions and 140 subdivisions. -/
+theorem size : all.length = 53 ∧ (all.map (fun s => s.subs.length)).sum = 140 := by decide +kernel
 
 end EsLaw.Laws.ISD

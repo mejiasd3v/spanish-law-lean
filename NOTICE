@@ -1,0 +1,56 @@
+Ley Probada: Spanish Law in Lean 4 (spanish-law-lean)
+Copyright 2026 MejiasDev
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The license covers the original work in this repository: the Lean 4 kernel
+definitions, proofs, and models, the Python pipeline, and the web application
+code written for this project.
+
+--------------------------------------------------------------------------
+Legislative data: Agencia Estatal Boletín Oficial del Estado (BOE)
+--------------------------------------------------------------------------
+
+Basado en datos de la Agencia Estatal Boletín Oficial del Estado
+(https://www.boe.es).
+
+The statute structure, provision identifiers, status values, cross-references,
+and quoted text in this repository derive from the BOE Open Data consolidated
+legislation API (https://www.boe.es/datosabiertos). That information is reused
+under the BOE "Condiciones de reutilización"
+(https://www.boe.es/informacion/aviso_legal/index.php), which apply in
+addition to the Apache License and take precedence for the BOE-derived
+content. In particular:
+
+- The legislative texts used here are consolidated texts "de carácter
+  meramente informativo". Only the texts published in the official electronic
+  edition of the Boletín Oficial del Estado are official and authentic.
+- This project is not an official source. The Agencia Estatal Boletín Oficial
+  del Estado does not participate in, sponsor, or support it.
+- Everything beyond the official text is this project's own work and is not
+  part of the original information: the Lean encoding, the classification of
+  provisions and rules, the detected faults, the tax models, and every theorem.
+- Each law is a snapshot. The date on which the BOE last updated the
+  consolidated text of each law is recorded with the generated data. The law
+  may have changed since that date.
+
+Bill metadata derives from the open data of the Cortes Generales (Senado de
+España, https://www.senado.es).
+
+--------------------------------------------------------------------------
+Third-party material
+--------------------------------------------------------------------------
+
+- The kernel design in EsLaw/Kernel is adapted from lexifina/lean-us-law
+  (https://github.com/lexifina/lean-us-law), dedicated to the public domain
+  under CC0 1.0.
+- The web application in web/ started from the "Laravel for Go" application
+  starter, copyright Laravel Holdings Inc., under the MIT License (see
+  web/LICENSE.md). Its Go and JavaScript dependencies keep their own licenses.
+
+--------------------------------------------------------------------------
+No legal advice
+--------------------------------------------------------------------------
+
+Nothing in this repository is legal or tax advice. A machine-checked theorem
+proves a property of this project's formal model of a legal text. It does not
+establish how a court or the tax administration reads or applies that text.

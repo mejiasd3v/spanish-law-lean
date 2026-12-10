@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto de 14 de septiembre de 1882 por el que se aprueba la Ley de Enjuiciamiento Criminal. (BOE-A-1882-6036)
 ELI: https://www.boe.es/eli/es/rd/1882/09/14/(1)
+BOE consolidated text last updated: 2026-04-09.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LECrim

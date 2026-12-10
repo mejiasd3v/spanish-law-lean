@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso-administrativa. (BOE-A-1998-16718)
 ELI: https://www.boe.es/eli/es/l/1998/07/13/29
+BOE consolidated text last updated: 2026-03-05.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LJCA

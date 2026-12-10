@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto Legislativo 1/1993, de 24 de septiembre, por el que se aprueba el Texto refundido de la Ley del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados. (BOE-A-1993-25359)
 ELI: https://www.boe.es/eli/es/rdlg/1993/09/24/1
+BOE consolidated text last updated: 2026-12-01.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.ITPAJD

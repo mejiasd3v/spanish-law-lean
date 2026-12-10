@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Stage 1: Build Vite + React + Inertia frontend assets
+# Stage 1: Build Vite + React + Inertia frontend assets and the self-contained SSR bundle
 FROM node:22-slim AS assets
 WORKDIR /build
 
@@ -10,7 +10,7 @@ RUN npm ci
 COPY tsconfig.json vite.config.ts ./
 COPY resources ./resources
 COPY public ./public
-RUN npm run build
+RUN npm run build:ssr
 
 # Stage 2: Build stateless single-binary Laravel Go backend (with embedded corpus data & views)
 FROM golang:1.27-bookworm AS backend
@@ -32,6 +32,8 @@ WORKDIR /app
 
 COPY --from=backend /build/app /app/app
 COPY --from=assets /build/public /app/public
+COPY --from=assets /build/bootstrap/ssr /app/bootstrap/ssr
+COPY --from=assets /usr/local/bin/node /usr/local/bin/node
 RUN mkdir -p /app/storage/framework/sessions /app/storage/logs
 
 RUN cat <<'EOF' > /app/entrypoint.sh && chmod +x /app/entrypoint.sh
@@ -48,10 +50,14 @@ if [ -z "${APP_KEY:-}" ]; then
   export APP_KEY="$(/app/app key:generate --show)"
 fi
 
+# Inertia SSR server on 127.0.0.1:13714. If it is down, the app falls back to client rendering.
+node /app/bootstrap/ssr/app.js &
+
 exec /app/app
 EOF
 
-ENV APP_NAME="EsLaw · Ley Española en Lean 4" \
+ENV APP_NAME="Ley Probada" \
+    APP_URL="https://leyprobada.mejiasdev.com" \
     APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
@@ -62,7 +68,8 @@ ENV APP_NAME="EsLaw · Ley Española en Lean 4" \
     WORKFLOW_STORE=memory \
     SEARCH_ENGINE=discard \
     BROADCAST_CONNECTION=discard \
-    INERTIA_SSR=false \
+    INERTIA_SSR=true \
+    NODE_ENV=production \
     SERVER_HOST=0.0.0.0
 
 EXPOSE 8000

@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común. (BOE-A-1992-26318)
 ELI: https://www.boe.es/eli/es/l/1992/11/26/30
+BOE consolidated text last updated: 2026-10-14.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LRJPAC1992
