@@ -25,12 +25,12 @@ func Registry() []CalculatorMeta {
 			LawRef:      "Ley 35/2006 (BOE 2026)",
 			BoeID:       "BOE-A-2006-20764",
 			Status:      "live",
-			Description: "Liquidación al céntimo (Arts. 19, 20, 56–60, 63, 66, 74, 76 y 96) con curva del tipo marginal y verificación frente a Lean 4.",
+			Description: "Tributación individual 2026 al céntimo: rendimientos del trabajo, mínimos personales y familiares, escalas estatales, deducción de la DA 61.ª y obligación de declarar. La parte autonómica usa una escala de referencia, no la de tu comunidad.",
 			Href:        "/calculadoras/irpf",
 			Highlights: []string{
-				"Escalas estatal, autonómica y del ahorro (2026)",
-				"Reducción Art. 20 y pico marginal del 66 %",
-				"8 teoremas probados en Lean 4",
+				"Escalas de los Arts. 63, 65, 66 y 76",
+				"Art. 20 y DA 61.ª: marginal del 86 % a 18.400 €",
+				"Motor Go contrastado con 333 casos de Lean 4",
 			},
 		},
 		{
@@ -89,7 +89,7 @@ func Registry() []CalculatorMeta {
 			Href:        "/calculadoras",
 			Highlights: []string{
 				"Reducciones por parentesco (Art. 20)",
-				"Tarifa estatal 7,65 %–34 %",
+				"Tarifa estatal del 7,65 % al 34 %",
 				"Coeficientes multiplicadores",
 			},
 		},
