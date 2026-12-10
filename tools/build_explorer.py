@@ -15,9 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import re
 import sys
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -72,26 +70,9 @@ def load_data(summary_path: Path, faults_path: Path) -> tuple[dict[str, Any], li
     return summary, faults
 
 
-def snapshot_utc() -> str:
-    """Latest BOE `fecha_actualizacion` across the cached registry laws.
-
-    The page shows the age of the BOE data it was built from, not the wall-clock build time,
-    so regenerating from the same snapshot is byte-identical.
-    """
-    stamps: list[str] = []
-    for boe_id in sorted(LAW_NAMES_BY_BOE):
-        meta = ROOT / "data" / "boe" / boe_id / "metadatos.xml"
-        if meta.exists():
-            m = re.search(r"<fecha_actualizacion>(\d{8}T\d{6})Z</fecha_actualizacion>", meta.read_text(encoding="utf-8"))
-            if m:
-                stamps.append(m.group(1))
-    if not stamps:
-        return "unknown"
-    return datetime.strptime(max(stamps), "%Y%m%dT%H%M%S").strftime("%Y-%m-%d %H:%M UTC")
-
-
 def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
-    generated_utc = snapshot_utc()
+    snapshot = summary.get("snapshot") or {}
+    snapshot_range = f"{snapshot.get('oldest_boe_update', '?')} to {snapshot.get('newest_boe_update', '?')}"
 
     # Build law metadata map covering all laws appearing in faults/summary
     law_meta: dict[str, dict[str, str]] = {}
@@ -108,7 +89,6 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
         "faults": faults,
         "law_meta": law_meta,
         "families": list(ALL_FAMILIES),
-        "generated_utc": generated_utc,
     }
     embedded_json = safe_json_for_script(payload)
 
@@ -963,7 +943,8 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
         </p>
       </div>
       <div class="header-meta">
-        <span>BOE snapshot {html.escape(generated_utc)}</span>
+        <span>BOE texts last updated {html.escape(snapshot_range)}</span>
+        <span>Basado en datos de la Agencia Estatal Boletín Oficial del Estado (<a href="https://www.boe.es" target="_blank" rel="noopener noreferrer">https://www.boe.es</a>)</span>
         <span>Source: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener noreferrer">BOE Open Data API</a></span>
       </div>
     </div>

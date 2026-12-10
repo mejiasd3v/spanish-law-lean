@@ -11,6 +11,9 @@ namespace EsLaw.Refs.LOPJ
 open EsLaw
 
 noncomputable def refs_0 : List Ref := [
+  ⟨⟨EsLaw.Laws.LOPJ.«a7», "", none⟩, ⟨EsLaw.Const.CE.«a53», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a9», "", none⟩, ⟨EsLaw.Const.CE.«a82», "6", some 5⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a11», "", none⟩, ⟨EsLaw.Const.CE.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a22bis», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a22», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a22bis», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a22quinquies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a22ter», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a22bis», "", none⟩⟩,
@@ -54,6 +57,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LOPJ.«a227», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a68», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a227», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a77», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a236nonies», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a610ter», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a241», "", none⟩, ⟨EsLaw.Const.CE.«a53», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a258», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a255», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a293», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a61», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a305», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a301», "2", some 1⟩⟩,
@@ -75,27 +79,30 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LOPJ.«a333», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a330», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a334», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a311», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a335», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a333», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a342bis», "", none⟩, ⟨EsLaw.Const.CE.«a18», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a346», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a344», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a357», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a360bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a358», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a356», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a360», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a356», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a379», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a420», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a401», "", none⟩, ⟨EsLaw.Const.CE.«a127», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a404bis», "", none⟩, ⟨EsLaw.Const.CE.«a123», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a409», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a406», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a416», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a417», "5", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a5», "1", some 0⟩⟩,
-  ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a296», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a296», "", none⟩⟩
+]
+theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
+theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
+
+noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a389», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a394», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a417», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a427», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a417», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a317», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a389», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a221», "3", some 2⟩⟩
-]
-theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
-theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
-
-noncomputable def refs_1 : List Ref := [
+  ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a221», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a418», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a427», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a422», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a421», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a435», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a439quater», "", none⟩⟩,
@@ -132,15 +139,17 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.LOPJ.«a579», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a389», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a582», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a579», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a593», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a589», "5", some 4⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a598», "", none⟩, ⟨EsLaw.Const.CE.«a18», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a598bis», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a570», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a599», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a595», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a610ter», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a236octies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a610ter», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a638», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«a615», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a560», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«a630», "", none⟩, ⟨EsLaw.Const.CE.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«da3», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a78», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«da17», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a200», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«da22», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a344», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.LOPJ.«da25», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a152», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LOPJ.«da25», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a152», "2/3º", some 18⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«dt6», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a37», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«dt8», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a357», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPJ.«dt8», "", none⟩, ⟨EsLaw.Laws.LOPJ.«a356», "", none⟩⟩,
@@ -162,5 +171,5 @@ noncomputable def refs_1 : List Ref := [
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
 theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
 
-noncomputable def count : Nat := 142
+noncomputable def count : Nat := 151
 end EsLaw.Refs.LOPJ

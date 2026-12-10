@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido. (BOE-A-1992-28740)
 ELI: https://www.boe.es/eli/es/l/1992/12/28/37
+BOE consolidated text last updated: 2026-12-04.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IVA
@@ -267,7 +269,7 @@ noncomputable def «a82» : Sec := ⟨"BOE-A-1992-28740/a82", .inForce, [("1", .
 noncomputable def «a83» : Sec := ⟨"BOE-A-1992-28740/a83", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/1ª", .inForce), ("2/2ª", .inForce), ("2/3ª", .inForce), ("2/4ª", .inForce), ("2/4ª/a", .inForce), ("2/4ª/b", .inForce), ("2/4ª/c", .inForce), ("2/4ª/d", .inForce), ("2/4ª/e", .inForce), ("2/5ª", .inForce), ("2/6ª", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 
 /-- Artículo 84 (BOE block `a84`, introduced by `BOE-A-2022-22128`) -/
-noncomputable def «a84» : Sec := ⟨"BOE-A-1992-28740/a84", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/2º/a", .inForce), ("1/2º/b", .inForce), ("1/2º/c", .inForce), ("1/2º/d", .inForce), ("1/2º/e", .inForce), ("1/2º/f", .inForce), ("1/2º/g", .inForce), ("1/3º", .inForce), ("1/3º/a", .inForce), ("1/3º/b", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a84» : Sec := ⟨"BOE-A-1992-28740/a84", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/2º/a", .inForce), ("1/2º/b", .inForce), ("1/2º/c", .inForce), ("1/2º/d", .inForce), ("1/2º/e", .inForce), ("1/2º/f", .inForce), ("1/2º/g", .inForce), ("1/3º", .inForce), ("1/3º/a", .inForce), ("1/3º/b", .inForce), ("1/4º", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 
 /-- Artículo 85 (BOE block `a85`, introduced by `BOE-A-1992-28740`) -/
 noncomputable def «a85» : Sec := ⟨"BOE-A-1992-28740/a85", .inForce, []⟩
@@ -291,7 +293,7 @@ noncomputable def «a90» : Sec := ⟨"BOE-A-1992-28740/a90", .inForce, [("1", .
 noncomputable def «a91» : Sec := ⟨"BOE-A-1992-28740/a91", .inForce, [("Uno", .inForce), ("Uno/1", .inForce), ("Uno/1/1º", .inForce), ("Uno/1/1º/a", .inForce), ("Uno/1/1º/b", .inForce), ("Uno/1/2º", .inForce), ("Uno/1/3º", .inForce), ("Uno/1/4º", .inForce), ("Uno/1/5º", .inForce), ("Uno/1/6º", .inForce), ("Uno/1/6º/a", .inForce), ("Uno/1/6º/b", .suppressed), ("Uno/1/6º/c", .inForce), ("Uno/1/7º", .inForce), ("Uno/1/8º", .inForce), ("Uno/2", .inForce), ("Uno/2/1º", .inForce), ("Uno/2/2º", .inForce), ("Uno/2/3º", .inForce), ("Uno/2/4º", .inForce), ("Uno/2/5º", .inForce), ("Uno/2/6º", .inForce), ("Uno/2/7º", .inForce), ("Uno/2/8º", .inForce), ("Uno/2/9º", .inForce), ("Uno/2/10º", .inForce), ("Uno/2/10º/a", .inForce), ("Uno/2/10º/b", .inForce), ("Uno/2/10º/c", .inForce), ("Uno/2/11º", .inForce), ("Uno/2/12º", .inForce), ("Uno/2/13º", .inForce), ("Uno/3", .inForce), ("Uno/3/1º", .inForce), ("Uno/3/2º", .inForce), ("Uno/3/3º", .inForce), ("Uno/4", .inForce), ("Uno/4/1º", .inForce), ("Uno/4/2º", .inForce), ("Uno/5", .inForce), ("Dos", .inForce), ("Dos/1", .inForce), ("Dos/1/1º", .inForce), ("Dos/1/1º/a", .inForce), ("Dos/1/1º/b", .inForce), ("Dos/1/1º/c", .inForce), ("Dos/1/1º/d", .inForce), ("Dos/1/1º/e", .inForce), ("Dos/1/1º/f", .inForce), ("Dos/1/1º/g", .inForce), ("Dos/1/2º", .inForce), ("Dos/1/2º/a", .inForce), ("Dos/1/2º/b", .inForce), ("Dos/1/2º/c", .inForce), ("Dos/1/3º", .inForce), ("Dos/1/4º", .inForce), ("Dos/1/5º", .inForce), ("Dos/1/6º", .inForce), ("Dos/2", .inForce), ("Dos/2/1º", .inForce), ("Dos/2/2º", .inForce), ("Dos/2/3º", .inForce), ("Tres", .inForce), ("Cuatro", .inForce)]⟩
 
 /-- Artículo 92 (BOE block `a92`, introduced by `BOE-A-2014-12329`) -/
-noncomputable def «a92» : Sec := ⟨"BOE-A-1992-28740/a92", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/4º", .inForce), ("2", .inForce)]⟩
+noncomputable def «a92» : Sec := ⟨"BOE-A-1992-28740/a92", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/3º", .inForce), ("1/4º", .inForce), ("2", .inForce)]⟩
 
 /-- Artículo 93 (BOE block `a93`, introduced by `BOE-A-2017-12902`) -/
 noncomputable def «a93» : Sec := ⟨"BOE-A-1992-28740/a93", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
@@ -375,7 +377,7 @@ noncomputable def «a117bis» : Sec := ⟨"BOE-A-1992-28740/a117bis", .inForce, 
 noncomputable def «a118» : Sec := ⟨"BOE-A-1992-28740/a118", .inForce, []⟩
 
 /-- Artículo 119 (BOE block `a119`, introduced by `BOE-A-2021-6872`) -/
-noncomputable def «a119» : Sec := ⟨"BOE-A-1992-28740/a119", .inForce, [("1", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/1º/a", .inForce), ("2/1º/b", .inForce), ("2/4º", .inForce), ("2/5º", .inForce), ("2/6º", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
+noncomputable def «a119» : Sec := ⟨"BOE-A-1992-28740/a119", .inForce, [("1", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/2º", .inForce), ("2/2º/a", .inForce), ("2/2º/b", .inForce), ("2/3º", .inForce), ("2/4º", .inForce), ("2/5º", .inForce), ("2/6º", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 
 /-- Artículo 119 bis (BOE block `a119bis`, introduced by `BOE-A-2021-6872`) -/
 noncomputable def «a119bis» : Sec := ⟨"BOE-A-1992-28740/a119bis", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/3º", .inForce), ("2", .inForce)]⟩
@@ -776,7 +778,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-1992-28740/", [indexPart], by decide +kernel⟩
 
-/-- 252 provisions and 1551 subdivisions. -/
-theorem size : all.length = 252 ∧ (all.map (fun s => s.subs.length)).sum = 1551 := by decide +kernel
+/-- 252 provisions and 1555 subdivisions. -/
+theorem size : all.length = 252 ∧ (all.map (fun s => s.subs.length)).sum = 1555 := by decide +kernel
 
 end EsLaw.Laws.IVA

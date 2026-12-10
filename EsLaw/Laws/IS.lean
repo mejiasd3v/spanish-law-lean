@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades. (BOE-A-2014-12328)
 ELI: https://www.boe.es/eli/es/l/2014/11/27/27
+BOE consolidated text last updated: 2026-11-23.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IS
@@ -96,7 +98,7 @@ noncomputable def «a27» : Sec := ⟨"BOE-A-2014-12328/a27", .inForce, [("1", .
 noncomputable def «a28» : Sec := ⟨"BOE-A-2014-12328/a28", .inForce, []⟩
 
 /-- Artículo 29 (BOE block `a29`, introduced by `BOE-A-2024-26694`) -/
-noncomputable def «a29» : Sec := ⟨"BOE-A-2014-12328/a29", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/d/1ª", .inForce), ("4/d/2ª", .inForce), ("4/d/3ª", .inForce), ("4/e", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
+noncomputable def «a29» : Sec := ⟨"BOE-A-2014-12328/a29", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/a/1º", .inForce), ("4/a/2º", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/d/1ª", .inForce), ("4/d/2ª", .inForce), ("4/d/3ª", .inForce), ("4/e", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 
 /-- Artículo 30 (BOE block `a30`, introduced by `BOE-A-2021-21653`) -/
 noncomputable def «a30» : Sec := ⟨"BOE-A-2014-12328/a30", .inForce, [("1", .inForce), ("2", .inForce)]⟩
@@ -659,7 +661,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2014-12328/", [indexPart], by decide +kernel⟩
 
-/-- 213 provisions and 1287 subdivisions. -/
-theorem size : all.length = 213 ∧ (all.map (fun s => s.subs.length)).sum = 1287 := by decide +kernel
+/-- 213 provisions and 1289 subdivisions. -/
+theorem size : all.length = 213 ∧ (all.map (fun s => s.subs.length)).sum = 1289 := by decide +kernel
 
 end EsLaw.Laws.IS

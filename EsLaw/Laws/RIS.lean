@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto 634/2015, de 10 de julio, por el que se aprueba el Reglamento del Impuesto sobre Sociedades. (BOE-A-2015-7771)
 ELI: https://www.boe.es/eli/es/rd/2015/07/10/634
+BOE consolidated text last updated: 2026-05-29.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.RIS

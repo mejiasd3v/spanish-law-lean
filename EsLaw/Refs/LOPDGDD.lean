@@ -1,4 +1,5 @@
 import EsLaw.Kernel.Basic
+import EsLaw.Const.CE
 import EsLaw.Laws.ET
 import EsLaw.Laws.LOPD1999
 import EsLaw.Laws.LOPDGDD
@@ -11,6 +12,7 @@ namespace EsLaw.Refs.LOPDGDD
 open EsLaw
 
 noncomputable def refs_0 : List Ref := [
+  ⟨⟨EsLaw.Laws.LOPDGDD.«a1», "", none⟩, ⟨EsLaw.Const.CE.«a18», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.LOPDGDD.«a2», "", none⟩, ⟨EsLaw.Laws.LOPDGDD.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LOPDGDD.«a8», "", none⟩, ⟨EsLaw.Laws.LOPDGDD.«a6», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LOPDGDD.«a12», "", none⟩, ⟨EsLaw.Laws.LOPDGDD.«a13», "", none⟩⟩,
@@ -68,5 +70,5 @@ noncomputable def refs_0 : List Ref := [
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 53
+noncomputable def count : Nat := 54
 end EsLaw.Refs.LOPDGDD

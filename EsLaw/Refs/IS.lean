@@ -8,6 +8,7 @@ import EsLaw.Laws.IS
 import EsLaw.Laws.ITPAJD
 import EsLaw.Laws.IVA
 import EsLaw.Laws.LGT
+import EsLaw.Laws.RGAT
 import EsLaw.Laws.RIRPF
 
 /-! Verified live cross-references originating in Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades. (BOE-A-2014-12328). -/
@@ -213,6 +214,7 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IS.«da4», "", none⟩, ⟨EsLaw.Laws.IS.«a106», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«da5», "", none⟩, ⟨EsLaw.Laws.IS.«a40», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«da5», "", none⟩, ⟨EsLaw.Laws.IS.«a33», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IS.«da9», "", none⟩, ⟨EsLaw.Laws.RGAT.«a44», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«da10», "", none⟩, ⟨EsLaw.Laws.IS.«a26», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«da13», "", none⟩, ⟨EsLaw.Laws.IS.«a130», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«da15», "", none⟩, ⟨EsLaw.Laws.IS.«a11», "", none⟩⟩,
@@ -264,13 +266,13 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IS.«dt30», "", none⟩, ⟨EsLaw.Laws.IS.«a115», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt32», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a68», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt32», "", none⟩, ⟨EsLaw.Laws.IRPF.«a25», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IS.«dt33», "", none⟩, ⟨EsLaw.Laws.IS.«a13», "1/a", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.IS.«dt33», "", none⟩, ⟨EsLaw.Laws.IS.«a14», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.IS.«dt33», "", none⟩, ⟨EsLaw.Laws.IS.«a13», "1/a", some 1⟩⟩
 ]
 theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
 theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
 
 noncomputable def refs_3 : List Ref := [
+  ⟨⟨EsLaw.Laws.IS.«dt33», "", none⟩, ⟨EsLaw.Laws.IS.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt33», "", none⟩, ⟨EsLaw.Laws.IS.«a130», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt34», "", none⟩, ⟨EsLaw.Laws.IS.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt34», "", none⟩, ⟨EsLaw.Laws.IS.«a11», "", none⟩⟩,
@@ -292,7 +294,7 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IS.«dt39», "", none⟩, ⟨EsLaw.Laws.IS.«a130», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt40», "", none⟩, ⟨EsLaw.Laws.IS.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt41», "", none⟩, ⟨EsLaw.Laws.IS.«a29», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IS.«dt41», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IS.«dt41», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a19», "1/1º", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt42», "", none⟩, ⟨EsLaw.Laws.IS.«a36», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt43», "", none⟩, ⟨EsLaw.Laws.IS.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IS.«dt44», "", none⟩, ⟨EsLaw.Laws.IS.«a29», "1", some 0⟩⟩,
@@ -301,5 +303,5 @@ noncomputable def refs_3 : List Ref := [
 theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
 theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
 
-noncomputable def count : Nat := 266
+noncomputable def count : Nat := 267
 end EsLaw.Refs.IS

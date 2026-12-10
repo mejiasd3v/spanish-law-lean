@@ -2,6 +2,7 @@ import EsLaw.Kernel.Basic
 import EsLaw.Laws.CP
 import EsLaw.Laws.LEC
 import EsLaw.Laws.LGT
+import EsLaw.Laws.RGAT
 import EsLaw.Laws.RGR
 
 /-! Verified live cross-references originating in Real Decreto 939/2005, de 29 de julio, por el que se aprueba el Reglamento General de Recaudación. (BOE-A-2005-14803). -/
@@ -135,6 +136,7 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGR.«a124bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a62», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a125», "", none⟩, ⟨EsLaw.Laws.LGT.«a175», "2", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a126», "", none⟩, ⟨EsLaw.Laws.LGT.«a43», "1/f", some 6⟩⟩,
+  ⟨⟨EsLaw.Laws.RGR.«a126», "", none⟩, ⟨EsLaw.Laws.RGAT.«a74», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a182», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a62», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a62», "5", some 6⟩⟩,
@@ -142,7 +144,6 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGR.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a177», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a40», "5", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«a128», "", none⟩, ⟨EsLaw.Laws.CP.«a125», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGR.«da2», "", none⟩, ⟨EsLaw.Laws.LGT.«a10», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGR.«dt2», "", none⟩, ⟨EsLaw.Laws.RGR.«a10», "", none⟩⟩
 ]
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel

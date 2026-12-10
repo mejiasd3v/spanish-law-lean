@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from corpus import BY_BOE_ID, PHASE1_LAWS, load_parsed_laws
@@ -108,6 +109,16 @@ EXPLICIT_STATUTE_NUM_RE = re.compile(
 AMENDING_QUOTE_RE = re.compile(r"«[^»]*»")
 
 # Detect inline enumerations like "a)", "a’)", "a'')", "a’’)", "aa)", "1)", "1.º)", "1.°)", "2.ª)", "ii)", "3.ºg)"
+# Citation forms CITE_RE never attempts (counted, not resolved): plural "artículos 12 y 13", abbreviated
+# "art. 12", and disposiciones ("disposición adicional tercera").
+UNATTEMPTED_FORMS = {
+    "plural_articulos": re.compile(r"\bart[íi]culos\s+\d", re.IGNORECASE),
+    "abbreviated_art": re.compile(r"\barts?\.\s*\d", re.IGNORECASE),
+    "disposicion": re.compile(
+        r"\bdisposici[óo]n(?:es)?\s+(?:adicional|transitoria|derogatoria|final)(?:es)?\s+(?!de\b)\w", re.IGNORECASE
+    ),
+}
+
 LIST_PAREN_RE = re.compile(
     r"(?:(?:^|[\s,;:\.])(?:[ivxlcdm]+|[a-zñ]\s*(?:bis|ter|quater|[´'’]{1,2})|\d+\.?[ºª°]|[a-zñ]{1,2}|\d{1,2})|[ºª°][a-zñA-ZÑ])\)",
     re.IGNORECASE,
@@ -166,6 +177,62 @@ ANAPHORIC_PRE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# "de dicha Ley", "del citado Reglamento", "de la misma Ley": the target law is named earlier in the text
+ANAPHORIC_TAIL_RE = re.compile(
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*(?:de\s+la\s+|del\s+|de\s+los\s+|de\s+las\s+|de\s+)?"
+    r"(?:esa|dicha|dicho|citad[oa]|referid[oa]|mencionad[oa]|anterior|mism[oa]|su|este\s+Reglamento|reglamento\s+citado)\b",
+    re.IGNORECASE,
+)
+
+# Statute designations used to rank out-of-corpus citations (broader than EXPLICIT_STATUTE_NUM_RE on purpose;
+# it does not affect resolution).
+DESIGNATION_RE = re.compile(
+    r"\b(?P<rango>Ley\s+Org[áa]nica|Real\s+Decreto\s+Legislativo|Real\s+Decreto[\s-]+[Ll]ey|Real\s+Decreto|"
+    r"Decreto\s+Legislativo|Decreto[\s-]+[Ll]ey|Decreto|Ley|Orden|"
+    r"(?:Reglamento|Directiva)(?:\s*\((?:UE|CE|CEE|Euratom)\))?(?:\s+n\.?\s*[º°o]\.?)?)"
+    r"\s+(?P<num>(?:[A-Z]{2,4}/)?\d+/\d{2,4}(?:/(?:CE|UE|CEE))?)",
+)
+CANON_RANGO = {
+    "ley orgánica": "Ley Orgánica", "ley organica": "Ley Orgánica",
+    "real decreto legislativo": "Real Decreto Legislativo", "real decreto-ley": "Real Decreto-ley",
+    "real decreto ley": "Real Decreto-ley", "real decreto": "Real Decreto", "decreto legislativo": "Decreto Legislativo",
+    "decreto-ley": "Decreto-ley", "decreto ley": "Decreto-ley", "decreto": "Decreto", "ley": "Ley", "orden": "Orden",
+}
+
+
+def normalize_designation(rango: str, num: str) -> str:
+    """'Real  Decreto Legislativo', '4/2004' -> 'Real Decreto Legislativo 4/2004'; EU acts keep their prefix."""
+    r = re.sub(r"\s+", " ", rango).strip()
+    canon = CANON_RANGO.get(r.lower().replace(" - ", "-"))
+    if canon is None:  # Reglamento (UE) n.º / Directiva
+        r = re.sub(r"\s+n\.?\s*[º°o]\.?$", "", r)
+        canon = re.sub(r"\s*\(", " (", r)
+    return f"{canon} {num}"
+
+
+LABEL_CONNECTORS = {"de", "del", "la", "las", "los", "el", "y", "e", "a", "sobre", "para"}
+
+
+def external_citation_label(tail: str) -> str:
+    """Best-effort name of the out-of-corpus statute a citation tail points at."""
+    m_prep = PREP_QUAL_RE.match(tail[:180])
+    after = m_prep.group(1) if m_prep else tail
+    m = DESIGNATION_RE.search(after[:165])
+    if m:
+        return normalize_designation(m.group("rango"), m.group("num"))
+    # Keep the title-like prefix: capitalized words joined by connectors ("Ley de Arrendamientos Urbanos se ...")
+    words = re.split(r"[,;.(«:]", after.strip(), maxsplit=1)[0].split()
+    kept: list[str] = []
+    for i, w in enumerate(words[:14]):
+        if i == 0 or w[:1].isupper() or w.lower() in LABEL_CONNECTORS or (i == 1 and kept[0].lower() == "texto"):
+            kept.append(w)
+        else:
+            break
+    while len(kept) > 1 and kept[-1].lower() in LABEL_CONNECTORS:
+        kept.pop()
+    return " ".join(kept)[:80]
+
+
 PARENT_LEY_DEL_IMPUESTO_RE = re.compile(
     rf"^\s*{SUBCITE_PREFIX_RE}\s*de\s+la\s+Ley\s+del\s+Impuesto\b",
     re.IGNORECASE,
@@ -183,18 +250,19 @@ def resolve_target_law(
     tail: str,
     law_matchers: list[tuple[str, re.Pattern]],
     num_matchers: dict[str, list[re.Pattern]],
-) -> tuple[str | None, bool]:
-    """Return (target_boe_id, is_explicit_external).
+) -> tuple[str | None, bool, str]:
+    """Return (target_boe_id, is_explicit_external, reason).
 
-    Returns (None, True) when the citation clearly names an external law outside our Phase 1 corpus.
+    Returns (None, True, reason) when the citation names a law outside the corpus or cannot be attributed.
+    `reason` records which rule decided, for the gap metrics in results/summary.json.
     """
     # 1. Explicit self-reference ("de esta Ley", "de este Código", "de este Reglamento")
     if SELF_LAW_RE.match(tail):
         # Guard: if a Reglamento says "de esta Ley", that's unusual/external unless truly self; keep self only if matching kind
         if src_boe_id in REGLAMENTO_BOE_IDS and re.match(r"^\s*de\s+(?:esta|la\s+presente)\s+Ley\b", tail, re.I):
             parent = PARENT_LAW_BY_REGLAMENTO.get(src_boe_id)
-            return (parent, True) if parent else (None, True)
-        return src_boe_id, False
+            return (parent, True, "reglamento_parent") if parent else (None, True, "ambiguous_self")
+        return src_boe_id, False, "self"
 
     # 2. Check if tail names one of our known corpus laws
     qual_window = tail[:180]
@@ -208,34 +276,39 @@ def resolve_target_law(
             and PARENT_LEY_DEL_IMPUESTO_RE.match(qual_window)
             and not re.match(r"^Ley\s+del\s+Impuesto\b[^;]{0,30}aprobado\s+por", after_prep, re.I)
         ):
-            return PARENT_LAW_BY_REGLAMENTO[src_boe_id], True
+            return PARENT_LAW_BY_REGLAMENTO[src_boe_id], True, "reglamento_parent"
 
         # Check if an explicit statute number (e.g. "Real Decreto Legislativo 4/2004", "Real Decreto 2028/1985",
         # "Ley 230/1963") appears in the qualifier BEFORE any finite verb clause. If so, ONLY allow a corpus law
         # whose number pattern matches it!
-        m_exnum = EXPLICIT_STATUTE_NUM_RE.search(after_prep[:165])
+        window = after_prep[:165]
+        m_exnum = EXPLICIT_STATUTE_NUM_RE.search(window)
         if m_exnum:
+            # The corpus number must be the FIRST statute named: in "artículo 2 de la Ley 47/2003, ...,
+            # y del artículo 95 de la Ley 58/2003" the first citation is to Ley 47/2003, not the LGT.
             for bid, pats in num_matchers.items():
-                if any(p.search(after_prep[:165]) for p in pats):
-                    return bid, (bid != src_boe_id)
+                if any(p.match(window, m_exnum.start()) for p in pats):
+                    return bid, (bid != src_boe_id), "corpus_number"
             # Named an explicit statute number NOT in our corpus (e.g. RDL 4/2004, RDL 3/2004, RD 2028/1985, Ley 230/1963)
-            return None, True
+            return None, True, "external_number"
 
         for bid, pat in law_matchers:
             m = pat.search(after_prep[:95])
             if m and m.start() <= 55:
-                return bid, (bid != src_boe_id)
+                return bid, (bid != src_boe_id), "corpus_name"
 
     # 3. If tail clearly references some OTHER external law (or anaphoric "de dicha Ley" / "de esa ley"), skip it
     if EXTERNAL_LAW_HINT_RE.match(tail):
-        return None, True
+        if ANAPHORIC_TAIL_RE.match(tail):
+            return None, True, "anaphoric"
+        return None, True, "external_name"
 
     # 4. Preceded by anaphoric qualifier ("su artículo 168", "del referido artículo 60 bis") -> skip bare assumption
     if ANAPHORIC_PRE_RE.search(pre_ctx):
-        return None, True
+        return None, True, "anaphoric"
 
     # 5. Bare citation ("artículo 149", "artículo 35.1") with no external law qualifier -> intra-law
-    return src_boe_id, False
+    return src_boe_id, False, "bare"
 
 
 def build_sub_index(prov: dict) -> dict[str, int]:
@@ -254,6 +327,17 @@ def main() -> int:
     valid_refs: list[dict] = []
     faults: list[dict] = []
     seen_fault_ids: set[str] = set()
+    # Gap metrics: what happened to every citation CITE_RE detected (see results/summary.json "gaps")
+    outcomes: Counter = Counter()
+    unattempted: Counter = Counter()
+    unscanned_citations = 0
+    external: dict[str, dict] = {}
+
+    def note_external(label: str, src_code: str, site: str, reason: str) -> None:
+        e = external.setdefault(label.casefold(), {"citation": label, "reason": reason, "count": 0, "sites": set(), "by_law": Counter()})
+        e["count"] += 1
+        e["sites"].add(site)
+        e["by_law"][src_code] += 1
 
     def add_fault(f: dict) -> None:
         if f["id"] not in seen_fault_ids:
@@ -395,7 +479,12 @@ def main() -> int:
 
             # 4. Scan cross-references in paragraphs (stripping «...» quotes)
             if is_amending_disp:
+                unscanned_citations += sum(len(CITE_RE.findall(strip_guillemet_quotes(p))) for p in prov["paragraphs"])
                 continue
+            for para in prov["paragraphs"]:
+                clean_para = strip_guillemet_quotes(para)
+                for form, rx in UNATTEMPTED_FORMS.items():
+                    unattempted[form] += len(rx.findall(clean_para))
             # Track article numbers explicitly introduced in external citations in this provision
             # (e.g., RGRST a8: "artículos 192 y 193 de la Ley 58/2003", RIVA a38: "artículo 123.uno.A) de la Ley del Impuesto")
             ext_mentioned_nums: set[str] = set()
@@ -420,15 +509,22 @@ def main() -> int:
                     raw_sub1 = m.group("sub1")
                     sub1 = WORD_SUB_MAP.get(raw_sub1.lower(), raw_sub1) if raw_sub1 else None
                     sub2 = m.group("sub2")
+                    if sub2:
+                        sub2 = sub2.replace("°", "º")  # the parser normalizes `1.°` to `1º`
                     tail = m.group("tail") or ""
                     pre_ctx = clean_para[max(0, m.start() - 35) : m.start()]
 
-                    target_boe, is_ext = resolve_target_law(boe_id, pre_ctx, tail, law_matchers, num_matchers)
+                    target_boe, is_ext, reason = resolve_target_law(boe_id, pre_ctx, tail, law_matchers, num_matchers)
                     if target_boe is None or target_boe not in laws:
+                        outcomes[f"unresolved_{reason}"] += 1
+                        if reason in ("external_number", "external_name"):
+                            note_external(external_citation_label(tail), code, f"{boe_id}/{key}", reason)
                         continue
+                    outcomes[f"resolved_{reason}"] += 1
                     # Skip bare anaphoric citations to an article number just introduced for an external statute
                     if not is_ext and target_boe == boe_id and not SELF_LAW_RE.match(tail) and num in ext_mentioned_nums:
                         if f"a{num}{latin}" not in laws[boe_id]["provisions"]:
+                            outcomes["dropped_number_of_external_list"] += 1
                             continue
                     target_law = laws[target_boe]
                     # Disambiguate Spanish conjunctions after latin suffix (e.g., "artículo 384 bis u otros",
@@ -449,6 +545,7 @@ def main() -> int:
 
                     # Case A: Target article does not exist in target law!
                     if target_key not in target_law["provisions"]:
+                        outcomes["fault_dangling_article"] += 1
                         # Guard: ignore if target is a known repealed/partial statute or ambiguous bare number in a range/date
                         # Check that the match isn't inside "del artículo N a M" or similar valid prose
                         fid = stable_id("danglingRef_art", boe_id, key, target_boe, target_key)
@@ -480,7 +577,9 @@ def main() -> int:
                     if target_prov["status"] != "inForce":
                         # Skip dispositions that are literally repealing/transitioning the cited law
                         if is_transitional_or_repealing:
+                            outcomes["skipped_inactive_target_in_dt_dd"] += 1
                             continue
+                        outcomes["fault_inactive_article"] += 1
                         fid = stable_id("refToInactive_art", boe_id, key, target_boe, target_key)
                         add_fault({
                             "id": fid,
@@ -519,6 +618,7 @@ def main() -> int:
                             dst_idx = sub_idx_map[cand_path]
                             sub_status = target_prov["subs"][dst_idx]["status"]
                             if sub_status != "inForce":
+                                outcomes["fault_inactive_subdivision" if not is_transitional_or_repealing else "skipped_inactive_target_in_dt_dd"] += 1
                                 if not is_transitional_or_repealing:
                                     fid = stable_id("refToInactive_sub", boe_id, key, target_boe, target_key, dst_path)
                                     add_fault({
@@ -558,6 +658,7 @@ def main() -> int:
                             if has_any_numbered_subs and sub1 not in sub_idx_map:
                                 raw_joined = "\n".join(target_prov["paragraphs"])
                                 if not re.search(rf"(?:^|\n)\s*{re.escape(sub1)}\.", raw_joined):
+                                    outcomes["fault_dangling_subdivision"] += 1
                                     fid = stable_id("danglingRef_sub", boe_id, key, target_boe, target_key, sub1)
                                     add_fault({
                                         "id": fid,
@@ -586,6 +687,11 @@ def main() -> int:
                                     continue
 
                     # Valid live reference!
+                    if sub1 is not None and not dst_path:
+                        # The citation named a subdivision the parser did not find; the proved ref is article-level only
+                        outcomes["valid_subdivision_coarsened_to_article"] += 1
+                    else:
+                        outcomes["valid"] += 1
                     valid_refs.append({
                         "src_boe": boe_id,
                         "src_code": code,
@@ -608,8 +714,30 @@ def main() -> int:
     (BUILD_DIR / "refs.json").write_text(json.dumps(uniq_refs, ensure_ascii=False, indent=2), encoding="utf-8")
     (BUILD_DIR / "faults.json").write_text(json.dumps(faults, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Out-of-corpus statutes, ranked by how often the corpus cites them
+    ext_rows = sorted(
+        (
+            {
+                "citation": e["citation"],
+                "kind": "numbered" if e["reason"] == "external_number" or DESIGNATION_RE.fullmatch(e["citation"]) else "named",
+                "citations": e["count"],
+                "citing_provisions": len(e["sites"]),
+                "by_law": dict(sorted(e["by_law"].items(), key=lambda kv: (-kv[1], kv[0]))),
+            }
+            for e in external.values()
+        ),
+        key=lambda r: (-r["citations"], r["citation"]),
+    )
+    gaps = {
+        "citations_detected": sum(outcomes.values()),
+        "citation_outcomes": dict(sorted(outcomes.items())),
+        "citation_forms_not_attempted": dict(sorted(unattempted.items())),
+        "citations_in_unscanned_amending_provisions": unscanned_citations,
+        "external": ext_rows,
+    }
+    (BUILD_DIR / "citation_gaps.json").write_text(json.dumps(gaps, ensure_ascii=False, indent=2), encoding="utf-8")
+
     # Print summary
-    from collections import Counter
     print(f"Valid live cross-references proved-ready: {len(uniq_refs)}")
     print(f"Total faults detected: {len(faults)}")
     print("  By kind:", dict(Counter(f["kind"] for f in faults)))

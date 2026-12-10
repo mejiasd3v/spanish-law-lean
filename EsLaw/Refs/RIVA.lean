@@ -2,6 +2,7 @@ import EsLaw.Kernel.Basic
 import EsLaw.Laws.IS
 import EsLaw.Laws.IVA
 import EsLaw.Laws.LGT
+import EsLaw.Laws.RGAT
 import EsLaw.Laws.RGR
 import EsLaw.Laws.RIVA
 
@@ -60,6 +61,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RIVA.«a28», "", none⟩, ⟨EsLaw.Laws.IVA.«a94», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a29», "", none⟩, ⟨EsLaw.Laws.IVA.«a115», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a30», "", none⟩, ⟨EsLaw.Laws.IVA.«a115», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a30», "", none⟩, ⟨EsLaw.Laws.RGAT.«a74», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a30», "", none⟩, ⟨EsLaw.Laws.RIVA.«a33», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a30», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a30», "", none⟩, ⟨EsLaw.Laws.RIVA.«a61bis», "5", some 10⟩⟩,
@@ -89,13 +91,13 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RIVA.«a48», "", none⟩, ⟨EsLaw.Laws.IVA.«a131», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a49», "", none⟩, ⟨EsLaw.Laws.IVA.«a134», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a50», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a51», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "2", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a51», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "2/6ª", some 10⟩⟩
+  ⟨⟨EsLaw.Laws.RIVA.«a51», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "2", some 1⟩⟩
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
 noncomputable def refs_1 : List Ref := [
+  ⟨⟨EsLaw.Laws.RIVA.«a51», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "2/6ª", some 10⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a51ter», "", none⟩, ⟨EsLaw.Laws.IVA.«a140ter», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a52», "", none⟩, ⟨EsLaw.Laws.IVA.«a147», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a54», "", none⟩, ⟨EsLaw.Laws.IVA.«a149», "", none⟩⟩,
@@ -114,11 +116,13 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RIVA.«a61sexies», "", none⟩, ⟨EsLaw.Laws.LGT.«a68», "1/a", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61sexies», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61sexies», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "4", some 15⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a61sexies», "", none⟩, ⟨EsLaw.Laws.RGAT.«a98», "3/g", some 21⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61septies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163undecies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61septies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61nonies», "", none⟩, ⟨EsLaw.Laws.RIVA.«a61septies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61decies», "", none⟩, ⟨EsLaw.Laws.RIVA.«a63», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61decies», "", none⟩, ⟨EsLaw.Laws.RIVA.«a64», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a61quaterdecies», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61septiesdecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163quinvicies», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a61septiesdecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a62», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "", none⟩⟩,
@@ -141,6 +145,7 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RIVA.«a65», "", none⟩, ⟨EsLaw.Laws.IVA.«a108», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a65», "", none⟩, ⟨EsLaw.Laws.IVA.«a110», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a65», "", none⟩, ⟨EsLaw.Laws.RIVA.«a62», "6", some 11⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a65», "", none⟩, ⟨EsLaw.Laws.RGAT.«a146», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a66», "", none⟩, ⟨EsLaw.Laws.RIVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a9bis», "", none⟩⟩,
@@ -171,18 +176,20 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RIVA.«a73», "", none⟩, ⟨EsLaw.Laws.RIVA.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a73», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a73», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "4", some 8⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "3", some 2⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.RIVA.«a72», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.IVA.«a167bis», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.LGT.«a106», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a120», "3", some 2⟩⟩
+  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "3", some 2⟩⟩
 ]
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
 theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
 
 noncomputable def refs_2 : List Ref := [
+  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.RIVA.«a72», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.IVA.«a167bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a74», "", none⟩, ⟨EsLaw.Laws.LGT.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a120», "3", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a129», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a122», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.RGR.«a52», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIVA.«a74bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a126», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a79», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a79», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIVA.«a79», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
@@ -213,5 +220,5 @@ noncomputable def refs_2 : List Ref := [
 theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
 theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
 
-noncomputable def count : Nat := 188
+noncomputable def count : Nat := 194
 end EsLaw.Refs.RIVA

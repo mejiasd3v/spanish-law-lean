@@ -90,14 +90,15 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LJCA.«a120», "", none⟩, ⟨EsLaw.Laws.LJCA.«a57», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a122», "", none⟩, ⟨EsLaw.Laws.LJCA.«a63», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a122bis», "", none⟩, ⟨EsLaw.Laws.LJCA.«a18», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LJCA.«a122bis», "", none⟩, ⟨EsLaw.Const.CE.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a123», "", none⟩, ⟨EsLaw.Laws.LJCA.«a27», "1", some 0⟩⟩,
-  ⟨⟨EsLaw.Laws.LJCA.«a127bis», "", none⟩, ⟨EsLaw.Laws.LJCA.«a46», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.LJCA.«a127ter», "", none⟩, ⟨EsLaw.Laws.LJCA.«a48», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.LJCA.«a127bis», "", none⟩, ⟨EsLaw.Laws.LJCA.«a46», "", none⟩⟩
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
 noncomputable def refs_1 : List Ref := [
+  ⟨⟨EsLaw.Laws.LJCA.«a127ter», "", none⟩, ⟨EsLaw.Laws.LJCA.«a48», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a127ter», "", none⟩, ⟨EsLaw.Laws.LJCA.«a57», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a127ter», "", none⟩, ⟨EsLaw.Laws.LJCA.«a71», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LJCA.«a127ter», "", none⟩, ⟨EsLaw.Laws.LJCA.«a63», "", none⟩⟩,
@@ -118,5 +119,5 @@ noncomputable def refs_1 : List Ref := [
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
 theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
 
-noncomputable def count : Nat := 96
+noncomputable def count : Nat := 97
 end EsLaw.Refs.LJCA

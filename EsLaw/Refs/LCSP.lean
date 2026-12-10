@@ -1,4 +1,5 @@
 import EsLaw.Kernel.Basic
+import EsLaw.Const.CE
 import EsLaw.Laws.CC
 import EsLaw.Laws.ET
 import EsLaw.Laws.LCSP
@@ -443,6 +444,7 @@ noncomputable def refs_5 : List Ref := [
   ⟨⟨EsLaw.Laws.LCSP.«da29», "", none⟩, ⟨EsLaw.Laws.LCSP.«a44», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LCSP.«da33», "", none⟩, ⟨EsLaw.Laws.LCSP.«a204», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LCSP.«da40», "", none⟩, ⟨EsLaw.Laws.LCSP.«a32», "2/b", some 3⟩⟩,
+  ⟨⟨EsLaw.Laws.LCSP.«da43», "", none⟩, ⟨EsLaw.Const.CE.«a31», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.LCSP.«da44», "", none⟩, ⟨EsLaw.Laws.LCSP.«a45», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LCSP.«da47», "", none⟩, ⟨EsLaw.Laws.LCSP.«a145», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LCSP.«da50», "", none⟩, ⟨EsLaw.Laws.RIS.«a13», "", none⟩⟩,
@@ -464,5 +466,5 @@ noncomputable def refs_5 : List Ref := [
 theorem refs_5_ok : refs_5.all Ref.ok = true := by decide +kernel
 theorem refs_5_sound : ∀ r ∈ refs_5, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_5_ok
 
-noncomputable def count : Nat := 420
+noncomputable def count : Nat := 421
 end EsLaw.Refs.LCSP

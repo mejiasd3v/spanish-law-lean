@@ -3,8 +3,8 @@
   "laws_in_scope": 30,
   "provisions_total": 9931,
   "provisions_in_force": 9290,
-  "subdivisions_total": 29678,
-  "valid_refs_proved": 4538,
+  "subdivisions_total": 29785,
+  "valid_refs_proved": 4588,
   "faults_total": 243,
   "faults_proved_in_lean": 36,
   "faults_recorded": 207,
@@ -54,5 +54,69 @@
     "IS": 10,
     "LPACAP": 2,
     "RIS": 2
+  },
+  "snapshot": {
+    "oldest_boe_update": "2025-12-18",
+    "newest_boe_update": "2026-12-04"
+  },
+  "gaps": {
+    "citations": {
+      "detected": 11340,
+      "resolved_to_corpus_law": 5275,
+      "resolved_by_bare_intra_law_assumption": 2417,
+      "unresolved_external_numbered": 338,
+      "unresolved_external_named": 340,
+      "unresolved_anaphoric": 112,
+      "valid_subdivision_coarsened_to_article": 63,
+      "outcomes": {
+        "dropped_number_of_external_list": 3,
+        "fault_dangling_article": 1,
+        "fault_dangling_subdivision": 1,
+        "fault_inactive_article": 20,
+        "fault_inactive_subdivision": 2,
+        "resolved_bare": 2417,
+        "resolved_corpus_name": 261,
+        "resolved_corpus_number": 594,
+        "resolved_reglamento_parent": 357,
+        "resolved_self": 1646,
+        "skipped_inactive_target_in_dt_dd": 4,
+        "unresolved_anaphoric": 112,
+        "unresolved_external_name": 340,
+        "unresolved_external_number": 338,
+        "valid": 5181,
+        "valid_subdivision_coarsened_to_article": 63
+      },
+      "forms_not_attempted": {
+        "abbreviated_art": 11,
+        "disposicion": 389,
+        "plural_articulos": 873
+      },
+      "in_unscanned_amending_provisions": 702,
+      "external_laws_ranked": 178,
+      "external_laws_with_boe_id": 85
+    },
+    "parser": {
+      "blocks_without_version": 0,
+      "duplicate_key_provisions": 1,
+      "inactive_duplicate_blocks_skipped": 17,
+      "precepto_blocks": 9887,
+      "provisions_from_range_expansion": 127,
+      "superseded_blocks_skipped": 66,
+      "provisions_with_non_canonical_key": 100,
+      "non_canonical_key_by_cause": {
+        "heading_block": 89,
+        "other": 4,
+        "unexpanded_article_range": 7
+      },
+      "list_lines_not_parsed_as_subdivisions": {
+        "parenthesized_number": 6,
+        "primed_letter": 162
+      },
+      "provisions_with_repeated_subdivision_path": 53,
+      "status_unknown": {
+        "provisions": 0,
+        "subdivisions": 0
+      }
+    }
   }
 }

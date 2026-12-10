@@ -1,4 +1,5 @@
 import EsLaw.Kernel.Basic
+import EsLaw.Laws.LPACAP
 import EsLaw.Laws.LRJSP
 
 /-! Verified live cross-references originating in Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público. (BOE-A-2015-10566). -/
@@ -14,11 +15,13 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LRJSP.«a19», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a15», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a19», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a15», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a20», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LRJSP.«a28», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a101», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a34», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a32», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a50», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a123», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a52», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a49», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a54», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a64», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a62», "2/b", some 3⟩⟩,
+  ⟨⟨EsLaw.Laws.LRJSP.«a73», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a117», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a85», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a110», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a94», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a91», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LRJSP.«a94», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a97», "", none⟩⟩,
@@ -40,5 +43,5 @@ noncomputable def refs_0 : List Ref := [
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 29
+noncomputable def count : Nat := 31
 end EsLaw.Refs.LRJSP

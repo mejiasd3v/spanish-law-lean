@@ -1,4 +1,5 @@
 import EsLaw.Kernel.Basic
+import EsLaw.Const.CE
 import EsLaw.Laws.CC
 import EsLaw.Laws.LGob
 
@@ -8,6 +9,7 @@ namespace EsLaw.Refs.LGob
 open EsLaw
 
 noncomputable def refs_0 : List Ref := [
+  ⟨⟨EsLaw.Laws.LGob.«a2», "", none⟩, ⟨EsLaw.Const.CE.«a62», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LGob.«a19», "", none⟩, ⟨EsLaw.Laws.LGob.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LGob.«a23», "", none⟩, ⟨EsLaw.Laws.CC.«a2», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LGob.«a26», "", none⟩, ⟨EsLaw.Laws.LGob.«a27», "2", some 3⟩⟩,
@@ -18,5 +20,5 @@ noncomputable def refs_0 : List Ref := [
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 6
+noncomputable def count : Nat := 7
 end EsLaw.Refs.LGob

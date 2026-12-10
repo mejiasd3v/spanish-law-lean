@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, por la que se transponen al ordenamiento jurídico español las Directivas del Parlamento Europeo y del Consejo 2014/23/UE y 2014/24/UE, de 26 de febrero de 2014. (BOE-A-2017-12902)
 ELI: https://www.boe.es/eli/es/l/2017/11/08/9
+BOE consolidated text last updated: 2026-12-04.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LCSP

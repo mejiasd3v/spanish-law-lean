@@ -15,7 +15,7 @@ RESULTS_DIR = ROOT / "results"
 BUILD_DIR = ROOT / "build"
 
 sys.path.insert(0, str(ROOT / "tools"))
-from corpus import PHASE1_LAWS  # noqa: E402
+from corpus import PHASE1_LAWS, boe_date  # noqa: E402
 
 TAX_CODES = {
     "LGT", "IRPF", "RIRPF", "IVA", "RIVA", "IS", "RIS",
@@ -75,6 +75,7 @@ def main() -> int:
             "category": category,
             "in_scope": law.in_scope,
             "url_eli": parsed.get("url_eli", ""),
+            "boe_last_update": boe_date(parsed.get("fecha_actualizacion", "")),
             "provisions": n_total,
             "provisions_in_force": n_live,
             "subdivisions": n_subs,

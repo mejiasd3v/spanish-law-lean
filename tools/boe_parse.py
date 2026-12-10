@@ -120,6 +120,9 @@ def parse_spanish_cardinal(text: str) -> int | None:
             return None
         total += CARDINAL_UNITS[w]
     return total if total > 0 else None
+DISP_HEADING_RE = re.compile(
+    r"^Disposiciones\s+(adicional|transitoria|derogatoria|final)(?:es|s)?\b", re.IGNORECASE
+)
 DISP_RE = re.compile(
     r"^Disposici[óo]n\s+(adicional|transitoria|derogatoria|final)(?:\s+(.*))?$",
     re.IGNORECASE,
@@ -129,7 +132,7 @@ DISP_RE = re.compile(
 APARTADO_RE = re.compile(r"^(\d+(?:\s*(?:bis|ter|quater|quinquies))?)\.\s+(.*)", re.IGNORECASE)
 APARTADO_ONLY_RE = re.compile(r"^(\d+(?:\s*(?:bis|ter|quater|quinquies))?)\.\s*$", re.IGNORECASE)
 COMPOUND_AP_ORD_RE = re.compile(
-    r"^(\d+(?:\s*(?:bis|ter|quater|quinquies))?)\.\s*(\d+)\.?([ºª])\.?(?:\s*(bis|ter|quater)\.?)?\s+(.*)",
+    r"^(\d+(?:\s*(?:bis|ter|quater|quinquies))?)\.\s*(\d+)\.?([ºª°])\.?(?:\s*(bis|ter|quater)\.?)?\s+(.*)",
     re.IGNORECASE,
 )
 WORD_APARTADO_MAP: dict[str, int] = {
@@ -148,7 +151,8 @@ COMPOUND_WORD_AP_NUM_RE = re.compile(
 )
 UPPER_SEC_RE = re.compile(r"^([A-ZÑ])\)\s+(.*)")
 LETRA_RE = re.compile(r"^([a-zñ])(?:\s*(bis|ter|quater))?\)\s+(?:(bis|ter|quater)\.?\s+)?(.*)", re.IGNORECASE)
-ORDINAL_RE = re.compile(r"^(\d+)\.?([ºª])\.?(?:\s*(bis|ter|quater)\.?)?\s+(.*)", re.IGNORECASE)
+# The BOE sometimes writes the masculine ordinal with a degree sign (`1.°`, Código Civil); treat it as `º`.
+ORDINAL_RE = re.compile(r"^(\d+)\.?([ºª°])\.?(?:\s*(bis|ter|quater)\.?)?\s+(.*)", re.IGNORECASE)
 
 INACTIVE_EXACT_RE = re.compile(
     r"^[\(\[\s]*(?:derogad[oa]s?|suprimid[oa]s?|sin\s+contenido|anulad[oa]s?|"
@@ -160,7 +164,7 @@ INACTIVE_EXACT_RE = re.compile(
 
 def parse_spanish_ordinal(text: str) -> tuple[int | None, str]:
     """Parse Spanish ordinal wording like 'vigésima cuarta bis' -> (24, 'bis')."""
-    s = text.strip().lower()
+    s = text.strip().lower().replace("décimo", "decimo")
     # Extract trailing latin suffix if any
     suffix = ""
     m_suf = re.search(rf"\b({LATIN_SUFFIX_RE})\b\s*$", s)
@@ -340,7 +344,7 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
             lead_ap = re.match(r"^(\d+)", raw_ap)
             if lead_ap and int(lead_ap.group(1)) <= 100:
                 ord_num, ord_sym, ord_suf, rest = (
-                    int(m_cao.group(2)), m_cao.group(3), (m_cao.group(4) or "").lower(), m_cao.group(5)
+                    int(m_cao.group(2)), m_cao.group(3).replace("°", "º"), (m_cao.group(4) or "").lower(), m_cao.group(5)
                 )
                 push_apartado(raw_ap, int(lead_ap.group(1)), line, rest, idx)
                 push_ordinal(ord_num, f"{ord_num}{ord_sym}{ord_suf}", line, rest, idx)
@@ -358,7 +362,7 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
         # 2. Ordinal (`1.º`, `1.ª`, `5.º bis.`), possibly followed inline by `A) ...` (e.g. IVA art. 70: `5.º A)`)
         m_ord = ORDINAL_RE.match(line)
         if m_ord:
-            num, sym, suf, rest = m_ord.group(1), m_ord.group(2), (m_ord.group(3) or "").lower(), m_ord.group(4)
+            num, sym, suf, rest = m_ord.group(1), m_ord.group(2).replace("°", "º"), (m_ord.group(3) or "").lower(), m_ord.group(4)
             push_ordinal(int(num), f"{num}{sym}{suf}", line, rest, idx)
             m_up_inline = UPPER_SEC_RE.match(rest)
             if m_up_inline:
@@ -409,12 +413,19 @@ def normalize_latin_suffix(suf: str) -> str:
     return s
 
 
-def canonical_keys_for_bloque(boe_bloque_id: str, titulo: str, whole_status: str) -> list[tuple[str, str]]:
+def canonical_keys_for_bloque(
+    boe_bloque_id: str, titulo: str, whole_status: str, heading: str = ""
+) -> list[tuple[str, str]]:
     """Map a BOE <bloque> to one or more (canonical_key, display_title) pairs.
 
     Expands repealed article ranges like 'Artículos 48 - 50' into [('a48', 'Artículo 48'), ...].
+    `heading` is the title of the closest preceding `encabezado` block. Under a heading like
+    'DISPOSICIONES TRANSITORIAS', a bare ordinal title ('Primera') becomes 'Disposición transitoria Primera'.
     """
     t = re.sub(r"\s+", " ", titulo).strip()
+    m_head = DISP_HEADING_RE.match(heading.strip())
+    if m_head and t and not re.match(r"^(?:Art|Disposici)", t, re.IGNORECASE) and parse_spanish_ordinal(t)[0]:
+        t = f"Disposición {m_head.group(1).lower()} {t}"
 
     # Check Latin-suffix range first ("Artículos 163 bis a 163 quáter")
     m_lrng = ART_LATIN_RANGE_RE.match(t)
@@ -496,6 +507,7 @@ def parse_law(boe_id: str) -> dict:
     anul_flag = m.findtext("estatus_anulacion", "N").strip()
     vig_agot = m.findtext("vigencia_agotada", "N").strip()
     url_eli = m.findtext("url_eli", "").strip()
+    fecha_act = m.findtext("fecha_actualizacion", "").strip()
 
     law_status = "inForce"
     if derog_flag == "S":
@@ -508,6 +520,17 @@ def parse_law(boe_id: str) -> dict:
     # Extract TC rulings & official posterior notes from analisis.xml
     tc_rulings: list[dict] = []
     posteriores: list[dict] = []
+    # Norms the BOE records as related to this law: `anterior` = earlier norms it cites or changes,
+    # `posterior` = later norms that change it. Used to give out-of-corpus citations a BOE id
+    # in results/external_citations.json.
+    related_norms = sorted(
+        {
+            (direction, (a.findtext("id_norma") or "").strip(), re.sub(r"\s+", " ", a.findtext("texto") or "").strip())
+            for direction in ("anterior", "posterior")
+            for a in anal_root.findall(f".//{direction}")
+            if (a.findtext("id_norma") or "").strip()
+        }
+    )
     for post in anal_root.findall(".//posterior"):
         rel = (post.findtext("relacion") or "").strip()
         ref_id = (post.findtext("id_norma") or "").strip()
@@ -521,7 +544,16 @@ def parse_law(boe_id: str) -> dict:
     # Detect whether this XML is a Real Decreto / RDL promulgating a Code, Texto Refundido, or Reglamento
     # (where early blocks like `Artículo único` + RD disposiciones, or an earlier `Artículo 1`..`Artículo 6`,
     # precede the main statute's `Artículo 1`).
-    all_preceptos = [b for b in text_root.findall(".//bloque") if b.attrib.get("tipo") == "precepto"]
+    all_preceptos: list[ET.Element] = []
+    heading_of: dict[int, str] = {}
+    last_heading = ""
+    for b in text_root.findall(".//bloque"):
+        tipo = b.attrib.get("tipo", "").lower()
+        if tipo in ("encabezado", "cabecera"):
+            last_heading = b.attrib.get("titulo", "")
+        elif tipo == "precepto":
+            heading_of[len(all_preceptos)] = last_heading
+            all_preceptos.append(b)
     exact_a1_positions = [
         idx for idx, b in enumerate(all_preceptos[:25])
         if re.match(r"^Art[íi]culo\s+1(?:\s*\.?\s*)$", b.attrib.get("titulo", "").strip(), re.IGNORECASE)
@@ -541,6 +573,13 @@ def parse_law(boe_id: str) -> dict:
     provisions: dict[str, dict] = {}
     provision_order: list[str] = []
     duplicate_block_keys: list[dict] = []
+    # Blocks the parser drops without a trace in the generated Lean (reported in results/summary.json)
+    parse_stats = {
+        "precepto_blocks": len(all_preceptos),
+        "blocks_without_version": 0,
+        "superseded_blocks_skipped": 0,
+        "inactive_duplicate_blocks_skipped": 0,
+    }
 
     for b_idx, b in enumerate(all_preceptos):
         bid = b.attrib.get("id", "")
@@ -548,6 +587,7 @@ def parse_law(boe_id: str) -> dict:
         caducidad = b.attrib.get("fecha_caducidad", "").strip()
         vers = b.findall("version")
         if not vers:
+            parse_stats["blocks_without_version"] += 1
             continue
         latest = vers[-1]
         intro_norm = latest.attrib.get("id_norma", boe_id)
@@ -591,13 +631,14 @@ def parse_law(boe_id: str) -> dict:
 
         subs, _ = parse_subdivisions(body_ps, prov_status)
 
-        keys = canonical_keys_for_bloque(bid, btit or heading, prov_status)
+        keys = canonical_keys_for_bloque(bid, btit or heading, prov_status, heading_of.get(b_idx, ""))
         if b_idx < main_code_start:
             keys = [(f"rd_{k}", f"[RD aprobatorio] {t}") for k, t in keys]
 
         for key, disp_title in keys:
             # Skip historical superseded blocks (`fecha_caducidad`) if the current block is already recorded
             if caducidad and key in provisions:
+                parse_stats["superseded_blocks_skipped"] += 1
                 continue
             final_key = key
             if final_key in provisions:
@@ -620,6 +661,7 @@ def parse_law(boe_id: str) -> dict:
                     }
                     continue
                 if prev["status"] != "inForce" and prov_status != "inForce":
+                    parse_stats["inactive_duplicate_blocks_skipped"] += 1
                     continue
                 duplicate_block_keys.append({
                     "key": key,
@@ -659,9 +701,12 @@ def parse_law(boe_id: str) -> dict:
         "fecha_publicacion": fecha_pub,
         "fecha_vigencia": fecha_vig,
         "url_eli": url_eli,
+        "fecha_actualizacion": fecha_act,
         "status": law_status,
         "tc_rulings": tc_rulings,
+        "related_norms": [{"direction": d, "id_norma": i, "texto": t} for d, i, t in related_norms],
         "duplicate_block_keys": duplicate_block_keys,
+        "parse_stats": parse_stats,
         "provision_order": provision_order,
         "provisions": provisions,
     }

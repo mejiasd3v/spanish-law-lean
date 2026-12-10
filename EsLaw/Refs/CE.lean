@@ -21,8 +21,11 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Const.CE.«a96», "", none⟩, ⟨EsLaw.Const.CE.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a114», "", none⟩, ⟨EsLaw.Const.CE.«a99», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a115», "", none⟩, ⟨EsLaw.Const.CE.«a99», "", none⟩⟩,
+  ⟨⟨EsLaw.Const.CE.«a138», "", none⟩, ⟨EsLaw.Const.CE.«a2», "", none⟩⟩,
+  ⟨⟨EsLaw.Const.CE.«a143», "", none⟩, ⟨EsLaw.Const.CE.«a2», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a144», "", none⟩, ⟨EsLaw.Const.CE.«a143», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a148», "", none⟩, ⟨EsLaw.Const.CE.«a149», "", none⟩⟩,
+  ⟨⟨EsLaw.Const.CE.«a149», "", none⟩, ⟨EsLaw.Const.CE.«a27», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a151», "", none⟩, ⟨EsLaw.Const.CE.«a148», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a152», "", none⟩, ⟨EsLaw.Const.CE.«a123», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«a153», "", none⟩, ⟨EsLaw.Const.CE.«a150», "", none⟩⟩,
@@ -40,10 +43,11 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Const.CE.«dt7», "", none⟩, ⟨EsLaw.Const.CE.«a143», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«dt8», "", none⟩, ⟨EsLaw.Const.CE.«a99», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«dt8», "", none⟩, ⟨EsLaw.Const.CE.«a115», "", none⟩⟩,
+  ⟨⟨EsLaw.Const.CE.«dt8», "", none⟩, ⟨EsLaw.Const.CE.«a70», "", none⟩⟩,
   ⟨⟨EsLaw.Const.CE.«dt9», "", none⟩, ⟨EsLaw.Const.CE.«a159», "", none⟩⟩
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 34
+noncomputable def count : Nat := 38
 end EsLaw.Refs.CE

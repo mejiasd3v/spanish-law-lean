@@ -3,6 +3,7 @@ import EsLaw.Laws.IRNR
 import EsLaw.Laws.IRPF
 import EsLaw.Laws.IS
 import EsLaw.Laws.LGT
+import EsLaw.Laws.RGAT
 import EsLaw.Laws.RGR
 import EsLaw.Laws.RIRPF
 import EsLaw.Laws.RIVA
@@ -99,11 +100,13 @@ theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.d
 
 noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RIRPF.«a67bis», "", none⟩, ⟨EsLaw.Laws.RGR.«a52», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIRPF.«a67bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a126», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a68», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a32», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.IRPF.«a68», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.IRPF.«a68», "3/b", some 18⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a42», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a75», "3/h", some 24⟩⟩,
+  ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.RGAT.«a42», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a69», "", none⟩, ⟨EsLaw.Laws.IRPF.«a81», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a75», "", none⟩, ⟨EsLaw.Laws.IRPF.«a37», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a75», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a33», "3", some 4⟩⟩,
@@ -175,14 +178,14 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RIRPF.«a102», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a80», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a103», "", none⟩, ⟨EsLaw.Laws.IS.«a18», "11", some 40⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a105», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a99», "1", some 0⟩⟩,
-  ⟨⟨EsLaw.Laws.RIRPF.«a105», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a99», "2", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.RIRPF.«a107», "", none⟩, ⟨EsLaw.Laws.IRPF.«a92», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RIRPF.«a108», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.RIRPF.«a105», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a99», "2", some 1⟩⟩
 ]
 theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
 theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
 
 noncomputable def refs_2 : List Ref := [
+  ⟨⟨EsLaw.Laws.RIRPF.«a107», "", none⟩, ⟨EsLaw.Laws.IRPF.«a92», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RIRPF.«a108», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a108», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a75», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a108», "", none⟩, ⟨EsLaw.Laws.IRPF.«a42», "3", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.RIRPF.«a108», "", none⟩, ⟨EsLaw.Laws.RIRPF.«a76», "2/d", some 16⟩⟩,
@@ -259,5 +262,5 @@ noncomputable def refs_2 : List Ref := [
 theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
 theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
 
-noncomputable def count : Nat := 232
+noncomputable def count : Nat := 234
 end EsLaw.Refs.RIRPF

@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial. (BOE-A-1985-12666)
 ELI: https://www.boe.es/eli/es/lo/1985/07/01/6
+BOE consolidated text last updated: 2026-12-03.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LOPJ
@@ -252,7 +254,7 @@ noncomputable def «a64» : Sec := ⟨"BOE-A-1985-12666/a64", .inForce, [("1", .
 noncomputable def «a64bis» : Sec := ⟨"BOE-A-1985-12666/a64bis", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 
 /-- Artículo sesenta y cinco (BOE block `asesentaycinco`, introduced by `BOE-A-2025-76`) -/
-noncomputable def «a65» : Sec := ⟨"BOE-A-1985-12666/a65", .inForce, [("1º", .inForce), ("1º/a", .inForce), ("1º/b", .inForce), ("1º/c", .inForce), ("1º/d", .inForce), ("1º/e", .inForce), ("1º/f", .inForce), ("1º/g", .inForce), ("3º", .inForce), ("4º", .inForce), ("5º", .inForce), ("6º", .inForce), ("7º", .inForce), ("8º", .inForce)]⟩
+noncomputable def «a65» : Sec := ⟨"BOE-A-1985-12666/a65", .inForce, [("1º", .inForce), ("1º/a", .inForce), ("1º/b", .inForce), ("1º/c", .inForce), ("1º/d", .inForce), ("1º/e", .inForce), ("1º/f", .inForce), ("1º/g", .inForce), ("2º", .inForce), ("3º", .inForce), ("4º", .inForce), ("5º", .inForce), ("6º", .inForce), ("7º", .inForce), ("8º", .inForce)]⟩
 
 /-- Artículo sesenta y seis (BOE block `asesentayseis`, introduced by `BOE-A-2025-76`) -/
 noncomputable def «a66» : Sec := ⟨"BOE-A-1985-12666/a66", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce), ("f", .inForce)]⟩
@@ -2390,7 +2392,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-1985-12666/", [indexPart], by decide +kernel⟩
 
-/-- 790 provisions and 2750 subdivisions. -/
-theorem size : all.length = 790 ∧ (all.map (fun s => s.subs.length)).sum = 2750 := by decide +kernel
+/-- 790 provisions and 2751 subdivisions. -/
+theorem size : all.length = 790 ∧ (all.map (fun s => s.subs.length)).sum = 2751 := by decide +kernel
 
 end EsLaw.Laws.LOPJ

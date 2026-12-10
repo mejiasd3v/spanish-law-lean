@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from corpus import load_parsed_laws
+from corpus import boe_date, load_parsed_laws
 
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
@@ -71,6 +71,8 @@ def gen_law_module(law: dict) -> str:
         "",
         f"/-! {law['title']} ({boe_id})",
         f"ELI: {law['url_eli']}",
+        f"BOE consolidated text last updated: {boe_date(law.get('fecha_actualizacion', '')) or 'unknown'}.",
+        "Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.",
         f"Generated from official BOE Open Data consolidated XML. -/",
         "",
         f"namespace EsLaw.{module}",

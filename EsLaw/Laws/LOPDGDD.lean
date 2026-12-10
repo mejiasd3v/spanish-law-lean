@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. (BOE-A-2018-16673)
 ELI: https://www.boe.es/eli/es/lo/2018/12/05/3
+BOE consolidated text last updated: 2026-10-08.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LOPDGDD

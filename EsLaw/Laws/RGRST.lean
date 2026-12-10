@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto 2063/2004, de 15 de octubre, por el que se aprueba el Reglamento general del régimen sancionador tributario. (BOE-A-2004-18398)
 ELI: https://www.boe.es/eli/es/rd/2004/10/15/2063
+BOE consolidated text last updated: 2025-12-18.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.RGRST

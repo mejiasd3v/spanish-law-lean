@@ -283,6 +283,7 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a163duovicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163duovicies», "1/c", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a117bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "2/2º", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septvicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "1", some 0⟩⟩,
@@ -317,5 +318,5 @@ noncomputable def refs_3 : List Ref := [
 theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
 theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
 
-noncomputable def count : Nat := 286
+noncomputable def count : Nat := 287
 end EsLaw.Refs.IVA

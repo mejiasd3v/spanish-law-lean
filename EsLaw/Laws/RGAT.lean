@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto 1065/2007, de 27 de julio, por el que se aprueba el Reglamento General de las actuaciones y los procedimientos de gestión e inspección tributaria y de desarrollo de las normas comunes de los procedimientos de aplicación de los tributos. (BOE-A-2007-15984)
 ELI: https://www.boe.es/eli/es/rd/2007/07/27/1065
+BOE consolidated text last updated: 2026-10-28.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.RGAT

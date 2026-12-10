@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto Legislativo 5/2004, de 5 de marzo, por el que se aprueba el texto refundido de la Ley del Impuesto sobre la Renta de no Residentes. (BOE-A-2004-4527)
 ELI: https://www.boe.es/eli/es/rdlg/2004/03/05/5
+BOE consolidated text last updated: 2026-06-23.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IRNR

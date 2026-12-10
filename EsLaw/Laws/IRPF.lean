@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 35/2006, de 28 de noviembre, del Impuesto sobre la Renta de las Personas Físicas y de modificación parcial de las leyes de los Impuestos sobre Sociedades, sobre la Renta de no Residentes y sobre el Patrimonio. (BOE-A-2006-20764)
 ELI: https://www.boe.es/eli/es/l/2006/11/28/35
+BOE consolidated text last updated: 2026-11-25.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IRPF
