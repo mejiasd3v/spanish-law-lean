@@ -14,7 +14,8 @@ This module defines:
   `Art168Record`, `ProcedureProof`) for ordinary reform (Art. 167) and aggravated reform (Art. 168);
 - The constitutional state machine (`ConstState`, `ReformEffect`, `ReformAction`, `ValidStep`),
   parameterized by `selfEntrenched : Bool` to capture both the literal reading of Art. 168.1
-  and the self-entrenched reading of majority Spanish constitutional doctrine;
+  and a self-entrenched doctrinal reading (Title X amendable only through Art. 168), which the
+  text of Art. 168.1 does not state;
 - Reflexive-transitive reachability (`Reachable`) and `art167`-only reachability (`ReachableOnly167`).
 -/
 
@@ -127,7 +128,9 @@ structure Art167Record where
   congresoVote        : ChamberVote
   /-- Approval tally in the Senado (Art. 167.1–2). -/
   senadoVote          : ChamberVote
-  /-- Whether at least 1/10 of either Chamber requested a referendum (Art. 167.3). -/
+  /-- Whether at least 1/10 of the members of either Chamber requested a referendum
+      (Art. 167.3). The model takes this as a given `Bool`: the 1/10 head count is not
+      connected to `ChamberVote.oneTenth`. -/
   referendumRequested : Bool
   /-- Whether any referendum request was filed within 15 days of Cortes approval (Art. 167.3). -/
   requestWithin15Days : Bool
@@ -137,7 +140,8 @@ structure Art167Record where
 
 /-- Procedural validity under Art. 167 CE:
     - Primary track (Art. 167.1): 3/5 of Congreso AND 3/5 of Senado; OR
-    - Fallback track (Art. 167.2): absolute majority of Senado AND 2/3 of Congreso;
+    - Fallback track (Art. 167.2): absolute majority of Senado AND 2/3 of Congreso. The model
+      does not require that the Art. 167.1 joint-commission attempt failed first;
     - Referendum (Art. 167.3): optional, becoming mandatory iff requested by ≥ 1/10 of
       either Chamber within 15 days of approval. -/
 def Art167Record.valid (r : Art167Record) : Prop :=
@@ -246,8 +250,8 @@ structure ConstState where
   protectedParts : List Part
   /-- Whether Art. 168 is interpreted (or amended) to protect Title X itself:
       - `false`: literal reading of Art. 168.1 (Title X is not listed in Art. 168.1);
-      - `true`: self-entrenched reading (majority Spanish constitutional doctrine
-        barring *fraude constitucional* via two-step self-amendment). -/
+      - `true`: self-entrenched reading (a doctrinal position, not stated in the text of
+        Art. 168.1, that bars *fraude constitucional* via two-step self-amendment). -/
   selfEntrenched : Bool
   /-- Substantive revision counters for each constitutional `Part`. -/
   versions       : PartVersions := {}
@@ -317,7 +321,10 @@ structure ReformAction where
   proof      : ProcedureProof
   deriving DecidableEq, Repr
 
-/-- Single-step validity predicate for constitutional reform under Arts. 166–169 CE:
+/-- Single-step validity predicate for constitutional reform under Arts. 166–169 CE.
+    One step is one whole reform procedure, and `env` is the situation when the reform is
+    initiated (Art. 169 bars only the *initiation*). A war or Art. 116 state declared while a
+    reform is already in progress is not represented.
     1. **Art. 169**: `env = .normal` (no reform may be initiated in wartime or under Art. 116 states);
     2. **Art. 166**: `validInitiative act.initiative = true` (excludes Art. 87.3 popular initiative);
     3. **Art. 167 / 168 gate**: if `s₁.requiresArt168 act.effect.target = true`, then

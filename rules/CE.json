@@ -1,0 +1,590 @@
+{
+ "boe": "BOE-A-1978-31229",
+ "code": "CE",
+ "title": "Constitución Española",
+ "uncurated": "auto",
+ "note": "Hand-curated Hohfeldian rules. Each norm quotes paragraph `para` of the provision verbatim (or the verbatim substring `quote`). Provisions and subdivisions not listed here are handled by the `uncurated` policy.",
+ "docstring": [
+  "/-!",
+  "# Constitución Española: Typed Hohfeldian Rules and Kernel-Checked Coverage",
+  "",
+  "Hohfeld-style typed `Norm` rules (`EsLaw.Norm`, `EsLaw.Item`, `EsLaw.Coverage`) for all",
+  "184 preceptos of the Constitución Española (`BOE-A-1978-31229`).",
+  "",
+  "- 21 provisions (Arts. 1–10, 14, 15, 24, 31, 49, 53, 133, 166–169) carry hand-curated rules from",
+  "  `rules/CE.json` (`basis := .curated`).",
+  "- The other 163 provisions carry one rule per paragraph from the keyword classifier in",
+  "  `tools/rules_auto.py` (`basis := .auto`). These are heuristic readings: on a held-out random",
+  "  sample of 40 the `kind` was right for 30 and the bearer (`who`) for 26. `who` is empty when the",
+  "  classifier finds no named actor.",
+  "- Every `Norm.quote` is verbatim text of its own subdivision in",
+  "  `build/parsed/BOE-A-1978-31229.json`. `tools/rules_check.py` checks this offline; Lean's kernel",
+  "  does not (a `Sec` carries no text).",
+  "- The kernel checks `Coverage.ok`, `Coverage.complete`, `Coverage.spans`, `Coverage.honest`, and",
+  "  the item counts per basis. It does not check that any reading is legally correct.",
+  "-/"
+ ],
+ "provisions": {
+  "a1": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "establishment",
+     "who": "España",
+     "what": "se constituye en un Estado social y democrático de Derecho",
+     "scope": "Estado español"
+    },
+    {
+     "para": 0,
+     "kind": "purpose",
+     "who": "ordenamiento jurídico español",
+     "what": "propugna como valores superiores la libertad, la justicia, la igualdad y el pluralismo político",
+     "scope": "ordenamiento jurídico"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "power",
+     "who": "pueblo español",
+     "what": "ostenta la soberanía nacional, de la que emanan los poderes del Estado",
+     "scope": "Estado español"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "establishment",
+     "who": "Estado español",
+     "what": "tiene como forma política la Monarquía parlamentaria",
+     "scope": "Estado español"
+    }
+   ]
+  },
+  "a2": {
+   "": [
+    {
+     "para": 0,
+     "kind": "establishment",
+     "who": "La Constitución",
+     "what": "se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles",
+     "scope": "Nación española"
+    },
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "nacionalidades y regiones que integran la Nación española",
+     "what": "tienen reconocido y garantizado el derecho a la autonomía y la solidaridad entre todas ellas",
+     "scope": "organización territorial del Estado"
+    }
+   ]
+  },
+  "a3": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "definition",
+     "who": "El castellano",
+     "what": "es la lengua española oficial del Estado",
+     "scope": "todo el Estado"
+    },
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Todos los españoles",
+     "what": "tienen el deber de conocer el castellano"
+    },
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "Todos los españoles",
+     "what": "tienen el derecho a usar el castellano"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "effect",
+     "who": "Las demás lenguas españolas",
+     "what": "serán también oficiales en las respectivas Comunidades Autónomas",
+     "cond": [
+      "de acuerdo con sus Estatutos"
+     ],
+     "scope": "Comunidades Autónomas respectivas"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "duty",
+     "who": "poderes públicos",
+     "what": "prestar especial respeto y protección a la riqueza de las distintas modalidades lingüísticas de España como patrimonio cultural"
+    }
+   ]
+  },
+  "a4": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "definition",
+     "who": "La bandera de España",
+     "what": "está formada por tres franjas horizontales, roja, amarilla y roja, siendo la amarilla de doble anchura que cada una de las rojas"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "permission",
+     "who": "Los Estatutos de Autonomía",
+     "what": "podrán reconocer banderas y enseñas propias de las Comunidades Autónomas"
+    },
+    {
+     "para": 1,
+     "kind": "duty",
+     "who": "Comunidades Autónomas",
+     "what": "utilizarán sus banderas y enseñas propias junto a la bandera de España en sus edificios públicos y actos oficiales"
+    }
+   ]
+  },
+  "a5": {
+   "": [
+    {
+     "para": 0,
+     "kind": "establishment",
+     "who": "El Estado",
+     "what": "tiene su capital en la villa de Madrid"
+    }
+   ]
+  },
+  "a6": {
+   "": [
+    {
+     "para": 0,
+     "kind": "purpose",
+     "who": "Los partidos políticos",
+     "what": "expresan el pluralismo político, concurren a la formación y manifestación de la voluntad popular y son instrumento fundamental para la participación política"
+    },
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "ciudadanos / partidos políticos",
+     "what": "creación y ejercicio de la actividad de los partidos políticos son libres",
+     "cond": [
+      "dentro del respeto a la Constitución y a la ley"
+     ]
+    },
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Los partidos políticos",
+     "what": "deberán tener estructura interna y funcionamiento democráticos"
+    }
+   ]
+  },
+  "a7": {
+   "": [
+    {
+     "para": 0,
+     "kind": "purpose",
+     "who": "Los sindicatos de trabajadores y las asociaciones empresariales",
+     "what": "contribuyen a la defensa y promoción de los intereses económicos y sociales que les son propios"
+    },
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "sindicatos de trabajadores y asociaciones empresariales",
+     "what": "su creación y el ejercicio de su actividad son libres",
+     "cond": [
+      "dentro del respeto a la Constitución y a la ley"
+     ]
+    },
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Los sindicatos de trabajadores y las asociaciones empresariales",
+     "what": "deberán tener estructura interna y funcionamiento democráticos"
+    }
+   ]
+  },
+  "a8": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Las Fuerzas Armadas (Ejército de Tierra, Armada y Ejército del Aire)",
+     "what": "tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "competence",
+     "who": "Cortes Generales (mediante ley orgánica)",
+     "what": "regularán las bases de la organización militar conforme a los principios de la Constitución",
+     "scope": "ley orgánica"
+    }
+   ]
+  },
+  "a9": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Los ciudadanos y los poderes públicos",
+     "what": "están sujetos a la Constitución y al resto del ordenamiento jurídico"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "duty",
+     "who": "Los poderes públicos",
+     "what": "promover condiciones para la libertad e igualdad reales y efectivas, remover obstáculos que impidan o dificulten su plenitud y facilitar la participación ciudadana en la vida política, económica, cultural y social"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "effect",
+     "who": "La Constitución",
+     "what": "garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos"
+    }
+   ]
+  },
+  "a10": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "purpose",
+     "who": "La persona",
+     "what": "su dignidad, derechos inviolables inherentes, libre desarrollo de la personalidad y respeto a la ley y derechos de los demás son fundamento del orden político y la paz social"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "duty",
+     "who": "intérpretes y poderes públicos",
+     "what": "interpretar las normas relativas a derechos fundamentales y libertades constitucionales conforme a la Declaración Universal de Derechos Humanos y los tratados internacionales ratificados por España",
+     "scope": "derechos fundamentales y libertades"
+    }
+   ]
+  },
+  "a14": {
+   "": [
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "Los españoles",
+     "what": "son iguales ante la ley"
+    },
+    {
+     "para": 0,
+     "kind": "prohibition",
+     "who": "poderes públicos y ordenamiento",
+     "what": "prohibida toda discriminación por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social"
+    }
+   ]
+  },
+  "a15": {
+   "": [
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "Todos",
+     "what": "tienen derecho a la vida y a la integridad física y moral"
+    },
+    {
+     "para": 0,
+     "kind": "prohibition",
+     "who": "Todos / poderes públicos",
+     "what": "nadie puede en ningún caso ser sometido a tortura ni a penas o tratos inhumanos o degradantes"
+    },
+    {
+     "para": 0,
+     "kind": "prohibition",
+     "who": "Estado",
+     "what": "queda abolida la pena de muerte",
+     "exc": [
+      "lo que puedan disponer las leyes penales militares para tiempos de guerra"
+     ]
+    }
+   ]
+  },
+  "a24": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "Todas las personas",
+     "what": "tienen derecho a obtener la tutela efectiva de los jueces y tribunales en el ejercicio de sus derechos e intereses legítimos, sin que en ningún caso pueda producirse indefensión"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "right",
+     "who": "Todos",
+     "what": "tienen derecho al Juez ordinario predeterminado por la ley, defensa y asistencia de letrado, información de la acusación, proceso público sin dilaciones indebidas y con todas las garantías, utilización de medios de prueba pertinentes, no declarar contra sí mismos, no confesarse culpables y presunción de inocencia"
+    },
+    {
+     "para": 2,
+     "kind": "exemption",
+     "who": "personas vinculadas por parentesco o secreto profesional",
+     "what": "la ley regulará los casos en que no se estará obligado a declarar sobre hechos presuntamente delictivos",
+     "cond": [
+      "por razón de parentesco o de secreto profesional"
+     ]
+    }
+   ]
+  },
+  "a31": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Todos",
+     "what": "contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad",
+     "cond": [
+      "de acuerdo con su capacidad económica"
+     ],
+     "scope": "sistema tributario"
+    },
+    {
+     "para": 0,
+     "kind": "prohibition",
+     "who": "El sistema tributario / legislador",
+     "what": "en ningún caso tendrá alcance confiscatorio",
+     "scope": "sistema tributario"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "duty",
+     "who": "Los poderes públicos (gasto público)",
+     "what": "realizar una asignación equitativa de los recursos públicos y responder en su programación y ejecución a los criterios de eficiencia y economía"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "prohibition",
+     "who": "Los poderes públicos",
+     "what": "sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley (reserva de ley)",
+     "cond": [
+      "con arreglo a la ley"
+     ],
+     "scope": "prestaciones personales o patrimoniales de carácter público"
+    }
+   ]
+  },
+  "a49": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "right",
+     "who": "Las personas con discapacidad",
+     "what": "ejercen los derechos previstos en el Título I en condiciones de libertad e igualdad reales y efectivas, regulándose por ley la protección especial necesaria",
+     "scope": "Título I (reforma constitucional de 15 de febrero de 2024)"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "duty",
+     "who": "Los poderes públicos",
+     "what": "impulsarán políticas que garanticen la plena autonomía personal e inclusión social en entornos universalmente accesibles, fomentarán la participación de sus organizaciones y atenderán particularmente a mujeres y menores con discapacidad"
+    }
+   ]
+  },
+  "a53": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "duty",
+     "who": "Todos los poderes públicos",
+     "what": "quedan vinculados por los derechos y libertades del Capítulo segundo del Título I; su ejercicio solo puede regularse por ley respetando su contenido esencial",
+     "scope": "Capítulo segundo del Título I",
+     "refs": [
+      "a161/1/a"
+     ]
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "right",
+     "who": "Cualquier ciudadano",
+     "what": "podrá recabar la tutela de las libertades y derechos del artículo 14 y Sección 1.ª del Capítulo II ante los Tribunales ordinarios por procedimiento preferente y sumario y, en su caso, mediante recurso de amparo ante el Tribunal Constitucional (aplicable también a la objeción de conciencia del artículo 30)",
+     "refs": [
+      "a14",
+      "a30"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "effect",
+     "who": "legislación positiva, práctica judicial y poderes públicos",
+     "what": "serán informados por los principios rectores del Capítulo tercero del Título I, que solo podrán alegarse ante la Jurisdicción ordinaria conforme a las leyes que los desarrollen",
+     "scope": "Capítulo tercero del Título I"
+    }
+   ]
+  },
+  "a133": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "power",
+     "who": "El Estado (mediante ley)",
+     "what": "ostenta en exclusiva la potestad originaria para establecer los tributos mediante ley",
+     "cond": [
+      "mediante ley"
+     ],
+     "scope": "potestad tributaria originaria"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "power",
+     "who": "Las Comunidades Autónomas y las Corporaciones locales",
+     "what": "podrán establecer y exigir tributos de acuerdo con la Constitución y las leyes",
+     "cond": [
+      "de acuerdo con la Constitución y las leyes"
+     ],
+     "scope": "potestad tributaria derivada"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "duty",
+     "who": "El legislador (Cortes Generales)",
+     "what": "todo beneficio fiscal que afecte a los tributos del Estado deberá establecerse en virtud de ley",
+     "cond": [
+      "en virtud de ley"
+     ],
+     "scope": "beneficios fiscales estatales"
+    }
+   ],
+   "4": [
+    {
+     "para": 3,
+     "kind": "prohibition",
+     "who": "Las administraciones públicas",
+     "what": "sólo podrán contraer obligaciones financieras y realizar gastos de acuerdo con las leyes",
+     "cond": [
+      "de acuerdo con las leyes"
+     ]
+    }
+   ]
+  },
+  "a166": {
+   "": [
+    {
+     "para": 0,
+     "kind": "power",
+     "who": "Gobierno, Congreso, Senado y Asambleas de las Comunidades Autónomas",
+     "what": "ejercen la iniciativa de reforma constitucional en los términos previstos en los apartados 1 y 2 del artículo 87",
+     "refs": [
+      "a87/1",
+      "a87/2"
+     ]
+    }
+   ]
+  },
+  "a167": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "procedure",
+     "who": "Congreso de los Diputados y Senado",
+     "what": "aprobarán los proyectos de reforma constitucional ordinaria por mayoría de tres quintos de cada Cámara; en defecto de acuerdo, mediante Comisión paritaria de Diputados y Senadores",
+     "amt": "mayoría de tres quintos de cada Cámara",
+     "scope": "reforma constitucional ordinaria"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "power",
+     "who": "Congreso de los Diputados",
+     "what": "podrá aprobar la reforma por mayoría de dos tercios si no se logra por el procedimiento del apartado 1 y el texto obtuvo mayoría absoluta en el Senado",
+     "cond": [
+      "no haberse logrado la aprobación conforme al apartado 1",
+      "voto favorable de la mayoría absoluta del Senado"
+     ],
+     "amt": "mayoría de dos tercios del Congreso y mayoría absoluta del Senado",
+     "refs": [
+      "a167/1"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "procedure",
+     "who": "Cortes Generales / cuerpo electoral",
+     "what": "someter la reforma aprobada a referéndum de ratificación cuando lo solicite una décima parte de los miembros de cualquiera de las Cámaras",
+     "cond": [
+      "solicitud de una décima parte de los miembros de cualquiera de las Cámaras"
+     ],
+     "when": "dentro de los quince días siguientes a su aprobación",
+     "amt": "una décima parte de los miembros de cualquiera de las Cámaras"
+    }
+   ]
+  },
+  "a168": {
+   "1": [
+    {
+     "para": 0,
+     "kind": "procedure",
+     "who": "Congreso de los Diputados y Senado",
+     "what": "aprobarán el principio de revisión total o parcial agravada (Título Preliminar, Cap. II Sec. 1.ª Título I, o Título II) por mayoría de dos tercios de cada Cámara y procederán a la disolución inmediata de las Cortes",
+     "cond": [
+      "revisión total de la Constitución o parcial que afecte al Título Preliminar, Cap. II Sec. 1.ª del Título I, o Título II"
+     ],
+     "amt": "mayoría de dos tercios de cada Cámara",
+     "scope": "reforma constitucional agravada"
+    }
+   ],
+   "2": [
+    {
+     "para": 1,
+     "kind": "procedure",
+     "who": "Las Cámaras elegidas",
+     "what": "deberán ratificar la decisión, estudiar el nuevo texto constitucional y aprobarlo por mayoría de dos tercios de ambas Cámaras",
+     "amt": "mayoría de dos tercios de ambas Cámaras"
+    }
+   ],
+   "3": [
+    {
+     "para": 2,
+     "kind": "procedure",
+     "who": "cuerpo electoral",
+     "what": "ratificará obligatoriamente mediante referéndum la reforma agravada aprobada por las Cortes Generales",
+     "scope": "referéndum preceptivo"
+    }
+   ]
+  },
+  "a169": {
+   "": [
+    {
+     "para": 0,
+     "kind": "prohibition",
+     "who": "titulares de la iniciativa de reforma constitucional",
+     "what": "no podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116 (alarma, excepción o sitio)",
+     "cond": [
+      "en tiempo de guerra o durante la vigencia de los estados del artículo 116"
+     ],
+     "refs": [
+      "a116"
+     ]
+    }
+   ]
+  }
+ }
+}

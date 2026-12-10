@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
@@ -6,10 +6,14 @@ import {
     boeActUrl,
     boeDocUrl,
     FAMILY_COLORS,
+    faultSummary,
     formatInt,
     formatProvisionKey,
     labelForFamily,
     labelForKind,
+    PROVED_LABEL,
+    proofLabel,
+    RECORDED_LABEL,
 } from '../../lib/format';
 import type { CorpusLaw, Fault, FaultFilters, Summary } from '../../types';
 
@@ -92,6 +96,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                 f.site_key.toLowerCase().includes(query) ||
                 f.site_boe.toLowerCase().includes(query) ||
                 f.note.toLowerCase().includes(query) ||
+                faultSummary(f).toLowerCase().includes(query) ||
                 f.words.toLowerCase().includes(query) ||
                 f.introduced_by.toLowerCase().includes(query) ||
                 f.id.toLowerCase().includes(query) ||
@@ -130,8 +135,6 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
 
     return (
         <Layout>
-            <Head title="Errores en el BOE · Derecho Español en Lean 4" />
-
             <header className="border-b border-[#E4E4DF] pb-8">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="max-w-2xl">
@@ -139,9 +142,9 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                             Errores en el BOE
                         </h1>
                         <p className="mt-2 text-base leading-relaxed text-[#4B5563]">
-                            {formatInt(summary.faults_proved_in_lean)} demostrados en Lean 4 y{' '}
-                            {formatInt(summary.faults_recorded)} procedentes de metadatos del BOE y auditorías
-                            semánticas.
+                            {formatInt(summary.faults_proved_in_lean)} probados por el núcleo de Lean 4 y{' '}
+                            {formatInt(summary.faults_recorded)} registrados sin prueba: sentencias del Tribunal
+                            Constitucional citadas en el BOE y lecturas del texto revisadas a mano.
                         </p>
                     </div>
                     <div role="status" aria-live="polite" className="card-surface px-4 py-2.5 text-right">
@@ -289,7 +292,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                             className="mt-1 min-h-10 w-full rounded-lg border border-[#CDD2DA] bg-white px-3 py-2 text-sm text-[#111827]"
                         >
                             <option value="proved_first">Probados primero</option>
-                            <option value="law_asc">Norma (A–Z)</option>
+                            <option value="law_asc">Norma (A a Z)</option>
                             <option value="family">Familia</option>
                             <option value="kind">Tipo</option>
                         </select>
@@ -305,8 +308,8 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                         {(
                             [
                                 ['all', 'Todos'],
-                                ['proved', 'Probados en Lean'],
-                                ['recorded', 'Registro BOE'],
+                                ['proved', `${PROVED_LABEL} (${formatInt(summary.faults_proved_in_lean)})`],
+                                ['recorded', `${RECORDED_LABEL} (${formatInt(summary.faults_recorded)})`],
                             ] as const
                         ).map(([val, label]) => (
                             <button
@@ -367,7 +370,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                                 : 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]'
                                         }`}
                                     >
-                                        {fault.proved ? 'Probado en Lean' : 'Registro BOE'}
+                                        {proofLabel(fault)}
                                     </span>
                                     <span
                                         className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${famStyle.badge}`}
@@ -379,7 +382,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
 
                             <h2 className="mt-2.5 text-base leading-snug font-medium text-[#111827]">
                                 <Link href={`/errores/${fault.id}`} className="hover:text-[#1B3B6F]">
-                                    {fault.note}
+                                    {faultSummary(fault)}
                                 </Link>
                             </h2>
 

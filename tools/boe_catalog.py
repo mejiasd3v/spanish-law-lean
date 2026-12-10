@@ -8,7 +8,12 @@ to build:
   - data/boe/<BOE-ID>/     : batch-downloaded /metadatos, /analisis, /texto XML files
 
 Usage:
-    python3 tools/boe_catalog.py --fetch-catalog [--max-items 2000] [--stats]
+    python3 tools/boe_catalog.py --fetch-catalog [--max-items N] [--stats]
+
+The API orders the catalog by `fecha_actualizacion` descending, so an item updated during a
+long paged fetch can jump ahead of the current offset and be skipped. A full fetch therefore ends
+with a catch-up pass (`from=<start day>`) that merges every item updated since the fetch began.
+`build/boe_catalog.json` records `complete: true` only for an uncapped fetch.
     python3 tools/boe_catalog.py --stats
     python3 tools/boe_catalog.py --batch-fetch --tier organic [--limit 20]
     python3 tools/boe_catalog.py --batch-fetch --tier estatal [--limit 50]
@@ -143,6 +148,7 @@ def fetch_catalog(
     seen_ids: set[str] = set()
     offset = 0
     page = 0
+    started_day = datetime.now(timezone.utc).strftime("%Y%m%d")
 
     while True:
         remaining = None if max_items is None else (max_items - len(items))
@@ -187,7 +193,49 @@ def fetch_catalog(
         if delay > 0:
             time.sleep(delay)
 
+    if max_items is None:
+        _catch_up(items, seen_ids, started_day, chunk_size, delay)
     return items
+
+
+def _catch_up(
+    items: list[dict[str, Any]],
+    seen_ids: set[str],
+    since_day: str,
+    chunk_size: int,
+    delay: float,
+) -> None:
+    """Merge items updated since `since_day` (YYYYMMDD), replacing stale copies in place."""
+    pos = {str(it.get("identificador", "")).strip(): i for i, it in enumerate(items)}
+    offset = 0
+    replaced = added = 0
+    while True:
+        query = urllib.parse.urlencode({"from": since_day, "offset": offset, "limit": chunk_size})
+        print(f"[catch-up] GET from={since_day} offset={offset} ...", flush=True)
+        payload = json.loads(_http_get(f"{CATALOG_API_URL}?{query}", accept="application/json").decode("utf-8"))
+        batch = payload.get("data") or []
+        if not isinstance(batch, list) or not batch:
+            break
+        for entry in batch:
+            if not isinstance(entry, dict):
+                continue
+            boe_id = str(entry.get("identificador", "")).strip()
+            if not boe_id:
+                continue
+            if boe_id in pos:
+                items[pos[boe_id]] = entry
+                replaced += 1
+            else:
+                pos[boe_id] = len(items)
+                seen_ids.add(boe_id)
+                items.append(entry)
+                added += 1
+        if len(batch) < chunk_size:
+            break
+        offset += len(batch)
+        if delay > 0:
+            time.sleep(delay)
+    print(f"[catch-up] {added} new, {replaced} refreshed (total={len(items)})", flush=True)
 
 
 def _alias_rank(item: dict[str, Any]) -> tuple[int, int, int, str]:
@@ -286,12 +334,13 @@ def build_alias_index(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return index
 
 
-def save_catalog_and_index(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def save_catalog_and_index(items: list[dict[str, Any]], complete: bool = True) -> dict[str, dict[str, Any]]:
     """Write build/boe_catalog.json and build/alias_index.json."""
     BUILD_DIR.mkdir(parents=True, exist_ok=True)
     catalog_doc = {
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": CATALOG_API_URL,
+        "complete": complete,
         "count": len(items),
         "items": items,
     }
@@ -543,7 +592,7 @@ def main() -> int:
 
     if args.fetch_catalog:
         items = fetch_catalog(max_items=args.max_items, chunk_size=args.chunk_size)
-        save_catalog_and_index(items)
+        save_catalog_and_index(items, complete=args.max_items is None)
     elif args.rebuild_index:
         items = load_catalog()
         alias_index = build_alias_index(items)

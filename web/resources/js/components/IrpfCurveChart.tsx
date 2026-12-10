@@ -194,7 +194,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 : 'text-[#4B5563] hover:text-[#111827]'
                         }`}
                     >
-                        0–65k €
+                        0-65k €
                     </button>
                     <button
                         type="button"
@@ -209,7 +209,7 @@ export default function IrpfCurveChart({ curve, currentSalary, inArt20Taper, onS
                                 : 'text-[#4B5563] hover:text-[#111827]'
                         }`}
                     >
-                        0–350k €
+                        0-350k €
                     </button>
                 </div>
             </div>

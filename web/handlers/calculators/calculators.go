@@ -43,8 +43,9 @@ func APIIrpfGet(r *web.Request) *web.Response {
 // APIIrpfPost computes an IRPF settlement from a JSON or form request body.
 func APIIrpfPost(r *web.Request) *web.Response {
 	input := irpf.IrpfInput{
-		Age:    35,
-		Payers: 1,
+		Age:        35,
+		Disability: irpf.DisabilityNone,
+		Payers:     1,
 	}
 	if err := r.BindInto(&input); err != nil {
 		return web.Fail(err)
@@ -68,8 +69,9 @@ func parseIrpfQuery(r *web.Request) irpf.IrpfInput {
 	}
 
 	in := irpf.IrpfInput{
-		Age:    35,
-		Payers: 1,
+		Age:        35,
+		Disability: strings.TrimSpace(q.Get("disability")),
+		Payers:     1,
 	}
 	if v, ok := parseIntParam(q.Get("salary")); ok {
 		in.Salary = v
@@ -91,6 +93,12 @@ func parseIrpfQuery(r *web.Request) irpf.IrpfInput {
 	}
 	if v, ok := parseIntParam(q.Get("age")); ok {
 		in.Age = v
+	}
+	if v, ok := parseIntParam(q.Get("asc65")); ok {
+		in.Asc65 = v
+	}
+	if v, ok := parseIntParam(q.Get("asc75")); ok {
+		in.Asc75 = v
 	}
 	if v, ok := parseIntParam(q.Get("payers")); ok {
 		in.Payers = v
