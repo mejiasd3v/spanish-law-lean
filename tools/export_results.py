@@ -215,6 +215,9 @@ def main() -> int:
             "external_laws_with_boe_id": sum(1 for r in ext_rows if r["boe_id"]),
         },
         "parser": parser_gaps(laws),
+        # Annulments by the Tribunal Supremo (illegality of a regulation) recorded in BOE <analisis>.
+        # Not faults: EsLaw.FaultKind has no kind for them, and heldUnconstitutional would be wrong.
+        "court_annulments_without_fault_kind": cite_gaps["ts_annulments"],
     }
     (RESULTS_DIR / "external_citations.json").write_text(
         json.dumps(
@@ -262,7 +265,6 @@ def main() -> int:
     ]
     source_label = {
         "tc_ruling": "Recorded: Tribunal Constitucional ruling (BOE análisis)",
-        "ts_ruling": "Recorded: Tribunal Supremo ruling (BOE análisis)",
         "text_pattern": "Recorded: text pattern (reading)",
         "definition_comparison": "Recorded: definition comparison (reading)",
         "structure_check": "Recorded: structure check",

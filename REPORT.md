@@ -7,9 +7,9 @@ in **Lean 4**, generated directly from official BOE Open Data consolidated XML.
 
 - **Laws modelled**: 32 (30 active + 2 repealed citation targets)
 - **Provisions (`Sec`)**: 9,931 (9,290 in force, 641 inactive)
-- **Subdivisions**: 29,776
-- **Cross-references proved live in Lean**: 6,345
-- **Total faults detected**: 261 (35 proved by Lean's kernel, 226 recorded from BOE/TC metadata)
+- **Subdivisions**: 29,778
+- **Cross-references proved live in Lean**: 6,346
+- **Total faults detected**: 253 (35 proved by Lean's kernel, 218 recorded from BOE/TC metadata)
 - **BOE snapshot**: consolidated texts last updated between 2025-12-18 and 2026-12-04 (per-law dates in `data/boe-snapshot.manifest.json`)
 
 Basado en datos de la Agencia Estatal Boletín Oficial del Estado (https://www.boe.es).
@@ -23,7 +23,6 @@ Texto consolidado de carácter meramente informativo; only the BOE gazette editi
 | `numbering` | `duplicateDesignation` | 3 | Proved in Lean |
 | `outdated` | `expired` | 3 | Recorded: text pattern (reading) |
 | `outdated` | `heldUnconstitutional` | 43 | Recorded: Tribunal Constitucional ruling (BOE análisis) |
-| `outdated` | `heldUnconstitutional` | 8 | Recorded: Tribunal Supremo ruling (BOE análisis) |
 | `outdated` | `staleName` | 162 | Recorded: text pattern (reading) |
 | `reference` | `danglingRef` | 2 | Proved in Lean |
 | `reference` | `refToInactive` | 29 | Proved in Lean |

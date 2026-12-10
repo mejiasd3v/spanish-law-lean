@@ -566,6 +566,7 @@ def main() -> int:
     outcomes: Counter = Counter()
     unattempted: Counter = Counter()
     unscanned_citations = 0
+    ts_annulments: list[dict] = []
     external: dict[str, dict] = {}
 
     def note_external(label: str, src_code: str, site: str, reason: str) -> None:
@@ -587,8 +588,13 @@ def main() -> int:
 
         # 1. Record Tribunal Constitucional unconstitutionality rulings from BOE <analisis>
         for tc in law.get("tc_rulings", []):
-            is_ts = bool(re.search(r"Sentencia\s+del\s+TS\b", tc["texto"]))
-            court = "Tribunal Supremo" if is_ts else "Tribunal Constitucional"
+            if re.search(r"Sentencia\s+del\s+TS\b", tc["texto"]):
+                # A Tribunal Supremo annulment of a regulation is a finding of illegality, not of
+                # unconstitutionality, and EsLaw.FaultKind has no kind for it: report it, do not fault it.
+                for ak in ruling_targets(tc["texto"]):
+                    if ak in provs:
+                        ts_annulments.append({"site_code": code, "site_key": ak, "ruling": tc["id_norma"], "texto": tc["texto"].strip(" ,")})
+                continue
             for ak in ruling_targets(tc["texto"]):
                 if ak in provs:
                     fid = stable_id("heldUnconstitutional", boe_id, ak, tc["id_norma"])
@@ -604,8 +610,8 @@ def main() -> int:
                         "site_idx": None,
                         "words": tc["texto"].strip(" ,"),
                         "evidence": {"type": "annulledByTC", "stc": tc["id_norma"], "holding": tc["texto"].strip(" ,")},
-                        "source": "ts_ruling" if is_ts else "tc_ruling",
-                        "note": f"{court} ruling ({tc['id_norma']}) in BOE análisis: {tc['texto'].strip(' ,')}",
+                        "source": "tc_ruling",
+                        "note": f"Tribunal Constitucional ruling ({tc['id_norma']}) in BOE análisis: {tc['texto'].strip(' ,')}",
                         "introduced_by": provs[ak]["introduced_by"],
                     })
 
@@ -976,6 +982,7 @@ def main() -> int:
         "citation_forms_not_attempted": dict(sorted(unattempted.items())),
         "citations_in_unscanned_amending_provisions": unscanned_citations,
         "external": ext_rows,
+        "ts_annulments": ts_annulments,
     }
     (BUILD_DIR / "citation_gaps.json").write_text(json.dumps(gaps, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -49,10 +49,9 @@ fi
 run python3 tools/boe_parse.py
 run python3 tools/check.py
 run python3 tools/semantic_check.py
-# Rules generators and checks owned by the rules lane; run those present in this checkout.
-for tool in rules_ce rules_gen rules_check; do
-  if [[ -f tools/$tool.py ]]; then run python3 "tools/$tool.py"; fi
-done
+# Rules generator and check owned by the rules lane (rules_ce.py is the older CE-only entry point).
+if [[ -f tools/rules_gen.py ]]; then run python3 tools/rules_gen.py; elif [[ -f tools/rules_ce.py ]]; then run python3 tools/rules_ce.py; fi
+if [[ -f tools/rules_check.py ]]; then run python3 tools/rules_check.py; fi
 run python3 tools/gen_lean.py
 run python3 tools/export_results.py
 run python3 tools/build_explorer.py

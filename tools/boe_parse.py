@@ -152,7 +152,8 @@ COMPOUND_WORD_AP_NUM_RE = re.compile(
 UPPER_SEC_RE = re.compile(r"^([A-ZÑ])\)\s+(.*)")
 LETRA_RE = re.compile(r"^([a-zñ])(?:\s*(bis|ter|quater))?\)\s+(?:(bis|ter|quater)\.?\s+)?(.*)", re.IGNORECASE)
 # The BOE sometimes writes the masculine ordinal with a degree sign (`1.°`, Código Civil); treat it as `º`.
-ORDINAL_RE = re.compile(r"^(\d+)\.?([ºª°])\.?(?:\s*(bis|ter|quater)\.?)?\s+(.*)", re.IGNORECASE)
+# "22.ºA) Las segundas ..." (IVA art. 20.Uno): an inline "A)" may follow the ordinal without a space.
+ORDINAL_RE = re.compile(r"^(\d+)\.?([ºª°])\.?(?:\s*(bis|ter|quater)\.?)?(?:\s+|(?=[A-ZÑ]\)))(.*)", re.IGNORECASE)
 
 INACTIVE_EXACT_RE = re.compile(
     r"^[\(\[\s]*(?:derogad[oa]s?|suprimid[oa]s?|sin\s+contenido|anulad[oa]s?|"
@@ -314,6 +315,13 @@ def parse_subdivisions(paragraphs: list[str], whole_status: str) -> tuple[list[d
             emit("upper", ch, ch, line, rest, idx)
 
     def push_ordinal(num_val: int, tag: str, line: str, rest: str, idx: int) -> None:
+        # Prefer the consecutive predecessor (22.º for 23.º) over a nearer, deeper ordinal list
+        # (IVA art. 20.Uno.22.º.B) has its own 1.º, 2.º before 23.º follows).
+        for i in range(len(stack) - 1, -1, -1):
+            if stack[i][0] == "ordinal" and int(stack[i][2]) == num_val - 1:
+                del stack[i:]
+                emit("ordinal", tag, num_val, line, rest, idx)
+                return
         match_i = None
         for i in range(len(stack) - 1, -1, -1):
             if stack[i][0] == "ordinal" and (

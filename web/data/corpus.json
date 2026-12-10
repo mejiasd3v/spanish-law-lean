@@ -235,7 +235,7 @@
     "provisions_in_force": 164,
     "subdivisions": 917,
     "refs_proved": 296,
-    "faults": 2
+    "faults": 1
   },
   {
     "code": "IVA",
@@ -247,8 +247,8 @@
     "boe_last_update": "2026-12-04",
     "provisions": 252,
     "provisions_in_force": 239,
-    "subdivisions": 1555,
-    "refs_proved": 402,
+    "subdivisions": 1557,
+    "refs_proved": 403,
     "faults": 6
   },
   {
@@ -263,7 +263,7 @@
     "provisions_in_force": 142,
     "subdivisions": 858,
     "refs_proved": 251,
-    "faults": 5
+    "faults": 2
   },
   {
     "code": "IS",
@@ -375,7 +375,7 @@
     "provisions_in_force": 260,
     "subdivisions": 1652,
     "refs_proved": 438,
-    "faults": 14
+    "faults": 12
   },
   {
     "code": "RGR",
@@ -403,7 +403,7 @@
     "provisions_in_force": 44,
     "subdivisions": 171,
     "refs_proved": 64,
-    "faults": 1
+    "faults": 0
   },
   {
     "code": "RGRVA",
@@ -417,7 +417,7 @@
     "provisions_in_force": 92,
     "subdivisions": 323,
     "refs_proved": 86,
-    "faults": 4
+    "faults": 3
   },
   {
     "code": "LRJPAC1992",

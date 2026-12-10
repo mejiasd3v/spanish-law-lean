@@ -281,8 +281,11 @@ def gen_faults_module(faults: list[dict], laws_by_boe: dict[str, dict]) -> str:
             f"  introducedBy := {lean_str(f['introduced_by'])}",
             "}",
             f"theorem {fname}_ok : {fname}.ok = true := by decide +kernel",
-            "",
         ])
+        if etype == "parens":
+            # Fault.ok does not tie the proved characters to `words`; Fault.counted does.
+            lines.append(f"theorem {fname}_counted : {fname}.counted := by simp only [Fault.counted, {fname}]")
+        lines.append("")
 
     proved_list = ", ".join(proved_names)
     recorded_list = ", ".join(recorded_names)
