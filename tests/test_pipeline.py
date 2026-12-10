@@ -60,6 +60,14 @@ class SubdivisionParserTest(unittest.TestCase):
             ["1", "2", "1"],
         )
 
+    def test_ordinal_glued_to_upper_letter_and_consecutive_sibling(self):
+        # IVA art. 20.Uno: "22.ºA) ..." has no space, and 23.º must follow 22.º, not 22.º.B).2.º
+        self.assertEqual(
+            paths(["Uno. Estarán exentas:", "21.º (Suprimida)", "22.ºA) Las segundas entregas.", "B) Son obras:",
+                   "1.º Que su objeto sea.", "2.º Que el coste exceda.", "23.º Los arrendamientos."]),
+            ["1", "1/21º", "1/22º", "1/22º/A", "1/22º/B", "1/22º/B/1º", "1/22º/B/2º", "1/23º"],
+        )
+
     def test_roman_i_is_not_letter_i(self):
         # LCSP art. 336.1.b): "i) ... ii) ..." must not create a second "i" letter
         self.assertEqual(

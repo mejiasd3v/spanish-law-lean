@@ -7,8 +7,8 @@ in **Lean 4**, generated directly from official BOE Open Data consolidated XML.
 
 - **Laws modelled**: 32 (30 active + 2 repealed citation targets)
 - **Provisions (`Sec`)**: 9,931 (9,290 in force, 641 inactive)
-- **Subdivisions**: 29,776
-- **Cross-references proved live in Lean**: 6,345
+- **Subdivisions**: 29,778
+- **Cross-references proved live in Lean**: 6,346
 - **Total faults detected**: 253 (35 proved by Lean's kernel, 218 recorded from BOE/TC metadata)
 - **BOE snapshot**: consolidated texts last updated between 2025-12-18 and 2026-12-04 (per-law dates in `data/boe-snapshot.manifest.json`)
 

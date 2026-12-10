@@ -13,7 +13,7 @@ namespace EsLaw.Refs.IVA
 open EsLaw
 
 noncomputable def refs_0 : List Ref := [
-  ⟨⟨EsLaw.Laws.IVA.«a4», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "2", some 98⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a4», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "2", some 100⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a4», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
@@ -207,6 +207,7 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a90», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a90», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "1/23º", some 90⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a92», "", none⟩, ⟨EsLaw.Laws.IVA.«a94», "", none⟩⟩,
@@ -261,13 +262,13 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a107», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a109», "", none⟩, ⟨EsLaw.Laws.IVA.«a107», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩
 ]
 theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
 theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
 
 noncomputable def refs_3 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a113», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a115», "", none⟩⟩,
@@ -346,13 +347,13 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a158», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a159», "", none⟩, ⟨EsLaw.Laws.IVA.«a88», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a161», "", none⟩, ⟨EsLaw.Laws.IVA.«a91», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/1ª", some 4⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/1ª", some 4⟩⟩
 ]
 theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
 theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
 
 noncomputable def refs_4 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/3ª", some 10⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septies», "", none⟩, ⟨EsLaw.Laws.LGT.«a53», "", none⟩⟩,
@@ -431,18 +432,18 @@ noncomputable def refs_4 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«dt9», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt9», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt10», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«dt10», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«dt11», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "1/5º", some 16⟩⟩
+  ⟨⟨EsLaw.Laws.IVA.«dt10», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩
 ]
 theorem refs_4_ok : refs_4.all Ref.ok = true := by decide +kernel
 theorem refs_4_sound : ∀ r ∈ refs_4, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_4_ok
 
 noncomputable def refs_5 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«dt11», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "1/5º", some 16⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt13», "", none⟩, ⟨EsLaw.Laws.IVA.«a122», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt13», "", none⟩, ⟨EsLaw.Laws.IVA.«a124», "", none⟩⟩
 ]
 theorem refs_5_ok : refs_5.all Ref.ok = true := by decide +kernel
 theorem refs_5_sound : ∀ r ∈ refs_5, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_5_ok
 
-noncomputable def count : Nat := 402
+noncomputable def count : Nat := 403
 end EsLaw.Refs.IVA
