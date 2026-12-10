@@ -5,11 +5,13 @@ import Layout from '../components/Layout';
 import {
     boeActUrl,
     FAMILY_COLORS,
+    faultSummary,
     formatInt,
     formatProvisionKey,
     labelForCategory,
     labelForFamily,
     labelForKind,
+    proofLabel,
 } from '../lib/format';
 import type { CalculatorMeta, CorpusLaw, Fault, Summary } from '../types';
 
@@ -59,11 +61,13 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
 
                 <div className="mt-3 max-w-3xl">
                     <h1 className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#111827] sm:text-5xl">
-                        El Derecho español, verificado formalmente.
+                        Leyes del BOE, revisadas con pruebas formales.
                     </h1>
                     <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-                        Auditamos {formatInt(summary.laws_modelled)} leyes del BOE con pruebas mecánicas en Lean 4:
-                        remisiones rotas, calculadora de IRPF, deber tributario y reforma constitucional.
+                        Modelamos {formatInt(summary.laws_modelled)} leyes del BOE en Lean 4. El núcleo de Lean
+                        comprueba {formatInt(summary.valid_refs_proved)} remisiones y{' '}
+                        {formatInt(summary.faults_proved_in_lean)} de los {formatInt(summary.faults_total)} errores
+                        detectados; el resto queda registrado con su fuente.
                     </p>
                 </div>
 
@@ -94,7 +98,7 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                     </div>
 
                     <div className="p-5">
-                        <dt className="text-xs font-medium text-[#4B5563]">Referencias válidas</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">Remisiones probadas</dt>
                         <dd className="mt-1 font-mono text-2xl font-semibold text-[#116149] tabular-nums">
                             {formatInt(summary.valid_refs_proved)}
                         </dd>
@@ -114,11 +118,13 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                     </div>
 
                     <div className="p-5">
-                        <dt className="text-xs font-medium text-[#4B5563]">Pruebas formales</dt>
+                        <dt className="text-xs font-medium text-[#4B5563]">Preceptos en vigor</dt>
                         <dd className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
-                            0 <span className="text-sm font-medium text-[#116149]">sorry</span>
+                            {formatInt(summary.provisions_in_force)}
                         </dd>
-                        <dd className="mt-0.5 text-xs text-[#4B5563]">90 módulos Lean 4</dd>
+                        <dd className="mt-0.5 text-xs text-[#4B5563]">
+                            {formatInt(summary.subdivisions_total)} subdivisiones
+                        </dd>
                     </div>
                 </dl>
             </section>
@@ -166,7 +172,7 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                             <div className="flex items-center justify-between gap-2">
                                 <span className="font-mono text-xs font-semibold text-[#1B3B6F]">Art. 31 CE · LGT</span>
                                 <span className="rounded-full bg-[#E6F4EF] px-2.5 py-0.5 font-mono text-xs font-medium text-[#116149]">
-                                    110 BOE
+                                    110 preceptos
                                 </span>
                             </div>
                             <h3 className="mt-3 font-serif text-2xl font-medium text-[#111827] group-hover:text-[#1B3B6F]">
@@ -185,10 +191,10 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                         <div>
                             <div className="flex items-center justify-between gap-2">
                                 <span className="font-mono text-xs font-semibold text-[#1B3B6F]">
-                                    CE · Arts. 166–169
+                                    CE · Arts. 166 a 169
                                 </span>
                                 <span className="rounded-full bg-[#E6F4EF] px-2.5 py-0.5 font-mono text-xs font-medium text-[#116149]">
-                                    0 axiomas
+                                    Sin axiomas propios
                                 </span>
                             </div>
                             <h3 className="mt-3 font-serif text-2xl font-medium text-[#111827] group-hover:text-[#1B3B6F]">
@@ -265,7 +271,7 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                                                         : 'border-[#F2D492] bg-[#FEF6E4] text-[#854D0E]'
                                                 }`}
                                             >
-                                                {fault.proved ? 'Lean 4' : 'BOE'}
+                                                {proofLabel(fault)}
                                             </span>
                                             <span
                                                 className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${famStyle.badge}`}
@@ -276,7 +282,7 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                                     </div>
 
                                     <p className="mt-3 text-base leading-snug font-medium text-[#111827] group-hover:text-[#1B3B6F]">
-                                        {fault.note}
+                                        {faultSummary(fault)}
                                     </p>
 
                                     {fault.words && (
@@ -301,7 +307,7 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <h2 id="sec-corpus" className="font-serif text-3xl font-medium text-[#111827]">
-                            Corpus verificado ({formatInt(corpus.length)} leyes)
+                            Corpus ({formatInt(corpus.length)} leyes)
                         </h2>
                         <p className="mt-1 text-sm text-[#4B5563]">
                             Textos consolidados descargados de la API del BOE.

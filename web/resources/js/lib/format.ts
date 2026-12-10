@@ -1,3 +1,5 @@
+import type { BoeSnapshot, Fault } from '../types';
+
 const INT_FORMATTER = new Intl.NumberFormat('es-ES', {
     maximumFractionDigits: 0,
 });
@@ -16,6 +18,13 @@ const EURO_INT_FORMATTER = new Intl.NumberFormat('es-ES', {
     maximumFractionDigits: 0,
 });
 
+const DATE_FORMATTER = new Intl.DateTimeFormat('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+});
+
 const PCT_FORMATTER = new Intl.NumberFormat('es-ES', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -23,6 +32,22 @@ const PCT_FORMATTER = new Intl.NumberFormat('es-ES', {
 
 export function formatInt(value: number): string {
     return INT_FORMATTER.format(value);
+}
+
+/** Formats an ISO date (YYYY-MM-DD) as a Spanish long date, or returns '' when invalid. */
+export function formatDate(iso: string | undefined | null): string {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const date = new Date(`${iso}T00:00:00Z`);
+    return Number.isNaN(date.getTime()) ? '' : DATE_FORMATTER.format(date);
+}
+
+/** Sentence with the BOE update dates of the corpus, or '' when the pipeline did not export them. */
+export function describeSnapshot(snapshot: BoeSnapshot | null | undefined): string {
+    const oldest = formatDate(snapshot?.oldest_boe_update);
+    const newest = formatDate(snapshot?.newest_boe_update);
+    if (!oldest || !newest) return '';
+    if (oldest === newest) return `Textos consolidados según su actualización en el BOE del ${newest}.`;
+    return `Textos consolidados según sus actualizaciones en el BOE entre el ${oldest} y el ${newest}.`;
 }
 
 export function formatCents(cents: number): string {
@@ -121,7 +146,7 @@ export const KIND_LABELS: Record<string, string> = {
     missingWord: 'Palabra omitida',
     punctuation: 'Puntuación desequilibrada',
     heldUnconstitutional: 'Inconstitucional (TC)',
-    staleName: 'Órgano extinto',
+    staleName: 'Denominación obsoleta',
     expired: 'Plazo vencido',
     conflictingDefinition: 'Definición divergente',
     contradiction: 'Contradicción interna',
@@ -146,4 +171,101 @@ export function labelForKind(kind: string): string {
 
 export function labelForCategory(category: string): string {
     return CATEGORY_LABELS[category] ?? category;
+}
+
+export const PROVED_LABEL = 'Probado en Lean';
+export const RECORDED_LABEL = 'Registrado';
+
+export function proofLabel(fault: Fault): string {
+    return fault.proved ? PROVED_LABEL : RECORDED_LABEL;
+}
+
+const INACTIVE_STATUS: Record<string, string> = {
+    repealed: 'derogado',
+    suppressed: 'suprimido',
+    annulledTC: 'anulado por el Tribunal Constitucional',
+};
+
+function evidenceText(fault: Fault, key: string): string {
+    const value = fault.evidence?.[key];
+    return typeof value === 'string' ? value : '';
+}
+
+// Pipeline notes are English; the quoted fragments inside them are Spanish BOE text.
+function quotedInNote(fault: Fault, after: string): string {
+    const match = new RegExp(`${after} '([^']+)'?`).exec(fault.note);
+    return match ? match[1] : '';
+}
+
+function citedProvision(code: string, key: string, path = ''): string {
+    const label = `${code} ${formatProvisionKey(key)}`.trim();
+    return path ? `${label}, apdo. ${path}` : label;
+}
+
+/** One Spanish sentence describing the fault, built from its structured fields. */
+export function faultSummary(fault: Fault): string {
+    switch (fault.kind) {
+        case 'danglingRef': {
+            const code = evidenceText(fault, 'target_code');
+            const num = evidenceText(fault, 'num');
+            const missing = quotedInNote(fault, 'apartado');
+            if (code && num) return `Remite a ${citedProvision(code, num)}, que no existe.`;
+            if (missing) return `Remite al apartado «${missing}» de otro precepto, que no existe.`;
+            return 'Remite a un precepto que no existe.';
+        }
+        case 'refToInactive': {
+            const target = citedProvision(
+                evidenceText(fault, 'sec_code'),
+                evidenceText(fault, 'sec_key'),
+                evidenceText(fault, 'path'),
+            );
+            const status = INACTIVE_STATUS[/status: (\w+)/.exec(fault.note)?.[1] ?? ''] ?? 'sin vigencia';
+            return `Remite a ${target}, precepto ${status}.`;
+        }
+        case 'duplicateDesignation': {
+            const path = evidenceText(fault, 'path');
+            return path
+                ? `Dos subdivisiones llevan la misma designación «${path}».`
+                : 'Dos subdivisiones llevan la misma designación.';
+        }
+        case 'extraWord':
+            return 'Palabra repetida en el encabezado oficial.';
+        case 'punctuation':
+            return 'Paréntesis abierto que no se cierra.';
+        case 'heldUnconstitutional':
+            return 'El Tribunal Constitucional declaró inconstitucional o nula parte de este precepto, que sigue en el texto consolidado.';
+        case 'staleName': {
+            const term = quotedInNote(fault, 'defunct');
+            return term ? `Usa una denominación obsoleta: «${term}».` : 'Usa una denominación obsoleta.';
+        }
+        case 'expired': {
+            const deadline = quotedInNote(fault, 'deadline');
+            return deadline
+                ? `Impone una obligación vigente con un plazo ya vencido: «${deadline}».`
+                : 'Impone una obligación vigente con un plazo ya vencido.';
+        }
+        case 'conflictingDefinition': {
+            const term = evidenceText(fault, 'term');
+            const other = citedProvision(evidenceText(fault, 'other_code'), evidenceText(fault, 'other_key'));
+            return term
+                ? `Define «${term}» de forma distinta que ${other}.`
+                : `Define un término de forma distinta que ${other}.`;
+        }
+        default:
+            return labelForKind(fault.kind);
+    }
+}
+
+/** Where a recorded (unproved) fault comes from, by evidence type. */
+export function recordedSource(fault: Fault): string {
+    switch (evidenceText(fault, 'type')) {
+        case 'annulledByTC':
+            return 'Sentencia del Tribunal Constitucional citada en el análisis del BOE.';
+        case 'overlap':
+            return 'Comparación automática de definiciones legales, revisada a mano.';
+        case 'reading':
+            return 'Lectura del texto con reglas reproducibles, revisada a mano.';
+        default:
+            return 'Registro del análisis, sin prueba en Lean.';
+    }
 }

@@ -61,43 +61,43 @@ func Show(r *web.Request) *web.Response {
 		{
 			Name:    "no_popular_initiative",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "Ninguno",
 			Summary: "Art. 166 + Art. 87.3 CE: la iniciativa legislativa popular queda permanentemente excluida de cualquier reforma constitucional.",
 		},
 		{
 			Name:    "art169_emergency_lock",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "Ninguno",
 			Summary: "Art. 169 + Art. 116 CE: no existe ninguna transición válida de reforma en tiempo de guerra ni durante los estados de alarma, excepción o sitio.",
 		},
 		{
 			Name:    "art167_cannot_directly_touch_protected",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
-			Summary: "En un solo paso desde la CE de 1978, el procedimiento ordinario (Art. 167) no puede modificar Título Preliminar, Arts. 15–29, La Corona ni la revisión total.",
+			Axioms:  "propext",
+			Summary: "En un solo paso desde la CE de 1978, el procedimiento ordinario (Art. 167) no puede modificar Título Preliminar, Arts. 15-29, La Corona ni la revisión total.",
 		},
 		{
 			Name:    "literal_reading_two_step_loophole",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "propext",
 			Summary: "Bajo la lectura literal del Art. 168.1 (que omite el Título X), existe una secuencia válida en 2 pasos solo por Art. 167 (sin disolución de Cortes ni referéndum) que vacía el Art. 168.1 y reforma cualquier parte protegida.",
 		},
 		{
 			Name:    "entrenched_reading_blocks_loophole",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "Ninguno",
 			Summary: "Bajo la doctrina mayoritaria de autoprotección (selfEntrenched = true), ninguna secuencia finita de pasos Art. 167 de longitud arbitraria puede debilitar el Art. 168 ni alterar las cláusulas protegidas.",
 		},
 		{
 			Name:    "art168_permits_any_part_amendment",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "Ninguno",
 			Summary: "Ausencia de cláusulas de intangibilidad: siguiendo el procedimiento agravado del Art. 168 (2/3, disolución, ratificación y referéndum), cualquier parte de la CE es reformable.",
 		},
 		{
 			Name:    "historical_reforms_chain_valid",
 			Module:  "TitleX.Theorems",
-			Axioms:  "Ninguno (puro núcleo Lean 4)",
+			Axioms:  "Ninguno",
 			Summary: "Verifica formalmente las cuatro reformas constitucionales españolas (1992, 2011, 2024 y 2026) como cadena cronológica válida bajo el Art. 167 CE.",
 		},
 	}
@@ -106,19 +106,19 @@ func Show(r *web.Request) *web.Response {
 		{
 			ID:             "tituloPreliminar",
 			Title:          "Título Preliminar",
-			Articles:       "Arts. 1–9 CE",
+			Articles:       "Arts. 1-9 CE",
 			ProtectedBy168: true,
 		},
 		{
 			ID:             "derechosFundamentales",
 			Title:          "Derechos fundamentales y libertades públicas",
-			Articles:       "Arts. 15–29 CE (Tít. I, Cap. II, Sec. 1.ª)",
+			Articles:       "Arts. 15-29 CE (Tít. I, Cap. II, Sec. 1.ª)",
 			ProtectedBy168: true,
 		},
 		{
 			ID:             "laCorona",
 			Title:          "La Corona",
-			Articles:       "Arts. 56–65 CE (Título II)",
+			Articles:       "Arts. 56-65 CE (Título II)",
 			ProtectedBy168: true,
 		},
 		{
@@ -130,13 +130,13 @@ func Show(r *web.Request) *web.Response {
 		{
 			ID:             "tituloX",
 			Title:          "Título X · De la reforma constitucional",
-			Articles:       "Arts. 166–169 CE (omitido en el tenor literal del Art. 168.1)",
+			Articles:       "Arts. 166-169 CE (omitido en el tenor literal del Art. 168.1)",
 			ProtectedBy168: false,
 		},
 		{
 			ID:             "otherPart",
 			Title:          "Resto del articulado constitucional",
-			Articles:       "Arts. 10–14, 30–55 y 66–165 CE",
+			Articles:       "Arts. 10-14, 30-55 y 66-165 CE",
 			ProtectedBy168: false,
 		},
 	}
