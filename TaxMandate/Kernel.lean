@@ -1,5 +1,6 @@
 import TaxCalc.Irpf
 import TaxCalc.Theorems
+import TaxCalc.Liquidacion
 
 /-!
 # TaxMandate.Kernel — Statutory Model of Spanish Tax Obligations
@@ -222,10 +223,14 @@ def isIrpfContribuyente (p : Person) : Bool :=
 def irpfTaxableEventOccurred (p : Person) : Bool :=
   p.taxpayer.grossWorkIncome + p.taxpayer.otherGeneralIncome + p.taxpayer.savingsIncome > 0
 
-/-- Exact IRPF *cuota íntegra* (state + autonomous, general + savings) under Ley 35/2006
-    (Arts. 19, 20, 56–60, 62–63, 66, 73–74, 76), computed in exact euro cents by `TaxCalc`. -/
+/-- IRPF amount due for tax year 2026, in euro cents: the *cuota íntegra* (state + autonomous,
+    general + savings; Ley 35/2006 Arts. 19, 20, 56–60, 62–63, 66, 73–74, 76) minus the
+    DA 61.ª work-income deduction (RDL 5/2026), as computed by `TaxCalc.computeLiquidacion`.
+    Before this audit it was the cuota íntegra alone, which overstated the amount due for
+    work income below 20.048,45 €. Deductions that `TaxCalc` omits (Art. 68, regional
+    deductions, Arts. 81 and 81 bis) could lower it further. -/
 def irpfQuotaDue (p : Person) : Cents :=
-  (computeIrpf p.taxpayer).totalTax
+  (computeLiquidacion p.taxpayer).cuotaResultante
 
 /-- **Arts. 96 & 97.1 Ley 35/2006**: Direct statutory obligation to file an IRPF return
     (*declaración*) and self-assess/pay (*autoliquidar e ingresar*) the resulting tax debt. -/

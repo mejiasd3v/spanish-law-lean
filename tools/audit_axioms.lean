@@ -94,10 +94,14 @@ def main (args : List String) : IO UInt32 := do
     names.mapM fun n => return (n, ← axiomsOf inProject n)
   let (results, _) ← (job.run' {}).toIO ctx { env := privateEnv }
   let mut used : NameSet := {}
+  let mut perAxiom : NameMap Nat := {}
+  let mut axiomFree := 0
   let mut offenders := 0
   for (n, axs) in results do
+    if axs.isEmpty then axiomFree := axiomFree + 1
     for ax in axs do
       used := used.insert ax
+      perAxiom := perAxiom.insert ax ((perAxiom.find? ax).getD 0 + 1)
       unless allowedAxioms.contains ax do
         offenders := offenders + 1
         if offenders ≤ 50 then
@@ -108,6 +112,7 @@ def main (args : List String) : IO UInt32 := do
   let theorems := (names.filter fun n => (env.find? n).any (·.isTheorem)).size
   IO.println s!"audit_axioms: {projectMods.size} modules, {names.size} declarations ({theorems} theorems) checked"
   IO.println s!"audit_axioms: axioms used anywhere: {used.toList.map toString}"
+  IO.println s!"audit_axioms: {axiomFree} declarations use no axiom; per axiom: {perAxiom.toList.map fun (a, k) => s!"{a} {k}"}"
   IO.println s!"audit_axioms: import {t1 - t0} ms, check {t2 - t1} ms"
   if violations.isEmpty then
     IO.println "OK: every project declaration depends only on propext, Classical.choice, Quot.sound"

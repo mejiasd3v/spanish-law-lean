@@ -36,12 +36,12 @@ hand-written statutory tests, and a `TaxCalc` quota, limited to IRPF and IVA.
 6. `spanish_nationality_alone_not_sufficient` & `foreign_resident_has_tax_mandate`: Disproves
    US-style citizenship taxation — a Spanish citizen residing abroad (`emigrantSpaniard`) owes
    **no** Spanish IRPF/IVA mandate, whereas a non-Spanish habitual resident **does**.
-7. `smi_resident_no_direct_irpf_mandate` & `zero_income_zero_consumption_no_mandate`: Proves the
+7. `smi_resident_no_direct_irpf_but_iva_mandate` & `zero_income_zero_consumption_no_mandate`: Proves the
    Art. 31.1 CE economic-capacity floor — the 2024–2026 SMI worker (`€15,876` gross) has **€0.00
    IRPF** and no direct IRPF payment mandate (yet still bears IVA on retail consumption!).
 8. `below_22k_exempt_from_filing_but_owes_irpf`: Formally disproves the pervasive myth *"under
    €22,000 you don't pay IRPF"* — `taperWorker18400` (`€18,400` gross, 1 payer) is exempt from
-   filing under Art. 96.2.a (`mustFileReturn = false`) YET still bears a **1.336,68 €** IRPF
+   filing under Art. 96.2.a (`mustFileReturn = false`) YET still bears a **1.006,99 €** IRPF
    mandate via mandatory source withholding (Art. 99 LIRPF, LGT Arts. 23 & 35.2.h).
 9. `mandate_independent_of_subject_claims` (formerly `sovereign_citizen_defenses_ineffective`):
    the model's mandate does not depend on claimed ignorance of law, unilateral opt-out, or
@@ -108,8 +108,11 @@ theorem universal_typical_wage_earner_mandate (p : Person)
     simp only [decide_eq_true_eq]
     dsimp only [Cents, euros] at *
     omega
+  -- Wages above 22.000 € are outside the DA 61.ª population (< 20.048,45 €), so the amount due
+  -- after DA 61.ª equals the cuota íntegra and is strictly positive.
   have hPos : 0 < irpfQuotaDue p :=
-    (universal_positive_irpf_above_minimo p.taxpayer hAboveMin).2
+    universal_positive_cuotaResultante_above_minimo p.taxpayer hAboveMin
+      (Or.inl (by dsimp only [Cents, euros, eurosCents] at *; omega))
   have hFile : mustFileReturn p.taxpayer = true := by
     unfold mustFileReturn workFilingThreshold
     have hGt1000 : ¬ (p.taxpayer.grossWorkIncome + p.taxpayer.otherGeneralIncome +
@@ -128,7 +131,7 @@ theorem universal_typical_wage_earner_mandate (p : Person)
     simp [hContrib, hFile]
   have hNonConf : irpfQuotaDue p ≤
       (computeIrpf p.taxpayer).baseGeneral + (computeIrpf p.taxpayer).baseSavings :=
-    totalTax_le_taxableBases p.taxpayer
+    cuotaResultante_le_taxableBases p.taxpayer
   have hEnf : triggersApremioAndEmbargo spain2026Order (irpfQuotaDue p) :=
     ⟨spain2026Order_enforcement_inForce, hPos⟩
   have hTrackA : HasIrpfFilingAndPaymentMandate spain2026Order p :=
@@ -239,6 +242,7 @@ def typicalMedianSpaniard : Person :=
     actual regional scales differ by Autonomous Community, so the 3.085,56 € figure is exact
     only for that reference scale; the INE wage and median age inputs were not verified):
     1. A direct IRPF filing-and-payment mandate with exact *cuota íntegra* **`3.085,56 €`**
+       (equal to the 2026 amount due: 23.350 € is above the DA 61.ª range)
        (`1.542,78 €` state + `1.542,78 €` autonomous, effective gross rate `13,21%`, `mustFileReturn = true`);
     2. An indirect IVA statutory mandate to bear **`2.100,00 €`** on taxable consumption
        (Art. 88.Uno LIVA & Art. 35.2.g LGT);
@@ -420,7 +424,7 @@ theorem smi_resident_no_direct_irpf_but_iva_mandate :
     ivaQuotaToBear smiResident = euros 600 ∧
     HasIndirectIvaMandate spain2026Order smiResident ∧
     HasBindingTaxMandate spain2026Order smiResident := by
-  have hZero : irpfQuotaDue smiResident = 0 := smi_worker_zero_tax.2.2.2.2.1
+  have hZero : irpfQuotaDue smiResident = 0 := by decide +kernel
   have hNoIrpf : ¬ HasDirectIrpfPaymentMandate spain2026Order smiResident := by
     intro h
     have hPos := h.positiveQuota
@@ -479,15 +483,16 @@ def worker18400 : Person :=
     Formally refutes the widespread Spanish misconception *"I earn under €22,000 from one
     employer so I don't have to pay IRPF"*:
     - Under Art. 96.2.a LIRPF, `mustFileReturn = false` (`¬ HasIrpfFilingAndPaymentMandate`);
-    - YET the IRPF *cuota íntegra* computed by `TaxCalc` (reference regional scale) is
-      **`1.336,68 € > 0`**, so `HasDirectIrpfPaymentMandate` STILL holds via the model's
+    - YET the 2026 IRPF amount due computed by `TaxCalc` (reference regional scale) is
+      **`1.006,99 € > 0`** (cuota íntegra `1.336,68 €` minus the DA 61.ª deduction
+      `329,69 €`), so `HasDirectIrpfPaymentMandate` STILL holds via the model's
       withholding track (Art. 99 LIRPF, Arts. 74–76 RIRPF, LGT Arts. 23 & 35.2.h).
     The model does not compute the RIRPF withholding amount or later deductions; it treats a
     positive cuota íntegra plus a withholding employer as a duty to bear withholding. -/
 theorem below_22k_exempt_from_filing_but_owes_irpf :
     mustFileReturn worker18400.taxpayer = false ∧
     ¬ HasIrpfFilingAndPaymentMandate spain2026Order worker18400 ∧
-    irpfQuotaDue worker18400 = eurosCents 1336 68 ∧
+    irpfQuotaDue worker18400 = eurosCents 1006 99 ∧
     irpfMustBearWithholding worker18400 = true ∧
     HasDirectIrpfPaymentMandate spain2026Order worker18400 ∧
     HasBindingTaxMandate spain2026Order worker18400 := by
@@ -498,7 +503,7 @@ theorem below_22k_exempt_from_filing_but_owes_irpf :
     unfold irpfMustFileAndPay at hf
     rw [hNoFile] at hf
     simp at hf
-  have hQuota : irpfQuotaDue worker18400 = eurosCents 1336 68 := by decide +kernel
+  have hQuota : irpfQuotaDue worker18400 = eurosCents 1006 99 := by decide +kernel
   have hWith : irpfMustBearWithholding worker18400 = true := by decide +kernel
   have hPos : 0 < irpfQuotaDue worker18400 := by rw [hQuota]; decide
   have hTrackB : HasDirectIrpfPaymentMandate spain2026Order worker18400 :=
@@ -508,7 +513,7 @@ theorem below_22k_exempt_from_filing_but_owes_irpf :
     , hechoImponible  := by decide
     , positiveQuota   := hPos
     , collectionDuty  := Or.inr hWith
-    , nonConfiscatory := totalTax_le_taxableBases worker18400.taxpayer
+    , nonConfiscatory := cuotaResultante_le_taxableBases worker18400.taxpayer
     , enforceable     := ⟨spain2026Order_enforcement_inForce, hPos⟩
     }
   exact ⟨hNoFile, hNoTrackA, hQuota, hWith, hTrackB, hTrackB.toBinding⟩
@@ -522,11 +527,11 @@ theorem two_payer_18400_must_file_and_pay :
       { worker18400 with
         taxpayer := { worker18400.taxpayer with numPayers := 2, secondPayerIncome := euros 5000 } }
     mustFileReturn w2.taxpayer = true ∧
-    irpfQuotaDue w2 = eurosCents 1336 68 ∧
+    irpfQuotaDue w2 = eurosCents 1006 99 ∧
     HasIrpfFilingAndPaymentMandate spain2026Order w2 := by
   intro w2
   have hFile : mustFileReturn w2.taxpayer = true := by decide +kernel
-  have hQuota : irpfQuotaDue w2 = eurosCents 1336 68 := by decide +kernel
+  have hQuota : irpfQuotaDue w2 = eurosCents 1006 99 := by decide +kernel
   have hPos : 0 < irpfQuotaDue w2 := by rw [hQuota]; decide
   refine ⟨hFile, hQuota, ?_⟩
   exact
@@ -536,7 +541,7 @@ theorem two_payer_18400_must_file_and_pay :
     , hechoImponible  := by decide
     , positiveQuota   := hPos
     , mustFilePay     := by unfold irpfMustFileAndPay; simp [hFile]; decide
-    , nonConfiscatory := totalTax_le_taxableBases w2.taxpayer
+    , nonConfiscatory := cuotaResultante_le_taxableBases w2.taxpayer
     , enforceable     := ⟨spain2026Order_enforcement_inForce, hPos⟩
     }
 
@@ -760,7 +765,7 @@ theorem unpaid_tax_triggers_apremio_and_sanction
        (`smiResident`) with NO direct IRPF payment mandate (`0,00 €` IRPF), and a zero-capacity
        resident with NO tax mandate at all (Art. 31.1 CE economic-capacity principle).
     7. **Disproof of the "Under €22,000 = No IRPF" Myth**: `worker18400` is exempt from filing
-       (Art. 96.2.a) YET still bears a `1.336,68 €` direct IRPF mandate via withholding (Art. 99).
+       (Art. 96.2.a) YET still bears a `1.006,99 €` direct IRPF mandate via withholding (Art. 99).
     8. **Opt-Out Claims Are Irrelevant in the Model**: ignorance, unilateral opt-out, and private
        contracts do not change the model's mandate (by construction; CE Art. 9.1, CC Art. 6,
        LGT Arts. 17.5 & 18).
