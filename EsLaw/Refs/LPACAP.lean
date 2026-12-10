@@ -42,6 +42,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LPACAP.«a67», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a32», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a67», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a66», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a68», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a66», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a68», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a67», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a68», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a68», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a14», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a80», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a26», "", none⟩⟩,
@@ -57,8 +58,13 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LPACAP.«a92», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a32», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a106», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a47», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a106», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a47», "2", some 8⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a106», "", none⟩, ⟨EsLaw.Laws.LRJSP.«a34», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a107», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a48», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a107», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a82», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a108», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a108», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a107», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a112», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a47», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a112», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a48», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a113», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a125», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a114», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a112», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a114», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a90», "4", some 7⟩⟩,
@@ -69,10 +75,16 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.LPACAP.«a121», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a112», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a122», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a24», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«a122», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a125», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a125», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«a125», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a109», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«da6», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a9», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«da6», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a10», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«da7», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a9», "2/c", some 4⟩⟩,
+  ⟨⟨EsLaw.Laws.LPACAP.«da7», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a10», "2/c", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.LPACAP.«da8», "", none⟩, ⟨EsLaw.Laws.LPACAP.«a10», "2/c", some 4⟩⟩
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 60
+noncomputable def count : Nat := 72
 end EsLaw.Refs.LPACAP

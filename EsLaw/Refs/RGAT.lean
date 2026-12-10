@@ -22,12 +22,12 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a2», "", none⟩, ⟨EsLaw.Laws.LGT.«a95», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a25», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.IRNR.«a6», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.IVA.«a121», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/b", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/a", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a4», "", none⟩, ⟨EsLaw.Laws.RGAT.«a24», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a4», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "", none⟩⟩,
@@ -39,6 +39,8 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a8», "", none⟩, ⟨EsLaw.Laws.IRNR.«a17», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a8», "", none⟩, ⟨EsLaw.Laws.IRNR.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a8», "", none⟩, ⟨EsLaw.Laws.IRNR.«a38», "2", some 4⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.RGAT.«a4», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.RGAT.«a8», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a103», "2/1º", some 2⟩⟩,
@@ -49,12 +51,18 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.RIVA.«a62», "6", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.RGAT.«a70», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "7", some 13⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a9bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/b", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a9ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/a", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.LGT.«a48», "3", some 6⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a4», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IVA.«a137», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "3", some 5⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IVA.«a103», "2/1º", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IVA.«a113», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.IS.«a40», "3", some 2⟩⟩,
@@ -62,30 +70,58 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RIVA.«a62», "6", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "7", some 13⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10», "", none⟩, ⟨EsLaw.Laws.RGAT.«a147», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a10bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/b", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a10ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/a", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a11», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a11», "", none⟩, ⟨EsLaw.Laws.LGT.«a40», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a11bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/b", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a11ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54ter», "3/a", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a12», "", none⟩, ⟨EsLaw.Laws.RGAT.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a12», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a12», "", none⟩, ⟨EsLaw.Laws.RGAT.«a10», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a12», "", none⟩, ⟨EsLaw.Laws.RGAT.«a4», "2/l", some 22⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a12», "", none⟩, ⟨EsLaw.Laws.RGAT.«a11», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a13», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a13», "", none⟩, ⟨EsLaw.Laws.RGAT.«a10», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a13», "", none⟩, ⟨EsLaw.Laws.RGAT.«a11», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a15», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a15», "", none⟩, ⟨EsLaw.Laws.RGAT.«a10», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a15», "", none⟩, ⟨EsLaw.Laws.RGAT.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a16», "", none⟩, ⟨EsLaw.Laws.RGAT.«a3», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a16», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a16», "", none⟩, ⟨EsLaw.Laws.RGAT.«a146», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a17», "", none⟩, ⟨EsLaw.Laws.LGT.«a48», "3", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a17», "", none⟩, ⟨EsLaw.Laws.RGAT.«a10», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a17», "", none⟩, ⟨EsLaw.Laws.RGAT.«a59», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a17», "", none⟩, ⟨EsLaw.Laws.RGAT.«a2», "3", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a18», "", none⟩, ⟨EsLaw.Laws.LGT.«a35», "4", some 14⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a21», "", none⟩, ⟨EsLaw.Laws.RGAT.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a21», "", none⟩, ⟨EsLaw.Laws.RGAT.«a20», "", none⟩⟩
+]
+theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
+theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
+
+noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a23», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a23», "", none⟩, ⟨EsLaw.Laws.RGAT.«a22», "3", some 5⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a24», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a24», "", none⟩, ⟨EsLaw.Laws.RGAT.«a147», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a25», "", none⟩, ⟨EsLaw.Laws.RGAT.«a24», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a25», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "1/e", some 5⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a26», "", none⟩, ⟨EsLaw.Laws.RGAT.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a26», "", none⟩, ⟨EsLaw.Laws.RGAT.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a26», "", none⟩, ⟨EsLaw.Laws.RGAT.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a26», "", none⟩, ⟨EsLaw.Laws.RGAT.«a18», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a28», "7", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a51», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a27», "", none⟩, ⟨EsLaw.Laws.RGAT.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a28», "", none⟩, ⟨EsLaw.Laws.RGAT.«a40», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a28», "", none⟩, ⟨EsLaw.Laws.RGAT.«a41», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a30», "", none⟩, ⟨EsLaw.Laws.LGT.«a93», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a30», "", none⟩, ⟨EsLaw.Laws.LGT.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a31», "", none⟩, ⟨EsLaw.Laws.LGT.«a93», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a31», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "2", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a31», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "3", some 99⟩⟩,
@@ -96,12 +132,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a32», "", none⟩, ⟨EsLaw.Laws.RIVA.«a62», "6", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.RGAT.«a31», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.IVA.«a75», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.IVA.«a163terdecies», "", none⟩⟩
-]
-theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
-theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
-
-noncomputable def refs_1 : List Ref := [
+  ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.IVA.«a163terdecies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.RGAT.«a136», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "3", some 99⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a33», "", none⟩, ⟨EsLaw.Laws.RGAT.«a31», "", none⟩⟩,
@@ -112,6 +143,9 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a163terdecies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "1/2º", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a78», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a34», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "3", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a35», "", none⟩, ⟨EsLaw.Laws.RIVA.«a69», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a35», "", none⟩, ⟨EsLaw.Laws.IVA.«a163terdecies», "", none⟩⟩,
@@ -119,9 +153,12 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a35», "", none⟩, ⟨EsLaw.Laws.RGAT.«a33», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a35», "", none⟩, ⟨EsLaw.Laws.RGAT.«a31», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a35», "", none⟩, ⟨EsLaw.Laws.RGAT.«a34», "1/h", some 8⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a37bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a1», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a37bis», "", none⟩, ⟨EsLaw.Laws.RGAT.«a29», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a38», "", none⟩, ⟨EsLaw.Laws.RGAT.«a41», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a39», "", none⟩, ⟨EsLaw.Laws.IP.«a15», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a39», "", none⟩, ⟨EsLaw.Laws.IP.«a17», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a39quater», "", none⟩, ⟨EsLaw.Laws.IRPF.«a95ter», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a39quater», "", none⟩, ⟨EsLaw.Laws.RGAT.«a42», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a40», "", none⟩, ⟨EsLaw.Laws.RGAT.«a28», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a41», "", none⟩, ⟨EsLaw.Laws.RGAT.«a28», "4", some 3⟩⟩,
@@ -136,15 +173,25 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a46», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a46», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a46», "", none⟩, ⟨EsLaw.Laws.LGT.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a46», "", none⟩, ⟨EsLaw.Laws.RGAT.«a45», "4/a", some 14⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a46», "", none⟩, ⟨EsLaw.Laws.RGAT.«a45», "4/b", some 17⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a47», "", none⟩, ⟨EsLaw.Laws.RGAT.«a45», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a48», "", none⟩, ⟨EsLaw.Laws.RGAT.«a45», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a48», "", none⟩, ⟨EsLaw.Laws.RGAT.«a46», "1/a", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a49», "", none⟩, ⟨EsLaw.Laws.RGAT.«a46», "1/a", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a49», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a45», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "5", some 14⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "5", some 14⟩⟩
+]
+theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
+theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
+
+noncomputable def refs_2 : List Ref := [
+  ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a47», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a46», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a49ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a46», "3", some 10⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a53», "", none⟩, ⟨EsLaw.Laws.IRPF.«a51», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a53», "", none⟩, ⟨EsLaw.Laws.RGAT.«a53», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a54bis», "", none⟩, ⟨EsLaw.Laws.LGT.«a35», "4", some 14⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a54ter», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a56», "", none⟩, ⟨EsLaw.Laws.LGT.«a94», "3", some 2⟩⟩,
@@ -164,16 +211,26 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a66», "", none⟩, ⟨EsLaw.Laws.LGT.«a88», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a68», "", none⟩, ⟨EsLaw.Laws.LGT.«a88», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a69», "", none⟩, ⟨EsLaw.Laws.LGT.«a90», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a73», "", none⟩, ⟨EsLaw.Laws.RGAT.«a82», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a73», "", none⟩, ⟨EsLaw.Laws.RGAT.«a86», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a73», "", none⟩, ⟨EsLaw.Laws.RGAT.«a58», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a74», "", none⟩, ⟨EsLaw.Laws.LGT.«a93», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a74», "", none⟩, ⟨EsLaw.Laws.LGT.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a75», "", none⟩, ⟨EsLaw.Laws.RGAT.«a73», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a78», "", none⟩, ⟨EsLaw.Laws.RGAT.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a79», "", none⟩, ⟨EsLaw.Laws.LGT.«a92», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a79», "", none⟩, ⟨EsLaw.Laws.IRPF.«a82», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a79», "", none⟩, ⟨EsLaw.Laws.LGT.«a92», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a80», "", none⟩, ⟨EsLaw.Laws.LGT.«a92», "3", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a81», "", none⟩, ⟨EsLaw.Laws.RGAT.«a82», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a81», "", none⟩, ⟨EsLaw.Laws.RGAT.«a86», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a81», "", none⟩, ⟨EsLaw.Laws.LGT.«a92», "4", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a85», "", none⟩, ⟨EsLaw.Laws.RGAT.«a83», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a87», "", none⟩, ⟨EsLaw.Laws.RGAT.«a97», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a87», "", none⟩, ⟨EsLaw.Laws.LGT.«a27», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a87», "", none⟩, ⟨EsLaw.Laws.LGT.«a179», "3", some 7⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a92», "", none⟩, ⟨EsLaw.Laws.LGT.«a93», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a92», "", none⟩, ⟨EsLaw.Laws.LGT.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a94», "", none⟩, ⟨EsLaw.Laws.LGT.«a99», "5", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a95», "", none⟩, ⟨EsLaw.Laws.LGT.«a99», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a95», "", none⟩, ⟨EsLaw.Laws.LGT.«a99», "4", some 3⟩⟩,
@@ -181,17 +238,14 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a97», "", none⟩, ⟨EsLaw.Laws.RGAT.«a87», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a99», "", none⟩, ⟨EsLaw.Laws.LGT.«a111», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a100», "", none⟩, ⟨EsLaw.Laws.LGT.«a99», "7", some 6⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a101», "", none⟩, ⟨EsLaw.Laws.LGT.«a102», "", none⟩⟩
-]
-theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
-theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
-
-noncomputable def refs_2 : List Ref := [
+  ⟨⟨EsLaw.Laws.RGAT.«a101», "", none⟩, ⟨EsLaw.Laws.LGT.«a102», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a101», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a101», "", none⟩, ⟨EsLaw.Laws.LGT.«a115», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "1/b", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.RGAT.«a59», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.RGAT.«a93», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.RGAT.«a103», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.RGAT.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a102», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a103», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "2", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a103», "", none⟩, ⟨EsLaw.Laws.LGT.«a101», "4", some 5⟩⟩,
@@ -200,6 +254,8 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a104», "", none⟩, ⟨EsLaw.Laws.RIVA.«a62», "6", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a105», "", none⟩, ⟨EsLaw.Laws.LGT.«a35», "4", some 14⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a106», "", none⟩, ⟨EsLaw.Laws.LGT.«a35», "7", some 17⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a107», "", none⟩, ⟨EsLaw.Laws.LGT.«a39», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a107», "", none⟩, ⟨EsLaw.Laws.LGT.«a40», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a107», "", none⟩, ⟨EsLaw.Laws.LGT.«a39», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a109», "", none⟩, ⟨EsLaw.Laws.LGT.«a47», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a110», "", none⟩, ⟨EsLaw.Laws.LGT.«a35», "4", some 14⟩⟩,
@@ -210,7 +266,12 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a114», "", none⟩, ⟨EsLaw.Laws.LGT.«a112», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a115», "", none⟩, ⟨EsLaw.Laws.LGT.«a112», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a115», "", none⟩, ⟨EsLaw.Laws.LGT.«a111», "2", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a116», "", none⟩, ⟨EsLaw.Laws.LGT.«a117», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a116», "", none⟩, ⟨EsLaw.Laws.LGT.«a117», "", none⟩⟩
+]
+theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
+theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
+
+noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a117», "", none⟩, ⟨EsLaw.Laws.LGT.«a98», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a118», "", none⟩, ⟨EsLaw.Laws.LGT.«a128», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a118», "", none⟩, ⟨EsLaw.Laws.RGAT.«a130», "", none⟩⟩,
@@ -226,10 +287,14 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a126», "", none⟩, ⟨EsLaw.Laws.RGAT.«a132», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a127», "", none⟩, ⟨EsLaw.Laws.LGT.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a128», "", none⟩, ⟨EsLaw.Laws.LGT.«a100», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a129», "", none⟩, ⟨EsLaw.Laws.LGT.«a32», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a129», "", none⟩, ⟨EsLaw.Laws.LGT.«a221», "4", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a129», "", none⟩, ⟨EsLaw.Laws.LGT.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a129», "", none⟩, ⟨EsLaw.Laws.IVA.«a89», "5", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a129», "", none⟩, ⟨EsLaw.Laws.RGAT.«a126», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a130», "", none⟩, ⟨EsLaw.Laws.LGT.«a128», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a130», "", none⟩, ⟨EsLaw.Laws.RGAT.«a126», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a130», "", none⟩, ⟨EsLaw.Laws.RGAT.«a128», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a131», "", none⟩, ⟨EsLaw.Laws.LGT.«a17», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a133», "", none⟩, ⟨EsLaw.Laws.LGT.«a129», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a133», "", none⟩, ⟨EsLaw.Laws.LGT.«a129», "3", some 2⟩⟩,
@@ -245,9 +310,12 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a143», "", none⟩, ⟨EsLaw.Laws.RGAT.«a138», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a143», "", none⟩, ⟨EsLaw.Laws.RGAT.«a138», "1/c", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a143», "", none⟩, ⟨EsLaw.Laws.RGAT.«a142», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RGAT.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RGAT.«a172», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RGAT.«a145», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RGAT.«a146», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a144», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a145», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a145», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a145», "", none⟩, ⟨EsLaw.Laws.LGT.«a108», "4", some 3⟩⟩,
@@ -256,8 +324,12 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a146», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a146», "", none⟩, ⟨EsLaw.Laws.IS.«a119», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a146», "", none⟩, ⟨EsLaw.Laws.RGAT.«a21», "3", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a146», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a10», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a4», "2/l", some 22⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a12», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a145», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.LGT.«a112», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a147», "", none⟩, ⟨EsLaw.Laws.RGAT.«a74», "", none⟩⟩,
@@ -266,23 +338,25 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a149», "", none⟩, ⟨EsLaw.Laws.RGAT.«a172», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a150», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a154», "", none⟩, ⟨EsLaw.Laws.LGT.«a136», "2", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a154», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "", none⟩⟩
-]
-theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
-theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
-
-noncomputable def refs_3 : List Ref := [
+  ⟨⟨EsLaw.Laws.RGAT.«a154», "", none⟩, ⟨EsLaw.Laws.LGT.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a155», "", none⟩, ⟨EsLaw.Laws.LGT.«a131», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a156», "", none⟩, ⟨EsLaw.Laws.LGT.«a32», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a156», "", none⟩, ⟨EsLaw.Laws.LGT.«a31», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a156», "", none⟩, ⟨EsLaw.Laws.RGAT.«a125», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a157», "", none⟩, ⟨EsLaw.Laws.LGT.«a57», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a157», "", none⟩, ⟨EsLaw.Laws.LGT.«a90», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a157», "", none⟩, ⟨EsLaw.Laws.RGAT.«a69», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a157», "", none⟩, ⟨EsLaw.Laws.LGT.«a57», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a158», "", none⟩, ⟨EsLaw.Laws.LGT.«a57», "1/b", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a158», "", none⟩, ⟨EsLaw.Laws.LGT.«a57», "1/h", some 8⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a159», "", none⟩, ⟨EsLaw.Laws.LGT.«a134», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a159», "", none⟩, ⟨EsLaw.Laws.LGT.«a135», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a160», "", none⟩, ⟨EsLaw.Laws.RGAT.«a172», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a160», "", none⟩, ⟨EsLaw.Laws.RGAT.«a172», "", none⟩⟩
+]
+theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
+theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
+
+noncomputable def refs_4 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a160», "", none⟩, ⟨EsLaw.Laws.LGT.«a57», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a161», "", none⟩, ⟨EsLaw.Laws.LGT.«a135», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a161», "", none⟩, ⟨EsLaw.Laws.LGT.«a135», "4", some 3⟩⟩,
@@ -297,6 +371,7 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a164», "", none⟩, ⟨EsLaw.Laws.LGT.«a136», "4", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a165», "", none⟩, ⟨EsLaw.Laws.LGT.«a32», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a165», "", none⟩, ⟨EsLaw.Laws.LGT.«a31», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a165», "", none⟩, ⟨EsLaw.Laws.RGAT.«a125», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a166», "", none⟩, ⟨EsLaw.Laws.LGT.«a141», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a169», "", none⟩, ⟨EsLaw.Laws.RGAT.«a61», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a170», "", none⟩, ⟨EsLaw.Laws.LGT.«a116», "", none⟩⟩,
@@ -313,6 +388,7 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a176», "", none⟩, ⟨EsLaw.Laws.LGT.«a155», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a177», "", none⟩, ⟨EsLaw.Laws.RGAT.«a87», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a177», "", none⟩, ⟨EsLaw.Laws.RGAT.«a172», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a177», "", none⟩, ⟨EsLaw.Laws.LGT.«a147», "2", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a178», "", none⟩, ⟨EsLaw.Laws.LGT.«a148», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a179», "", none⟩, ⟨EsLaw.Laws.LGT.«a149», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a179», "", none⟩, ⟨EsLaw.Laws.RGAT.«a88», "2", some 1⟩⟩,
@@ -322,6 +398,8 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a183», "", none⟩, ⟨EsLaw.Laws.RGAT.«a96», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a183», "", none⟩, ⟨EsLaw.Laws.RGAT.«a185», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a184», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a185», "", none⟩, ⟨EsLaw.Laws.RGAT.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a185», "", none⟩, ⟨EsLaw.Laws.RGAT.«a107», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a186», "", none⟩, ⟨EsLaw.Laws.LGT.«a155», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a186», "", none⟩, ⟨EsLaw.Laws.LGT.«a155», "3/b", some 8⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a186», "", none⟩, ⟨EsLaw.Laws.LGT.«a188», "1", some 0⟩⟩,
@@ -338,9 +416,11 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a191», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a191», "", none⟩, ⟨EsLaw.Laws.LGT.«a32», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a191», "", none⟩, ⟨EsLaw.Laws.LGT.«a31», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a191», "", none⟩, ⟨EsLaw.Laws.RGAT.«a125», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a193», "", none⟩, ⟨EsLaw.Laws.LGT.«a53», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a193», "", none⟩, ⟨EsLaw.Laws.LGT.«a158», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a193», "", none⟩, ⟨EsLaw.Laws.LGT.«a53», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a193», "", none⟩, ⟨EsLaw.Laws.LGT.«a108», "2", some 1⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a193», "", none⟩, ⟨EsLaw.Laws.LGT.«a158», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a194», "", none⟩, ⟨EsLaw.Laws.LGT.«a15», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a194», "", none⟩, ⟨EsLaw.Laws.LGT.«a159», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a194», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "3", some 7⟩⟩,
@@ -351,13 +431,20 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a196», "", none⟩, ⟨EsLaw.Laws.LGT.«a41», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a196», "", none⟩, ⟨EsLaw.Laws.LGT.«a41», "4", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a179», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a136», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a140», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a163», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a165», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a144», "", none⟩⟩
 ]
-theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
-theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
+theorem refs_4_ok : refs_4.all Ref.ok = true := by decide +kernel
+theorem refs_4_sound : ∀ r ∈ refs_4, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_4_ok
 
-noncomputable def refs_4 : List Ref := [
+noncomputable def refs_5 : List Ref := [
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.RGAT.«a147», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.LGT.«a142», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a197», "", none⟩, ⟨EsLaw.Laws.LGT.«a66», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197ter», "", none⟩, ⟨EsLaw.Laws.LGT.«a251», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197ter», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "3", some 7⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197ter», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "1", some 0⟩⟩,
@@ -367,22 +454,35 @@ noncomputable def refs_4 : List Ref := [
   ⟨⟨EsLaw.Laws.RGAT.«a197sexies», "", none⟩, ⟨EsLaw.Laws.LECrim.«a999», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197sexies», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a197sexies», "", none⟩, ⟨EsLaw.Laws.LGT.«a26», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a198», "", none⟩, ⟨EsLaw.Laws.LGT.«a1», "2", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a198», "", none⟩, ⟨EsLaw.Laws.LGT.«a177bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a199», "", none⟩, ⟨EsLaw.Laws.LGT.«a141», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«a199», "", none⟩, ⟨EsLaw.Laws.RGAT.«a166», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a201», "", none⟩, ⟨EsLaw.Laws.LGT.«a177ter», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a203», "", none⟩, ⟨EsLaw.Laws.LGT.«a177ter», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a204», "", none⟩, ⟨EsLaw.Laws.LGT.«a5», "3", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a204», "", none⟩, ⟨EsLaw.Laws.LGT.«a177bis», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«a208», "", none⟩, ⟨EsLaw.Laws.RGAT.«a195», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da6», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da6», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da6», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«da6», "", none⟩, ⟨EsLaw.Laws.RGAT.«a34», "2/c", some 16⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«da6», "", none⟩, ⟨EsLaw.Laws.RGAT.«a32», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«da7», "", none⟩, ⟨EsLaw.Laws.RGAT.«a33», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da8», "", none⟩, ⟨EsLaw.Laws.RGAT.«a131», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da8», "", none⟩, ⟨EsLaw.Laws.RGAT.«a132», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da14», "", none⟩, ⟨EsLaw.Laws.LGT.«a142», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«da14», "", none⟩, ⟨EsLaw.Laws.LGT.«a146», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«da16», "", none⟩, ⟨EsLaw.Laws.RGAT.«a44», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«dt3», "", none⟩, ⟨EsLaw.Laws.RIVA.«a30», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«dt3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a38», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«dt3», "", none⟩, ⟨EsLaw.Laws.RGAT.«a54», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«dt3», "", none⟩, ⟨EsLaw.Laws.IRPF.«a105», "2/a", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.RGAT.«dt4», "", none⟩, ⟨EsLaw.Laws.RGAT.«a5», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.RGAT.«an», "", none⟩, ⟨EsLaw.Laws.RGAT.«a44», "", none⟩⟩
 ]
-theorem refs_4_ok : refs_4.all Ref.ok = true := by decide +kernel
-theorem refs_4_sound : ∀ r ∈ refs_4, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_4_ok
+theorem refs_5_ok : refs_5.all Ref.ok = true := by decide +kernel
+theorem refs_5_sound : ∀ r ∈ refs_5, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_5_ok
 
-noncomputable def count : Nat := 343
+noncomputable def count : Nat := 438
 end EsLaw.Refs.RGAT

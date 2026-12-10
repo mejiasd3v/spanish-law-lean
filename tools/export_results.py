@@ -28,7 +28,8 @@ def parser_gaps(laws: list[dict]) -> dict:
     stats: Counter = Counter()
     fallback: Counter = Counter()
     unparsed: Counter = Counter()
-    dup_path_provs = 0
+    dup_path_provs = restarted_list_provs = 0
+    unowned_paragraphs = 0
     unknown_provs = unknown_subs = 0
     for law in laws:
         stats.update(law.get("parse_stats", {}))
@@ -48,7 +49,26 @@ def parser_gaps(laws: list[dict]) -> dict:
             paths = [sd["path"] for sd in prov["subs"]]
             if len(paths) != len(set(paths)):
                 dup_path_provs += 1
+                # LGob art. 26.2: "d) ..." then "Podrá prescindirse ... siguientes:" then a second "a) ... d)"
+                first_line: dict[str, int] = {}
+                for sd in prov["subs"]:
+                    if sd["path"] in first_line and any(
+                        prov["paragraphs"][i].rstrip().endswith(":") for i in range(first_line[sd["path"]] + 1, sd["line_idx"])
+                        if i not in {x["line_idx"] for x in prov["subs"]}
+                    ):
+                        restarted_list_provs += 1
+                        break
+                    first_line.setdefault(sd["path"], sd["line_idx"])
             parsed_lines = {sd["line_idx"] for sd in prov["subs"]}
+            # Unlabeled paragraphs right after a letter/ordinal item: a continuation of that item or text for the
+            # whole apartado; the subdivision tree cannot tell, so consumers attach them to the last item.
+            last_label = ""
+            for i in range(len(prov["paragraphs"])):
+                if i in parsed_lines:
+                    last_label = next(sd["path"] for sd in prov["subs"] if sd["line_idx"] == i)
+                elif "/" in last_label:
+                    unowned_paragraphs += 1
+                    last_label = ""
             for i, line in enumerate(prov["paragraphs"]):
                 if i in parsed_lines:
                     continue
@@ -61,6 +81,8 @@ def parser_gaps(laws: list[dict]) -> dict:
         "non_canonical_key_by_cause": dict(sorted(fallback.items())),
         "list_lines_not_parsed_as_subdivisions": dict(sorted(unparsed.items())),
         "provisions_with_repeated_subdivision_path": dup_path_provs,
+        "provisions_with_list_restarted_after_lead_in": restarted_list_provs,
+        "unlabeled_paragraphs_after_nested_item": unowned_paragraphs,
         "status_unknown": {"provisions": unknown_provs, "subdivisions": unknown_subs},
     }
 

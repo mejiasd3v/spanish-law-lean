@@ -28,10 +28,11 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.ISD.«a39», "", none⟩, ⟨EsLaw.Laws.IP.«a4», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ISD.«a40», "", none⟩, ⟨EsLaw.Laws.ISD.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ISD.«a40», "", none⟩, ⟨EsLaw.Laws.LGT.«a188», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.ISD.«dt1», "", none⟩, ⟨EsLaw.Laws.ISD.«a25», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.ISD.«dt1», "", none⟩, ⟨EsLaw.Laws.ISD.«a25», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.ISD.«dt1», "", none⟩, ⟨EsLaw.Laws.ISD.«a34», "", none⟩⟩
 ]
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 18
+noncomputable def count : Nat := 19
 end EsLaw.Refs.ISD

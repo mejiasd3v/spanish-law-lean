@@ -10,7 +10,7 @@
     "provisions": 184,
     "provisions_in_force": 184,
     "subdivisions": 478,
-    "refs_proved": 38,
+    "refs_proved": 55,
     "faults": 0
   },
   {
@@ -24,7 +24,7 @@
     "provisions": 2076,
     "provisions_in_force": 1930,
     "subdivisions": 836,
-    "refs_proved": 147,
+    "refs_proved": 240,
     "faults": 14
   },
   {
@@ -38,8 +38,8 @@
     "provisions": 779,
     "provisions_in_force": 723,
     "subdivisions": 1781,
-    "refs_proved": 263,
-    "faults": 4
+    "refs_proved": 452,
+    "faults": 5
   },
   {
     "code": "LEC",
@@ -52,7 +52,7 @@
     "provisions": 916,
     "provisions_in_force": 890,
     "subdivisions": 2812,
-    "refs_proved": 434,
+    "refs_proved": 568,
     "faults": 16
   },
   {
@@ -66,8 +66,8 @@
     "provisions": 1147,
     "provisions_in_force": 1051,
     "subdivisions": 1041,
-    "refs_proved": 328,
-    "faults": 45
+    "refs_proved": 485,
+    "faults": 46
   },
   {
     "code": "LPACAP",
@@ -80,7 +80,7 @@
     "provisions": 156,
     "provisions_in_force": 156,
     "subdivisions": 648,
-    "refs_proved": 60,
+    "refs_proved": 72,
     "faults": 5
   },
   {
@@ -94,7 +94,7 @@
     "provisions": 219,
     "provisions_in_force": 218,
     "subdivisions": 1206,
-    "refs_proved": 31,
+    "refs_proved": 52,
     "faults": 25
   },
   {
@@ -108,7 +108,7 @@
     "provisions": 143,
     "provisions_in_force": 141,
     "subdivisions": 769,
-    "refs_proved": 110,
+    "refs_proved": 158,
     "faults": 3
   },
   {
@@ -122,7 +122,7 @@
     "provisions": 335,
     "provisions_in_force": 335,
     "subdivisions": 1701,
-    "refs_proved": 292,
+    "refs_proved": 386,
     "faults": 10
   },
   {
@@ -136,7 +136,7 @@
     "provisions": 430,
     "provisions_in_force": 430,
     "subdivisions": 2140,
-    "refs_proved": 421,
+    "refs_proved": 583,
     "faults": 9
   },
   {
@@ -150,7 +150,7 @@
     "provisions": 144,
     "provisions_in_force": 144,
     "subdivisions": 520,
-    "refs_proved": 54,
+    "refs_proved": 74,
     "faults": 1
   },
   {
@@ -164,8 +164,8 @@
     "provisions": 190,
     "provisions_in_force": 183,
     "subdivisions": 683,
-    "refs_proved": 97,
-    "faults": 14
+    "refs_proved": 132,
+    "faults": 16
   },
   {
     "code": "LOPJ",
@@ -178,8 +178,8 @@
     "provisions": 790,
     "provisions_in_force": 711,
     "subdivisions": 2751,
-    "refs_proved": 151,
-    "faults": 10
+    "refs_proved": 214,
+    "faults": 12
   },
   {
     "code": "LOTC",
@@ -192,8 +192,8 @@
     "provisions": 116,
     "provisions_in_force": 115,
     "subdivisions": 286,
-    "refs_proved": 16,
-    "faults": 1
+    "refs_proved": 43,
+    "faults": 2
   },
   {
     "code": "LGob",
@@ -206,7 +206,7 @@
     "provisions": 34,
     "provisions_in_force": 34,
     "subdivisions": 201,
-    "refs_proved": 7,
+    "refs_proved": 14,
     "faults": 0
   },
   {
@@ -220,7 +220,7 @@
     "provisions": 227,
     "provisions_in_force": 222,
     "subdivisions": 1412,
-    "refs_proved": 245,
+    "refs_proved": 330,
     "faults": 7
   },
   {
@@ -234,7 +234,7 @@
     "provisions": 170,
     "provisions_in_force": 164,
     "subdivisions": 917,
-    "refs_proved": 234,
+    "refs_proved": 296,
     "faults": 2
   },
   {
@@ -248,7 +248,7 @@
     "provisions": 252,
     "provisions_in_force": 239,
     "subdivisions": 1555,
-    "refs_proved": 287,
+    "refs_proved": 402,
     "faults": 6
   },
   {
@@ -262,8 +262,8 @@
     "provisions": 149,
     "provisions_in_force": 142,
     "subdivisions": 858,
-    "refs_proved": 194,
-    "faults": 3
+    "refs_proved": 251,
+    "faults": 5
   },
   {
     "code": "IS",
@@ -276,7 +276,7 @@
     "provisions": 213,
     "provisions_in_force": 213,
     "subdivisions": 1285,
-    "refs_proved": 267,
+    "refs_proved": 339,
     "faults": 12
   },
   {
@@ -290,7 +290,7 @@
     "provisions": 86,
     "provisions_in_force": 86,
     "subdivisions": 642,
-    "refs_proved": 83,
+    "refs_proved": 105,
     "faults": 2
   },
   {
@@ -304,7 +304,7 @@
     "provisions": 47,
     "provisions_in_force": 46,
     "subdivisions": 88,
-    "refs_proved": 13,
+    "refs_proved": 16,
     "faults": 5
   },
   {
@@ -318,7 +318,7 @@
     "provisions": 53,
     "provisions_in_force": 52,
     "subdivisions": 140,
-    "refs_proved": 18,
+    "refs_proved": 19,
     "faults": 5
   },
   {
@@ -332,7 +332,7 @@
     "provisions": 75,
     "provisions_in_force": 75,
     "subdivisions": 277,
-    "refs_proved": 26,
+    "refs_proved": 29,
     "faults": 9
   },
   {
@@ -346,7 +346,7 @@
     "provisions": 75,
     "provisions_in_force": 72,
     "subdivisions": 321,
-    "refs_proved": 58,
+    "refs_proved": 85,
     "faults": 17
   },
   {
@@ -360,7 +360,7 @@
     "provisions": 140,
     "provisions_in_force": 137,
     "subdivisions": 780,
-    "refs_proved": 130,
+    "refs_proved": 194,
     "faults": 3
   },
   {
@@ -374,7 +374,7 @@
     "provisions": 265,
     "provisions_in_force": 260,
     "subdivisions": 1652,
-    "refs_proved": 343,
+    "refs_proved": 438,
     "faults": 14
   },
   {
@@ -388,7 +388,7 @@
     "provisions": 147,
     "provisions_in_force": 146,
     "subdivisions": 749,
-    "refs_proved": 129,
+    "refs_proved": 163,
     "faults": 5
   },
   {
@@ -402,7 +402,7 @@
     "provisions": 44,
     "provisions_in_force": 44,
     "subdivisions": 171,
-    "refs_proved": 44,
+    "refs_proved": 64,
     "faults": 1
   },
   {
@@ -416,7 +416,7 @@
     "provisions": 92,
     "provisions_in_force": 92,
     "subdivisions": 323,
-    "refs_proved": 69,
+    "refs_proved": 86,
     "faults": 4
   },
   {

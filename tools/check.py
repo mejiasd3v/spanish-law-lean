@@ -45,7 +45,8 @@ WORD_SUB_MAP: dict[str, str] = {
 CITE_RE = re.compile(
     rf"\bart[íi]culo\s+(?P<num>\d\.\d{{3}}|\d+)(?:\s+(?P<latin>{LATIN_RE})(?:\s+(?:(?P<bislet_p>[a-zñ])\)|(?P<bislet>(?![you]\b)[a-zñ])\b))?)?"
     rf"(?:\.(?P<sub1>\d{{1,2}}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)(?:\.(?P<sub2>(?:[a-zñ](?=\)|\b))|\d+\.?[ºª°])\)?)?)?"
-    rf"(?P<tail>(?:[^;\n]|\.(?!\s+[A-ZÁÉÍÓÚÑ])){{0,185}})",
+    # The tail is a lookahead so finditer still sees citations inside it ("artículo 46 y el artículo 47, ... artículo 48")
+    rf"(?=(?P<tail>(?:[^;\n]|\.(?!\s+[A-ZÁÉÍÓÚÑ])){{0,185}}))",
     re.IGNORECASE,
 )
 
@@ -77,6 +78,7 @@ SELF_LAW_RE = re.compile(
 SUBCITE_PREFIX_RE = (
     r"(?:"
     r"\s*\.\s*(?:\d+\.?[ºª°]?|[a-zñA-ZÑ]\)|[a-zñ]\b|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)"
+    r"|\.?\s*[ºª°]"
     r"|\s*\)"
     r"|,\s*(?:apartados?|n[úu]meros?|p[áa]rrafos?|letras?|incisos?|reglas?|guiones?|gui[óo]n|primer|segundo|tercer|cuarto|quinto|sexto|[a-zñ]\)|\d+\.?[ºª°]?)[^,;]{0,45}"
     r"|\s+(?:y|o|e|u)\s+(?:en\s+)?(?:el\s+art[íi]culo|la\s+disposici[óo]n|el\s+anexo|la\s+Secci[óo]n|\d+\.?[ºª°]?|[a-zñ]\)|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|(?:segundo|tercer|cuarto)\s+(?:p[áa]rrafo|guiones?|gui[óo]n))[^,;]{0,55}"
@@ -84,6 +86,13 @@ SUBCITE_PREFIX_RE = (
     r"|\s+(?:bis|ter|quater|quarter|qu[áa]ter|quinquies|sexies|septies|octies|nonies|decies|respectivamente)"
     r"|,\s*"
     r")*"
+)
+
+# Self-reference after a sub-designation: "artículo 20.7.º de este Código", "artículo 5, apartado 2, de esta Ley"
+SELF_AFTER_SUBCITE_RE = re.compile(
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*(?:de\s+(?:esta|la\s+presente)\s+(?:Ley(?:\s+Orgánica)?|Constitución|norma)\b|"
+    r"del?\s+(?:presente|este)\s+(?:Código|Real\s+Decreto(?:\s+Legislativo)?|Texto\s+Refundido|Estatuto|Reglamento)\b)",
+    re.IGNORECASE,
 )
 
 # Phrases indicating the citation belongs to an EXTERNAL statute (even if not in Phase 1 corpus)
@@ -109,6 +118,103 @@ EXPLICIT_STATUTE_NUM_RE = re.compile(
 AMENDING_QUOTE_RE = re.compile(r"«[^»]*»")
 
 # Detect inline enumerations like "a)", "a’)", "a'')", "a’’)", "aa)", "1)", "1.º)", "1.°)", "2.ª)", "ii)", "3.ºg)"
+# Spelled-out article numbers (LOTC, CC: "artículo ciento sesenta y uno, dos, de la Constitución") and plural
+# lists ("artículos 42 y 45", "artículos cuarenta y dos y cuarenta y cinco") are rewritten into the singular digit
+# form CITE_RE reads, keeping a map back to the original text for verbatim quotes.
+from boe_parse import CARDINAL_UNITS  # noqa: E402
+
+_NUM_WORD = "|".join(sorted(CARDINAL_UNITS, key=len, reverse=True))
+WORD_ARTICLE_RE = re.compile(
+    rf"\b(?P<art>art[íi]culo)\s+(?P<words>(?:{_NUM_WORD})(?:(?:\s+y\s+|\s+)(?:{_NUM_WORD}))*)\b"
+    r"(?P<sub>,\s+(?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez),)?",
+    re.IGNORECASE,
+)
+WORD_ARTICLES_RE = re.compile(
+    rf"\b(?P<art>art[íi]culos)\s+(?P<words>(?:{_NUM_WORD})(?:(?:\s+y\s+|\s*,\s*|\s+)(?:{_NUM_WORD}))*)\b",
+    re.IGNORECASE,
+)
+_LIST_ITEM = rf"\d+(?:\s+(?:bis|ter|qu[áa]ter|quinquies|sexies|septies|octies))?(?:\.\d+(?:\.?[ºª])?)*(?:\.?\s?[a-zñ]\))?"
+PLURAL_ARTICLES_RE = re.compile(
+    rf"\bart[íi]culos\s+(?P<list>{_LIST_ITEM}(?:(?:\s*,\s*|\s+(?:y|e|o|u|a|al)\s+){_LIST_ITEM})+)",
+    re.IGNORECASE,
+)
+_ITEM_SPLIT_RE = re.compile(rf"({_LIST_ITEM})", re.IGNORECASE)
+SUB_WORDS = {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10}
+
+
+def split_cardinals(words: str) -> list[int]:
+    """'cuarenta y dos y cuarenta y cinco' -> [42, 45]; 'ciento sesenta y uno' -> [161]; 'dos y tres' -> [2, 3]."""
+    nums: list[list[int]] = []
+    pending_y = False
+    for tok in re.findall(r"[a-záéíóúñ]+|,", words.lower()):
+        if tok == ",":
+            nums.append([])
+            continue
+        if tok == "y":
+            pending_y = True
+            continue
+        v = CARDINAL_UNITS[tok]
+        cur = nums[-1] if nums else None
+        if cur and pending_y and cur[-1] >= 20 and cur[-1] % 10 == 0 and 1 <= v <= 9:
+            cur.append(v)  # "cuarenta y cinco"
+        elif cur and not pending_y and v < cur[-1] and cur[-1] >= 100:
+            cur.append(v)  # "ciento sesenta"
+        else:
+            nums.append([v])
+        pending_y = False
+    return [sum(n) for n in nums if n]
+
+
+def _rewrite(rx: re.Pattern, fn, text: str, idx: list[int]) -> tuple[str, list[int]]:
+    out: list[str] = []
+    out_idx: list[int] = []
+    pos = 0
+    for m in rx.finditer(text):
+        rep = fn(m)
+        if rep is None:
+            continue
+        out.append(text[pos : m.start()])
+        out_idx.extend(idx[pos : m.start()])
+        if isinstance(rep, str):
+            rep = [(rep, m.start(), m.end())]
+        # Each piece maps to its source span: chars to the span start, the last char to the span end
+        for piece, src_start, src_end in rep:
+            out.append(piece)
+            out_idx.extend([idx[src_start]] * (len(piece) - 1) + [idx[src_end - 1]])
+        pos = m.end()
+    out.append(text[pos:])
+    out_idx.extend(idx[pos:])
+    return "".join(out), out_idx
+
+
+def normalize_citations(text: str) -> tuple[str, list[int]]:
+    """Rewrite spelled-out and plural article citations; returns (text, index map into the original)."""
+
+    def words(m: re.Match) -> str | None:
+        nums = split_cardinals(m.group("words"))
+        if len(nums) != 1:
+            return None
+        sub = m.groupdict().get("sub")
+        return f"{m.group('art')} {nums[0]}" + (f".{SUB_WORDS[sub.strip(', ').lower()]} " if sub else "")
+
+    def words_list(m: re.Match) -> str | None:
+        nums = split_cardinals(m.group("words"))
+        return f"{m.group('art')} " + " y ".join(map(str, nums)) if nums else None
+
+    def plural(m: re.Match) -> list[tuple[str, int, int]]:
+        items = [(it.group(0), m.start("list") + it.start(), m.start("list") + it.end()) for it in _ITEM_SPLIT_RE.finditer(m.group("list"))]
+        pieces = [("artículo ", m.start(), m.start("list"))]
+        for i, (item, a, b) in enumerate(items):
+            if i:
+                pieces.append((" y el artículo ", a, a + 1))
+            pieces.append((item, a, b))
+        return pieces
+
+    text, idx = _rewrite(WORD_ARTICLE_RE, words, text, list(range(len(text))))
+    text, idx = _rewrite(WORD_ARTICLES_RE, words_list, text, idx)
+    return _rewrite(PLURAL_ARTICLES_RE, plural, text, idx)
+
+
 # Citation forms CITE_RE never attempts (counted, not resolved): plural "artículos 12 y 13", abbreviated
 # "art. 12", and disposiciones ("disposición adicional tercera").
 UNATTEMPTED_FORMS = {
@@ -303,7 +409,7 @@ ANAPHORIC_PRE_RE = re.compile(
 
 # "de dicha Ley", "del citado Reglamento", "de la misma Ley": the target law is named earlier in the text
 ANAPHORIC_TAIL_RE = re.compile(
-    rf"^\s*{SUBCITE_PREFIX_RE}\s*(?:de\s+la\s+|del\s+|de\s+los\s+|de\s+las\s+|de\s+)?"
+    rf"^\s*{SUBCITE_PREFIX_RE}\s*(?:de\s+la\s+|del\s+|de\s+los\s+|de\s+las\s+|de\s+)"
     r"(?:esa|dicha|dicho|citad[oa]|referid[oa]|mencionad[oa]|anterior|mism[oa]|su|este\s+Reglamento|reglamento\s+citado)\b",
     re.IGNORECASE,
 )
@@ -381,9 +487,10 @@ def resolve_target_law(
     `reason` records which rule decided, for the gap metrics in results/summary.json.
     """
     # 1. Explicit self-reference ("de esta Ley", "de este Código", "de este Reglamento")
-    if SELF_LAW_RE.match(tail):
+    m_self = SELF_LAW_RE.match(tail) or SELF_AFTER_SUBCITE_RE.match(tail)
+    if m_self:
         # Guard: if a Reglamento says "de esta Ley", that's unusual/external unless truly self; keep self only if matching kind
-        if src_boe_id in REGLAMENTO_BOE_IDS and re.match(r"^\s*de\s+(?:esta|la\s+presente)\s+Ley\b", tail, re.I):
+        if src_boe_id in REGLAMENTO_BOE_IDS and re.search(r"\bde\s+(?:esta|la\s+presente)\s+Ley\b", m_self.group(0), re.I):
             parent = PARENT_LAW_BY_REGLAMENTO.get(src_boe_id)
             return (parent, True, "reglamento_parent") if parent else (None, True, "ambiguous_self")
         return src_boe_id, False, "self"
@@ -426,6 +533,10 @@ def resolve_target_law(
         if ANAPHORIC_TAIL_RE.match(tail):
             return None, True, "anaphoric"
         return None, True, "external_name"
+
+    # 3b. "de la misma", "del citado texto": the law was named earlier; do not assume the citing law
+    if ANAPHORIC_TAIL_RE.match(tail):
+        return None, True, "anaphoric"
 
     # 4. Preceded by anaphoric qualifier ("su artículo 168", "del referido artículo 60 bis") -> skip bare assumption
     if ANAPHORIC_PRE_RE.search(pre_ctx):
@@ -606,9 +717,9 @@ def main() -> int:
                 unscanned_citations += sum(len(CITE_RE.findall(strip_guillemet_quotes(p))) for p in prov["paragraphs"])
                 continue
             for para in prov["paragraphs"]:
-                clean_para = strip_guillemet_quotes(para)
+                norm_para, _ = normalize_citations(strip_guillemet_quotes(para))
                 for form, rx in UNATTEMPTED_FORMS.items():
-                    unattempted[form] += len(rx.findall(clean_para))
+                    unattempted[form] += len(rx.findall(norm_para))
             # Track article numbers explicitly introduced in external citations in this provision
             # (e.g., RGRST a8: "artículos 192 y 193 de la Ley 58/2003", RIVA a38: "artículo 123.uno.A) de la Ley del Impuesto")
             ext_mentioned_nums: set[str] = set()
@@ -624,7 +735,8 @@ def main() -> int:
 
             for para in prov["paragraphs"]:
                 clean_para = strip_guillemet_quotes(para)
-                for m in CITE_RE.finditer(clean_para):
+                norm_para, to_orig = normalize_citations(clean_para)
+                for m in CITE_RE.finditer(norm_para):
                     num = m.group("num").replace(".", "")
                     latin = re.sub(r"\s+", "", (m.group("latin") or "")).lower().replace("á", "a")
                     if latin == "sexvivies":
@@ -636,7 +748,7 @@ def main() -> int:
                     if sub2:
                         sub2 = sub2.replace("°", "º")  # the parser normalizes `1.°` to `1º`
                     tail = m.group("tail") or ""
-                    pre_ctx = clean_para[max(0, m.start() - 35) : m.start()]
+                    pre_ctx = norm_para[max(0, m.start() - 35) : m.start()]
 
                     target_boe, is_ext, reason = resolve_target_law(boe_id, pre_ctx, tail, law_matchers, num_matchers)
                     if target_boe is None or target_boe not in laws:
@@ -663,10 +775,16 @@ def main() -> int:
                         target_key = cand_no_let
                     else:
                         target_key = cand_with_let or cand_no_let
-                    quote_span = clip_words(clean_para, m.start() - 25, m.end() + 10, 180)
+                    orig_start, orig_end = to_orig[m.start()], to_orig[m.end() - 1] + 1
+                    quote_span = clip_words(clean_para, orig_start - 25, orig_end + 10, 180)
 
                     # Case A: Target article does not exist in target law!
                     if target_key not in target_law["provisions"]:
+                        if reason == "bare":
+                            # A bare number with no law named may point at a parent law (RGRST "artículos 191 a 197"
+                            # are LGT articles); without a named law, a missing article is not a provable fault.
+                            outcomes["unresolved_bare_missing_article"] += 1
+                            continue
                         outcomes["fault_dangling_article"] += 1
                         # Guard: ignore if target is a known repealed/partial statute or ambiguous bare number in a range/date
                         # Check that the match isn't inside "del artículo N a M" or similar valid prose

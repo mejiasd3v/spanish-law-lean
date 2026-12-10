@@ -128,6 +128,32 @@ class ReferenceResolverTest(unittest.TestCase):
         self.assertEqual(self.resolve(LGT, " establece que"), (LGT, False, "bare"))
         self.assertEqual(self.resolve(LGT, " de dicha Ley")[2], "anaphoric")
 
+    def test_self_reference_after_sub_designation(self):
+        # CP art. 616 bis: "artículo 20.7.º de este Código"
+        CP = "BOE-A-1995-25444"
+        self.assertEqual(self.resolve(CP, ".º de este Código en ningún caso")[:2], (CP, False))
+        # RGRST art. 13 says "artículos 191, 192 y 193 de esta ley" about the LGT: a reglamento's "esta ley" is not itself
+        self.assertEqual(self.resolve("BOE-A-2004-18398", " y el artículo 192 y el artículo 193 de esta ley")[0], None)
+
+    def test_spelled_out_and_plural_citations(self):
+        def nums(text: str) -> list[str]:
+            norm, _ = check.normalize_citations(text)
+            return [m.group("num") + ("." + m.group("sub1") if m.group("sub1") else "") for m in check.CITE_RE.finditer(norm)]
+
+        # LOTC art. 46.1.a): the case that hid a citation to repealed art. 45
+        self.assertEqual(nums("En los casos de los artículos cuarenta y dos y cuarenta y cinco, la persona"), ["42", "45"])
+        self.assertEqual(nums("lo previsto en el artículo ciento sesenta y uno, dos, de la Constitución"), ["161.2"])
+        self.assertEqual(nums("los artículos 12, 13 bis y 14.2 de esta Ley"), ["12", "13", "14.2"])
+        # A citation inside the previous one's look-ahead window is still found (CC art. 73)
+        self.assertEqual(nums("los artículos 46 y 47, salvo los casos de dispensa conforme al artículo 48."), ["46", "47", "48"])
+        self.assertEqual(check.split_cardinals("ciento sesenta y uno"), [161])
+
+    def test_quotes_map_back_to_original_text(self):
+        text = "establecidos en los artículos 142 y 143 de esta ley."
+        norm, to_orig = check.normalize_citations(text)
+        spans = [text[to_orig[m.start()] : to_orig[m.end() - 1] + 1] for m in check.CITE_RE.finditer(norm)]
+        self.assertEqual(spans, ["artículos 142", "143"])
+
     def test_external_label(self):
         self.assertEqual(check.external_citation_label(" del Real  Decreto-ley 4/2024, de 26 de junio"), "Real Decreto-ley 4/2024")
         self.assertEqual(check.external_citation_label(" de la Ley de Arrendamientos Urbanos se produzca"), "Ley de Arrendamientos Urbanos")
