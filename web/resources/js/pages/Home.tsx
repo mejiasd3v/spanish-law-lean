@@ -85,6 +85,12 @@ export default function Home({ summary, corpus, featuredFaults }: HomeProps) {
                     >
                         Calculadora IRPF
                     </Link>
+                    <Link
+                        href="/metodo"
+                        className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-[#1B3B6F] hover:text-[#142C54] hover:underline"
+                    >
+                        Qué prueba Lean y qué no <span aria-hidden="true">→</span>
+                    </Link>
                 </div>
 
                 {/* Balanced 4-Metric Strip */}

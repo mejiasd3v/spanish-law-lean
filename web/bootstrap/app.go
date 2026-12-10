@@ -28,6 +28,7 @@ func Options() laravel.Options {
 			m.Proxies = []string{"*"}
 			m.Replace(middleware.TrustHosts{Hosts: []string{"*"}})
 
+			m.Global.Append(responseHeaders(cfg.App.Env == config.Production), web.MiddlewareFunc(compress))
 			m.Web.Append(web.MiddlewareFunc(canonicalHost))
 			m.Web.Append(inertia.Middleware{
 				Share:     share,

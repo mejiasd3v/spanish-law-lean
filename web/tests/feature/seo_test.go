@@ -48,5 +48,6 @@ func TestRobotsAndSitemapListEveryPublicPage(t *testing.T) {
 	client.Get("/sitemap.xml").AssertOK().
 		AssertHeaderContains("Content-Type", "application/xml").
 		AssertSee("<loc>http://example.com/calculadoras/irpf</loc>").
+		AssertSee("<loc>http://example.com/metodo</loc>").
 		AssertSee("<loc>http://example.com/errores/21e14cf3e56a</loc>")
 }

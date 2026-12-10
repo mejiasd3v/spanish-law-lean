@@ -12,6 +12,7 @@ import (
 	"app/handlers/calculators"
 	"app/handlers/faults"
 	"app/handlers/home"
+	"app/handlers/method"
 	"app/handlers/seo"
 	"app/handlers/taxmandate"
 	"app/handlers/titlex"
@@ -40,6 +41,11 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/linter", billlint.Show).Name("billlint.show").WithHead(head.Head{
 		Title:       "BillLint: errores en proyectos de ley antes del BOE",
 		Description: "Linter formal para proyectos de ley de las Cortes Generales: detecta remisiones rotas, numeración duplicada y otros defectos antes de su publicación en el BOE.",
+	})
+
+	route.Get("/metodo", method.Show).Name("method.show").WithHead(head.Head{
+		Title:       "Método: qué prueba Lean y qué no",
+		Description: "Cómo se convierten las leyes del BOE en Lean 4, qué garantiza una prueba del núcleo de Lean, qué queda fuera de ella y qué fuentes usa Ley Probada.",
 	})
 
 	route.Get("/robots.txt", seo.Robots).Name("seo.robots")
