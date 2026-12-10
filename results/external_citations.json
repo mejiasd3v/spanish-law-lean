@@ -1,0 +1,3038 @@
+{
+  "description": "Statutes outside the corpus, ranked by how often corpus provisions cite them (citation occurrences of the form 'artículo N de <statute>'). boe_id comes from the BOE análisis of the citing laws; null means no match in the cached snapshot.",
+  "snapshot": {
+    "oldest_boe_update": "2025-12-18",
+    "newest_boe_update": "2026-12-04"
+  },
+  "laws": [
+    {
+      "citation": "Reglamento (UE) 2016/679",
+      "kind": "numbered",
+      "boe_id": "DOUE-L-2016-80807",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 170,
+      "citing_provisions": 62,
+      "by_law": {
+        "LOPDGDD": 165,
+        "LPACAP": 2,
+        "LRJSP": 2,
+        "LCSP": 1
+      },
+      "rank": 1
+    },
+    {
+      "citation": "Código de Comercio",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 55,
+      "citing_provisions": 33,
+      "by_law": {
+        "IS": 37,
+        "IRPF": 8,
+        "LCSP": 3,
+        "RIS": 3,
+        "IRNR": 1,
+        "IVA": 1,
+        "LGT": 1,
+        "RIRPF": 1
+      },
+      "rank": 2
+    },
+    {
+      "citation": "Real Decreto Legislativo 4/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-4456",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 28,
+      "citing_provisions": 23,
+      "by_law": {
+        "IS": 9,
+        "IRNR": 8,
+        "RGAT": 4,
+        "IRPF": 3,
+        "ITPAJD": 3,
+        "IVA": 1
+      },
+      "rank": 3
+    },
+    {
+      "citation": "texto refundido de la Ley de Regulación de los Planes y Fondos de Pensiones",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 19,
+      "citing_provisions": 7,
+      "by_law": {
+        "IRPF": 18,
+        "IS": 1
+      },
+      "rank": 4
+    },
+    {
+      "citation": "Ley 35/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-20331",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 17,
+      "citing_provisions": 13,
+      "by_law": {
+        "IRPF": 5,
+        "IS": 4,
+        "RIS": 4,
+        "RIRPF": 3,
+        "RGAT": 1
+      },
+      "rank": 5
+    },
+    {
+      "citation": "Real Decreto 1619/2012",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 16,
+      "citing_provisions": 13,
+      "by_law": {
+        "RIVA": 14,
+        "RGAT": 2
+      },
+      "rank": 6
+    },
+    {
+      "citation": "Ley 15/2007",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2007-12946",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 15,
+      "citing_provisions": 4,
+      "by_law": {
+        "LEC": 10,
+        "LOPJ": 4,
+        "LCSP": 1
+      },
+      "rank": 7
+    },
+    {
+      "citation": "Real Decreto Legislativo 3/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-4347",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 14,
+      "citing_provisions": 12,
+      "by_law": {
+        "IRNR": 12,
+        "IS": 2
+      },
+      "rank": 8
+    },
+    {
+      "citation": "Tratado de Funcionamiento de la Unión Europea",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 14,
+      "citing_provisions": 10,
+      "by_law": {
+        "LCSP": 5,
+        "IIEE": 4,
+        "IVA": 2,
+        "IS": 1,
+        "LJCA": 1,
+        "LOPDGDD": 1
+      },
+      "rank": 9
+    },
+    {
+      "citation": "Ley 10/2010",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 13,
+      "citing_provisions": 11,
+      "by_law": {
+        "RGAT": 11,
+        "LGT": 2
+      },
+      "rank": 10
+    },
+    {
+      "citation": "Directiva 2011/16/UE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 11,
+      "citing_provisions": 5,
+      "by_law": {
+        "RGAT": 7,
+        "LGT": 4
+      },
+      "rank": 11
+    },
+    {
+      "citation": "Ley 16/1985",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1985-12534",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 11,
+      "citing_provisions": 8,
+      "by_law": {
+        "IP": 5,
+        "IS": 3,
+        "IRPF": 2,
+        "ISD": 1
+      },
+      "rank": 12
+    },
+    {
+      "citation": "Ley 24/1988",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1988-18764",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 11,
+      "citing_provisions": 10,
+      "by_law": {
+        "ITPAJD": 3,
+        "RGAT": 3,
+        "IRPF": 2,
+        "ISD": 1,
+        "IVA": 1,
+        "LRJSP": 1
+      },
+      "rank": 13
+    },
+    {
+      "citation": "Ley Hipotecaria",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 11,
+      "citing_provisions": 10,
+      "by_law": {
+        "LEC": 4,
+        "CC": 2,
+        "ITPAJD": 2,
+        "LCSP": 2,
+        "RGR": 1
+      },
+      "rank": 14
+    },
+    {
+      "citation": "Ley 14/2013",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2013-10074",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 10,
+      "citing_provisions": 3,
+      "by_law": {
+        "RIRPF": 9,
+        "IRPF": 1
+      },
+      "rank": 15
+    },
+    {
+      "citation": "Ley 19/1994",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1994-15794",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 10,
+      "citing_provisions": 7,
+      "by_law": {
+        "IS": 9,
+        "IRPF": 1
+      },
+      "rank": 16
+    },
+    {
+      "citation": "Reglamento (UE) 952/2013",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 10,
+      "citing_provisions": 7,
+      "by_law": {
+        "IIEE": 6,
+        "LGT": 2,
+        "IVA": 1,
+        "RIVA": 1
+      },
+      "rank": 17
+    },
+    {
+      "citation": "Directiva 2006/112/CE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 8,
+      "citing_provisions": 7,
+      "by_law": {
+        "IVA": 5,
+        "RIVA": 2,
+        "IIEE": 1
+      },
+      "rank": 18
+    },
+    {
+      "citation": "Ley 3/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 8,
+      "citing_provisions": 4,
+      "by_law": {
+        "LCSP": 4,
+        "LOPJ": 4
+      },
+      "rank": 19
+    },
+    {
+      "citation": "Ley 6/2023",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2023-7053",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 8,
+      "citing_provisions": 4,
+      "by_law": {
+        "IRPF": 4,
+        "RGAT": 3,
+        "RIS": 1
+      },
+      "rank": 20
+    },
+    {
+      "citation": "Ley 43/1995",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1995-27752",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 7,
+      "citing_provisions": 4,
+      "by_law": {
+        "RIRPF": 4,
+        "IS": 3
+      },
+      "rank": 21
+    },
+    {
+      "citation": "Ley 22/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-13813",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 6,
+      "citing_provisions": 3,
+      "by_law": {
+        "IRPF": 3,
+        "LCSP": 2,
+        "IVA": 1
+      },
+      "rank": 22
+    },
+    {
+      "citation": "Ley 29/1994",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1994-26003",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 6,
+      "citing_provisions": 4,
+      "by_law": {
+        "IRPF": 4,
+        "IS": 1,
+        "ITPAJD": 1
+      },
+      "rank": 23
+    },
+    {
+      "citation": "Ley Orgánica 2/2012",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2012-5730",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 6,
+      "citing_provisions": 6,
+      "by_law": {
+        "LRJSP": 4,
+        "LCSP": 1,
+        "LPACAP": 1
+      },
+      "rank": 24
+    },
+    {
+      "citation": "Real Decreto 6/1995",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 6,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 6
+      },
+      "rank": 25
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2002",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2002-24252",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 6,
+      "citing_provisions": 4,
+      "by_law": {
+        "IRPF": 4,
+        "RGR": 1,
+        "RIRPF": 1
+      },
+      "rank": 26
+    },
+    {
+      "citation": "Comunidad Europea",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 5,
+      "by_law": {
+        "LEC": 5
+      },
+      "rank": 27
+    },
+    {
+      "citation": "Ley 20/1991",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1991-14463",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 4,
+      "by_law": {
+        "IIEE": 3,
+        "IRPF": 1,
+        "RGRST": 1
+      },
+      "rank": 28
+    },
+    {
+      "citation": "Ley 22/2009",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2009-20375",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 4,
+      "by_law": {
+        "IRPF": 2,
+        "LGT": 2,
+        "RIRPF": 1
+      },
+      "rank": 29
+    },
+    {
+      "citation": "Ley 36/2011",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2011-15936",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 5,
+      "by_law": {
+        "ET": 4,
+        "IRPF": 1
+      },
+      "rank": 30
+    },
+    {
+      "citation": "Ley 49/2002",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2002-25039",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 4,
+      "by_law": {
+        "IVA": 3,
+        "IRPF": 1,
+        "ITPAJD": 1
+      },
+      "rank": 31
+    },
+    {
+      "citation": "Ley Orgánica 8/2007",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2007-13022",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 3,
+      "by_law": {
+        "CP": 3,
+        "IRPF": 1,
+        "LCSP": 1
+      },
+      "rank": 32
+    },
+    {
+      "citation": "Ley de Defensa de la Competencia",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 5,
+      "by_law": {
+        "LEC": 5
+      },
+      "rank": 33
+    },
+    {
+      "citation": "Real Decreto-ley 20/2020",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 1,
+      "by_law": {
+        "LECrim": 5
+      },
+      "rank": 34
+    },
+    {
+      "citation": "Reglamento de Ejecución",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 4,
+      "by_law": {
+        "IIEE": 3,
+        "RIVA": 2
+      },
+      "rank": 35
+    },
+    {
+      "citation": "Reglamento del Impuesto",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 4,
+      "by_law": {
+        "IRPF": 5
+      },
+      "rank": 36
+    },
+    {
+      "citation": "Tratado de la Comunidad Europea",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 5,
+      "citing_provisions": 5,
+      "by_law": {
+        "LEC": 5
+      },
+      "rank": 37
+    },
+    {
+      "citation": "Ley 12/2023",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2023-12203",
+      "boe_id_candidates": [
+        "BOE-A-2023-20499"
+      ],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRPF": 3,
+        "LEC": 1
+      },
+      "rank": 38
+    },
+    {
+      "citation": "Ley 19/2013",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2013-12887",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 3,
+      "by_law": {
+        "LOPDGDD": 2,
+        "LGob": 1,
+        "LPACAP": 1
+      },
+      "rank": 39
+    },
+    {
+      "citation": "Ley 2/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 2,
+      "by_law": {
+        "LCSP": 4
+      },
+      "rank": 40
+    },
+    {
+      "citation": "Ley 21/2001",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2001-24962",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 4,
+      "by_law": {
+        "RGAT": 2,
+        "IIEE": 1,
+        "ITPAJD": 1
+      },
+      "rank": 41
+    },
+    {
+      "citation": "Ley 61/1978",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 3,
+      "by_law": {
+        "IS": 3,
+        "ITPAJD": 1
+      },
+      "rank": 42
+    },
+    {
+      "citation": "Ley 7/1985",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1985-5392",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 4,
+      "by_law": {
+        "LCSP": 2,
+        "IS": 1,
+        "LGT": 1
+      },
+      "rank": 43
+    },
+    {
+      "citation": "Ley Concursal",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 3,
+      "by_law": {
+        "IVA": 2,
+        "LEC": 2
+      },
+      "rank": 44
+    },
+    {
+      "citation": "Real Decreto 1165/1995",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1995-18266",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 2,
+      "by_law": {
+        "RGAT": 4
+      },
+      "rank": 45
+    },
+    {
+      "citation": "Real Decreto Legislativo 2/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-4214",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 4,
+      "by_law": {
+        "LCSP": 2,
+        "IRPF": 1,
+        "IS": 1
+      },
+      "rank": 46
+    },
+    {
+      "citation": "Real Decreto Legislativo 3/2011",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2011-17887",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 3,
+      "by_law": {
+        "LCSP": 2,
+        "IVA": 1,
+        "RGAT": 1
+      },
+      "rank": 47
+    },
+    {
+      "citation": "Real Decreto Legislativo 8/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 4,
+      "citing_provisions": 1,
+      "by_law": {
+        "LECrim": 4
+      },
+      "rank": 48
+    },
+    {
+      "citation": "Decreto 1018/1967",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1967-7649",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "ISD": 3
+      },
+      "rank": 49
+    },
+    {
+      "citation": "Directiva 2011/116/UE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "RGAT": 3
+      },
+      "rank": 50
+    },
+    {
+      "citation": "Impuesto sobre Sociedades",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "IS": 3
+      },
+      "rank": 51
+    },
+    {
+      "citation": "Ley 22/1973",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "IS": 3
+      },
+      "rank": 52
+    },
+    {
+      "citation": "Ley 26/2013",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2013-13723",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "IVA": 2,
+        "IS": 1
+      },
+      "rank": 53
+    },
+    {
+      "citation": "Ley 28/2022",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2022-21739",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "IRPF": 2,
+        "RIRPF": 1
+      },
+      "rank": 54
+    },
+    {
+      "citation": "Ley 29/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 3
+      },
+      "rank": 55
+    },
+    {
+      "citation": "Ley 34/2002",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2002-13758",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "LJCA": 2,
+        "LOPJ": 1
+      },
+      "rank": 56
+    },
+    {
+      "citation": "Ley 39/2006",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "LEC": 2,
+        "IVA": 1
+      },
+      "rank": 57
+    },
+    {
+      "citation": "Ley 50/1980",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1980-22501",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 3
+      },
+      "rank": 58
+    },
+    {
+      "citation": "Ley Orgánica 11/1985",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "ET": 3
+      },
+      "rank": 59
+    },
+    {
+      "citation": "Ley Orgánica 12/1995",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "LOPJ": 2,
+        "LECrim": 1
+      },
+      "rank": 60
+    },
+    {
+      "citation": "Ley Orgánica 6/2002",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2002-12756",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "LJCA": 2,
+        "LOPJ": 1
+      },
+      "rank": 61
+    },
+    {
+      "citation": "Ley de Arrendamientos Urbanos",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRPF": 3
+      },
+      "rank": 62
+    },
+    {
+      "citation": "Parlamento Europeo y del Consejo",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "LOPDGDD": 2,
+        "RIS": 1
+      },
+      "rank": 63
+    },
+    {
+      "citation": "Real Decreto 117/2024",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2024-1771",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 3
+      },
+      "rank": 64
+    },
+    {
+      "citation": "Real Decreto 1777/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-14600",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "RIS": 2,
+        "IS": 1
+      },
+      "rank": 65
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2010",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "IS": 1,
+        "LCSP": 1,
+        "LRJSP": 1
+      },
+      "rank": 66
+    },
+    {
+      "citation": "Real Decreto-ley 11/2010",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2010-11086",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 3
+      },
+      "rank": 67
+    },
+    {
+      "citation": "Real Decreto-ley 19/2018",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 1,
+      "by_law": {
+        "IVA": 3
+      },
+      "rank": 68
+    },
+    {
+      "citation": "Reglamento (UE) 904/2010",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 3,
+      "by_law": {
+        "IVA": 3
+      },
+      "rank": 69
+    },
+    {
+      "citation": "Reglamento Delegado",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 3,
+      "citing_provisions": 2,
+      "by_law": {
+        "IIEE": 3
+      },
+      "rank": 70
+    },
+    {
+      "citation": "Concierto Económico",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 2
+      },
+      "rank": 71
+    },
+    {
+      "citation": "Directiva (UE) 2016/1164",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRNR": 1,
+        "IS": 1
+      },
+      "rank": 72
+    },
+    {
+      "citation": "Directiva (UE) 2020/262",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 2
+      },
+      "rank": 73
+    },
+    {
+      "citation": "Directiva 2006/112",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "RIVA": 2
+      },
+      "rank": 74
+    },
+    {
+      "citation": "Directiva 2011/96/UE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRNR": 2
+      },
+      "rank": 75
+    },
+    {
+      "citation": "Directiva 2020/262",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IIEE": 2
+      },
+      "rank": 76
+    },
+    {
+      "citation": "Impuesto sobre la Renta de las Personas Físicas",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRPF": 2
+      },
+      "rank": 77
+    },
+    {
+      "citation": "Ley 1/1998",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1998-4618",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LGT": 2
+      },
+      "rank": 78
+    },
+    {
+      "citation": "Ley 12/1988",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1988-12910",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 79
+    },
+    {
+      "citation": "Ley 12/2003",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 2
+      },
+      "rank": 80
+    },
+    {
+      "citation": "Ley 13/1985",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1985-9680",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 81
+    },
+    {
+      "citation": "Ley 16/2002",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 2
+      },
+      "rank": 82
+    },
+    {
+      "citation": "Ley 16/2012",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2012-15650",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 83
+    },
+    {
+      "citation": "Ley 22/2014",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 84
+    },
+    {
+      "citation": "Ley 230/1963",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1963-22706",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LGT": 2
+      },
+      "rank": 85
+    },
+    {
+      "citation": "Ley 24/2001",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2001-24965",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 2
+      },
+      "rank": 86
+    },
+    {
+      "citation": "Ley 27/1984",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 87
+    },
+    {
+      "citation": "Ley 31/1995",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "ET": 2
+      },
+      "rank": 88
+    },
+    {
+      "citation": "Ley 4/2020",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "RGAT": 2
+      },
+      "rank": 89
+    },
+    {
+      "citation": "Ley 47/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-21614",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LCSP": 1,
+        "RGR": 1
+      },
+      "rank": 90
+    },
+    {
+      "citation": "Ley 7/2007",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LRJSP": 2
+      },
+      "rank": 91
+    },
+    {
+      "citation": "Ley 7/2022",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2022-5809",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 2
+      },
+      "rank": 92
+    },
+    {
+      "citation": "Ley 8/2012",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2012-13487",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "RIS": 2
+      },
+      "rank": 93
+    },
+    {
+      "citation": "Ley 9/2007",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 2
+      },
+      "rank": 94
+    },
+    {
+      "citation": "Ley General Presupuestaria",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LRJSP": 2
+      },
+      "rank": 95
+    },
+    {
+      "citation": "Ley Orgánica 10/2022",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2022-14630",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LECrim": 2
+      },
+      "rank": 96
+    },
+    {
+      "citation": "Ley de Asistencia Jurídica Gratuita",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LEC": 1,
+        "LECrim": 1
+      },
+      "rank": 97
+    },
+    {
+      "citation": "Ley de Impuesto",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "RIRPF": 1,
+        "RIS": 1
+      },
+      "rank": 98
+    },
+    {
+      "citation": "Ley de Navegación Marítima",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LEC": 2
+      },
+      "rank": 99
+    },
+    {
+      "citation": "Ley de Régimen Jurídico de las Administraciones",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 2
+      },
+      "rank": 100
+    },
+    {
+      "citation": "Ley del Estatuto de la Víctima",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LECrim": 2
+      },
+      "rank": 101
+    },
+    {
+      "citation": "Real Decreto 1060/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRPF": 2
+      },
+      "rank": 102
+    },
+    {
+      "citation": "Real Decreto 1620/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 2
+      },
+      "rank": 103
+    },
+    {
+      "citation": "Real Decreto 1684/1990",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1991-60",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGR": 2
+      },
+      "rank": 104
+    },
+    {
+      "citation": "Real Decreto 2028/1985",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1985-22560",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "RIVA": 2
+      },
+      "rank": 105
+    },
+    {
+      "citation": "Real Decreto 2631/1982",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IS": 2
+      },
+      "rank": 106
+    },
+    {
+      "citation": "Real Decreto 3494/1981",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1982-3492",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 2
+      },
+      "rank": 107
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-4859",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 2
+      },
+      "rank": 108
+    },
+    {
+      "citation": "Real Decreto Legislativo 3/2000",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LOPJ": 2
+      },
+      "rank": 109
+    },
+    {
+      "citation": "Real Decreto Legislativo 670/1987",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LECrim": 2
+      },
+      "rank": 110
+    },
+    {
+      "citation": "Real Decreto-ley 20/2021",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2021-16231",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 2
+      },
+      "rank": 111
+    },
+    {
+      "citation": "Real Decreto-ley 24/2021",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2021-17910",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "ITPAJD": 1,
+        "LEC": 1
+      },
+      "rank": 112
+    },
+    {
+      "citation": "Real Decreto-ley 25/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-7311",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 2
+      },
+      "rank": 113
+    },
+    {
+      "citation": "Real Decreto-ley 26/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-7432",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 2
+      },
+      "rank": 114
+    },
+    {
+      "citation": "Real Decreto-ley 6/2024",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2024-22928",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 2
+      },
+      "rank": 115
+    },
+    {
+      "citation": "Real Decreto-ley 8/2010",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2010-8228",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 2
+      },
+      "rank": 116
+    },
+    {
+      "citation": "Reglamento (UE) 1025/2012",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 2
+      },
+      "rank": 117
+    },
+    {
+      "citation": "Texto Refundido",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IRPF": 1,
+        "ITPAJD": 1
+      },
+      "rank": 118
+    },
+    {
+      "citation": "Unión Europea",
+      "kind": "named",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "IIEE": 1,
+        "LCSP": 1
+      },
+      "rank": 119
+    },
+    {
+      "citation": "texto refundido de la Ley del Estatuto Básico del Empleado Público",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 2,
+      "citing_provisions": 2,
+      "by_law": {
+        "LRJSP": 2
+      },
+      "rank": 120
+    },
+    {
+      "citation": "Decreto 182/1992",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 1
+      },
+      "rank": 121
+    },
+    {
+      "citation": "Decreto 268/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 1
+      },
+      "rank": 122
+    },
+    {
+      "citation": "Directiva 2003/48/CE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 123
+    },
+    {
+      "citation": "Directiva 2003/96/CE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 1
+      },
+      "rank": 124
+    },
+    {
+      "citation": "Directiva 2010/13/UE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 125
+    },
+    {
+      "citation": "Ley 1/1994",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 126
+    },
+    {
+      "citation": "Ley 1/1996",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1996-750",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 127
+    },
+    {
+      "citation": "Ley 1/2005",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 1
+      },
+      "rank": 128
+    },
+    {
+      "citation": "Ley 10/1977",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1977-465",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IVA": 1
+      },
+      "rank": 129
+    },
+    {
+      "citation": "Ley 10/2014",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPDGDD": 1
+      },
+      "rank": 130
+    },
+    {
+      "citation": "Ley 11/2009",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2009-17000",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 131
+    },
+    {
+      "citation": "Ley 11/2022",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2022-10757",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 132
+    },
+    {
+      "citation": "Ley 12/1989",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPDGDD": 1
+      },
+      "rank": 133
+    },
+    {
+      "citation": "Ley 12/2002",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 1
+      },
+      "rank": 134
+    },
+    {
+      "citation": "Ley 14/1994",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 1
+      },
+      "rank": 135
+    },
+    {
+      "citation": "Ley 14/2002",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 136
+    },
+    {
+      "citation": "Ley 15/1992",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1992-13446",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 137
+    },
+    {
+      "citation": "Ley 17/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LPACAP": 1
+      },
+      "rank": 138
+    },
+    {
+      "citation": "Ley 2/1981",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1981-8598",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 139
+    },
+    {
+      "citation": "Ley 2/2011",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2011-4117",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 140
+    },
+    {
+      "citation": "Ley 22/1993",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1993-31153",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 141
+    },
+    {
+      "citation": "Ley 25/2013",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2013-13722",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 142
+    },
+    {
+      "citation": "Ley 26/1984",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 143
+    },
+    {
+      "citation": "Ley 3/1991",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1991-628",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPDGDD": 1
+      },
+      "rank": 144
+    },
+    {
+      "citation": "Ley 3/2012",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2012-9110",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 145
+    },
+    {
+      "citation": "Ley 30/1990",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 146
+    },
+    {
+      "citation": "Ley 30/2007",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LJCA": 1
+      },
+      "rank": 147
+    },
+    {
+      "citation": "Ley 30/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 1
+      },
+      "rank": 148
+    },
+    {
+      "citation": "Ley 33/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-20254",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LRJSP": 1
+      },
+      "rank": 149
+    },
+    {
+      "citation": "Ley 34/1998",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 1
+      },
+      "rank": 150
+    },
+    {
+      "citation": "Ley 34/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 151
+    },
+    {
+      "citation": "Ley 38/1999",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 152
+    },
+    {
+      "citation": "Ley 4/2015",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2015-4606",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LECrim": 1
+      },
+      "rank": 153
+    },
+    {
+      "citation": "Ley 40/1998",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1998-28472",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 154
+    },
+    {
+      "citation": "Ley 41/1998",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1998-28473",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 155
+    },
+    {
+      "citation": "Ley 44/2007",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 1
+      },
+      "rank": 156
+    },
+    {
+      "citation": "Ley 45/1985",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1985-26681",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 1
+      },
+      "rank": 157
+    },
+    {
+      "citation": "Ley 46/2003",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 158
+    },
+    {
+      "citation": "Ley 5/2019",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2019-3814",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 159
+    },
+    {
+      "citation": "Ley 50/1965",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1965-12463",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 160
+    },
+    {
+      "citation": "Ley 58/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-23186",
+      "boe_id_candidates": [],
+      "in_corpus_as": "LGT",
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 1
+      },
+      "rank": 161
+    },
+    {
+      "citation": "Ley 60/2003",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2003-23646",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 162
+    },
+    {
+      "citation": "Ley Orgánica 1/1979",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "CP": 1
+      },
+      "rank": 163
+    },
+    {
+      "citation": "Ley Orgánica 1/1982",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1982-11196",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 1
+      },
+      "rank": 164
+    },
+    {
+      "citation": "Ley Orgánica 1/1996",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1996-1069",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 165
+    },
+    {
+      "citation": "Ley Orgánica 1/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-21760",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 166
+    },
+    {
+      "citation": "Ley Orgánica 3/2007",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2007-6115",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 167
+    },
+    {
+      "citation": "Ley Orgánica 31/1979",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOTC": 1
+      },
+      "rank": 168
+    },
+    {
+      "citation": "Ley Orgánica 5/1981",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1981-27719",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 169
+    },
+    {
+      "citation": "Ley Orgánica 6/2001",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2001-24515",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 170
+    },
+    {
+      "citation": "Ley Orgánica 7/1982",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1982-19490",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 1
+      },
+      "rank": 171
+    },
+    {
+      "citation": "Orden EHA/3537/2005",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 172
+    },
+    {
+      "citation": "Real Decreto",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 173
+    },
+    {
+      "citation": "Real Decreto 1027/1989",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 174
+    },
+    {
+      "citation": "Real Decreto 1159/2010",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 175
+    },
+    {
+      "citation": "Real Decreto 1368/1985",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 1
+      },
+      "rank": 176
+    },
+    {
+      "citation": "Real Decreto 1588/199",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIS": 1
+      },
+      "rank": 177
+    },
+    {
+      "citation": "Real Decreto 1775/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-14467",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 178
+    },
+    {
+      "citation": "Real Decreto 1776/2004",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 179
+    },
+    {
+      "citation": "Real Decreto 1794/2008",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2008-18544",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGRVA": 1
+      },
+      "rank": 180
+    },
+    {
+      "citation": "Real Decreto 1930/1998",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1998-21555",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 1
+      },
+      "rank": 181
+    },
+    {
+      "citation": "Real Decreto 2146/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-18988",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 182
+    },
+    {
+      "citation": "Real Decreto 2362/1976",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 183
+    },
+    {
+      "citation": "Real Decreto 391/1996",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1996-6640",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LGT": 1
+      },
+      "rank": 184
+    },
+    {
+      "citation": "Real Decreto 424/2017",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 185
+    },
+    {
+      "citation": "Real Decreto 462/2002",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 186
+    },
+    {
+      "citation": "Real Decreto 63/2006",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 187
+    },
+    {
+      "citation": "Real Decreto 712/2022",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RGAT": 1
+      },
+      "rank": 188
+    },
+    {
+      "citation": "Real Decreto 713/2010",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ET": 1
+      },
+      "rank": 189
+    },
+    {
+      "citation": "Real Decreto 813/2023",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIS": 1
+      },
+      "rank": 190
+    },
+    {
+      "citation": "Real Decreto 878/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIS": 1
+      },
+      "rank": 191
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/1994",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ISD": 1
+      },
+      "rank": 192
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/1996",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1996-8930",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 193
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2001",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 194
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2004",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 195
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2007",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 196
+    },
+    {
+      "citation": "Real Decreto Legislativo 1/2013",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2013-12632",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 197
+    },
+    {
+      "citation": "Real Decreto Legislativo 1298/1986",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 198
+    },
+    {
+      "citation": "Real Decreto Legislativo 1564/1989",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1989-30361",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 199
+    },
+    {
+      "citation": "Real Decreto Legislativo 2/1995",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1995-8758",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LJCA": 1
+      },
+      "rank": 200
+    },
+    {
+      "citation": "Real Decreto Legislativo 339/1990",
+      "kind": "numbered",
+      "boe_id": "BOE-A-1990-6396",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IIEE": 1
+      },
+      "rank": 201
+    },
+    {
+      "citation": "Real Decreto Legislativo 4/2015",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 202
+    },
+    {
+      "citation": "Real Decreto Legislativo 5/2015",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2015-11719",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 203
+    },
+    {
+      "citation": "Real Decreto Legislativo 7/2004",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIS": 1
+      },
+      "rank": 204
+    },
+    {
+      "citation": "Real Decreto Legislativo 8/2004",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2004-18911",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIRPF": 1
+      },
+      "rank": 205
+    },
+    {
+      "citation": "Real Decreto-ley 11/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-4208",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 206
+    },
+    {
+      "citation": "Real Decreto-ley 12/2012",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2012-4441",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 207
+    },
+    {
+      "citation": "Real Decreto-ley 19/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-5315",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 208
+    },
+    {
+      "citation": "Real Decreto-ley 29/2026",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2026-20823",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 209
+    },
+    {
+      "citation": "Real Decreto-ley 3/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-1651",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 210
+    },
+    {
+      "citation": "Real Decreto-ley 35/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-16823",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IRPF": 1
+      },
+      "rank": 211
+    },
+    {
+      "citation": "Real Decreto-ley 44/2026",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2026-24702",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 212
+    },
+    {
+      "citation": "Real Decreto-ley 5/1980",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 213
+    },
+    {
+      "citation": "Real Decreto-ley 5/2021",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2021-3946",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 214
+    },
+    {
+      "citation": "Real Decreto-ley 6/2023",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2023-25758",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LEC": 1
+      },
+      "rank": 215
+    },
+    {
+      "citation": "Real Decreto-ley 8/2020",
+      "kind": "numbered",
+      "boe_id": "BOE-A-2020-3824",
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "ITPAJD": 1
+      },
+      "rank": 216
+    },
+    {
+      "citation": "Reglamento (CE) 1221/2009",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LCSP": 1
+      },
+      "rank": 217
+    },
+    {
+      "citation": "Reglamento (UE) 2017/1001",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 218
+    },
+    {
+      "citation": "Reglamento (UE) 2017/1939",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 219
+    },
+    {
+      "citation": "Reglamento (UE) 2018/858",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "RIVA": 1
+      },
+      "rank": 220
+    },
+    {
+      "citation": "Reglamento (UE) 2023/1804",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IS": 1
+      },
+      "rank": 221
+    },
+    {
+      "citation": "Reglamento (UE) 282/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IVA": 1
+      },
+      "rank": 222
+    },
+    {
+      "citation": "Reglamento (UE) 536/2014",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPDGDD": 1
+      },
+      "rank": 223
+    },
+    {
+      "citation": "Reglamento 2/2011",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "LOPJ": 1
+      },
+      "rank": 224
+    },
+    {
+      "citation": "Reglamento 91/1911/CE",
+      "kind": "numbered",
+      "boe_id": null,
+      "boe_id_candidates": [],
+      "in_corpus_as": null,
+      "citations": 1,
+      "citing_provisions": 1,
+      "by_law": {
+        "IVA": 1
+      },
+      "rank": 225
+    }
+  ]
+}

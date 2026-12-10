@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas. (BOE-A-2015-10565)
 ELI: https://www.boe.es/eli/es/l/2015/10/01/39
+BOE consolidated text last updated: 2026-11-19.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LPACAP

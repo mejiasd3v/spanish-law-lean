@@ -4,6 +4,7 @@ import EsLaw.Laws.IIEE
 import EsLaw.Laws.IVA
 import EsLaw.Laws.LCSP
 import EsLaw.Laws.LGT
+import EsLaw.Laws.RGAT
 import EsLaw.Laws.RIVA
 
 /-! Verified live cross-references originating in Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido. (BOE-A-1992-28740). -/
@@ -12,15 +13,18 @@ namespace EsLaw.Refs.IVA
 open EsLaw
 
 noncomputable def refs_0 : List Ref := [
-  ⟨⟨EsLaw.Laws.IVA.«a3», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a4», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "2", some 98⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a4», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a5», "", none⟩, ⟨EsLaw.Laws.IVA.«a72», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a6», "", none⟩, ⟨EsLaw.Laws.CC.«a334», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a4», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a92», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a114», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.IVA.«a12», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a7», "", none⟩, ⟨EsLaw.Laws.LCSP.«a32», "", none⟩⟩,
@@ -30,15 +34,29 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a8», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a8», "", none⟩, ⟨EsLaw.Laws.IVA.«a13», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a8», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "2/2º", some 5⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a101», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a105», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a106», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a107», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a109», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a110», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a113», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a99», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a134bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a155», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a104», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a9bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "6", some 18⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a15», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a9bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a9bis», "", none⟩⟩,
@@ -50,24 +68,47 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a13», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "6", some 18⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a13», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a14», "", none⟩, ⟨EsLaw.Laws.IVA.«a8», "3/1º", some 11⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a14», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a15», "", none⟩, ⟨EsLaw.Laws.IVA.«a9bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a16», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a16», "", none⟩, ⟨EsLaw.Laws.IVA.«a62», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a16», "", none⟩, ⟨EsLaw.Laws.IVA.«a8», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a18», "", none⟩, ⟨EsLaw.Laws.IVA.«a65», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a26», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IIEE.«a50», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "1/1º", some 1⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a19», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a20», "", none⟩, ⟨EsLaw.Laws.IVA.«a140», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a20», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a20», "", none⟩, ⟨EsLaw.Laws.IVA.«a11», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a20bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a20», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a20», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a20bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩
+]
+theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
+theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
+
+noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a21», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a72», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a20bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a22», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a23», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a23», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a23», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a24», "", none⟩, ⟨EsLaw.Laws.IVA.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a24», "", none⟩, ⟨EsLaw.Laws.IVA.«a65», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a24», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
@@ -77,7 +118,14 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a25», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a25», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a25», "", none⟩, ⟨EsLaw.Laws.IVA.«a9bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a26», "", none⟩, ⟨EsLaw.Laws.IVA.«a119bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a27», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a27», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a27», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
@@ -90,19 +138,16 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a45», "", none⟩, ⟨EsLaw.Laws.IVA.«a44», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a46», "", none⟩, ⟨EsLaw.Laws.IVA.«a44», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a64», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a64», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a65», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩
-]
-theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
-theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
-
-noncomputable def refs_1 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a66», "", none⟩, ⟨EsLaw.Laws.IVA.«a163septvicies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a68», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a68», "", none⟩, ⟨EsLaw.Laws.IVA.«a73», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a68», "", none⟩, ⟨EsLaw.Laws.IVA.«a14», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a69», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a69», "", none⟩, ⟨EsLaw.Laws.IVA.«a72», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a69», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a70», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a70», "", none⟩, ⟨EsLaw.Laws.IVA.«a72», "", none⟩⟩,
@@ -110,6 +155,7 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a70», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a71», "", none⟩, ⟨EsLaw.Laws.IVA.«a13», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a73», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "3/a", some 12⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a73», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "1/4º", some 14⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a75», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a75», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a75», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
@@ -120,48 +166,72 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a78», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a79», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a79», "", none⟩, ⟨EsLaw.Laws.IVA.«a140bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a78», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a121», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a163terdecies», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "3", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a80», "", none⟩, ⟨EsLaw.Laws.IVA.«a114», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a81», "", none⟩, ⟨EsLaw.Laws.IVA.«a168», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a82», "", none⟩, ⟨EsLaw.Laws.IVA.«a16», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a82», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a82», "", none⟩, ⟨EsLaw.Laws.IVA.«a71», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩
+]
+theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
+theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
+
+noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a18», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a82», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a83», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a69», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a20bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a26», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a70», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a84», "", none⟩, ⟨EsLaw.Laws.IVA.«a68», "6", some 18⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a85», "", none⟩, ⟨EsLaw.Laws.IVA.«a71», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a86», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a86», "", none⟩, ⟨EsLaw.Laws.IVA.«a27», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a87», "", none⟩, ⟨EsLaw.Laws.LGT.«a41», "5", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a89», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a89», "", none⟩, ⟨EsLaw.Laws.LGT.«a26», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a89», "", none⟩, ⟨EsLaw.Laws.LGT.«a27», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a89», "", none⟩, ⟨EsLaw.Laws.LGT.«a120», "3", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a90», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a90», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a91», "", none⟩, ⟨EsLaw.Laws.IVA.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a92», "", none⟩, ⟨EsLaw.Laws.IVA.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a113», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a94», "1/2º", some 6⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a93», "", none⟩, ⟨EsLaw.Laws.IVA.«a78», "2/3º", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a92», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a83», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a20bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a143», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a94», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a96», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a97», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a97», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a97», "", none⟩, ⟨EsLaw.Laws.IVA.«a140quinque», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a97», "", none⟩, ⟨EsLaw.Laws.IVA.«a134», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a97», "", none⟩, ⟨EsLaw.Laws.IVA.«a100», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a98», "", none⟩, ⟨EsLaw.Laws.IVA.«a5», "", none⟩⟩,
@@ -173,37 +243,58 @@ noncomputable def refs_1 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a101», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a101», "", none⟩, ⟨EsLaw.Laws.IVA.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a102», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩
-]
-theorem refs_1_ok : refs_1.all Ref.ok = true := by decide +kernel
-theorem refs_1_sound : ∀ r ∈ refs_1, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_1_ok
-
-noncomputable def refs_2 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a78», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a104», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a105», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a105», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a105», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a106», "", none⟩, ⟨EsLaw.Laws.IVA.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a106», "", none⟩, ⟨EsLaw.Laws.IVA.«a105», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a106», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a106», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a107», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a109», "", none⟩, ⟨EsLaw.Laws.IVA.«a107», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a95», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a96», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a110», "", none⟩, ⟨EsLaw.Laws.IVA.«a7», "", none⟩⟩
+]
+theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
+theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
+
+noncomputable def refs_3 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a113», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a111», "", none⟩, ⟨EsLaw.Laws.IVA.«a115», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a112», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a112», "", none⟩, ⟨EsLaw.Laws.IVA.«a104», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a113», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a113», "", none⟩, ⟨EsLaw.Laws.IVA.«a107», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a113», "", none⟩, ⟨EsLaw.Laws.IVA.«a109», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a113», "", none⟩, ⟨EsLaw.Laws.IVA.«a112», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a113», "", none⟩, ⟨EsLaw.Laws.IVA.«a110», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a114», "", none⟩, ⟨EsLaw.Laws.IVA.«a89», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a114», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a114», "", none⟩, ⟨EsLaw.Laws.LGT.«a26», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a114», "", none⟩, ⟨EsLaw.Laws.LGT.«a27», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a114», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "3", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a115», "", none⟩, ⟨EsLaw.Laws.IVA.«a99», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a115», "", none⟩, ⟨EsLaw.Laws.IVA.«a116», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a115», "", none⟩, ⟨EsLaw.Laws.IVA.«a124», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a115», "", none⟩, ⟨EsLaw.Laws.IVA.«a127», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a115», "", none⟩, ⟨EsLaw.Laws.LGT.«a26», "6", some 11⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a116», "", none⟩, ⟨EsLaw.Laws.IVA.«a15», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a117», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a64», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.IVA.«a106», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.LGT.«a26», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a119», "", none⟩, ⟨EsLaw.Laws.LGT.«a81», "", none⟩⟩,
@@ -212,6 +303,7 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a120», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a121», "", none⟩, ⟨EsLaw.Laws.IVA.«a108», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a121», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a121», "", none⟩, ⟨EsLaw.Laws.IVA.«a140bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a123», "", none⟩, ⟨EsLaw.Laws.IVA.«a130», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a123», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a125», "", none⟩, ⟨EsLaw.Laws.IVA.«a127», "", none⟩⟩,
@@ -228,9 +320,17 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a135», "", none⟩, ⟨EsLaw.Laws.IVA.«a20», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a135», "", none⟩, ⟨EsLaw.Laws.IVA.«a91», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a135», "", none⟩, ⟨EsLaw.Laws.IVA.«a13», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a135», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a136», "", none⟩, ⟨EsLaw.Laws.IVA.«a140», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a78», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a79», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a82», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a83», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a137», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a140bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a140bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a140ter», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a140ter», "", none⟩, ⟨EsLaw.Laws.IVA.«a140bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a140cuarter», "", none⟩, ⟨EsLaw.Laws.IVA.«a92», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a140cuarter», "", none⟩, ⟨EsLaw.Laws.IVA.«a140bis», "", none⟩⟩,
@@ -247,13 +347,22 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a159», "", none⟩, ⟨EsLaw.Laws.IVA.«a88», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a161», "", none⟩, ⟨EsLaw.Laws.IVA.«a91», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/1ª", some 4⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "", none⟩⟩
+]
+theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
+theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
+
+noncomputable def refs_4 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/3ª", some 10⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163sexies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septies», "", none⟩, ⟨EsLaw.Laws.LGT.«a53», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "4/3ª", some 10⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163nonies», "7", some 13⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163sexies», "5", some 4⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a107», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a101», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a121», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163octies», "", none⟩, ⟨EsLaw.Laws.IVA.«a94», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163sexies», "5", some 4⟩⟩,
@@ -261,15 +370,17 @@ noncomputable def refs_2 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.IVA.«a121», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163octies», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.LGT.«a27», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.LGT.«a180», "", none⟩⟩
-]
-theorem refs_2_ok : refs_2.all Ref.ok = true := by decide +kernel
-theorem refs_2_sound : ∀ r ∈ refs_2, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_2_ok
-
-noncomputable def refs_3 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.LGT.«a180», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163nonies», "", none⟩, ⟨EsLaw.Laws.LGT.«a150», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163decies», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a21», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a22», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a25», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a9», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163duodecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a12», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163quinquiesdecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a80», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163sexiesdecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163noniesdecies», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
@@ -283,6 +394,7 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a163duovicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163duovicies», "1/c", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a117bis», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "2/2º", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tervicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163septvicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "1", some 0⟩⟩,
@@ -292,16 +404,21 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«a163octovicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163octovicies», "", none⟩, ⟨EsLaw.Laws.IVA.«a119bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163tricies», "", none⟩, ⟨EsLaw.Laws.RIVA.«a71», "3", some 2⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163tricies», "", none⟩, ⟨EsLaw.Laws.RGAT.«a138», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a163tricies», "", none⟩, ⟨EsLaw.Laws.RGAT.«a143», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a163untricies», "", none⟩, ⟨EsLaw.Laws.IVA.«a163novovicies», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a164», "", none⟩, ⟨EsLaw.Laws.IVA.«a13», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a166bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a8bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a166bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a164», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a166ter», "", none⟩, ⟨EsLaw.Laws.IVA.«a3», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a166quater», "", none⟩, ⟨EsLaw.Laws.IVA.«a166quinquies», "2", some 3⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a166quinquies», "", none⟩, ⟨EsLaw.Laws.IVA.«a166quater», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a167», "", none⟩, ⟨EsLaw.Laws.IVA.«a167bis», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a167bis», "", none⟩, ⟨EsLaw.Laws.IVA.«a91», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a167ter», "", none⟩, ⟨EsLaw.Laws.LGT.«a101», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "1", some 0⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a85», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a140quinque», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a19», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«a170», "", none⟩, ⟨EsLaw.Laws.IVA.«a167», "", none⟩⟩,
@@ -311,11 +428,21 @@ noncomputable def refs_3 : List Ref := [
   ⟨⟨EsLaw.Laws.IVA.«da6», "", none⟩, ⟨EsLaw.Laws.IVA.«a84», "1/2º", some 2⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt5», "", none⟩, ⟨EsLaw.Laws.IVA.«a102», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.IVA.«dt6», "", none⟩, ⟨EsLaw.Laws.IVA.«a111», "", none⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«dt11», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "1/5º", some 16⟩⟩,
-  ⟨⟨EsLaw.Laws.IVA.«dt13», "", none⟩, ⟨EsLaw.Laws.IVA.«a122», "", none⟩⟩
+  ⟨⟨EsLaw.Laws.IVA.«dt9», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«dt9», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«dt10», "", none⟩, ⟨EsLaw.Laws.IVA.«a23», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«dt10», "", none⟩, ⟨EsLaw.Laws.IVA.«a24», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«dt11», "", none⟩, ⟨EsLaw.Laws.IVA.«a136», "1/5º", some 16⟩⟩
 ]
-theorem refs_3_ok : refs_3.all Ref.ok = true := by decide +kernel
-theorem refs_3_sound : ∀ r ∈ refs_3, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_3_ok
+theorem refs_4_ok : refs_4.all Ref.ok = true := by decide +kernel
+theorem refs_4_sound : ∀ r ∈ refs_4, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_4_ok
 
-noncomputable def count : Nat := 286
+noncomputable def refs_5 : List Ref := [
+  ⟨⟨EsLaw.Laws.IVA.«dt13», "", none⟩, ⟨EsLaw.Laws.IVA.«a122», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.IVA.«dt13», "", none⟩, ⟨EsLaw.Laws.IVA.«a124», "", none⟩⟩
+]
+theorem refs_5_ok : refs_5.all Ref.ok = true := by decide +kernel
+theorem refs_5_sound : ∀ r ∈ refs_5, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_5_ok
+
+noncomputable def count : Nat := 402
 end EsLaw.Refs.IVA

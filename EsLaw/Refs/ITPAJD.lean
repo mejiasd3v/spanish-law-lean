@@ -10,6 +10,8 @@ open EsLaw
 
 noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.ITPAJD.«a2», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a57», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.ITPAJD.«a7», "", none⟩, ⟨EsLaw.Laws.CC.«a821», "", none⟩⟩,
+  ⟨⟨EsLaw.Laws.ITPAJD.«a7», "", none⟩, ⟨EsLaw.Laws.CC.«a829», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a11», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a12», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a13», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a11», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a13», "", none⟩, ⟨EsLaw.Laws.LGT.«a52», "", none⟩⟩,
@@ -22,6 +24,7 @@ noncomputable def refs_0 : List Ref := [
   ⟨⟨EsLaw.Laws.ITPAJD.«a32», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a31», "1", some 0⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a45», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a1», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a45», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a19», "2", some 4⟩⟩,
+  ⟨⟨EsLaw.Laws.ITPAJD.«a45», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a20», "2", some 1⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a45», "", none⟩, ⟨EsLaw.Laws.LGT.«a67», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a45», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a31», "", none⟩⟩,
   ⟨⟨EsLaw.Laws.ITPAJD.«a46», "", none⟩, ⟨EsLaw.Laws.ITPAJD.«a10», "", none⟩⟩,
@@ -39,5 +42,5 @@ noncomputable def refs_0 : List Ref := [
 theorem refs_0_ok : refs_0.all Ref.ok = true := by decide +kernel
 theorem refs_0_sound : ∀ r ∈ refs_0, r.src.sec.has r.src.path = true ∧ r.dst.sec.live r.dst.path = true := Ref.all_sound refs_0_ok
 
-noncomputable def count : Nat := 26
+noncomputable def count : Nat := 29
 end EsLaw.Refs.ITPAJD

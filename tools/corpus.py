@@ -26,6 +26,8 @@ PHASE1_LAWS: list[LawSpec] = [
         cite_patterns=(
             r"\bConstitución\s+Española\b",
             r"\bla\s+Constitución\b",
+            # "artículo 149.1 de la Constitución": the qualifier text starts after "de la"
+            r"^Constituci[óo]n\b",
         ),
     ),
     LawSpec(
@@ -73,6 +75,7 @@ PHASE1_LAWS: list[LawSpec] = [
         module="Laws.LPACAP",
         cite_patterns=(
             r"\bLey\s+39/2015\b",
+            r"\bLey\s+del\s+Procedimiento\s+Administrativo\s+Com[úu]n\s+de\s+las\s+Administraciones\s+P[úu]blicas\b",
         ),
     ),
     LawSpec(
@@ -82,6 +85,7 @@ PHASE1_LAWS: list[LawSpec] = [
         module="Laws.LRJSP",
         cite_patterns=(
             r"\bLey\s+40/2015\b",
+            r"\bLey\s+de\s+R[ée]gimen\s+Jur[íi]dico\s+del\s+Sector\s+P[úu]blico\b",
         ),
     ),
     LawSpec(
@@ -280,6 +284,7 @@ PHASE1_LAWS: list[LawSpec] = [
         module="Laws.RGAT",
         cite_patterns=(
             r"\bReal\s+Decreto\s+1065/2007\b",
+            r"\bReglamento\s+General\s+de\s+las\s+actuaciones\s+y\s+(?:los\s+)?procedimientos?\s+de\s+gesti[óo]n\s+e\s+inspecci[óo]n\s+tributaria",
         ),
     ),
     LawSpec(
@@ -335,3 +340,38 @@ PHASE1_LAWS: list[LawSpec] = [
 
 BY_CODE = {law.code: law for law in PHASE1_LAWS}
 BY_BOE_ID = {law.boe_id: law for law in PHASE1_LAWS}
+
+
+def boe_date(fecha_actualizacion: str) -> str:
+    """BOE `fecha_actualizacion` (`20261104T091715Z`) -> `2026-11-04`; empty if absent."""
+    s = (fecha_actualizacion or "").strip()
+    return f"{s[0:4]}-{s[4:6]}-{s[6:8]}" if len(s) >= 8 and s[:8].isdigit() else ""
+
+
+def load_parsed_laws(parsed_dir) -> dict[str, dict]:
+    """Load build/parsed/<BOE-ID>.json for every registry law, keyed and ordered by BOE id.
+
+    Generated outputs must depend only on the registry and the cached BOE snapshot, so stray
+    files left in build/parsed/ (for example from parsing an unregistered BOE id) are ignored.
+    """
+    import json
+    import sys
+    from pathlib import Path
+
+    parsed_dir = Path(parsed_dir)
+    laws: dict[str, dict] = {}
+    missing: list[str] = []
+    for boe_id in sorted(BY_BOE_ID):
+        path = parsed_dir / f"{boe_id}.json"
+        if not path.exists():
+            missing.append(boe_id)
+            continue
+        laws[boe_id] = json.loads(path.read_text(encoding="utf-8"))
+    if missing:
+        raise FileNotFoundError(
+            f"Missing parsed laws in {parsed_dir}: {', '.join(missing)}. Run tools/boe_parse.py first."
+        )
+    stray = sorted(p.stem for p in parsed_dir.glob("*.json") if p.stem not in BY_BOE_ID)
+    if stray:
+        print(f"Ignoring {len(stray)} unregistered parsed file(s): {', '.join(stray)}", file=sys.stderr)
+    return laws

@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto 1624/1992, de 29 de diciembre, por el que se aprueba el Reglamento del Impuesto sobre el Valor Añadido y se modifica el Real Decreto 1041/1990, de 27 de julio, por el que se regulan las declaraciones censales que han de presentar a efectos fiscales los empresarios, los profesionales y otros obligados tributarios; el Real Decreto 338/1990, de 9 de marzo, por el que se regula la composición y la forma de utilización del número de identificación fiscal, el Real Decreto 2402/1985, de 18 de diciembre, por el que se regula el deber de expedir y entregar factura que incumbe a los empresarios y profesionales, y el Real Decreto 1326/1987, de 11 de septiembre, por el que se establece el procedimiento de aplicación de las Directivas de la Comunidad Económica Europea sobre intercambio de información tributaria. (BOE-A-1992-28925)
 ELI: https://www.boe.es/eli/es/rd/1992/12/29/1624
+BOE consolidated text last updated: 2026-11-25.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.RIVA
@@ -15,10 +17,10 @@ noncomputable def «rd_a1» : Sec := ⟨"BOE-A-1992-28925/rd_a1", .inForce, []�
 noncomputable def «rd_a2» : Sec := ⟨"BOE-A-1992-28925/rd_a2", .inForce, [("1", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("2", .inForce), ("5", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/e", .inForce), ("4/f", .inForce), ("4/g", .inForce), ("4/h", .inForce), ("4/i", .inForce), ("4/j", .inForce), ("5", .inForce), ("6", .inForce), ("6/d", .inForce), ("6/e", .inForce), ("6/f", .inForce), ("6/g", .inForce), ("6/h", .inForce), ("6/i", .inForce), ("6/j", .inForce), ("6/k", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce)]⟩
 
 /-- [RD aprobatorio] Artículo 3 (BOE block `a3`, introduced by `BOE-A-1992-28925`) -/
-noncomputable def «rd_a3» : Sec := ⟨"BOE-A-1992-28925/rd_a3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «rd_a3» : Sec := ⟨"BOE-A-1992-28925/rd_a3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce)]⟩
 
 /-- [RD aprobatorio] Artículo 4 (BOE block `a4`, introduced by `BOE-A-1992-28925`) -/
-noncomputable def «rd_a4» : Sec := ⟨"BOE-A-1992-28925/rd_a4", .inForce, [("1", .inForce), ("2", .inForce), ("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("4", .inForce), ("3", .inForce), ("1", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4", .inForce), ("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .inForce), ("2/i", .inForce), ("2/j", .inForce), ("2/k", .inForce), ("2/l", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("8", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("9", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("10", .inForce), ("11", .inForce)]⟩
+noncomputable def «rd_a4» : Sec := ⟨"BOE-A-1992-28925/rd_a4", .inForce, [("1", .inForce), ("2", .inForce), ("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("4", .inForce), ("3", .inForce), ("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4", .inForce), ("1", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .inForce), ("2/i", .inForce), ("2/j", .inForce), ("2/k", .inForce), ("2/l", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("8", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("9", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("10", .inForce), ("11", .inForce)]⟩
 
 /-- [RD aprobatorio] Artículo 5 (BOE block `a5`, introduced by `BOE-A-1992-28925`) -/
 noncomputable def «rd_a5» : Sec := ⟨"BOE-A-1992-28925/rd_a5", .inForce, [("1", .inForce), ("2", .inForce)]⟩
@@ -75,7 +77,7 @@ noncomputable def «a11» : Sec := ⟨"BOE-A-1992-28925/a11", .inForce, [("1", .
 noncomputable def «a12» : Sec := ⟨"BOE-A-1992-28925/a12", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("2", .inForce)]⟩
 
 /-- Artículo 13 (BOE block `a13`, introduced by `BOE-A-2020-1651`) -/
-noncomputable def «a13» : Sec := ⟨"BOE-A-1992-28925/a13", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a13» : Sec := ⟨"BOE-A-1992-28925/a13", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce)]⟩
 
 /-- Artículo 14 (BOE block `a14`, introduced by `BOE-A-2010-20142`) -/
 noncomputable def «a14» : Sec := ⟨"BOE-A-1992-28925/a14", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/3º", .inForce), ("2", .inForce), ("3", .inForce), ("3/1º", .inForce), ("3/2º", .inForce), ("3/3º", .inForce), ("3/4º", .inForce), ("3/5º", .inForce)]⟩
@@ -414,7 +416,7 @@ noncomputable def «a83» : Sec := ⟨"BOE-A-1992-28925/a83", .inForce, []⟩
 noncomputable def «da1» : Sec := ⟨"BOE-A-1992-28925/da1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 
 /-- Disposición adicional segunda (BOE block `dasegunda`, introduced by `BOE-A-1992-28925`) -/
-noncomputable def «da2» : Sec := ⟨"BOE-A-1992-28925/da2", .inForce, [("1", .inForce), ("1", .inForce), ("2", .inForce), ("3", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «da2» : Sec := ⟨"BOE-A-1992-28925/da2", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 
 /-- Disposición adicional tercera (BOE block `datercera`, introduced by `BOE-A-1992-28925`) -/
 noncomputable def «da3» : Sec := ⟨"BOE-A-1992-28925/da3", .inForce, []⟩

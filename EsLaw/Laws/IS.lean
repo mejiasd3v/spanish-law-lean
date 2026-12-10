@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades. (BOE-A-2014-12328)
 ELI: https://www.boe.es/eli/es/l/2014/11/27/27
+BOE consolidated text last updated: 2026-11-23.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IS
@@ -72,7 +74,7 @@ noncomputable def «a19» : Sec := ⟨"BOE-A-2014-12328/a19", .inForce, [("1", .
 noncomputable def «a20» : Sec := ⟨"BOE-A-2014-12328/a20", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce)]⟩
 
 /-- Artículo 21 (BOE block `a21`, introduced by `BOE-A-2020-17339`) -/
-noncomputable def «a21» : Sec := ⟨"BOE-A-2014-12328/a21", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/2º", .inForce), ("2/3º", .inForce), ("2/3º/a", .inForce), ("2/3º/b", .inForce), ("2/3º/c", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/b/1º", .inForce), ("3/b/2º", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/a/1ª", .inForce), ("4/a/2ª", .inForce), ("4/b", .inForce), ("5", .inForce), ("5/a", .inForce), ("5/b", .inForce), ("5/c", .inForce), ("6", .inForce), ("6/a", .inForce), ("6/b", .inForce), ("7", .inForce), ("7/a", .inForce), ("7/b", .inForce), ("8", .inForce), ("9", .inForce), ("9/a", .inForce), ("9/b", .inForce), ("9/c", .inForce), ("10", .inForce), ("11", .inForce), ("11/a", .inForce), ("11/i", .inForce), ("11/b", .inForce), ("11/c", .inForce)]⟩
+noncomputable def «a21» : Sec := ⟨"BOE-A-2014-12328/a21", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/2º", .inForce), ("2/3º", .inForce), ("2/3º/a", .inForce), ("2/3º/b", .inForce), ("2/3º/c", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/b/1º", .inForce), ("3/b/2º", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/a/1ª", .inForce), ("4/a/2ª", .inForce), ("4/b", .inForce), ("5", .inForce), ("5/a", .inForce), ("5/b", .inForce), ("5/c", .inForce), ("6", .inForce), ("6/a", .inForce), ("6/b", .inForce), ("7", .inForce), ("7/a", .inForce), ("7/b", .inForce), ("8", .inForce), ("9", .inForce), ("9/a", .inForce), ("9/b", .inForce), ("9/c", .inForce), ("10", .inForce), ("11", .inForce), ("11/a", .inForce), ("11/b", .inForce), ("11/c", .inForce)]⟩
 
 /-- Artículo 22 (BOE block `a22`, introduced by `BOE-A-2016-11475`) -/
 noncomputable def «a22» : Sec := ⟨"BOE-A-2014-12328/a22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("5", .inForce), ("6", .inForce), ("7", .repealed)]⟩
@@ -84,7 +86,7 @@ noncomputable def «a23» : Sec := ⟨"BOE-A-2014-12328/a23", .inForce, [("1", .
 noncomputable def «a24» : Sec := ⟨"BOE-A-2014-12328/a24", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("4", .inForce)]⟩
 
 /-- Artículo 25 (BOE block `a25`, introduced by `BOE-A-2024-26694`) -/
-noncomputable def «a25» : Sec := ⟨"BOE-A-2014-12328/a25", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/i", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a25» : Sec := ⟨"BOE-A-2014-12328/a25", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 
 /-- Artículo 26 (BOE block `a26`, introduced by `BOE-A-2015-10143`) -/
 noncomputable def «a26» : Sec := ⟨"BOE-A-2014-12328/a26", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/c/1º", .inForce), ("4/c/2º", .inForce), ("4/c/3º", .inForce), ("4/c/4º", .inForce), ("5", .inForce)]⟩
@@ -96,7 +98,7 @@ noncomputable def «a27» : Sec := ⟨"BOE-A-2014-12328/a27", .inForce, [("1", .
 noncomputable def «a28» : Sec := ⟨"BOE-A-2014-12328/a28", .inForce, []⟩
 
 /-- Artículo 29 (BOE block `a29`, introduced by `BOE-A-2024-26694`) -/
-noncomputable def «a29» : Sec := ⟨"BOE-A-2014-12328/a29", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/d/1ª", .inForce), ("4/d/2ª", .inForce), ("4/d/3ª", .inForce), ("4/e", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
+noncomputable def «a29» : Sec := ⟨"BOE-A-2014-12328/a29", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/a", .inForce), ("4/a/1º", .inForce), ("4/a/2º", .inForce), ("4/b", .inForce), ("4/c", .inForce), ("4/d", .inForce), ("4/d/1ª", .inForce), ("4/d/2ª", .inForce), ("4/d/3ª", .inForce), ("4/e", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 
 /-- Artículo 30 (BOE block `a30`, introduced by `BOE-A-2021-21653`) -/
 noncomputable def «a30» : Sec := ⟨"BOE-A-2014-12328/a30", .inForce, [("1", .inForce), ("2", .inForce)]⟩
@@ -606,7 +608,7 @@ noncomputable def «dt42» : Sec := ⟨"BOE-A-2014-12328/dt42", .inForce, []⟩
 noncomputable def «dt43» : Sec := ⟨"BOE-A-2014-12328/dt43", .inForce, []⟩
 
 /-- Disposición transitoria cuadragésima cuarta (BOE block `dt-6`, introduced by `BOE-A-2024-26694`) -/
-noncomputable def «dt44» : Sec := ⟨"BOE-A-2014-12328/dt44", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/i", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/i", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «dt44» : Sec := ⟨"BOE-A-2014-12328/dt44", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 
 /-- Disposición derogatoria (BOE block `dd`, introduced by `BOE-A-2014-12328`) -/
 noncomputable def «dd» : Sec := ⟨"BOE-A-2014-12328/dd", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/e", .inForce), ("2/f", .inForce), ("2/g", .inForce), ("2/h", .inForce), ("2/i", .inForce), ("2/j", .inForce), ("2/k", .inForce), ("2/l", .inForce), ("2/m", .inForce), ("2/n", .inForce), ("2/ñ", .inForce), ("2/o", .inForce), ("2/p", .inForce), ("2/q", .inForce), ("2/r", .inForce), ("2/s", .inForce), ("2/t", .inForce), ("2/u", .inForce), ("2/v", .inForce), ("2/w", .inForce), ("2/x", .inForce), ("2/y", .inForce), ("2/z", .inForce), ("3", .inForce), ("4", .inForce)]⟩
@@ -659,7 +661,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2014-12328/", [indexPart], by decide +kernel⟩
 
-/-- 213 provisions and 1287 subdivisions. -/
-theorem size : all.length = 213 ∧ (all.map (fun s => s.subs.length)).sum = 1287 := by decide +kernel
+/-- 213 provisions and 1285 subdivisions. -/
+theorem size : all.length = 213 ∧ (all.map (fun s => s.subs.length)).sum = 1285 := by decide +kernel
 
 end EsLaw.Laws.IS

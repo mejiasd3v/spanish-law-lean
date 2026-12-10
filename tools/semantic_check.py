@@ -22,6 +22,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from check import SOURCE_BY_KIND, clip_words
+from corpus import load_parsed_laws
+
 ROOT = Path(__file__).resolve().parent.parent
 PARSED_DIR = ROOT / "build" / "parsed"
 BUILD_DIR = ROOT / "build"
@@ -53,10 +56,7 @@ def is_amending_disposition(key: str, prov: dict) -> bool:
 
 
 def clip_excerpt(text: str, start: int, end: int, pad_before: int = 45, pad_after: int = 75, max_len: int = 240) -> str:
-    s = max(0, start - pad_before)
-    e = min(len(text), end + pad_after)
-    excerpt = re.sub(r"\s+", " ", text[s:e]).strip()
-    return excerpt[:max_len]
+    return clip_words(text, start - pad_before, end + pad_after, max_len)
 
 
 # ---------------------------------------------------------------------------
@@ -613,6 +613,15 @@ def detect_definition_faults(laws: dict[str, dict]) -> list[dict]:
         if len(uniq_entries) < 2:
             continue
 
+        # Drop pairs the law itself coordinates: one provision cites the other in the same law
+        # (IS art. 17 defines "valor de mercado" by reference to art. 18.4; RGAT DA 6 disapplies art. 34.2.c)).
+        def cites(x: dict, y: dict) -> bool:
+            num = re.match(r"^a(\d+)", y["key"])
+            return bool(
+                x["boe_id"] == y["boe_id"] and num
+                and re.search(rf"\bart[íi]culos?\s+{num.group(1)}\b", x["full_block"] + " " + x["para"], re.IGNORECASE)
+            )
+
         # Collapse near-identical definitions into clusters (pick first as canonical representative)
         clusters: list[list[dict]] = []
         for e in uniq_entries:
@@ -633,6 +642,8 @@ def detect_definition_faults(laws: dict[str, dict]) -> list[dict]:
             for j in range(i + 1, len(clusters)):
                 a = clusters[i][0]
                 b = clusters[j][0]
+                if cites(a, b) or cites(b, a):
+                    continue
                 a_peers = ", ".join(f"{x['code']} {x['title']}" for x in clusters[i])
                 b_peers = ", ".join(f"{x['code']} {x['title']}" for x in clusters[j])
                 sim = token_jaccard(a["full_block"], b["full_block"])
@@ -779,10 +790,7 @@ def load_existing_ref_to_inactive() -> set[tuple[str, str, str]]:
 
 
 def main() -> int:
-    laws: dict[str, dict] = {}
-    for p in sorted(PARSED_DIR.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        laws[d["boe_id"]] = d
+    laws = load_parsed_laws(PARSED_DIR)
 
     existing_ref_to_inactive = load_existing_ref_to_inactive()
     faults: list[dict] = []
@@ -810,6 +818,8 @@ def main() -> int:
 
     add_all(detect_definition_faults(laws))
 
+    for f in faults:
+        f.setdefault("source", SOURCE_BY_KIND.get(f["kind"], "text_pattern"))
     out_path = BUILD_DIR / "semantic_faults.json"
     out_path.write_text(json.dumps(faults, ensure_ascii=False, indent=2), encoding="utf-8")
 

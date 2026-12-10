@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público, por la que se transponen al ordenamiento jurídico español las Directivas del Parlamento Europeo y del Consejo 2014/23/UE y 2014/24/UE, de 26 de febrero de 2014. (BOE-A-2017-12902)
 ELI: https://www.boe.es/eli/es/l/2017/11/08/9
+BOE consolidated text last updated: 2026-12-04.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LCSP
@@ -1014,7 +1016,7 @@ noncomputable def «a334» : Sec := ⟨"BOE-A-2017-12902/a334", .inForce, [("1",
 noncomputable def «a335» : Sec := ⟨"BOE-A-2017-12902/a335", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 
 /-- Artículo 336 (BOE block `a3-48`, introduced by `BOE-A-2017-12902`) -/
-noncomputable def «a336» : Sec := ⟨"BOE-A-2017-12902/a336", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/i", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("1/j", .inForce), ("2", .inForce)]⟩
+noncomputable def «a336» : Sec := ⟨"BOE-A-2017-12902/a336", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("1/j", .inForce), ("2", .inForce)]⟩
 
 /-- Artículo 337 (BOE block `a3-49`, introduced by `BOE-A-2017-12902`) -/
 noncomputable def «a337» : Sec := ⟨"BOE-A-2017-12902/a337", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
@@ -1310,7 +1312,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2017-12902/", [indexPart], by decide +kernel⟩
 
-/-- 430 provisions and 2141 subdivisions. -/
-theorem size : all.length = 430 ∧ (all.map (fun s => s.subs.length)).sum = 2141 := by decide +kernel
+/-- 430 provisions and 2140 subdivisions. -/
+theorem size : all.length = 430 ∧ (all.map (fun s => s.subs.length)).sum = 2140 := by decide +kernel
 
 end EsLaw.Laws.LCSP

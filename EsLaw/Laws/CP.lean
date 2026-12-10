@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal. (BOE-A-1995-25444)
 ELI: https://www.boe.es/eli/es/lo/1995/11/23/10
+BOE consolidated text last updated: 2026-04-09.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.CP
@@ -519,7 +521,7 @@ noncomputable def «a150» : Sec := ⟨"BOE-A-1995-25444/a150", .inForce, []⟩
 noncomputable def «a151» : Sec := ⟨"BOE-A-1995-25444/a151", .inForce, []⟩
 
 /-- Artículo 152 (BOE block `a152`, introduced by `BOE-A-2022-14965`) -/
-noncomputable def «a152» : Sec := ⟨"BOE-A-1995-25444/a152", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «a152» : Sec := ⟨"BOE-A-1995-25444/a152", .inForce, [("1", .inForce), ("1/1º", .inForce), ("1/2º", .inForce), ("1/3º", .inForce), ("2", .inForce)]⟩
 
 /-- Artículo 152 bis (BOE block `a1-3`, introduced by `BOE-A-2019-2973`) -/
 noncomputable def «a152bis» : Sec := ⟨"BOE-A-1995-25444/a152bis", .inForce, []⟩
@@ -2357,7 +2359,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-1995-25444/", [indexPart], by decide +kernel⟩
 
-/-- 779 provisions and 1778 subdivisions. -/
-theorem size : all.length = 779 ∧ (all.map (fun s => s.subs.length)).sum = 1778 := by decide +kernel
+/-- 779 provisions and 1781 subdivisions. -/
+theorem size : all.length = 779 ∧ (all.map (fun s => s.subs.length)).sum = 1781 := by decide +kernel
 
 end EsLaw.Laws.CP

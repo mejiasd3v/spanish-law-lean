@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 1/2000, de 7 de enero, de Enjuiciamiento Civil. (BOE-A-2000-323)
 ELI: https://www.boe.es/eli/es/l/2000/01/07/1
+BOE consolidated text last updated: 2026-11-30.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LEC
@@ -1656,7 +1658,7 @@ noncomputable def «a515» : Sec := ⟨"BOE-A-2000-323/a515", .inForce, []⟩
 noncomputable def «a516» : Sec := ⟨"BOE-A-2000-323/a516", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 
 /-- Artículo 517 (BOE block `a517`, introduced by `BOE-A-2025-76`) -/
-noncomputable def «a517» : Sec := ⟨"BOE-A-2000-323/a517", .inForce, [("1", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/2º", .inForce), ("2/3º", .inForce), ("2/4º", .inForce), ("2/5º", .inForce), ("2/6º", .inForce), ("2/7º", .inForce), ("2/9º", .inForce)]⟩
+noncomputable def «a517» : Sec := ⟨"BOE-A-2000-323/a517", .inForce, [("1", .inForce), ("2", .inForce), ("2/1º", .inForce), ("2/2º", .inForce), ("2/3º", .inForce), ("2/4º", .inForce), ("2/5º", .inForce), ("2/6º", .inForce), ("2/7º", .inForce), ("2/8º", .inForce), ("2/9º", .inForce)]⟩
 
 /-- Artículo 518 (BOE block `a518`, introduced by `BOE-A-2015-8167`) -/
 noncomputable def «a518» : Sec := ⟨"BOE-A-2000-323/a518", .inForce, []⟩
@@ -2768,7 +2770,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2000-323/", [indexPart], by decide +kernel⟩
 
-/-- 916 provisions and 2811 subdivisions. -/
-theorem size : all.length = 916 ∧ (all.map (fun s => s.subs.length)).sum = 2811 := by decide +kernel
+/-- 916 provisions and 2812 subdivisions. -/
+theorem size : all.length = 916 ∧ (all.map (fun s => s.subs.length)).sum = 2812 := by decide +kernel
 
 end EsLaw.Laws.LEC

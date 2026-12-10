@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal. (BOE-A-1999-23750)
 ELI: https://www.boe.es/eli/es/lo/1999/12/13/15
+BOE consolidated text last updated: 2026-06-26.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LOPD1999

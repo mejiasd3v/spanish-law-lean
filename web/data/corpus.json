@@ -6,10 +6,11 @@
     "category": "constitucion",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/c/1978/12/27/(1)",
+    "boe_last_update": "2026-11-04",
     "provisions": 184,
     "provisions_in_force": 184,
     "subdivisions": 478,
-    "refs_proved": 34,
+    "refs_proved": 55,
     "faults": 0
   },
   {
@@ -19,10 +20,11 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/1889/07/24/(1)",
+    "boe_last_update": "2026-09-07",
     "provisions": 2076,
     "provisions_in_force": 1930,
-    "subdivisions": 768,
-    "refs_proved": 147,
+    "subdivisions": 836,
+    "refs_proved": 240,
     "faults": 14
   },
   {
@@ -32,11 +34,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/lo/1995/11/23/10",
+    "boe_last_update": "2026-04-09",
     "provisions": 779,
     "provisions_in_force": 723,
-    "subdivisions": 1778,
-    "refs_proved": 263,
-    "faults": 4
+    "subdivisions": 1781,
+    "refs_proved": 452,
+    "faults": 5
   },
   {
     "code": "LEC",
@@ -45,11 +48,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2000/01/07/1",
+    "boe_last_update": "2026-11-30",
     "provisions": 916,
     "provisions_in_force": 890,
-    "subdivisions": 2811,
-    "refs_proved": 431,
-    "faults": 12
+    "subdivisions": 2812,
+    "refs_proved": 568,
+    "faults": 16
   },
   {
     "code": "LECrim",
@@ -58,11 +62,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/1882/09/14/(1)",
+    "boe_last_update": "2026-04-09",
     "provisions": 1147,
     "provisions_in_force": 1051,
     "subdivisions": 1041,
-    "refs_proved": 328,
-    "faults": 45
+    "refs_proved": 485,
+    "faults": 46
   },
   {
     "code": "LPACAP",
@@ -71,11 +76,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2015/10/01/39",
+    "boe_last_update": "2026-11-19",
     "provisions": 156,
     "provisions_in_force": 156,
     "subdivisions": 648,
-    "refs_proved": 52,
-    "faults": 2
+    "refs_proved": 72,
+    "faults": 5
   },
   {
     "code": "LRJSP",
@@ -84,11 +90,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2015/10/01/40",
+    "boe_last_update": "2026-12-04",
     "provisions": 219,
     "provisions_in_force": 218,
-    "subdivisions": 1205,
-    "refs_proved": 29,
-    "faults": 28
+    "subdivisions": 1206,
+    "refs_proved": 52,
+    "faults": 25
   },
   {
     "code": "ET",
@@ -97,10 +104,11 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rdlg/2015/10/23/2",
+    "boe_last_update": "2026-12-04",
     "provisions": 143,
     "provisions_in_force": 141,
     "subdivisions": 769,
-    "refs_proved": 110,
+    "refs_proved": 158,
     "faults": 3
   },
   {
@@ -110,10 +118,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2003/12/17/58",
+    "boe_last_update": "2026-12-01",
     "provisions": 335,
     "provisions_in_force": 335,
     "subdivisions": 1701,
-    "refs_proved": 286,
+    "refs_proved": 386,
     "faults": 10
   },
   {
@@ -123,11 +132,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2017/11/08/9",
+    "boe_last_update": "2026-12-04",
     "provisions": 430,
     "provisions_in_force": 430,
-    "subdivisions": 2141,
-    "refs_proved": 420,
-    "faults": 7
+    "subdivisions": 2140,
+    "refs_proved": 583,
+    "faults": 9
   },
   {
     "code": "LOPDGDD",
@@ -136,11 +146,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/lo/2018/12/05/3",
+    "boe_last_update": "2026-10-08",
     "provisions": 144,
     "provisions_in_force": 144,
-    "subdivisions": 521,
-    "refs_proved": 53,
-    "faults": 0
+    "subdivisions": 520,
+    "refs_proved": 74,
+    "faults": 1
   },
   {
     "code": "LJCA",
@@ -149,11 +160,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1998/07/13/29",
+    "boe_last_update": "2026-03-05",
     "provisions": 190,
     "provisions_in_force": 183,
     "subdivisions": 683,
-    "refs_proved": 96,
-    "faults": 11
+    "refs_proved": 132,
+    "faults": 16
   },
   {
     "code": "LOPJ",
@@ -162,11 +174,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/lo/1985/07/01/6",
+    "boe_last_update": "2026-12-03",
     "provisions": 790,
     "provisions_in_force": 711,
-    "subdivisions": 2750,
-    "refs_proved": 142,
-    "faults": 10
+    "subdivisions": 2751,
+    "refs_proved": 214,
+    "faults": 12
   },
   {
     "code": "LOTC",
@@ -175,11 +188,12 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/lo/1979/10/03/2",
+    "boe_last_update": "2026-06-12",
     "provisions": 116,
     "provisions_in_force": 115,
     "subdivisions": 286,
-    "refs_proved": 14,
-    "faults": 1
+    "refs_proved": 43,
+    "faults": 2
   },
   {
     "code": "LGob",
@@ -188,10 +202,11 @@
     "category": "codigos",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1997/11/27/50",
+    "boe_last_update": "2026-10-14",
     "provisions": 34,
     "provisions_in_force": 34,
     "subdivisions": 201,
-    "refs_proved": 6,
+    "refs_proved": 14,
     "faults": 0
   },
   {
@@ -201,11 +216,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2006/11/28/35",
+    "boe_last_update": "2026-11-25",
     "provisions": 227,
     "provisions_in_force": 222,
     "subdivisions": 1412,
-    "refs_proved": 245,
-    "faults": 6
+    "refs_proved": 330,
+    "faults": 7
   },
   {
     "code": "RIRPF",
@@ -214,11 +230,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2007/03/30/439",
+    "boe_last_update": "2026-11-25",
     "provisions": 170,
     "provisions_in_force": 164,
     "subdivisions": 917,
-    "refs_proved": 232,
-    "faults": 2
+    "refs_proved": 296,
+    "faults": 1
   },
   {
     "code": "IVA",
@@ -227,10 +244,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1992/12/28/37",
+    "boe_last_update": "2026-12-04",
     "provisions": 252,
     "provisions_in_force": 239,
-    "subdivisions": 1551,
-    "refs_proved": 286,
+    "subdivisions": 1555,
+    "refs_proved": 402,
     "faults": 6
   },
   {
@@ -240,11 +258,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/1992/12/29/1624",
+    "boe_last_update": "2026-11-25",
     "provisions": 149,
     "provisions_in_force": 142,
     "subdivisions": 858,
-    "refs_proved": 188,
-    "faults": 7
+    "refs_proved": 251,
+    "faults": 2
   },
   {
     "code": "IS",
@@ -253,11 +272,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/2014/11/27/27",
+    "boe_last_update": "2026-11-23",
     "provisions": 213,
     "provisions_in_force": 213,
-    "subdivisions": 1287,
-    "refs_proved": 266,
-    "faults": 10
+    "subdivisions": 1285,
+    "refs_proved": 339,
+    "faults": 12
   },
   {
     "code": "RIS",
@@ -266,10 +286,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2015/07/10/634",
+    "boe_last_update": "2026-05-29",
     "provisions": 86,
     "provisions_in_force": 86,
     "subdivisions": 642,
-    "refs_proved": 81,
+    "refs_proved": 105,
     "faults": 2
   },
   {
@@ -279,10 +300,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1991/06/06/19",
+    "boe_last_update": "2026-03-27",
     "provisions": 47,
     "provisions_in_force": 46,
     "subdivisions": 88,
-    "refs_proved": 13,
+    "refs_proved": 16,
     "faults": 5
   },
   {
@@ -292,10 +314,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1987/12/18/29",
+    "boe_last_update": "2026-01-15",
     "provisions": 53,
     "provisions_in_force": 52,
-    "subdivisions": 138,
-    "refs_proved": 18,
+    "subdivisions": 140,
+    "refs_proved": 19,
     "faults": 5
   },
   {
@@ -305,10 +328,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rdlg/1993/09/24/1",
+    "boe_last_update": "2026-12-01",
     "provisions": 75,
     "provisions_in_force": 75,
     "subdivisions": 277,
-    "refs_proved": 26,
+    "refs_proved": 29,
     "faults": 9
   },
   {
@@ -318,10 +342,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rdlg/2004/03/05/5",
+    "boe_last_update": "2026-06-23",
     "provisions": 75,
     "provisions_in_force": 72,
     "subdivisions": 321,
-    "refs_proved": 57,
+    "refs_proved": 85,
     "faults": 17
   },
   {
@@ -331,11 +356,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/l/1992/12/28/38",
+    "boe_last_update": "2026-12-01",
     "provisions": 140,
     "provisions_in_force": 137,
-    "subdivisions": 756,
-    "refs_proved": 130,
-    "faults": 2
+    "subdivisions": 780,
+    "refs_proved": 194,
+    "faults": 3
   },
   {
     "code": "RGAT",
@@ -344,11 +370,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2007/07/27/1065",
+    "boe_last_update": "2026-10-28",
     "provisions": 265,
     "provisions_in_force": 260,
-    "subdivisions": 1653,
-    "refs_proved": 343,
-    "faults": 15
+    "subdivisions": 1652,
+    "refs_proved": 438,
+    "faults": 12
   },
   {
     "code": "RGR",
@@ -357,10 +384,11 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2005/07/29/939",
+    "boe_last_update": "2026-11-16",
     "provisions": 147,
     "provisions_in_force": 146,
     "subdivisions": 749,
-    "refs_proved": 129,
+    "refs_proved": 163,
     "faults": 5
   },
   {
@@ -370,11 +398,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2004/10/15/2063",
+    "boe_last_update": "2025-12-18",
     "provisions": 44,
     "provisions_in_force": 44,
-    "subdivisions": 172,
-    "refs_proved": 44,
-    "faults": 1
+    "subdivisions": 171,
+    "refs_proved": 64,
+    "faults": 0
   },
   {
     "code": "RGRVA",
@@ -383,11 +412,12 @@
     "category": "fiscal",
     "in_scope": true,
     "url_eli": "https://www.boe.es/eli/es/rd/2005/05/13/520",
+    "boe_last_update": "2025-12-18",
     "provisions": 92,
     "provisions_in_force": 92,
     "subdivisions": 323,
-    "refs_proved": 69,
-    "faults": 4
+    "refs_proved": 86,
+    "faults": 3
   },
   {
     "code": "LRJPAC1992",
@@ -396,6 +426,7 @@
     "category": "derogado",
     "in_scope": false,
     "url_eli": "https://www.boe.es/eli/es/l/1992/11/26/30",
+    "boe_last_update": "2026-10-14",
     "provisions": 175,
     "provisions_in_force": 0,
     "subdivisions": 552,
@@ -409,6 +440,7 @@
     "category": "derogado",
     "in_scope": false,
     "url_eli": "https://www.boe.es/eli/es/lo/1999/12/13/15",
+    "boe_last_update": "2026-06-26",
     "provisions": 62,
     "provisions_in_force": 55,
     "subdivisions": 201,

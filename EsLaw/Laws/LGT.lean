@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 58/2003, de 17 de diciembre, General Tributaria. (BOE-A-2003-23186)
 ELI: https://www.boe.es/eli/es/l/2003/12/17/58
+BOE consolidated text last updated: 2026-12-01.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LGT

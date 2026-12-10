@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 50/1997, de 27 de noviembre, del Gobierno. (BOE-A-1997-25336)
 ELI: https://www.boe.es/eli/es/l/1997/11/27/50
+BOE consolidated text last updated: 2026-10-14.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LGob
