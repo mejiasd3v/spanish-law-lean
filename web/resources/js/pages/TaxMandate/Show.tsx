@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
@@ -95,8 +95,6 @@ export default function TaxMandateShow({ tiers, scenarios, theorems, stats }: Ta
 
     return (
         <Layout>
-            <Head title="Deber Tributario en Lean 4 · Derecho Español en Lean 4" />
-
             {/* Editorial Header */}
             <header className="border-b border-[#E4E4DF] pb-8">
                 <div className="flex flex-wrap items-center gap-2">

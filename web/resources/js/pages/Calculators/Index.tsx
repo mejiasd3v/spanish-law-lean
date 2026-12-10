@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
 import { boeActUrl } from '../../lib/format';
@@ -14,15 +14,14 @@ export default function CalculatorsIndex({ calculators }: CalculatorsIndexProps)
 
     return (
         <Layout>
-            <Head title="Calculadoras · Derecho Español en Lean 4" />
-
             <header className="border-b border-[#E4E4DF] pb-8">
                 <h1 className="font-serif text-4xl font-medium tracking-tight text-[#111827] sm:text-5xl">
                     Calculadoras verificadas
                 </h1>
                 <p className="mt-2 max-w-2xl text-base leading-relaxed text-[#4B5563]">
-                    Aritmética exacta al céntimo en Go, validada mediante pruebas diferenciales contra{' '}
-                    <code className="font-mono text-sm text-[#111827]">TaxCalc</code> en Lean 4.
+                    Aritmética exacta al céntimo en Go, que coincide con{' '}
+                    <code className="font-mono text-sm text-[#111827]">TaxCalc</code> en Lean 4 en un conjunto fijo de
+                    casos de prueba.
                 </p>
             </header>
 
@@ -56,12 +55,13 @@ export default function CalculatorsIndex({ calculators }: CalculatorsIndexProps)
 
                             <div className="flex flex-col gap-3 border-t border-[#E4E4DF] pt-5 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                                 <div className="rounded-lg border border-[#F5C2C2] bg-[#FCEAEA] p-4">
-                                    <p className="text-xs font-semibold text-[#A61C1C]">Salto del Art. 20</p>
+                                    <p className="text-xs font-semibold text-[#A61C1C]">Art. 20 y DA 61.ª</p>
                                     <p className="mt-1 font-mono text-2xl font-semibold text-[#A61C1C] tabular-nums">
-                                        66,00 %
+                                        86,00 %
                                     </p>
                                     <p className="mt-0.5 text-xs text-[#7F1515]">
-                                        Tipo marginal real entre 18.400 € y 18.500 €.
+                                        Tipo marginal en 2026 de 18.400 € a 18.500 € brutos, con 1.000 € de Seguridad
+                                        Social.
                                     </p>
                                 </div>
                                 <Link

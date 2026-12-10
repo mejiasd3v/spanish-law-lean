@@ -20,14 +20,36 @@ grounded verbatim in the consolidated BOE XML of **Ley 35/2006, de 28 de noviemb
   if ≥75), and disability (€3,000 / €6,000 / €12,000), allocated to general base first and
   savings base for any unused remainder per Art. 56.2.
 - **Art. 63** (`BOE-A-2020-17339`, Ley 11/2020): State general scale (6 brackets, 9.50%–24.50%).
-- **Art. 74 & Art. 65** (`BOE-A-2010-19703`, `BOE-A-2014-12327`): Autonomous general scale
-  (defaulting to the statutory Art. 65 reference scale, 5 brackets 9.50%–22.50%, which
-  combined with Art. 63 yields Spain's canonical 19%/24%/30%/37%/45%/47% reference schedule).
+- **Art. 74** (`BOE-A-2010-19703`): the regional general scale is the one each Comunidad
+  Autónoma approves under Ley 22/2009. Those scales are not in the corpus. The default
+  `autonomousScale` is the **Art. 65** scale (`BOE-A-2014-12327`), which the statute applies
+  to residents abroad (Art. 8.2, Art. 10.1). It is a stand-in, not the taxpayer's own regional
+  scale; with Art. 63 it gives the combined 19%/24%/30%/37%/45%/47% schedule.
 - **Arts. 66 & 76** (`BOE-A-2024-26694`, Ley 7/2024 DF 7, eff. 2025-01-01): State & autonomous
   savings scales (5 brackets each, 9.50%–15.00% -> 19%/21%/23%/27%/30% combined).
 - **Art. 96** (`BOE-A-2025-1136`, repealing RDL 9/2024): Filing obligation thresholds
   (€22,000 for 1 payer or 2nd+ payers ≤ €1,500; €15,876 for 2+ payers > €1,500; €1,600
   savings; €1,000 other general / total exemption floor).
+
+`computeIrpf` stops at the *cuota íntegra*. The 2026 DA 61.ª deduction is applied on top by
+`TaxCalc.Liquidacion.computeLiquidacion`. `tools/taxcalc_ground.py` checks every figure in
+this file against the cached BOE text in force for tax year 2026.
+
+**Scope.** Individual filing (*tributación individual*) of a resident in the common territory.
+Inputs are already-net amounts for non-work income. Not modelled: joint filing (Arts. 82–84),
+regional scales and deductions, Arts. 51–55 base reductions, Art. 68 and Arts. 81/81 bis
+deductions, Art. 61 sharing of the descendant minimum between parents, descendant and ascendant
+disability minimums (Art. 60.2), the 8.000 € income tests of Arts. 58–59, the Art. 19.2.d–e
+expenses and the mobility increase of Art. 19.2.f, Art. 64/75 child-support annuities,
+Art. 96.3.b–d and 96.4 filing cases, foral regimes, and withholdings.
+
+**Interpretation choices.**
+- Art. 57.2 "edad superior a 65 años" is read as *65 or older at devengo* (`age ≥ 65`), the
+  administrative reading; the literal text could be read as `age > 65`. Same for 75.
+- Slopes (`1,75`, `1,14`, `0,2`) are applied in cents and floored before subtraction, which
+  rounds each reduction up by less than one cent. The statute does not fix a rounding rule.
+- `mustFileReturn` treats `savingsIncome` as subject to withholding (Art. 96.2.b) and
+  `otherGeneralIncome` as income of the Art. 96.2.c kind.
 -/
 
 namespace TaxCalc
@@ -50,10 +72,11 @@ def escalaEstatalGeneral : List Bracket :=
   , { upTo := none,                rateBps := 2450 }
   ]
 
-/-- **Art. 74 & Art. 65 Ley 35/2006** (*Escala general autonómica de referencia*,
-    BOE-A-2014-12327): statutory reference autonomous schedule when no regional scale is
-    specified (5 brackets, 9.50%–22.50%). Combined with `escalaEstatalGeneral`, this gives
-    the standard Spanish statutory reference rates: 19%, 24%, 30%, 37%, 45%, 47%. -/
+/-- **Art. 65 Ley 35/2006** (*Escala aplicable a los residentes en el extranjero*,
+    BOE-A-2014-12327), 5 brackets 9.50%–22.50%. The statute applies it to residents abroad;
+    this model uses it as a stand-in for the regional scale that each Comunidad Autónoma
+    approves under Art. 74 (not in the corpus). Combined with `escalaEstatalGeneral` it gives
+    19%, 24%, 30%, 37%, 45%, 47%. The name is kept for compatibility. -/
 def escalaAutonomicaGeneral : List Bracket :=
   [ { upTo := some (euros 12450), rateBps := 950  }
   , { upTo := some (euros 20200), rateBps := 1200 }
@@ -89,9 +112,10 @@ def escalaAutonomicaAhorro : List Bracket :=
   ]
 
 /-- A certified autonomous general scale (*escala autonómica*, Art. 74 Ley 35/2006 & Ley 22/2009),
-    carrying kernel-checked proofs of bracket monotonicity (`valid`) and constitutional
-    non-confiscatoriness (Art. 31.1 CE: regional half-rates `≤ 50.00%`, so combined with the
-    state scale whose max rate is `24.50%`, total general tax never exceeds the taxable base). -/
+    carrying kernel-checked proofs of bracket monotonicity (`valid`) and of marginal rates
+    `≤ 50.00%` (`nonConfiscatory`). With the state scale (max `24.50%`) this keeps total general
+    tax below the taxable base (`totalTax_le_taxableBases`). The 50% cap is a modelling bound;
+    Art. 31.1 CE does not fix a numeric limit. -/
 structure RegionalScale where
   name            : String
   brackets        : List Bracket
@@ -101,9 +125,9 @@ structure RegionalScale where
 instance : Repr RegionalScale where
   reprPrec s _ := s!"RegionalScale({repr s.name})"
 
-/-- Default statutory reference autonomous scale (Art. 74 & Art. 65 Ley 35/2006). -/
+/-- Default regional scale: the Art. 65 scale used as a stand-in (see `escalaAutonomicaGeneral`). -/
 def escalaAutonomicaReferencia : RegionalScale where
-  name            := "Referencia estatal (Art. 74 / Art. 65)"
+  name            := "Art. 65 (residentes en el extranjero), usada como referencia"
   brackets        := escalaAutonomicaGeneral
   valid           := by decide +kernel
   nonConfiscatory := by decide +kernel
@@ -201,7 +225,9 @@ def art20WorkReduction (tp : Taxpayer) : Cents :=
 /-! ## Arts. 56–60 — Personal & Family Minimum (*Mínimo personal y familiar*) -/
 
 /-- **Art. 57** Ley 35/2006 (*Mínimo del contribuyente*):
-    `5.550 €` base; `+1.150 €` if age `≥ 65`; `+1.400 €` additional if age `≥ 75`. -/
+    `5.550 €` base; `+1.150 €` if age `≥ 65`; `+1.400 €` additional if age `≥ 75`.
+    The statute says "superior a 65/75 años"; `≥` follows the administrative reading (age
+    reached by devengo, Art. 61.3.ª). -/
 def minimoContribuyente (age : Nat) : Cents :=
   euros 5550
     + (if age ≥ 65 then euros 1150 else 0)

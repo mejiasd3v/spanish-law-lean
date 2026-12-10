@@ -1,4 +1,4 @@
-import { Head, Link, router } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import ExternalLink from '../../components/ExternalLink';
 import Layout from '../../components/Layout';
@@ -130,8 +130,6 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
 
     return (
         <Layout>
-            <Head title="Errores en el BOE · Derecho Español en Lean 4" />
-
             <header className="border-b border-[#E4E4DF] pb-8">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div className="max-w-2xl">
