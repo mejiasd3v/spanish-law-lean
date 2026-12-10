@@ -7,12 +7,17 @@ import EsLaw.Const.CE
 Hohfeld-style typed `Norm` rules (`EsLaw.Norm`, `EsLaw.Item`, `EsLaw.Coverage`) for all
 184 preceptos of the Constitución Española (`BOE-A-1978-31229`).
 
-- Every `Norm.quote` is copied verbatim from `build/parsed/BOE-A-1978-31229.json`.
-- Core constitutional pillars — Título Preliminar (Arts. 1–9), key Title I rights
-  (Arts. 10, 14, 15, 24, 49, 53), and Título X constitutional reform (Arts. 166–169) —
-  carry hand-curated multi-rule Hohfeldian decompositions.
-- Every provision carries kernel-checked `Coverage.ok` and `Coverage.complete` theorems
-  proved directly by Lean's kernel via `decide +kernel`.
+- 21 provisions (Arts. 1–10, 14, 15, 24, 31, 49, 53, 133, 166–169) carry hand-curated rules from
+  `rules/CE.json` (`basis := .curated`).
+- The other 163 provisions carry one rule per paragraph from the keyword classifier in
+  `tools/rules_auto.py` (`basis := .auto`). These are heuristic readings: on a held-out random
+  sample of 40 the `kind` was right for 30 and the bearer (`who`) for 26. `who` is empty when the
+  classifier finds no named actor.
+- Every `Norm.quote` is verbatim text of its own subdivision in
+  `build/parsed/BOE-A-1978-31229.json`. `tools/rules_check.py` checks this offline; Lean's kernel
+  does not (a `Sec` carries no text).
+- The kernel checks `Coverage.ok`, `Coverage.complete`, `Coverage.spans`, `Coverage.honest`, and
+  the item counts per basis. It does not check that any reading is legally correct.
 -/
 
 namespace EsLaw.Rules.CE

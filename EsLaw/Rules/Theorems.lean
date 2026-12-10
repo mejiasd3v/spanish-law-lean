@@ -1,5 +1,6 @@
 import EsLaw.Rules.CE
 import EsLaw.Rules.LGob
+import EsLaw.Rules.LOTC
 
 /-!
 # Law-wide theorems over the rules layer
@@ -52,6 +53,25 @@ theorem lgob_caretaker_limits_withdraw_granted_powers :
        (n.who == "El Gobierno en funciones" &&
           (powers LGob.allCoverages).contains ("El Consejo de Ministros", n.what))))) = true := by
   decide +kernel
+
+/-! ## Ley Orgánica del Tribunal Constitucional (partial curation) -/
+
+/-- Every curated LOTC rule that needs a bearer names one. -/
+theorem lotc_bearers_named :
+    (Coverage.norms LOTC.allCoverages).all (fun p => bearerNamed p.2) = true := by decide +kernel
+
+/-- Art. 46.1.a LOTC still cites Art. 45 ("en los casos de los artículos cuarenta y dos y
+cuarenta y cinco"), but Art. 45 is repealed (Ley Orgánica 8/1984): the cited place exists and is
+not in force. -/
+theorem lotc_a46_cites_repealed_a45 :
+    (Coverage.norms [LOTC.cov_a46]).any (fun p => p.2.refs.any (fun l =>
+      l.sec.id == "BOE-A-1979-23709/a45" && l.valid && !l.inForce)) = true := by decide +kernel
+
+/-- Apart from that citation of Art. 45, every provision cited by a curated LOTC rule (in the
+CE or the LOTC) exists and is in force. -/
+theorem lotc_refs_inForce_except_a45 :
+    (Coverage.norms LOTC.allCoverages).all (fun p => p.2.refs.all (fun l =>
+      l.inForce || l.sec.id == "BOE-A-1979-23709/a45")) = true := by decide +kernel
 
 /-! ## Constitución Española -/
 
