@@ -167,9 +167,14 @@ def provision_items(prov: dict) -> list[ItemText]:
     intro = " ".join(paras[:first]).strip() if first > 0 else ""
     if first > 0:
         out.append(ItemText("", None, paras[:first], 0))
+    own: dict[str, str] = {}
     for i, s in enumerate(subs):
         end = subs[i + 1]["line_idx"] if i + 1 < len(subs) else len(paras)
-        out.append(ItemText(s["path"], i, paras[s["line_idx"]:end], s["line_idx"], intro))
+        mine = paras[s["line_idx"]:end]
+        own.setdefault(s["path"], " ".join(mine))
+        # Parent text: the enclosing subdivision ("1" for "1/a"), else the provision's intro.
+        parent = own.get(s["path"].rpartition("/")[0], intro) if "/" in s["path"] else intro
+        out.append(ItemText(s["path"], i, mine, s["line_idx"], parent))
     return out
 
 

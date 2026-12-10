@@ -401,9 +401,10 @@ noncomputable def cov_a11 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a11», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .effect,
           who := "El legislador (la ley)",
           what := "La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.",
           quote := "1. La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley."
@@ -412,10 +413,11 @@ noncomputable def cov_a11 : Coverage := {
     },
     {
       loc := ⟨CE.«a11», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Ningún español de origen podrá ser privado de su nacionalidad.",
           quote := "2. Ningún español de origen podrá ser privado de su nacionalidad."
         }
@@ -423,6 +425,7 @@ noncomputable def cov_a11 : Coverage := {
     },
     {
       loc := ⟨CE.«a11», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -445,10 +448,11 @@ noncomputable def cov_a12 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a12», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Los españoles",
           what := "Los españoles son mayores de edad a los dieciocho años.",
           quote := "Los españoles son mayores de edad a los dieciocho años."
         }
@@ -466,9 +470,10 @@ noncomputable def cov_a13 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a13», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Los extranjeros",
           what := "Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.",
           quote := "1. Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley."
@@ -477,10 +482,11 @@ noncomputable def cov_a13 : Coverage := {
     },
     {
       loc := ⟨CE.«a13», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "Los españoles",
           what := "Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley...",
           exc := ["salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para"],
           refs := [⟨CE.«a23», "", none⟩],
@@ -490,6 +496,7 @@ noncomputable def cov_a13 : Coverage := {
     },
     {
       loc := ⟨CE.«a13», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -501,10 +508,11 @@ noncomputable def cov_a13 : Coverage := {
     },
     {
       loc := ⟨CE.«a13», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
-          who := "Los ciudadanos",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.",
           quote := "4. La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España."
         }
@@ -583,6 +591,7 @@ noncomputable def cov_a16 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a16», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -594,10 +603,11 @@ noncomputable def cov_a16 : Coverage := {
     },
     {
       loc := ⟨CE.«a16», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.",
           quote := "2. Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias."
         }
@@ -605,6 +615,7 @@ noncomputable def cov_a16 : Coverage := {
     },
     {
       loc := ⟨CE.«a16», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -626,6 +637,7 @@ noncomputable def cov_a17 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a17», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -637,10 +649,11 @@ noncomputable def cov_a17 : Coverage := {
     },
     {
       loc := ⟨CE.«a17», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "",
           what := "La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo ca...",
           when := "en el plazo máximo de setenta y dos horas",
           quote := "2. La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo caso, en el plazo máximo de setenta y dos horas, el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial."
@@ -649,9 +662,10 @@ noncomputable def cov_a17 : Coverage := {
     },
     {
       loc := ⟨CE.«a17», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Todas las personas",
           what := "Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a decl...",
           quote := "3. Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a declarar. Se garantiza la asistencia de abogado al detenido en las diligencias policiales y judiciales, en los términos que la ley establezca."
@@ -660,10 +674,11 @@ noncomputable def cov_a17 : Coverage := {
     },
     {
       loc := ⟨CE.«a17», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Todas las personas",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determina...",
           quote := "4. La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determinará el plazo máximo de duración de la prisión provisional."
         }
@@ -681,10 +696,11 @@ noncomputable def cov_a18 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a18», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.",
           quote := "1. Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen."
         }
@@ -692,10 +708,11 @@ noncomputable def cov_a18 : Coverage := {
     },
     {
       loc := ⟨CE.«a18», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "El domicilio es inviolable. Ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito.",
           cond := ["en caso de flagrante delito"],
           exc := ["salvo en caso de flagrante delito"],
@@ -705,10 +722,11 @@ noncomputable def cov_a18 : Coverage := {
     },
     {
       loc := ⟨CE.«a18», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial.",
           exc := ["salvo resolución judicial"],
           quote := "3. Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial."
@@ -717,10 +735,11 @@ noncomputable def cov_a18 : Coverage := {
     },
     {
       loc := ⟨CE.«a18», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Los ciudadanos",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos.",
           quote := "4. La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos."
         }
@@ -738,15 +757,16 @@ noncomputable def cov_a19 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a19», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "Los españoles",
           what := "Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional.",
           quote := "Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional."
         },
         {
-          kind := .prohibition,
+          kind := .right,
           who := "El legislador (la ley)",
           what := "Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos.",
           quote := "Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos."
@@ -765,10 +785,11 @@ noncomputable def cov_a20 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a20», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se reconocen y protegen los derechos:",
           quote := "1. Se reconocen y protegen los derechos:"
         }
@@ -776,10 +797,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "A expresar y difundir libremente los pensamientos, ideas y opiniones mediante la palabra, el escrito o cualquier otro medio de reproducción.",
           quote := "a) A expresar y difundir libremente los pensamientos, ideas y opiniones mediante la palabra, el escrito o cualquier otro medio de reproducción."
         }
@@ -787,10 +809,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "A la producción y creación literaria, artística, científica y técnica.",
           quote := "b) A la producción y creación literaria, artística, científica y técnica."
         }
@@ -798,10 +821,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "1/c", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "A la libertad de cátedra.",
           quote := "c) A la libertad de cátedra."
         }
@@ -809,9 +833,10 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "1/d", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "El legislador (la ley)",
           what := "A comunicar o recibir libremente información veraz por cualquier medio de difusión. La ley regulará el derecho a la cláusula de conciencia y al secreto profesional en el ejercic...",
           quote := "d) A comunicar o recibir libremente información veraz por cualquier medio de difusión. La ley regulará el derecho a la cláusula de conciencia y al secreto profesional en el ejercicio de estas libertades."
@@ -820,10 +845,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "2", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "",
           what := "El ejercicio de estos derechos no puede restringirse mediante ningún tipo de censura previa.",
           quote := "2. El ejercicio de estos derechos no puede restringirse mediante ningún tipo de censura previa."
         }
@@ -831,9 +857,10 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "3", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará la organización y el control parlamentario de los medios de comunicación social dependientes del Estado o de cualquier ente público y garantizará el acceso a dic...",
           quote := "3. La ley regulará la organización y el control parlamentario de los medios de comunicación social dependientes del Estado o de cualquier ente público y garantizará el acceso a dichos medios de los grupos sociales y políticos significativos, respetando el pluralismo de la sociedad y de las diversas lenguas de España."
@@ -842,10 +869,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "4", some 7⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "El legislador (la ley)",
           what := "Estas libertades tienen su límite en el respeto a los derechos reconocidos en este Título, en los preceptos de las leyes que lo desarrollen y, especialmente, en el derecho al ho...",
           quote := "4. Estas libertades tienen su límite en el respeto a los derechos reconocidos en este Título, en los preceptos de las leyes que lo desarrollen y, especialmente, en el derecho al honor, a la intimidad, a la propia imagen y a la protección de la juventud y de la infancia."
         }
@@ -853,10 +881,11 @@ noncomputable def cov_a20 : Coverage := {
     },
     {
       loc := ⟨CE.«a20», "5", some 8⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Sólo podrá acordarse el secuestro de publicaciones, grabaciones y otros medios de información en virtud de resolución judicial.",
           quote := "5. Sólo podrá acordarse el secuestro de publicaciones, grabaciones y otros medios de información en virtud de resolución judicial."
         }
@@ -874,10 +903,11 @@ noncomputable def cov_a21 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a21», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa.",
           quote := "1. Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa."
         }
@@ -885,10 +915,11 @@ noncomputable def cov_a21 : Coverage := {
     },
     {
       loc := ⟨CE.«a21», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas...",
           cond := ["cuando existan razones fundadas de alteración del orden público"],
           quote := "2. En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas de alteración del orden público, con peligro para personas o bienes."
@@ -907,10 +938,11 @@ noncomputable def cov_a22 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a22», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se reconoce el derecho de asociación.",
           quote := "1. Se reconoce el derecho de asociación."
         }
@@ -918,10 +950,11 @@ noncomputable def cov_a22 : Coverage := {
     },
     {
       loc := ⟨CE.«a22», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "",
           what := "Las asociaciones que persigan fines o utilicen medios tipificados como delito son ilegales.",
           quote := "2. Las asociaciones que persigan fines o utilicen medios tipificados como delito son ilegales."
         }
@@ -929,10 +962,11 @@ noncomputable def cov_a22 : Coverage := {
     },
     {
       loc := ⟨CE.«a22», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "",
           what := "Las asociaciones constituidas al amparo de este artículo deberán inscribirse en un registro a los solos efectos de publicidad.",
           quote := "3. Las asociaciones constituidas al amparo de este artículo deberán inscribirse en un registro a los solos efectos de publicidad."
         }
@@ -940,10 +974,11 @@ noncomputable def cov_a22 : Coverage := {
     },
     {
       loc := ⟨CE.«a22», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Las asociaciones sólo podrán ser disueltas o suspendidas en sus actividades en virtud de resolución judicial motivada.",
           quote := "4. Las asociaciones sólo podrán ser disueltas o suspendidas en sus actividades en virtud de resolución judicial motivada."
         }
@@ -951,10 +986,11 @@ noncomputable def cov_a22 : Coverage := {
     },
     {
       loc := ⟨CE.«a22», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "",
           what := "Se prohíben las asociaciones secretas y las de carácter paramilitar.",
           quote := "5. Se prohíben las asociaciones secretas y las de carácter paramilitar."
         }
@@ -972,9 +1008,10 @@ noncomputable def cov_a23 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a23», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Los ciudadanos",
           what := "Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio univ...",
           quote := "1. Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal."
@@ -983,10 +1020,11 @@ noncomputable def cov_a23 : Coverage := {
     },
     {
       loc := ⟨CE.«a23», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.",
           quote := "2. Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes."
         }
@@ -1043,10 +1081,11 @@ noncomputable def cov_a25 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a25», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "Todas las personas",
           what := "Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa, según la legislación vi...",
           quote := "1. Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa, según la legislación vigente en aquel momento."
         }
@@ -1054,9 +1093,10 @@ noncomputable def cov_a25 : Coverage := {
     },
     {
       loc := ⟨CE.«a25», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .prohibition,
+          kind := .right,
           who := "El legislador (la ley)",
           what := "Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia la reeducación y reinserción social y no podrán consistir en trabajos forzados. El condenado...",
           quote := "2. Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia la reeducación y reinserción social y no podrán consistir en trabajos forzados. El condenado a pena de prisión que estuviere cumpliendo la misma gozará de los derechos fundamentales de este Capítulo, a excepción de los que se vean expresamente limitados por el contenido del fallo condenatorio, el sentido de la pena y la ley penitenciaria. En todo caso, tendrá derecho a un trabajo remunerado y a los beneficios correspondientes de la Seguridad Social, así como al acceso a la cultura y al desarrollo integral de su personalidad."
@@ -1065,6 +1105,7 @@ noncomputable def cov_a25 : Coverage := {
     },
     {
       loc := ⟨CE.«a25», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
@@ -1086,10 +1127,11 @@ noncomputable def cov_a26 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a26», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Los Jueces y Tribunales",
           what := "Se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.",
           quote := "Se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales."
         }
@@ -1107,10 +1149,11 @@ noncomputable def cov_a27 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a27», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "Todos tienen el derecho a la educación. Se reconoce la libertad de enseñanza.",
           quote := "1. Todos tienen el derecho a la educación. Se reconoce la libertad de enseñanza."
         }
@@ -1118,10 +1161,11 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "La educación tendrá por objeto el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales.",
           quote := "2. La educación tendrá por objeto el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales."
         }
@@ -1129,9 +1173,10 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Los poderes públicos",
           what := "Los poderes públicos garantizan el derecho que asiste a los padres para que sus hijos reciban la formación religiosa y moral que esté de acuerdo con sus propias convicciones.",
           quote := "3. Los poderes públicos garantizan el derecho que asiste a los padres para que sus hijos reciban la formación religiosa y moral que esté de acuerdo con sus propias convicciones."
@@ -1140,10 +1185,11 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "La enseñanza básica es obligatoria y gratuita.",
           quote := "4. La enseñanza básica es obligatoria y gratuita."
         }
@@ -1151,9 +1197,10 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Los poderes públicos",
           what := "Los poderes públicos garantizan el derecho de todos a la educación, mediante una programación general de la enseñanza, con participación efectiva de todos los sectores afectados...",
           quote := "5. Los poderes públicos garantizan el derecho de todos a la educación, mediante una programación general de la enseñanza, con participación efectiva de todos los sectores afectados y la creación de centros docentes."
@@ -1162,10 +1209,11 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "Se reconoce a las personas físicas y jurídicas la libertad de creación de centros docentes, dentro del respeto a los principios constitucionales.",
           quote := "6. Se reconoce a las personas físicas y jurídicas la libertad de creación de centros docentes, dentro del respeto a los principios constitucionales."
         }
@@ -1173,10 +1221,11 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "7", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .duty,
+          who := "Los padres",
           what := "Los profesores, los padres y, en su caso, los alumnos intervendrán en el control y gestión de todos los centros sostenidos por la Administración con fondos públicos, en los térm...",
           quote := "7. Los profesores, los padres y, en su caso, los alumnos intervendrán en el control y gestión de todos los centros sostenidos por la Administración con fondos públicos, en los términos que la ley establezca."
         }
@@ -1184,9 +1233,10 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "8", some 7⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "Los poderes públicos",
           what := "Los poderes públicos inspeccionarán y homologarán el sistema educativo para garantizar el cumplimiento de las leyes.",
           quote := "8. Los poderes públicos inspeccionarán y homologarán el sistema educativo para garantizar el cumplimiento de las leyes."
@@ -1195,9 +1245,10 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "9", some 8⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "Los poderes públicos",
           what := "Los poderes públicos ayudarán a los centros docentes que reúnan los requisitos que la ley establezca.",
           quote := "9. Los poderes públicos ayudarán a los centros docentes que reúnan los requisitos que la ley establezca."
@@ -1206,9 +1257,10 @@ noncomputable def cov_a27 : Coverage := {
     },
     {
       loc := ⟨CE.«a27», "10", some 9⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "El legislador (la ley)",
           what := "Se reconoce la autonomía de las Universidades, en los términos que la ley establezca.",
           quote := "10. Se reconoce la autonomía de las Universidades, en los términos que la ley establezca."
@@ -1227,10 +1279,11 @@ noncomputable def cov_a28 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a28», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .prohibition,
-          who := "El legislador (la ley)",
+          kind := .right,
+          who := "Todas las personas",
           what := "Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a...",
           quote := "1. Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato."
         }
@@ -1238,6 +1291,7 @@ noncomputable def cov_a28 : Coverage := {
     },
     {
       loc := ⟨CE.«a28», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -1259,10 +1313,11 @@ noncomputable def cov_a29 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a29», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Todos los españoles",
+          kind := .right,
+          who := "Los españoles",
           what := "Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.",
           quote := "1. Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley."
         }
@@ -1270,10 +1325,11 @@ noncomputable def cov_a29 : Coverage := {
     },
     {
       loc := ⟨CE.«a29», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en...",
           quote := "2. Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica."
         }
@@ -1291,10 +1347,11 @@ noncomputable def cov_a30 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a30», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Los españoles",
           what := "Los españoles tienen el derecho y el deber de defender a España.",
           quote := "1. Los españoles tienen el derecho y el deber de defender a España."
         }
@@ -1302,9 +1359,10 @@ noncomputable def cov_a30 : Coverage := {
     },
     {
       loc := ⟨CE.«a30», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio mi...",
           quote := "2. La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio militar obligatorio, pudiendo imponer, en su caso, una prestación social sustitutoria."
@@ -1313,10 +1371,11 @@ noncomputable def cov_a30 : Coverage := {
     },
     {
       loc := ⟨CE.«a30», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Podrá establecerse un servicio civil para el cumplimiento de fines de interés general.",
           quote := "3. Podrá establecerse un servicio civil para el cumplimiento de fines de interés general."
         }
@@ -1324,6 +1383,7 @@ noncomputable def cov_a30 : Coverage := {
     },
     {
       loc := ⟨CE.«a30», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -1399,10 +1459,11 @@ noncomputable def cov_a32 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a32», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad jurídica.",
           quote := "1. El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad jurídica."
         }
@@ -1410,9 +1471,10 @@ noncomputable def cov_a32 : Coverage := {
     },
     {
       loc := ⟨CE.«a32», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará las formas de matrimonio, la edad y capacidad para contraerlo, los derechos y deberes de los cónyuges, las causas de separación y disolución y sus efectos.",
           quote := "2. La ley regulará las formas de matrimonio, la edad y capacidad para contraerlo, los derechos y deberes de los cónyuges, las causas de separación y disolución y sus efectos."
@@ -1431,10 +1493,11 @@ noncomputable def cov_a33 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a33», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se reconoce el derecho a la propiedad privada y a la herencia.",
           quote := "1. Se reconoce el derecho a la propiedad privada y a la herencia."
         }
@@ -1442,10 +1505,11 @@ noncomputable def cov_a33 : Coverage := {
     },
     {
       loc := ⟨CE.«a33», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "El legislador (la ley)",
           what := "La función social de estos derechos delimitará su contenido, de acuerdo con las leyes.",
           quote := "2. La función social de estos derechos delimitará su contenido, de acuerdo con las leyes."
         }
@@ -1453,10 +1517,11 @@ noncomputable def cov_a33 : Coverage := {
     },
     {
       loc := ⟨CE.«a33», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "Nadie podrá ser privado de sus bienes y derechos sino por causa justificada de utilidad pública o interés social, mediante la correspondiente indemnización y de conformidad con...",
           quote := "3. Nadie podrá ser privado de sus bienes y derechos sino por causa justificada de utilidad pública o interés social, mediante la correspondiente indemnización y de conformidad con lo dispuesto por las leyes."
         }
@@ -1474,6 +1539,7 @@ noncomputable def cov_a34 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a34», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -1485,10 +1551,11 @@ noncomputable def cov_a34 : Coverage := {
     },
     {
       loc := ⟨CE.«a34», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "Regirá también para las fundaciones lo dispuesto en los apartados 2 y 4 del artículo 22.",
           refs := [⟨CE.«a22», "2", some 1⟩, ⟨CE.«a22», "4", some 3⟩],
           quote := "2. Regirá también para las fundaciones lo dispuesto en los apartados 2 y 4 del artículo 22."
@@ -1507,10 +1574,11 @@ noncomputable def cov_a35 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a35», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Todos los españoles",
+          who := "Los españoles",
           what := "Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración sufi...",
           quote := "1. Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo."
         }
@@ -1518,9 +1586,10 @@ noncomputable def cov_a35 : Coverage := {
     },
     {
       loc := ⟨CE.«a35», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará un estatuto de los trabajadores.",
           quote := "2. La ley regulará un estatuto de los trabajadores."
@@ -1539,9 +1608,10 @@ noncomputable def cov_a36 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a36», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará las peculiaridades propias del régimen jurídico de los Colegios Profesionales y el ejercicio de las profesiones tituladas. La estructura interna y el funcionamie...",
           quote := "La ley regulará las peculiaridades propias del régimen jurídico de los Colegios Profesionales y el ejercicio de las profesiones tituladas. La estructura interna y el funcionamiento de los Colegios deberán ser democráticos."
@@ -1560,6 +1630,7 @@ noncomputable def cov_a37 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a37», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1571,6 +1642,7 @@ noncomputable def cov_a37 : Coverage := {
     },
     {
       loc := ⟨CE.«a37», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -1593,6 +1665,7 @@ noncomputable def cov_a38 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a38», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -1614,9 +1687,10 @@ noncomputable def cov_a39 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a39», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "Los poderes públicos",
           what := "Los poderes públicos aseguran la protección social, económica y jurídica de la familia.",
           quote := "1. Los poderes públicos aseguran la protección social, económica y jurídica de la familia."
@@ -1625,9 +1699,10 @@ noncomputable def cov_a39 : Coverage := {
     },
     {
       loc := ⟨CE.«a39», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "Los poderes públicos",
           what := "Los poderes públicos aseguran, asimismo, la protección integral de los hijos, iguales éstos ante la ley con independencia de su filiación, y de las madres, cualquiera que sea su...",
           quote := "2. Los poderes públicos aseguran, asimismo, la protección integral de los hijos, iguales éstos ante la ley con independencia de su filiación, y de las madres, cualquiera que sea su estado civil. La ley posibilitará la investigación de la paternidad."
@@ -1636,10 +1711,11 @@ noncomputable def cov_a39 : Coverage := {
     },
     {
       loc := ⟨CE.«a39», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los padres",
           what := "Los padres deben prestar asistencia de todo orden a los hijos habidos dentro o fuera del matrimonio, durante su minoría de edad y en los demás casos en que legalmente proceda.",
           quote := "3. Los padres deben prestar asistencia de todo orden a los hijos habidos dentro o fuera del matrimonio, durante su minoría de edad y en los demás casos en que legalmente proceda."
         }
@@ -1647,10 +1723,11 @@ noncomputable def cov_a39 : Coverage := {
     },
     {
       loc := ⟨CE.«a39», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.",
           quote := "4. Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos."
         }
@@ -1668,6 +1745,7 @@ noncomputable def cov_a40 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a40», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1679,6 +1757,7 @@ noncomputable def cov_a40 : Coverage := {
     },
     {
       loc := ⟨CE.«a40», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1700,6 +1779,7 @@ noncomputable def cov_a41 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a41», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1722,6 +1802,7 @@ noncomputable def cov_a42 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a42», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1743,10 +1824,11 @@ noncomputable def cov_a43 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a43», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "Se reconoce el derecho a la protección de la salud.",
           quote := "1. Se reconoce el derecho a la protección de la salud."
         }
@@ -1754,9 +1836,10 @@ noncomputable def cov_a43 : Coverage := {
     },
     {
       loc := ⟨CE.«a43», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Los poderes públicos",
           what := "Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos...",
           quote := "2. Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos y deberes de todos al respecto."
@@ -1765,6 +1848,7 @@ noncomputable def cov_a43 : Coverage := {
     },
     {
       loc := ⟨CE.«a43», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1786,6 +1870,7 @@ noncomputable def cov_a44 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a44», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
@@ -1797,6 +1882,7 @@ noncomputable def cov_a44 : Coverage := {
     },
     {
       loc := ⟨CE.«a44», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1818,10 +1904,11 @@ noncomputable def cov_a45 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a45», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Todas las personas",
           what := "Todos tienen el derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.",
           quote := "1. Todos tienen el derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo."
         }
@@ -1829,6 +1916,7 @@ noncomputable def cov_a45 : Coverage := {
     },
     {
       loc := ⟨CE.«a45», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1840,6 +1928,7 @@ noncomputable def cov_a45 : Coverage := {
     },
     {
       loc := ⟨CE.«a45», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -1861,6 +1950,7 @@ noncomputable def cov_a46 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a46», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1882,10 +1972,11 @@ noncomputable def cov_a47 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a47», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Los poderes públicos",
+          who := "Los españoles",
           what := "Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes...",
           quote := "Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes para hacer efectivo este derecho, regulando la utilización del suelo de acuerdo con el interés general para impedir la especulación. La comunidad participará en las plusvalías que genere la acción urbanística de los entes públicos."
         }
@@ -1903,6 +1994,7 @@ noncomputable def cov_a48 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a48», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1957,6 +2049,7 @@ noncomputable def cov_a50 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a50», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1978,6 +2071,7 @@ noncomputable def cov_a51 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a51», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -1989,6 +2083,7 @@ noncomputable def cov_a51 : Coverage := {
     },
     {
       loc := ⟨CE.«a51», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -2000,9 +2095,10 @@ noncomputable def cov_a51 : Coverage := {
     },
     {
       loc := ⟨CE.«a51», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "En el marco de lo dispuesto por los apartados anteriores, la ley regulará el comercio interior y el régimen de autorización de productos comerciales.",
           quote := "3. En el marco de lo dispuesto por los apartados anteriores, la ley regulará el comercio interior y el régimen de autorización de productos comerciales."
@@ -2021,9 +2117,10 @@ noncomputable def cov_a52 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a52», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará las organizaciones profesionales que contribuyan a la defensa de los intereses económicos que les sean propios. Su estructura interna y funcionamiento deberán se...",
           quote := "La ley regulará las organizaciones profesionales que contribuyan a la defensa de los intereses económicos que les sean propios. Su estructura interna y funcionamiento deberán ser democráticos."
@@ -2089,9 +2186,10 @@ noncomputable def cov_a54 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a54», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos...",
           quote := "Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales."
@@ -2110,10 +2208,11 @@ noncomputable def cov_a55 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a55», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán s...",
           cond := ["cuando se acuerde la declaración del estado de excepción o de sitio en los términos pre"],
           refs := [⟨CE.«a17», "3", some 2⟩, ⟨CE.«a19», "", none⟩, ⟨CE.«a21», "", none⟩, ⟨CE.«a37», "2", some 1⟩],
@@ -2123,6 +2222,7 @@ noncomputable def cov_a55 : Coverage := {
     },
     {
       loc := ⟨CE.«a55», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -2132,8 +2232,8 @@ noncomputable def cov_a55 : Coverage := {
           quote := "2. Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas."
         },
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "El legislador (la ley)",
           what := "La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocid...",
           quote := "La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes."
         }
@@ -2151,9 +2251,10 @@ noncomputable def cov_a56 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a56», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El Rey",
           what := "El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado es...",
           quote := "1. El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes."
@@ -2162,10 +2263,11 @@ noncomputable def cov_a56 : Coverage := {
     },
     {
       loc := ⟨CE.«a56», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "La Corona",
           what := "Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.",
           quote := "2. Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona."
         }
@@ -2173,10 +2275,11 @@ noncomputable def cov_a56 : Coverage := {
     },
     {
       loc := ⟨CE.«a56», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .right,
-          who := "Constitución Española",
+          who := "",
           what := "La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin d...",
           exc := ["salvo lo dispuesto en el artículo 65, 2"],
           refs := [⟨CE.«a64», "", none⟩, ⟨CE.«a65», "", none⟩],
@@ -2196,9 +2299,10 @@ noncomputable def cov_a57 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a57», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "La Corona",
           what := "La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden re...",
           quote := "1. La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos."
@@ -2207,10 +2311,11 @@ noncomputable def cov_a57 : Coverage := {
     },
     {
       loc := ⟨CE.«a57», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Príncipe heredero",
           what := "El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados...",
           quote := "2. El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España."
         }
@@ -2218,10 +2323,11 @@ noncomputable def cov_a57 : Coverage := {
     },
     {
       loc := ⟨CE.«a57», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.",
           quote := "3. Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España."
         }
@@ -2229,10 +2335,11 @@ noncomputable def cov_a57 : Coverage := {
     },
     {
       loc := ⟨CE.«a57», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "Las Cortes Generales",
           what := "Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la...",
           quote := "4. Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes."
         }
@@ -2240,10 +2347,11 @@ noncomputable def cov_a57 : Coverage := {
     },
     {
       loc := ⟨CE.«a57», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Cortes Generales (ley orgánica)",
+          who := "La Corona",
           what := "Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.",
           quote := "5. Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica."
         }
@@ -2261,10 +2369,11 @@ noncomputable def cov_a58 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a58», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "La Regencia",
           what := "La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.",
           exc := ["salvo lo dispuesto para la Regencia"],
           quote := "La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia."
@@ -2283,10 +2392,11 @@ noncomputable def cov_a59 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a59», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Rey",
           what := "Cuando el Rey fuere menor de edad, el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona, según el orden establecido en la C...",
           cond := ["Cuando el Rey fuere menor de edad"],
           quote := "1. Cuando el Rey fuere menor de edad, el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona, según el orden establecido en la Constitución, entrará a ejercer inmediatamente la Regencia y la ejercerá durante el tiempo de la minoría de edad del Rey."
@@ -2295,10 +2405,11 @@ noncomputable def cov_a59 : Coverage := {
     },
     {
       loc := ⟨CE.«a59», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Rey",
           what := "Si el Rey se inhabilitare para el ejercicio de su autoridad y la imposibilidad fuere reconocida por las Cortes Generales, entrará a ejercer inmediatamente la Regencia el Príncip...",
           quote := "2. Si el Rey se inhabilitare para el ejercicio de su autoridad y la imposibilidad fuere reconocida por las Cortes Generales, entrará a ejercer inmediatamente la Regencia el Príncipe heredero de la Corona, si fuere mayor de edad. Si no lo fuere, se procederá de la manera prevista en el apartado anterior, hasta que el Príncipe heredero alcance la mayoría de edad."
         }
@@ -2306,10 +2417,11 @@ noncomputable def cov_a59 : Coverage := {
     },
     {
       loc := ⟨CE.«a59», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .establishment,
-          who := "Constitución Española",
+          kind := .power,
+          who := "La Regencia",
           what := "Si no hubiere ninguna persona a quien corresponda la Regencia, ésta será nombrada por las Cortes Generales, y se compondrá de una, tres o cinco personas.",
           quote := "3. Si no hubiere ninguna persona a quien corresponda la Regencia, ésta será nombrada por las Cortes Generales, y se compondrá de una, tres o cinco personas."
         }
@@ -2317,10 +2429,11 @@ noncomputable def cov_a59 : Coverage := {
     },
     {
       loc := ⟨CE.«a59», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "La Regencia",
           what := "Para ejercer la Regencia es preciso ser español y mayor de edad.",
           quote := "4. Para ejercer la Regencia es preciso ser español y mayor de edad."
         }
@@ -2328,10 +2441,11 @@ noncomputable def cov_a59 : Coverage := {
     },
     {
       loc := ⟨CE.«a59», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "La Regencia",
           what := "La Regencia se ejercerá por mandato constitucional y siempre en nombre del Rey.",
           quote := "5. La Regencia se ejercerá por mandato constitucional y siempre en nombre del Rey."
         }
@@ -2349,10 +2463,11 @@ noncomputable def cov_a60 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a60», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El Rey",
           what := "Será tutor del Rey menor la persona que en su testamento hubiese nombrado el Rey difunto, siempre que sea mayor de edad y español de nacimiento; si no lo hubiese nombrado, será...",
           cond := ["siempre que sea mayor de edad y español de nacimiento"],
           quote := "1. Será tutor del Rey menor la persona que en su testamento hubiese nombrado el Rey difunto, siempre que sea mayor de edad y español de nacimiento; si no lo hubiese nombrado, será tutor el padre o la madre mientras permanezcan viudos. En su defecto, lo nombrarán las Cortes Generales, pero no podrán acumularse los cargos de Regente y de tutor sino en el padre, madre o ascendientes directos del Rey."
@@ -2361,10 +2476,11 @@ noncomputable def cov_a60 : Coverage := {
     },
     {
       loc := ⟨CE.«a60», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "",
           what := "El ejercicio de la tutela es también incompatible con el de todo cargo o representación política.",
           quote := "2. El ejercicio de la tutela es también incompatible con el de todo cargo o representación política."
         }
@@ -2382,9 +2498,10 @@ noncomputable def cov_a61 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a61», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Rey",
           what := "El Rey, al ser proclamado ante las Cortes Generales, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los...",
           quote := "1. El Rey, al ser proclamado ante las Cortes Generales, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las Comunidades Autónomas."
@@ -2393,10 +2510,11 @@ noncomputable def cov_a61 : Coverage := {
     },
     {
       loc := ⟨CE.«a61», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "El Príncipe heredero",
           what := "El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o Regentes al hacerse cargo de sus funciones, prestarán el mismo juramento, así como el de fidelidad al Rey.",
           quote := "2. El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o Regentes al hacerse cargo de sus funciones, prestarán el mismo juramento, así como el de fidelidad al Rey."
         }
@@ -2414,6 +2532,7 @@ noncomputable def cov_a62 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a62», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2425,6 +2544,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2436,9 +2556,10 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .power,
           who := "El Rey",
           what := "Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.",
           quote := "b) Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución."
@@ -2447,9 +2568,10 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "c", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .power,
           who := "El Rey",
           what := "Convocar a referéndum en los casos previstos en la Constitución.",
           quote := "c) Convocar a referéndum en los casos previstos en la Constitución."
@@ -2458,6 +2580,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "d", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2469,6 +2592,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "e", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2480,6 +2604,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "f", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2491,9 +2616,10 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "g", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .power,
           who := "El Rey",
           what := "Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.",
           cond := ["cuando lo estime oportuno"],
@@ -2503,6 +2629,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "h", some 7⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2514,10 +2641,11 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "i", some 8⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .prohibition,
-          who := "El legislador (la ley)",
+          kind := .power,
+          who := "El Rey",
           what := "Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.",
           quote := "i) Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales."
         }
@@ -2525,6 +2653,7 @@ noncomputable def cov_a62 : Coverage := {
     },
     {
       loc := ⟨CE.«a62», "j", some 9⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -2546,9 +2675,10 @@ noncomputable def cov_a63 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a63», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "El Rey",
           what := "El Rey acredita a los embajadores y otros representantes diplomáticos. Los representantes extranjeros en España están acreditados ante él.",
           quote := "1. El Rey acredita a los embajadores y otros representantes diplomáticos. Los representantes extranjeros en España están acreditados ante él."
@@ -2557,10 +2687,11 @@ noncomputable def cov_a63 : Coverage := {
     },
     {
       loc := ⟨CE.«a63», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Rey",
           what := "Al Rey corresponde manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes.",
           quote := "2. Al Rey corresponde manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes."
         }
@@ -2568,10 +2699,11 @@ noncomputable def cov_a63 : Coverage := {
     },
     {
       loc := ⟨CE.«a63», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Rey",
           what := "Al Rey corresponde, previa autorización de las Cortes Generales, declarar la guerra y hacer la paz.",
           cond := ["previa autorización de las Cortes Generales"],
           quote := "3. Al Rey corresponde, previa autorización de las Cortes Generales, declarar la guerra y hacer la paz."
@@ -2590,10 +2722,11 @@ noncomputable def cov_a64 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a64», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Presidente del Gobierno",
           what := "Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la...",
           refs := [⟨CE.«a99», "", none⟩],
           quote := "1. Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso."
@@ -2602,10 +2735,11 @@ noncomputable def cov_a64 : Coverage := {
     },
     {
       loc := ⟨CE.«a64», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "De los actos del Rey serán responsables las personas que los refrenden.",
           quote := "2. De los actos del Rey serán responsables las personas que los refrenden."
         }
@@ -2623,6 +2757,7 @@ noncomputable def cov_a65 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a65», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -2634,9 +2769,10 @@ noncomputable def cov_a65 : Coverage := {
     },
     {
       loc := ⟨CE.«a65», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "El Rey",
           what := "El Rey nombra y releva libremente a los miembros civiles y militares de su Casa.",
           quote := "2. El Rey nombra y releva libremente a los miembros civiles y militares de su Casa."
@@ -2655,9 +2791,10 @@ noncomputable def cov_a66 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a66», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "Las Cortes Generales",
           what := "Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.",
           quote := "1. Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado."
@@ -2666,9 +2803,10 @@ noncomputable def cov_a66 : Coverage := {
     },
     {
       loc := ⟨CE.«a66», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "Las Cortes Generales",
           what := "Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la...",
           quote := "2. Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución."
@@ -2677,9 +2815,10 @@ noncomputable def cov_a66 : Coverage := {
     },
     {
       loc := ⟨CE.«a66», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .exemption,
           who := "Las Cortes Generales",
           what := "Las Cortes Generales son inviolables.",
           quote := "3. Las Cortes Generales son inviolables."
@@ -2698,10 +2837,11 @@ noncomputable def cov_a67 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a67», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "Nadie podrá ser miembro de las dos Cámaras simultáneamente, ni acumular el acta de una Asamblea de Comunidad Autónoma con la de Diputado al Congreso.",
           quote := "1. Nadie podrá ser miembro de las dos Cámaras simultáneamente, ni acumular el acta de una Asamblea de Comunidad Autónoma con la de Diputado al Congreso."
         }
@@ -2709,10 +2849,11 @@ noncomputable def cov_a67 : Coverage := {
     },
     {
       loc := ⟨CE.«a67», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "Los Diputados y Senadores",
           what := "Los miembros de las Cortes Generales no estarán ligados por mandato imperativo.",
           quote := "2. Los miembros de las Cortes Generales no estarán ligados por mandato imperativo."
         }
@@ -2720,10 +2861,11 @@ noncomputable def cov_a67 : Coverage := {
     },
     {
       loc := ⟨CE.«a67», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Las Cámaras",
           what := "Las reuniones de Parlamentarios que se celebren sin convocatoria reglamentaria no vincularán a las Cámaras, y no podrán ejercer sus funciones ni ostentar sus privilegios.",
           quote := "3. Las reuniones de Parlamentarios que se celebren sin convocatoria reglamentaria no vincularán a las Cámaras, y no podrán ejercer sus funciones ni ostentar sus privilegios."
         }
@@ -2741,6 +2883,7 @@ noncomputable def cov_a68 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a68», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .establishment,
@@ -2753,9 +2896,10 @@ noncomputable def cov_a68 : Coverage := {
     },
     {
       loc := ⟨CE.«a68», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El legislador (la ley)",
           what := "La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de D...",
           quote := "2. La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de Diputados, asignando una representación mínima inicial a cada circunscripción y distribuyendo los demás en proporción a la población."
@@ -2764,10 +2908,11 @@ noncomputable def cov_a68 : Coverage := {
     },
     {
       loc := ⟨CE.«a68», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional.",
           quote := "3. La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional."
         }
@@ -2775,6 +2920,7 @@ noncomputable def cov_a68 : Coverage := {
     },
     {
       loc := ⟨CE.«a68», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
@@ -2786,15 +2932,16 @@ noncomputable def cov_a68 : Coverage := {
     },
     {
       loc := ⟨CE.«a68», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Todos los españoles",
+          kind := .right,
+          who := "Los españoles",
           what := "Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.",
           quote := "5. Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos."
         },
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.",
           quote := "La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España."
@@ -2803,6 +2950,7 @@ noncomputable def cov_a68 : Coverage := {
     },
     {
       loc := ⟨CE.«a68», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -2825,9 +2973,10 @@ noncomputable def cov_a69 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a69», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El Senado",
           what := "El Senado es la Cámara de representación territorial.",
           quote := "1. El Senado es la Cámara de representación territorial."
@@ -2836,9 +2985,10 @@ noncomputable def cov_a69 : Coverage := {
     },
     {
       loc := ⟨CE.«a69», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .procedure,
           who := "Cortes Generales (ley orgánica)",
           what := "En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley...",
           amt := "cuatro Senadores",
@@ -2848,10 +2998,11 @@ noncomputable def cov_a69 : Coverage := {
     },
     {
       loc := ⟨CE.«a69», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las i...",
           quote := "3. En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma."
         }
@@ -2859,10 +3010,11 @@ noncomputable def cov_a69 : Coverage := {
     },
     {
       loc := ⟨CE.«a69», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "",
           what := "Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.",
           quote := "4. Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores."
         }
@@ -2870,9 +3022,10 @@ noncomputable def cov_a69 : Coverage := {
     },
     {
       loc := ⟨CE.«a69», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .power,
           who := "Las Comunidades Autónomas",
           what := "Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislati...",
           quote := "5. Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional."
@@ -2881,6 +3034,7 @@ noncomputable def cov_a69 : Coverage := {
     },
     {
       loc := ⟨CE.«a69», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
@@ -2902,9 +3056,10 @@ noncomputable def cov_a70 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a70», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley electoral determinará las causas de inelegibilidad e incompatibilidad de los Diputados y Senadores, que comprenderán, en todo caso:",
           quote := "1. La ley electoral determinará las causas de inelegibilidad e incompatibilidad de los Diputados y Senadores, que comprenderán, en todo caso:"
@@ -2913,10 +3068,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "A los componentes del Tribunal Constitucional.",
           quote := "a) A los componentes del Tribunal Constitucional."
         }
@@ -2924,9 +3080,10 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "A los altos cargos de la Administración del Estado que determine la ley, con la excepción de los miembros del Gobierno.",
           quote := "b) A los altos cargos de la Administración del Estado que determine la ley, con la excepción de los miembros del Gobierno."
@@ -2935,10 +3092,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/c", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "Al Defensor del Pueblo.",
           quote := "c) Al Defensor del Pueblo."
         }
@@ -2946,10 +3104,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/d", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "A los Magistrados, Jueces y Fiscales en activo.",
           quote := "d) A los Magistrados, Jueces y Fiscales en activo."
         }
@@ -2957,10 +3116,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/e", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "A los militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo.",
           quote := "e) A los militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo."
         }
@@ -2968,10 +3128,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "1/f", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "A los miembros de las Juntas Electorales.",
           quote := "f) A los miembros de las Juntas Electorales."
         }
@@ -2979,10 +3140,11 @@ noncomputable def cov_a70 : Coverage := {
     },
     {
       loc := ⟨CE.«a70», "2", some 7⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .duty,
+          who := "Las Cámaras",
           what := "La validez de las actas y credenciales de los miembros de ambas Cámaras estará sometida al control judicial, en los términos que establezca la ley electoral.",
           quote := "2. La validez de las actas y credenciales de los miembros de ambas Cámaras estará sometida al control judicial, en los términos que establezca la ley electoral."
         }
@@ -3000,10 +3162,11 @@ noncomputable def cov_a71 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a71», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .exemption,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Los Diputados y Senadores",
           what := "Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.",
           quote := "1. Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones."
         }
@@ -3011,10 +3174,11 @@ noncomputable def cov_a71 : Coverage := {
     },
     {
       loc := ⟨CE.«a71», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .prohibition,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Los Diputados y Senadores",
           what := "Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni pro...",
           cond := ["en caso de flagrante delito", "previa autorización de la Cámara respectiva"],
           quote := "2. Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva."
@@ -3023,10 +3187,11 @@ noncomputable def cov_a71 : Coverage := {
     },
     {
       loc := ⟨CE.«a71», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El Tribunal Supremo",
           what := "En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.",
           quote := "3. En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo."
         }
@@ -3034,10 +3199,11 @@ noncomputable def cov_a71 : Coverage := {
     },
     {
       loc := ⟨CE.«a71», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "Los Diputados y Senadores",
           what := "Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.",
           quote := "4. Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras."
         }
@@ -3055,9 +3221,10 @@ noncomputable def cov_a72 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a72», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .duty,
           who := "Las Cámaras",
           what := "Las Cámaras establecen sus propios Reglamentos, aprueban autónomamente sus presupuestos y, de común acuerdo, regulan el Estatuto del Personal de las Cortes Generales. Los Reglam...",
           amt := "mayoría absoluta",
@@ -3067,6 +3234,7 @@ noncomputable def cov_a72 : Coverage := {
     },
     {
       loc := ⟨CE.«a72», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
@@ -3079,10 +3247,11 @@ noncomputable def cov_a72 : Coverage := {
     },
     {
       loc := ⟨CE.«a72», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Las Cámaras",
           what := "Los Presidentes de las Cámaras ejercen en nombre de las mismas todos los poderes administrativos y facultades de policía en el interior de sus respectivas sedes.",
           quote := "3. Los Presidentes de las Cámaras ejercen en nombre de las mismas todos los poderes administrativos y facultades de policía en el interior de sus respectivas sedes."
         }
@@ -3100,6 +3269,7 @@ noncomputable def cov_a73 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a73», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
@@ -3111,6 +3281,7 @@ noncomputable def cov_a73 : Coverage := {
     },
     {
       loc := ⟨CE.«a73», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -3133,9 +3304,10 @@ noncomputable def cov_a74 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a74», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .procedure,
           who := "Las Cámaras",
           what := "Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales.",
           quote := "1. Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales."
@@ -3144,10 +3316,11 @@ noncomputable def cov_a74 : Coverage := {
     },
     {
       loc := ⟨CE.«a74», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Las decisiones de las Cortes Generales previstas en los artículos 94, 1, 145, 2 y 158, 2, se adoptarán por mayoría de cada una de las Cámaras. En el primer caso, el procedimient...",
           amt := "mayoría absoluta",
           refs := [⟨CE.«a94», "", none⟩],
@@ -3167,9 +3340,10 @@ noncomputable def cov_a75 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a75», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "Las Cámaras",
           what := "Las Cámaras funcionarán en Pleno y por Comisiones.",
           quote := "1. Las Cámaras funcionarán en Pleno y por Comisiones."
@@ -3178,6 +3352,7 @@ noncomputable def cov_a75 : Coverage := {
     },
     {
       loc := ⟨CE.«a75», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -3189,10 +3364,11 @@ noncomputable def cov_a75 : Coverage := {
     },
     {
       loc := ⟨CE.«a75», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "El legislador (la ley)",
           what := "Quedan exceptuados de lo dispuesto en el apartado anterior la reforma constitucional, las cuestiones internacionales, las leyes orgánicas y de bases y los Presupuestos Generales...",
           quote := "3. Quedan exceptuados de lo dispuesto en el apartado anterior la reforma constitucional, las cuestiones internacionales, las leyes orgánicas y de bases y los Presupuestos Generales del Estado."
         }
@@ -3210,6 +3386,7 @@ noncomputable def cov_a76 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a76», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -3223,10 +3400,11 @@ noncomputable def cov_a76 : Coverage := {
     },
     {
       loc := ⟨CE.«a76», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .competence,
+          who := "Las Cámaras",
           what := "Será obligatorio comparecer a requerimiento de las Cámaras. La ley regulará las sanciones que puedan imponerse por incumplimiento de esta obligación.",
           quote := "2. Será obligatorio comparecer a requerimiento de las Cámaras. La ley regulará las sanciones que puedan imponerse por incumplimiento de esta obligación."
         }
@@ -3244,9 +3422,10 @@ noncomputable def cov_a77 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a77», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "Las Cámaras",
           what := "Las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.",
           quote := "1. Las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas."
@@ -3255,6 +3434,7 @@ noncomputable def cov_a77 : Coverage := {
     },
     {
       loc := ⟨CE.«a77», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -3277,10 +3457,11 @@ noncomputable def cov_a78 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a78», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .establishment,
+          who := "Las Cámaras",
           what := "En cada Cámara habrá una Diputación Permanente compuesta por un mínimo de veintiún miembros, que representarán a los grupos parlamentarios, en proporción a su importancia numérica.",
           quote := "1. En cada Cámara habrá una Diputación Permanente compuesta por un mínimo de veintiún miembros, que representarán a los grupos parlamentarios, en proporción a su importancia numérica."
         }
@@ -3288,10 +3469,11 @@ noncomputable def cov_a78 : Coverage := {
     },
     {
       loc := ⟨CE.«a78», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "La Diputación Permanente",
           what := "Las Diputaciones Permanentes estarán presididas por el Presidente de la Cámara respectiva y tendrán como funciones la prevista en el artículo 73, la de asumir las facultades que...",
           cond := ["en caso de que éstas hubieren sido disueltas o hubiere expirado su mandato y la de velar po", "cuando éstas no estén reunidas"],
           refs := [⟨CE.«a86», "", none⟩, ⟨CE.«a116», "", none⟩, ⟨CE.«a73», "", none⟩],
@@ -3301,10 +3483,11 @@ noncomputable def cov_a78 : Coverage := {
     },
     {
       loc := ⟨CE.«a78», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "La Diputación Permanente",
           what := "Expirado el mandato o en caso de disolución, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta la constitución de las nuevas Cortes Generales.",
           cond := ["en caso de disolución"],
           quote := "3. Expirado el mandato o en caso de disolución, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta la constitución de las nuevas Cortes Generales."
@@ -3313,10 +3496,11 @@ noncomputable def cov_a78 : Coverage := {
     },
     {
       loc := ⟨CE.«a78», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "La Diputación Permanente",
           what := "Reunida la Cámara correspondiente, la Diputación Permanente dará cuenta de los asuntos tratados y de sus decisiones.",
           quote := "4. Reunida la Cámara correspondiente, la Diputación Permanente dará cuenta de los asuntos tratados y de sus decisiones."
         }
@@ -3334,10 +3518,11 @@ noncomputable def cov_a79 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a79», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cámaras",
           what := "Para adoptar acuerdos, las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros.",
           quote := "1. Para adoptar acuerdos, las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros."
         }
@@ -3345,10 +3530,11 @@ noncomputable def cov_a79 : Coverage := {
     },
     {
       loc := ⟨CE.«a79», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "Dichos acuerdos, para ser válidos, deberán ser aprobados por la mayoría de los miembros presentes, sin perjuicio de las mayorías especiales que establezcan la Constitución o las...",
           exc := ["sin perjuicio de las mayorías especiales que establezcan la Constitución o las leyes orgánicas y las que pa"],
           quote := "2. Dichos acuerdos, para ser válidos, deberán ser aprobados por la mayoría de los miembros presentes, sin perjuicio de las mayorías especiales que establezcan la Constitución o las leyes orgánicas y las que para elección de personas establezcan los Reglamentos de las Cámaras."
@@ -3357,10 +3543,11 @@ noncomputable def cov_a79 : Coverage := {
     },
     {
       loc := ⟨CE.«a79», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "",
           what := "El voto de Senadores y Diputados es personal e indelegable.",
           quote := "3. El voto de Senadores y Diputados es personal e indelegable."
         }
@@ -3378,10 +3565,11 @@ noncomputable def cov_a80 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a80», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "Las Cámaras",
           what := "Las sesiones plenarias de las Cámaras serán públicas, salvo acuerdo en contrario de cada Cámara, adoptado por mayoría absoluta o con arreglo al Reglamento.",
           exc := ["salvo acuerdo en contrario de cada Cámara, adoptado por mayoría absoluta o con arreglo al Reglam"],
           amt := "mayoría absoluta",
@@ -3401,10 +3589,11 @@ noncomputable def cov_a81 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a81», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .definition,
-          who := "Constitución Española",
+          who := "Los Estatutos de Autonomía",
           what := "Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral ge...",
           quote := "1. Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución."
         }
@@ -3412,10 +3601,11 @@ noncomputable def cov_a81 : Coverage := {
     },
     {
       loc := ⟨CE.«a81», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "El legislador (la ley)",
           what := "La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.",
           amt := "mayoría absoluta",
           quote := "2. La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto."
@@ -3434,6 +3624,7 @@ noncomputable def cov_a82 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a82», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -3445,10 +3636,11 @@ noncomputable def cov_a82 : Coverage := {
     },
     {
       loc := ⟨CE.«a82», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "",
           what := "La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir...",
           cond := ["cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando"],
           quote := "2. La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo."
@@ -3457,10 +3649,11 @@ noncomputable def cov_a82 : Coverage := {
     },
     {
       loc := ⟨CE.«a82», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El Gobierno",
           what := "La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que...",
           quote := "3. La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Gobierno."
         }
@@ -3468,10 +3661,11 @@ noncomputable def cov_a82 : Coverage := {
     },
     {
       loc := ⟨CE.«a82», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "El legislador (la ley)",
           what := "Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio.",
           quote := "4. Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio."
         }
@@ -3479,10 +3673,11 @@ noncomputable def cov_a82 : Coverage := {
     },
     {
       loc := ⟨CE.«a82», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulaci...",
           quote := "5. La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos."
         }
@@ -3490,10 +3685,11 @@ noncomputable def cov_a82 : Coverage := {
     },
     {
       loc := ⟨CE.«a82», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "Los Jueces y Tribunales",
           what := "Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control.",
           exc := ["Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada"],
           quote := "6. Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control."
@@ -3512,10 +3708,11 @@ noncomputable def cov_a83 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a83», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "Las leyes de bases no podrán en ningún caso:",
           quote := "Las leyes de bases no podrán en ningún caso:"
         }
@@ -3523,10 +3720,11 @@ noncomputable def cov_a83 : Coverage := {
     },
     {
       loc := ⟨CE.«a83», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "El legislador (la ley)",
           what := "Autorizar la modificación de la propia ley de bases.",
           quote := "a) Autorizar la modificación de la propia ley de bases."
         }
@@ -3534,10 +3732,11 @@ noncomputable def cov_a83 : Coverage := {
     },
     {
       loc := ⟨CE.«a83», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "El legislador (la ley)",
           what := "Facultar para dictar normas con carácter retroactivo.",
           quote := "b) Facultar para dictar normas con carácter retroactivo."
         }
@@ -3555,10 +3754,11 @@ noncomputable def cov_a84 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a84», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "El legislador (la ley)",
+          who := "El Gobierno",
           what := "Cuando una proposición de ley o una enmienda fuere contraria a una delegación legislativa en vigor, el Gobierno está facultado para oponerse a su tramitación. En tal supuesto, p...",
           cond := ["Cuando una proposición de ley o una enmienda fuere contraria a una delegación legislati"],
           quote := "Cuando una proposición de ley o una enmienda fuere contraria a una delegación legislativa en vigor, el Gobierno está facultado para oponerse a su tramitación. En tal supuesto, podrá presentarse una proposición de ley para la derogación total o parcial de la ley de delegación."
@@ -3577,10 +3777,11 @@ noncomputable def cov_a85 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a85», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "",
           what := "Las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos.",
           quote := "Las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos."
         }
@@ -3598,10 +3799,11 @@ noncomputable def cov_a86 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a86», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Los ciudadanos",
+          who := "El Gobierno",
           what := "En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar a...",
           cond := ["En caso de extraordinaria y urgente necesidad"],
           quote := "1. En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades de los ciudadanos regulados en el Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general."
@@ -3610,6 +3812,7 @@ noncomputable def cov_a86 : Coverage := {
     },
     {
       loc := ⟨CE.«a86», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -3622,10 +3825,11 @@ noncomputable def cov_a86 : Coverage := {
     },
     {
       loc := ⟨CE.«a86», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia.",
           quote := "3. Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia."
         }
@@ -3643,10 +3847,11 @@ noncomputable def cov_a87 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a87», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.",
           quote := "1. La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras."
         }
@@ -3654,10 +3859,11 @@ noncomputable def cov_a87 : Coverage := {
     },
     {
       loc := ⟨CE.«a87», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "Las Comunidades Autónomas",
           what := "Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ant...",
           quote := "2. Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa."
         }
@@ -3665,9 +3871,10 @@ noncomputable def cov_a87 : Coverage := {
     },
     {
       loc := ⟨CE.«a87», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .prohibition,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.00...",
           quote := "3. Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia."
@@ -3686,10 +3893,11 @@ noncomputable def cov_a88 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a88», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "Los proyectos de ley serán aprobados en Consejo de Ministros, que los someterá al Congreso, acompañados de una exposición de motivos y de los antecedentes necesarios para pronun...",
           quote := "Los proyectos de ley serán aprobados en Consejo de Ministros, que los someterá al Congreso, acompañados de una exposición de motivos y de los antecedentes necesarios para pronunciarse sobre ellos."
         }
@@ -3707,10 +3915,11 @@ noncomputable def cov_a89 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a89», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "La tramitación de las proposiciones de ley se regulará por los Reglamentos de las Cámaras, sin que la prioridad debida a los proyectos de ley impida el ejercicio de la iniciativ...",
           refs := [⟨CE.«a87», "", none⟩],
           quote := "1. La tramitación de las proposiciones de ley se regulará por los Reglamentos de las Cámaras, sin que la prioridad debida a los proyectos de ley impida el ejercicio de la iniciativa legislativa en los términos regulados por el artículo 87."
@@ -3719,10 +3928,11 @@ noncomputable def cov_a89 : Coverage := {
     },
     {
       loc := ⟨CE.«a89», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "El Senado",
           what := "Las proposiciones de ley que, de acuerdo con el artículo 87, tome en consideración el Senado, se remitirán al Congreso para su trámite en éste como tal proposición.",
           refs := [⟨CE.«a87», "", none⟩],
           quote := "2. Las proposiciones de ley que, de acuerdo con el artículo 87, tome en consideración el Senado, se remitirán al Congreso para su trámite en éste como tal proposición."
@@ -3741,10 +3951,11 @@ noncomputable def cov_a90 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a90», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "El Congreso de los Diputados",
           what := "Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a...",
           quote := "1. Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a la deliberación de éste."
         }
@@ -3752,6 +3963,7 @@ noncomputable def cov_a90 : Coverage := {
     },
     {
       loc := ⟨CE.«a90», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
@@ -3766,10 +3978,11 @@ noncomputable def cov_a90 : Coverage := {
     },
     {
       loc := ⟨CE.«a90», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "El Senado",
           what := "El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o p...",
           quote := "3. El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o por el Congreso de los Diputados."
         }
@@ -3787,6 +4000,7 @@ noncomputable def cov_a91 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a91», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
@@ -3809,6 +4023,7 @@ noncomputable def cov_a92 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a92», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -3820,10 +4035,11 @@ noncomputable def cov_a92 : Coverage := {
     },
     {
       loc := ⟨CE.«a92», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Rey",
           what := "El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados.",
           quote := "2. El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados."
         }
@@ -3831,9 +4047,10 @@ noncomputable def cov_a92 : Coverage := {
     },
     {
       loc := ⟨CE.«a92», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución.",
           quote := "3. Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución."
@@ -3852,10 +4069,11 @@ noncomputable def cov_a93 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a93», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
-          who := "Constitución Española",
+          who := "Las Cortes Generales",
           what := "Mediante ley orgánica se podrá autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas...",
           quote := "Mediante ley orgánica se podrá autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. Corresponde a las Cortes Generales o al Gobierno, según los casos, la garantía del cumplimiento de estos tratados y de las resoluciones emanadas de los organismos internacionales o supranacionales titulares de la cesión."
         }
@@ -3873,10 +4091,11 @@ noncomputable def cov_a94 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a94», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:",
           cond := ["previa autorización de las Cortes Generales"],
           quote := "1. La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:"
@@ -3885,10 +4104,11 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Tratados de carácter político.",
           quote := "a) Tratados de carácter político."
         }
@@ -3896,10 +4116,11 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Tratados o convenios de carácter militar.",
           quote := "b) Tratados o convenios de carácter militar."
         }
@@ -3907,10 +4128,11 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "1/c", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I.",
           quote := "c) Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I."
         }
@@ -3918,10 +4140,11 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "1/d", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública.",
           quote := "d) Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública."
         }
@@ -3929,10 +4152,11 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "1/e", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Cortes Generales",
           what := "Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución.",
           quote := "e) Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución."
         }
@@ -3940,9 +4164,10 @@ noncomputable def cov_a94 : Coverage := {
     },
     {
       loc := ⟨CE.«a94», "2", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Congreso de los Diputados",
           what := "El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios.",
           quote := "2. El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios."
@@ -3961,10 +4186,11 @@ noncomputable def cov_a95 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a95», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional.",
           quote := "1. La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional."
         }
@@ -3972,9 +4198,10 @@ noncomputable def cov_a95 : Coverage := {
     },
     {
       loc := ⟨CE.«a95», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "El Gobierno",
           what := "El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción.",
           quote := "2. El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción."
@@ -3993,10 +4220,11 @@ noncomputable def cov_a96 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a96», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. Sus disposiciones sólo podrán ser deroga...",
           quote := "1. Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. Sus disposiciones sólo podrán ser derogadas, modificadas o suspendidas en la forma prevista en los propios tratados o de acuerdo con las normas generales del Derecho internacional."
         }
@@ -4004,10 +4232,11 @@ noncomputable def cov_a96 : Coverage := {
     },
     {
       loc := ⟨CE.«a96», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "Para la denuncia de los tratados y convenios internacionales se utilizará el mismo procedimiento previsto para su aprobación en el artículo 94.",
           refs := [⟨CE.«a94», "", none⟩],
           quote := "2. Para la denuncia de los tratados y convenios internacionales se utilizará el mismo procedimiento previsto para su aprobación en el artículo 94."
@@ -4026,9 +4255,10 @@ noncomputable def cov_a97 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a97», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "El Gobierno",
           what := "El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo...",
           quote := "El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes."
@@ -4047,6 +4277,7 @@ noncomputable def cov_a98 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a98», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .establishment,
@@ -4058,10 +4289,11 @@ noncomputable def cov_a98 : Coverage := {
     },
     {
       loc := ⟨CE.«a98», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "",
           what := "El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su ge...",
           exc := ["sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión"],
           quote := "2. El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión."
@@ -4070,10 +4302,11 @@ noncomputable def cov_a98 : Coverage := {
     },
     {
       loc := ⟨CE.«a98», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Los miembros del Gobierno",
           what := "Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su carg...",
           quote := "3. Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna."
         }
@@ -4081,9 +4314,10 @@ noncomputable def cov_a98 : Coverage := {
     },
     {
       loc := ⟨CE.«a98», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.",
           quote := "4. La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno."
@@ -4102,10 +4336,11 @@ noncomputable def cov_a99 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a99», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Rey",
           what := "Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados...",
           quote := "1. Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno."
         }
@@ -4113,10 +4348,11 @@ noncomputable def cov_a99 : Coverage := {
     },
     {
       loc := ⟨CE.«a99», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "El Congreso de los Diputados",
           what := "El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicita...",
           quote := "2. El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara."
         }
@@ -4124,10 +4360,11 @@ noncomputable def cov_a99 : Coverage := {
     },
     {
       loc := ⟨CE.«a99», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .definition,
-          who := "Constitución Española",
+          who := "El Congreso de los Diputados",
           what := "Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dic...",
           amt := "mayoría absoluta",
           quote := "3. Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple."
@@ -4136,10 +4373,11 @@ noncomputable def cov_a99 : Coverage := {
     },
     {
       loc := ⟨CE.«a99», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "",
           what := "Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.",
           quote := "4. Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores."
         }
@@ -4147,10 +4385,11 @@ noncomputable def cov_a99 : Coverage := {
     },
     {
       loc := ⟨CE.«a99», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "El Rey",
           what := "Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámara...",
           quote := "5. Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso."
         }
@@ -4168,10 +4407,11 @@ noncomputable def cov_a100 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a100», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los miembros del Gobierno",
           what := "Los demás miembros del Gobierno serán nombrados y separados por el Rey, a propuesta de su Presidente.",
           quote := "Los demás miembros del Gobierno serán nombrados y separados por el Rey, a propuesta de su Presidente."
         }
@@ -4189,9 +4429,10 @@ noncomputable def cov_a101 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a101», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .procedure,
           who := "El Gobierno",
           what := "El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento...",
           quote := "1. El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente."
@@ -4200,9 +4441,10 @@ noncomputable def cov_a101 : Coverage := {
     },
     {
       loc := ⟨CE.«a101», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Gobierno",
           what := "El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.",
           quote := "2. El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno."
@@ -4221,10 +4463,11 @@ noncomputable def cov_a102 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a102», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "Los miembros del Gobierno",
           what := "La responsabilidad criminal del Presidente y los demás miembros del Gobierno será exigible, en su caso, ante la Sala de lo Penal del Tribunal Supremo.",
           quote := "1. La responsabilidad criminal del Presidente y los demás miembros del Gobierno será exigible, en su caso, ante la Sala de lo Penal del Tribunal Supremo."
         }
@@ -4232,10 +4475,11 @@ noncomputable def cov_a102 : Coverage := {
     },
     {
       loc := ⟨CE.«a102», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Si la acusación fuere por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, sólo podrá ser planteada por iniciativa de la cuarta p...",
           amt := "mayoría absoluta",
           quote := "2. Si la acusación fuere por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, sólo podrá ser planteada por iniciativa de la cuarta parte de los miembros del Congreso, y con la aprobación de la mayoría absoluta del mismo."
@@ -4244,10 +4488,11 @@ noncomputable def cov_a102 : Coverage := {
     },
     {
       loc := ⟨CE.«a102», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .exemption,
+          who := "",
           what := "La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo.",
           quote := "3. La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo."
         }
@@ -4265,9 +4510,10 @@ noncomputable def cov_a103 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a103», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "La Administración Pública",
           what := "La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coord...",
           quote := "1. La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho."
@@ -4276,10 +4522,11 @@ noncomputable def cov_a103 : Coverage := {
     },
     {
       loc := ⟨CE.«a103», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "El legislador (la ley)",
+          who := "La Administración Pública",
           what := "Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.",
           quote := "2. Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley."
         }
@@ -4287,9 +4534,10 @@ noncomputable def cov_a103 : Coverage := {
     },
     {
       loc := ⟨CE.«a103», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de...",
           quote := "3. La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones."
@@ -4308,10 +4556,11 @@ noncomputable def cov_a104 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a104», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Las Fuerzas y Cuerpos de seguridad",
           what := "Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciud...",
           quote := "1. Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana."
         }
@@ -4319,9 +4568,10 @@ noncomputable def cov_a104 : Coverage := {
     },
     {
       loc := ⟨CE.«a104», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad.",
           quote := "2. Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad."
@@ -4340,9 +4590,10 @@ noncomputable def cov_a105 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a105», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará:",
           quote := "La ley regulará:"
@@ -4351,10 +4602,11 @@ noncomputable def cov_a105 : Coverage := {
     },
     {
       loc := ⟨CE.«a105», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Los ciudadanos",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones admi...",
           quote := "a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten."
         }
@@ -4362,10 +4614,11 @@ noncomputable def cov_a105 : Coverage := {
     },
     {
       loc := ⟨CE.«a105», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Los ciudadanos",
+          kind := .competence,
+          who := "El legislador (la ley)",
           what := "El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad...",
           exc := ["salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la"],
           quote := "b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas."
@@ -4374,9 +4627,10 @@ noncomputable def cov_a105 : Coverage := {
     },
     {
       loc := ⟨CE.«a105», "c", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.",
           cond := ["cuando proceda"],
@@ -4396,10 +4650,11 @@ noncomputable def cov_a106 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a106», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los Jueces y Tribunales",
           what := "Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican.",
           quote := "1. Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican."
         }
@@ -4407,10 +4662,11 @@ noncomputable def cov_a106 : Coverage := {
     },
     {
       loc := ⟨CE.«a106», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .right,
+          who := "Los particulares",
           what := "Los particulares, en los términos establecidos por la ley, tendrán derecho a ser indemnizados por toda lesión que sufran en cualquiera de sus bienes y derechos, salvo en los cas...",
           cond := ["siempre que la lesión sea consecuencia del funcionamiento de los servicios públicos"],
           exc := ["salvo en los casos de fuerza mayor, siempre que la lesión sea consecuencia del funcionamiento de"],
@@ -4430,9 +4686,10 @@ noncomputable def cov_a107 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a107», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El Consejo de Estado",
           what := "El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia.",
           quote := "El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia."
@@ -4451,9 +4708,10 @@ noncomputable def cov_a108 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a108», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Gobierno",
           what := "El Gobierno responde solidariamente en su gestión política ante el Congreso de los Diputados.",
           quote := "El Gobierno responde solidariamente en su gestión política ante el Congreso de los Diputados."
@@ -4472,6 +4730,7 @@ noncomputable def cov_a109 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a109», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -4493,9 +4752,10 @@ noncomputable def cov_a110 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a110», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "Las Cámaras",
           what := "Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno.",
           quote := "1. Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno."
@@ -4504,10 +4764,11 @@ noncomputable def cov_a110 : Coverage := {
     },
     {
       loc := ⟨CE.«a110», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "Los miembros del Gobierno",
           what := "Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas, y podrán solicitar que informen ante las mismas f...",
           quote := "2. Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas, y podrán solicitar que informen ante las mismas funcionarios de sus Departamentos."
         }
@@ -4525,9 +4786,10 @@ noncomputable def cov_a111 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a111», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Gobierno",
           what := "El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas que se le formulen en las Cámaras. Para esta clase de debate los Reglamentos establecerá...",
           quote := "1. El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas que se le formulen en las Cámaras. Para esta clase de debate los Reglamentos establecerán un tiempo mínimo semanal."
@@ -4536,10 +4798,11 @@ noncomputable def cov_a111 : Coverage := {
     },
     {
       loc := ⟨CE.«a111», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su posición.",
           quote := "2. Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su posición."
         }
@@ -4557,9 +4820,10 @@ noncomputable def cov_a112 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a112», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .definition,
+          kind := .permission,
           who := "El Presidente del Gobierno",
           what := "El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una...",
           cond := ["cuando vote a favor de la misma la mayoría simple de los Diputados"],
@@ -4580,9 +4844,10 @@ noncomputable def cov_a113 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a113», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "El Congreso de los Diputados",
           what := "El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.",
           amt := "mayoría absoluta",
@@ -4592,10 +4857,11 @@ noncomputable def cov_a113 : Coverage := {
     },
     {
       loc := ⟨CE.«a113», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "",
           what := "La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.",
           quote := "2. La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno."
         }
@@ -4603,10 +4869,11 @@ noncomputable def cov_a113 : Coverage := {
     },
     {
       loc := ⟨CE.«a113», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "",
           what := "La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.",
           quote := "3. La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas."
         }
@@ -4614,10 +4881,11 @@ noncomputable def cov_a113 : Coverage := {
     },
     {
       loc := ⟨CE.«a113», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El Congreso de los Diputados",
           what := "Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.",
           quote := "4. Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones."
         }
@@ -4635,10 +4903,11 @@ noncomputable def cov_a114 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a114», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "El Congreso de los Diputados",
           what := "Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey, procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto e...",
           refs := [⟨CE.«a99», "", none⟩],
           quote := "1. Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey, procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el artículo 99."
@@ -4647,10 +4916,11 @@ noncomputable def cov_a114 : Coverage := {
     },
     {
       loc := ⟨CE.«a114», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .definition,
-          who := "El Rey",
+          kind := .duty,
+          who := "El Congreso de los Diputados",
           what := "Si el Congreso adopta una moción de censura, el Gobierno presentará su dimisión al Rey y el candidato incluido en aquélla se entenderá investido de la confianza de la Cámara a l...",
           refs := [⟨CE.«a99», "", none⟩],
           quote := "2. Si el Congreso adopta una moción de censura, el Gobierno presentará su dimisión al Rey y el candidato incluido en aquélla se entenderá investido de la confianza de la Cámara a los efectos previstos en el artículo 99. El Rey le nombrará Presidente del Gobierno."
@@ -4669,6 +4939,7 @@ noncomputable def cov_a115 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a115», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -4680,10 +4951,11 @@ noncomputable def cov_a115 : Coverage := {
     },
     {
       loc := ⟨CE.«a115», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "",
           what := "La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.",
           cond := ["cuando esté en trámite una moción de censura"],
           quote := "2. La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura."
@@ -4692,10 +4964,11 @@ noncomputable def cov_a115 : Coverage := {
     },
     {
       loc := ⟨CE.«a115», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "",
           what := "No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.",
           exc := ["salvo lo dispuesto en el artículo 99, apartado 5"],
           refs := [⟨CE.«a99», "5", some 4⟩],
@@ -4715,9 +4988,10 @@ noncomputable def cov_a116 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a116», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.",
           quote := "1. Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes."
@@ -4726,10 +5000,11 @@ noncomputable def cov_a116 : Coverage := {
     },
     {
       loc := ⟨CE.«a116», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El Estado",
           what := "El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputado...",
           when := "máximo de quince días",
           quote := "2. El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración."
@@ -4738,10 +5013,11 @@ noncomputable def cov_a116 : Coverage := {
     },
     {
       loc := ⟨CE.«a116», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "El Estado",
           what := "El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y pro...",
           cond := ["previa autorización del Congreso de los Diputados"],
           quote := "3. El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos."
@@ -4750,10 +5026,11 @@ noncomputable def cov_a116 : Coverage := {
     },
     {
       loc := ⟨CE.«a116», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El Congreso de los Diputados",
+          kind := .power,
+          who := "El Estado",
           what := "El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, durac...",
           amt := "mayoría absoluta",
           quote := "4. El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones."
@@ -4762,16 +5039,17 @@ noncomputable def cov_a116 : Coverage := {
     },
     {
       loc := ⟨CE.«a116», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Las Cámaras",
           what := "No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las C...",
           quote := "5. No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados."
         },
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Congreso de los Diputados",
           what := "Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas...",
           quote := "Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente."
         }
@@ -4779,10 +5057,11 @@ noncomputable def cov_a116 : Coverage := {
     },
     {
       loc := ⟨CE.«a116», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en...",
           quote := "6. La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes."
         }
@@ -4800,9 +5079,10 @@ noncomputable def cov_a117 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a117», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .exemption,
           who := "El legislador (la ley)",
           what := "La justicia emana del pueblo y se administra en nombre del Rey por Jueces y Magistrados integrantes del poder judicial, independientes, inamovibles, responsables y sometidos úni...",
           quote := "1. La justicia emana del pueblo y se administra en nombre del Rey por Jueces y Magistrados integrantes del poder judicial, independientes, inamovibles, responsables y sometidos únicamente al imperio de la ley."
@@ -4811,10 +5091,11 @@ noncomputable def cov_a117 : Coverage := {
     },
     {
       loc := ⟨CE.«a117», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Los Jueces y Magistrados",
+          who := "Los Jueces y Tribunales",
           what := "Los Jueces y Magistrados no podrán ser separados, suspendidos, trasladados ni jubilados, sino por alguna de las causas y con las garantías previstas en la ley.",
           quote := "2. Los Jueces y Magistrados no podrán ser separados, suspendidos, trasladados ni jubilados, sino por alguna de las causas y con las garantías previstas en la ley."
         }
@@ -4822,10 +5103,11 @@ noncomputable def cov_a117 : Coverage := {
     },
     {
       loc := ⟨CE.«a117», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los Jueces y Tribunales",
           what := "El ejercicio de la potestad jurisdiccional en todo tipo de procesos, juzgando y haciendo ejecutar lo juzgado, corresponde exclusivamente a los Juzgados y Tribunales determinados...",
           quote := "3. El ejercicio de la potestad jurisdiccional en todo tipo de procesos, juzgando y haciendo ejecutar lo juzgado, corresponde exclusivamente a los Juzgados y Tribunales determinados por las leyes, según las normas de competencia y procedimiento que las mismas establezcan."
         }
@@ -4833,10 +5115,11 @@ noncomputable def cov_a117 : Coverage := {
     },
     {
       loc := ⟨CE.«a117», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .prohibition,
+          who := "Los Jueces y Tribunales",
           what := "Los Juzgados y Tribunales no ejercerán más funciones que las señaladas en el apartado anterior y las que expresamente les sean atribuidas por ley en garantía de cualquier derecho.",
           quote := "4. Los Juzgados y Tribunales no ejercerán más funciones que las señaladas en el apartado anterior y las que expresamente les sean atribuidas por ley en garantía de cualquier derecho."
         }
@@ -4844,10 +5127,11 @@ noncomputable def cov_a117 : Coverage := {
     },
     {
       loc := ⟨CE.«a117», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .competence,
+          who := "Los Jueces y Tribunales",
           what := "El principio de unidad jurisdiccional es la base de la organización y funcionamiento de los Tribunales. La ley regulará el ejercicio de la jurisdicción militar en el ámbito estr...",
           quote := "5. El principio de unidad jurisdiccional es la base de la organización y funcionamiento de los Tribunales. La ley regulará el ejercicio de la jurisdicción militar en el ámbito estrictamente castrense y en los supuestos de estado de sitio, de acuerdo con los principios de la Constitución."
         }
@@ -4855,10 +5139,11 @@ noncomputable def cov_a117 : Coverage := {
     },
     {
       loc := ⟨CE.«a117», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Los Jueces y Tribunales",
           what := "Se prohíben los Tribunales de excepción.",
           quote := "6. Se prohíben los Tribunales de excepción."
         }
@@ -4876,10 +5161,11 @@ noncomputable def cov_a118 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a118», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Jueces y Tribunales",
           what := "Es obligado cumplir las sentencias y demás resoluciones firmes de los Jueces y Tribunales, así como prestar la colaboración requerida por éstos en el curso del proceso y en la e...",
           quote := "Es obligado cumplir las sentencias y demás resoluciones firmes de los Jueces y Tribunales, así como prestar la colaboración requerida por éstos en el curso del proceso y en la ejecución de lo resuelto."
         }
@@ -4897,9 +5183,10 @@ noncomputable def cov_a119 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a119», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .effect,
           who := "El legislador (la ley)",
           what := "La justicia será gratuita cuando así lo disponga la ley y, en todo caso, respecto de quienes acrediten insuficiencia de recursos para litigar.",
           cond := ["cuando así lo disponga la ley y"],
@@ -4919,10 +5206,11 @@ noncomputable def cov_a120 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a120», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "El legislador (la ley)",
           what := "Las actuaciones judiciales serán públicas, con las excepciones que prevean las leyes de procedimiento.",
           quote := "1. Las actuaciones judiciales serán públicas, con las excepciones que prevean las leyes de procedimiento."
         }
@@ -4930,10 +5218,11 @@ noncomputable def cov_a120 : Coverage := {
     },
     {
       loc := ⟨CE.«a120», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "El procedimiento será predominantemente oral, sobre todo en materia criminal.",
           quote := "2. El procedimiento será predominantemente oral, sobre todo en materia criminal."
         }
@@ -4941,10 +5230,11 @@ noncomputable def cov_a120 : Coverage := {
     },
     {
       loc := ⟨CE.«a120», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública.",
           quote := "3. Las sentencias serán siempre motivadas y se pronunciarán en audiencia pública."
         }
@@ -4962,10 +5252,11 @@ noncomputable def cov_a121 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a121», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .right,
+          who := "La Administración Pública",
           what := "Los daños causados por error judicial, así como los que sean consecuencia del funcionamiento anormal de la Administración de Justicia, darán derecho a una indemnización a cargo...",
           quote := "Los daños causados por error judicial, así como los que sean consecuencia del funcionamiento anormal de la Administración de Justicia, darán derecho a una indemnización a cargo del Estado, conforme a la ley."
         }
@@ -4983,10 +5274,11 @@ noncomputable def cov_a122 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a122», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Los Jueces y Magistrados",
+          kind := .competence,
+          who := "Cortes Generales (ley orgánica)",
           what := "La ley orgánica del poder judicial determinará la constitución, funcionamiento y gobierno de los Juzgados y Tribunales, así como el estatuto jurídico de los Jueces y Magistrados...",
           quote := "1. La ley orgánica del poder judicial determinará la constitución, funcionamiento y gobierno de los Juzgados y Tribunales, así como el estatuto jurídico de los Jueces y Magistrados de carrera, que formarán un Cuerpo único, y del personal al servicio de la Administración de Justicia."
         }
@@ -4994,9 +5286,10 @@ noncomputable def cov_a122 : Coverage := {
     },
     {
       loc := ⟨CE.«a122», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .establishment,
+          kind := .competence,
           who := "El Consejo General del Poder Judicial",
           what := "El Consejo General del Poder Judicial es el órgano de gobierno del mismo. La ley orgánica establecerá su estatuto y el régimen de incompatibilidades de sus miembros y sus funcio...",
           quote := "2. El Consejo General del Poder Judicial es el órgano de gobierno del mismo. La ley orgánica establecerá su estatuto y el régimen de incompatibilidades de sus miembros y sus funciones, en particular en materia de nombramientos, ascensos, inspección y régimen disciplinario."
@@ -5005,9 +5298,10 @@ noncomputable def cov_a122 : Coverage := {
     },
     {
       loc := ⟨CE.«a122», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El Consejo General del Poder Judicial",
           what := "El Consejo General del Poder Judicial estará integrado por el Presidente del Tribunal Supremo, que lo presidirá, y por veinte miembros nombrados por el Rey por un período de cin...",
           amt := "veinte miembros",
@@ -5027,6 +5321,7 @@ noncomputable def cov_a123 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a123», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .establishment,
@@ -5039,10 +5334,11 @@ noncomputable def cov_a123 : Coverage := {
     },
     {
       loc := ⟨CE.«a123», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .power,
+          who := "El Rey",
           what := "El Presidente del Tribunal Supremo será nombrado por el Rey, a propuesta del Consejo General del Poder Judicial, en la forma que determine la ley.",
           quote := "2. El Presidente del Tribunal Supremo será nombrado por el Rey, a propuesta del Consejo General del Poder Judicial, en la forma que determine la ley."
         }
@@ -5060,9 +5356,10 @@ noncomputable def cov_a124 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a124», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Ministerio Fiscal",
           what := "El Ministerio Fiscal, sin perjuicio de las funciones encomendadas a otros órganos, tiene por misión promover la acción de la justicia en defensa de la legalidad, de los derechos...",
           exc := ["sin perjuicio de las funciones encomendadas a otros órganos, tiene por misión promover la acción de la just"],
@@ -5072,6 +5369,7 @@ noncomputable def cov_a124 : Coverage := {
     },
     {
       loc := ⟨CE.«a124», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -5083,9 +5381,10 @@ noncomputable def cov_a124 : Coverage := {
     },
     {
       loc := ⟨CE.«a124», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará el estatuto orgánico del Ministerio Fiscal.",
           quote := "3. La ley regulará el estatuto orgánico del Ministerio Fiscal."
@@ -5094,10 +5393,11 @@ noncomputable def cov_a124 : Coverage := {
     },
     {
       loc := ⟨CE.«a124», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Fiscal General del Estado",
           what := "El Fiscal General del Estado será nombrado por el Rey, a propuesta del Gobierno, oído el Consejo General del Poder Judicial.",
           quote := "4. El Fiscal General del Estado será nombrado por el Rey, a propuesta del Gobierno, oído el Consejo General del Poder Judicial."
         }
@@ -5115,6 +5415,7 @@ noncomputable def cov_a125 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a125», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -5136,10 +5437,11 @@ noncomputable def cov_a126 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a126», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .effect,
+          who := "Los Jueces y Tribunales",
           what := "La policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal en sus funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente...",
           quote := "La policía judicial depende de los Jueces, de los Tribunales y del Ministerio Fiscal en sus funciones de averiguación del delito y descubrimiento y aseguramiento del delincuente, en los términos que la ley establezca."
         }
@@ -5157,10 +5459,11 @@ noncomputable def cov_a127 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a127», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Los Jueces y Magistrados",
+          who := "Los Jueces y Tribunales",
           what := "Los Jueces y Magistrados así como los Fiscales, mientras se hallen en activo, no podrán desempeñar otros cargos públicos, ni pertenecer a partidos políticos o sindicatos. La ley...",
           quote := "1. Los Jueces y Magistrados así como los Fiscales, mientras se hallen en activo, no podrán desempeñar otros cargos públicos, ni pertenecer a partidos políticos o sindicatos. La ley establecerá el sistema y modalidades de asociación profesional de los Jueces, Magistrados y Fiscales."
         }
@@ -5168,9 +5471,10 @@ noncomputable def cov_a127 : Coverage := {
     },
     {
       loc := ⟨CE.«a127», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley establecerá el régimen de incompatibilidades de los miembros del poder judicial, que deberá asegurar la total independencia de los mismos.",
           quote := "2. La ley establecerá el régimen de incompatibilidades de los miembros del poder judicial, que deberá asegurar la total independencia de los mismos."
@@ -5189,10 +5493,11 @@ noncomputable def cov_a128 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a128», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "Toda la riqueza del país en sus distintas formas y sea cual fuere su titularidad está subordinada al interés general.",
           quote := "1. Toda la riqueza del país en sus distintas formas y sea cual fuere su titularidad está subordinada al interés general."
         }
@@ -5200,10 +5505,11 @@ noncomputable def cov_a128 : Coverage := {
     },
     {
       loc := ⟨CE.«a128», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "Se reconoce la iniciativa pública en la actividad económica. Mediante ley se podrá reservar al sector público recursos o servicios esenciales, especialmente en caso de monopolio...",
           cond := ["en caso de monopolio y asimismo acordar la intervención de empresas cuando así lo exigiere"],
           quote := "2. Se reconoce la iniciativa pública en la actividad económica. Mediante ley se podrá reservar al sector público recursos o servicios esenciales, especialmente en caso de monopolio y asimismo acordar la intervención de empresas cuando así lo exigiere el interés general."
@@ -5222,9 +5528,10 @@ noncomputable def cov_a129 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a129», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley establecerá las formas de participación de los interesados en la Seguridad Social y en la actividad de los organismos públicos cuya función afecte directamente a la calid...",
           quote := "1. La ley establecerá las formas de participación de los interesados en la Seguridad Social y en la actividad de los organismos públicos cuya función afecte directamente a la calidad de la vida o al bienestar general."
@@ -5233,6 +5540,7 @@ noncomputable def cov_a129 : Coverage := {
     },
     {
       loc := ⟨CE.«a129», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -5254,9 +5562,10 @@ noncomputable def cov_a130 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a130», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "Los poderes públicos",
           what := "Los poderes públicos atenderán a la modernización y desarrollo de todos los sectores económicos y, en particular, de la agricultura, de la ganadería, de la pesca y de la artesan...",
           quote := "1. Los poderes públicos atenderán a la modernización y desarrollo de todos los sectores económicos y, en particular, de la agricultura, de la ganadería, de la pesca y de la artesanía, a fin de equiparar el nivel de vida de todos los españoles."
@@ -5265,10 +5574,11 @@ noncomputable def cov_a130 : Coverage := {
     },
     {
       loc := ⟨CE.«a130», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "Con el mismo fin, se dispensará un tratamiento especial a las zonas de montaña.",
           quote := "2. Con el mismo fin, se dispensará un tratamiento especial a las zonas de montaña."
         }
@@ -5286,6 +5596,7 @@ noncomputable def cov_a131 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a131», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -5297,9 +5608,10 @@ noncomputable def cov_a131 : Coverage := {
     },
     {
       loc := ⟨CE.«a131», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Gobierno",
           what := "El Gobierno elaborará los proyectos de planificación, de acuerdo con las previsiones que le sean suministradas por las Comunidades Autónomas y el asesoramiento y colaboración de...",
           quote := "2. El Gobierno elaborará los proyectos de planificación, de acuerdo con las previsiones que le sean suministradas por las Comunidades Autónomas y el asesoramiento y colaboración de los sindicatos y otras organizaciones profesionales, empresariales y económicas. A tal fin se constituirá un Consejo, cuya composición y funciones se desarrollarán por ley."
@@ -5318,9 +5630,10 @@ noncomputable def cov_a132 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a132», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "La ley regulará el régimen jurídico de los bienes de dominio público y de los comunales, inspirándose en los principios de inalienabilidad, imprescriptibilidad e inembargabilida...",
           quote := "1. La ley regulará el régimen jurídico de los bienes de dominio público y de los comunales, inspirándose en los principios de inalienabilidad, imprescriptibilidad e inembargabilidad, así como su desafectación."
@@ -5329,9 +5642,10 @@ noncomputable def cov_a132 : Coverage := {
     },
     {
       loc := ⟨CE.«a132», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .definition,
           who := "El legislador (la ley)",
           what := "Son bienes de dominio público estatal los que determine la ley y, en todo caso, la zona marítimo-terrestre, las playas, el mar territorial y los recursos naturales de la zona ec...",
           quote := "2. Son bienes de dominio público estatal los que determine la ley y, en todo caso, la zona marítimo-terrestre, las playas, el mar territorial y los recursos naturales de la zona económica y la plataforma continental."
@@ -5340,9 +5654,10 @@ noncomputable def cov_a132 : Coverage := {
     },
     {
       loc := ⟨CE.«a132», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "El legislador (la ley)",
           what := "Por ley se regularán el Patrimonio del Estado y el Patrimonio Nacional, su administración, defensa y conservación.",
           quote := "3. Por ley se regularán el Patrimonio del Estado y el Patrimonio Nacional, su administración, defensa y conservación."
@@ -5422,10 +5737,11 @@ noncomputable def cov_a134 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a134», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
-          who := "Constitución Española",
+          who := "Las Cortes Generales",
           what := "Corresponde al Gobierno la elaboración de los Presupuestos Generales del Estado y a las Cortes Generales, su examen, enmienda y aprobación.",
           quote := "1. Corresponde al Gobierno la elaboración de los Presupuestos Generales del Estado y a las Cortes Generales, su examen, enmienda y aprobación."
         }
@@ -5433,10 +5749,11 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "",
           what := "Los Presupuestos Generales del Estado tendrán carácter anual, incluirán la totalidad de los gastos e ingresos del sector público estatal y en ellos se consignará el importe de l...",
           quote := "2. Los Presupuestos Generales del Estado tendrán carácter anual, incluirán la totalidad de los gastos e ingresos del sector público estatal y en ellos se consignará el importe de los beneficios fiscales que afecten a los tributos del Estado."
         }
@@ -5444,6 +5761,7 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -5455,9 +5773,10 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .effect,
           who := "El legislador (la ley)",
           what := "Si la Ley de Presupuestos no se aprobara antes del primer día del ejercicio económico correspondiente, se considerarán automáticamente prorrogados los Presupuestos del ejercicio...",
           quote := "4. Si la Ley de Presupuestos no se aprobara antes del primer día del ejercicio económico correspondiente, se considerarán automáticamente prorrogados los Presupuestos del ejercicio anterior hasta la aprobación de los nuevos."
@@ -5466,10 +5785,11 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "El Gobierno",
           what := "Aprobados los Presupuestos Generales del Estado, el Gobierno podrá presentar proyectos de ley que impliquen aumento del gasto público o disminución de los ingresos correspondien...",
           quote := "5. Aprobados los Presupuestos Generales del Estado, el Gobierno podrá presentar proyectos de ley que impliquen aumento del gasto público o disminución de los ingresos correspondientes al mismo ejercicio presupuestario."
         }
@@ -5477,10 +5797,11 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "6", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "Toda proposición o enmienda que suponga aumento de los créditos o disminución de los ingresos presupuestarios requerirá la conformidad del Gobierno para su tramitación.",
           quote := "6. Toda proposición o enmienda que suponga aumento de los créditos o disminución de los ingresos presupuestarios requerirá la conformidad del Gobierno para su tramitación."
         }
@@ -5488,9 +5809,10 @@ noncomputable def cov_a134 : Coverage := {
     },
     {
       loc := ⟨CE.«a134», "7", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
+          kind := .prohibition,
           who := "El legislador (la ley)",
           what := "La Ley de Presupuestos no puede crear tributos. Podrá modificarlos cuando una ley tributaria sustantiva así lo prevea.",
           cond := ["cuando una ley tributaria sustantiva así lo prevea"],
@@ -5510,10 +5832,11 @@ noncomputable def cov_a135 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a135», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "La Administración Pública",
           what := "Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria.",
           quote := "1. Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria."
         }
@@ -5521,6 +5844,7 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
@@ -5529,7 +5853,7 @@ noncomputable def cov_a135 : Coverage := {
           quote := "2. El Estado y las Comunidades Autónomas no podrán incurrir en un déficit estructural que supere los márgenes establecidos, en su caso, por la Unión Europea para sus Estados Miembros."
         },
         {
-          kind := .duty,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberá...",
           quote := "Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberán presentar equilibrio presupuestario."
@@ -5538,6 +5862,7 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -5546,14 +5871,14 @@ noncomputable def cov_a135 : Coverage := {
           quote := "3. El Estado y las Comunidades Autónomas habrán de estar autorizados por ley para emitir deuda pública o contraer crédito."
         },
         {
-          kind := .prohibition,
-          who := "El legislador (la ley)",
+          kind := .right,
+          who := "El Estado",
           what := "Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y...",
           quote := "Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y su pago gozará de prioridad absoluta. Estos créditos no podrán ser objeto de enmienda o modificación, mientras se ajusten a las condiciones de la ley de emisión."
         },
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "La Administración Pública",
           what := "El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia estableci...",
           quote := "El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia establecido en el Tratado de Funcionamiento de la Unión Europea."
         }
@@ -5561,10 +5886,11 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Los límites de déficit estructural y de volumen de deuda pública sólo podrán superarse en caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordi...",
           cond := ["en caso de catástrofes naturales"],
           amt := "mayoría absoluta",
@@ -5574,9 +5900,10 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institu...",
           quote := "5. Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institucional entre las Administraciones Públicas en materia de política fiscal y financiera. En todo caso, regulará:"
@@ -5585,10 +5912,11 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "5/a", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Cortes Generales (ley orgánica)",
           what := "La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de...",
           quote := "a) La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de corrección de las desviaciones que sobre uno y otro pudieran producirse."
         }
@@ -5596,10 +5924,11 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "5/b", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Cortes Generales (ley orgánica)",
           what := "La metodología y el procedimiento para el cálculo del déficit estructural.",
           quote := "b) La metodología y el procedimiento para el cálculo del déficit estructural."
         }
@@ -5607,10 +5936,11 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "5/c", some 7⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Cortes Generales (ley orgánica)",
           what := "La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria.",
           cond := ["en caso de incumplimiento de los objetivos de estabilidad presupuestaria"],
           quote := "c) La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria."
@@ -5619,6 +5949,7 @@ noncomputable def cov_a135 : Coverage := {
     },
     {
       loc := ⟨CE.«a135», "6", some 8⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -5640,16 +5971,17 @@ noncomputable def cov_a136 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a136», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El Tribunal de Cuentas",
           what := "El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas y de la gestión económica de Estado, así como del sector público.",
           quote := "1. El Tribunal de Cuentas es el supremo órgano fiscalizador de las cuentas y de la gestión económica de Estado, así como del sector público."
         },
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Las Cortes Generales",
           what := "Dependerá directamente de las Cortes Generales y ejercerá sus funciones por delegación de ellas en el examen y comprobación de la Cuenta General del Estado.",
           quote := "Dependerá directamente de las Cortes Generales y ejercerá sus funciones por delegación de ellas en el examen y comprobación de la Cuenta General del Estado."
         }
@@ -5657,15 +5989,16 @@ noncomputable def cov_a136 : Coverage := {
     },
     {
       loc := ⟨CE.«a136», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "Las cuentas del Estado y del sector público estatal se rendirán al Tribunal de Cuentas y serán censuradas por éste.",
           quote := "2. Las cuentas del Estado y del sector público estatal se rendirán al Tribunal de Cuentas y serán censuradas por éste."
         },
         {
-          kind := .other,
+          kind := .duty,
           who := "El Tribunal de Cuentas",
           what := "El Tribunal de Cuentas, sin perjuicio de su propia jurisdicción, remitirá a las Cortes Generales un informe anual en el que, cuando proceda, comunicará las infracciones o respon...",
           cond := ["cuando proceda"],
@@ -5676,10 +6009,11 @@ noncomputable def cov_a136 : Coverage := {
     },
     {
       loc := ⟨CE.«a136», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Los Jueces y Tribunales",
           what := "Los miembros del Tribunal de Cuentas gozarán de la misma independencia e inamovilidad y estarán sometidos a las mismas incompatibilidades que los Jueces.",
           quote := "3. Los miembros del Tribunal de Cuentas gozarán de la misma independencia e inamovilidad y estarán sometidos a las mismas incompatibilidades que los Jueces."
         }
@@ -5687,9 +6021,10 @@ noncomputable def cov_a136 : Coverage := {
     },
     {
       loc := ⟨CE.«a136», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará la composición, organización y funciones del Tribunal de Cuentas.",
           quote := "4. Una ley orgánica regulará la composición, organización y funciones del Tribunal de Cuentas."
@@ -5708,9 +6043,10 @@ noncomputable def cov_a137 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a137», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .establishment,
           who := "El Estado",
           what := "El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión d...",
           quote := "El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses."
@@ -5729,9 +6065,10 @@ noncomputable def cov_a138 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a138», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .duty,
           who := "El Estado",
           what := "El Estado garantiza la realización efectiva del principio de solidaridad consagrado en el artículo 2 de la Constitución, velando por el establecimiento de un equilibrio económic...",
           refs := [⟨CE.«a2», "", none⟩],
@@ -5741,10 +6078,11 @@ noncomputable def cov_a138 : Coverage := {
     },
     {
       loc := ⟨CE.«a138», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
-          who := "Constitución Española",
+          who := "Los Estatutos de Autonomía",
           what := "Las diferencias entre los Estatutos de las distintas Comunidades Autónomas no podrán implicar, en ningún caso, privilegios económicos o sociales.",
           quote := "2. Las diferencias entre los Estatutos de las distintas Comunidades Autónomas no podrán implicar, en ningún caso, privilegios económicos o sociales."
         }
@@ -5762,10 +6100,11 @@ noncomputable def cov_a139 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a139», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Todos los españoles",
+          kind := .right,
+          who := "Los españoles",
           what := "Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte del territorio del Estado.",
           quote := "1. Todos los españoles tienen los mismos derechos y obligaciones en cualquier parte del territorio del Estado."
         }
@@ -5773,10 +6112,11 @@ noncomputable def cov_a139 : Coverage := {
     },
     {
       loc := ⟨CE.«a139», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "Toda autoridad",
           what := "Ninguna autoridad podrá adoptar medidas que directa o indirectamente obstaculicen la libertad de circulación y establecimiento de las personas y la libre circulación de bienes e...",
           quote := "2. Ninguna autoridad podrá adoptar medidas que directa o indirectamente obstaculicen la libertad de circulación y establecimiento de las personas y la libre circulación de bienes en todo el territorio español."
         }
@@ -5794,10 +6134,11 @@ noncomputable def cov_a140 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a140», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .right,
+          who := "Los municipios",
           what := "La Constitución garantiza la autonomía de los municipios. Estos gozarán de personalidad jurídica plena. Su gobierno y administración corresponde a sus respectivos Ayuntamientos,...",
           quote := "La Constitución garantiza la autonomía de los municipios. Estos gozarán de personalidad jurídica plena. Su gobierno y administración corresponde a sus respectivos Ayuntamientos, integrados por los Alcaldes y los Concejales. Los Concejales serán elegidos por los vecinos del municipio mediante sufragio universal, igual, libre, directo y secreto, en la forma establecida por la ley. Los Alcaldes serán elegidos por los Concejales o por los vecinos. La ley regulará las condiciones en las que proceda el régimen del concejo abierto."
         }
@@ -5815,10 +6156,11 @@ noncomputable def cov_a141 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a141», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "Las Cortes Generales",
           what := "La provincia es una entidad local con personalidad jurídica propia, determinada por la agrupación de municipios y división territorial para el cumplimiento de las actividades de...",
           quote := "1. La provincia es una entidad local con personalidad jurídica propia, determinada por la agrupación de municipios y división territorial para el cumplimiento de las actividades del Estado. Cualquier alteración de los límites provinciales habrá de ser aprobada por las Cortes Generales mediante ley orgánica."
         }
@@ -5826,10 +6168,11 @@ noncomputable def cov_a141 : Coverage := {
     },
     {
       loc := ⟨CE.«a141», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .establishment,
+          who := "El Gobierno",
           what := "El gobierno y la administración autónoma de las provincias estarán encomendados a Diputaciones u otras Corporaciones de carácter representativo.",
           quote := "2. El gobierno y la administración autónoma de las provincias estarán encomendados a Diputaciones u otras Corporaciones de carácter representativo."
         }
@@ -5837,10 +6180,11 @@ noncomputable def cov_a141 : Coverage := {
     },
     {
       loc := ⟨CE.«a141», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Se podrán crear agrupaciones de municipios diferentes de la provincia.",
           quote := "3. Se podrán crear agrupaciones de municipios diferentes de la provincia."
         }
@@ -5848,10 +6192,11 @@ noncomputable def cov_a141 : Coverage := {
     },
     {
       loc := ⟨CE.«a141», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .establishment,
+          who := "",
           what := "En los archipiélagos, las islas tendrán además su administración propia en forma de Cabildos o Consejos.",
           quote := "4. En los archipiélagos, las islas tendrán además su administración propia en forma de Cabildos o Consejos."
         }
@@ -5869,6 +6214,7 @@ noncomputable def cov_a142 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a142», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -5890,10 +6236,11 @@ noncomputable def cov_a143 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a143», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "En el ejercicio del derecho a la autonomía reconocido en el artículo 2 de la Constitución, las provincias limítrofes con características históricas, culturales y económicas comu...",
           refs := [⟨CE.«a2», "", none⟩],
           quote := "1. En el ejercicio del derecho a la autonomía reconocido en el artículo 2 de la Constitución, las provincias limítrofes con características históricas, culturales y económicas comunes, los territorios insulares y las provincias con entidad regional histórica podrán acceder a su autogobierno y constituirse en Comunidades Autónomas con arreglo a lo previsto en este Título y en los respectivos Estatutos."
@@ -5902,10 +6249,11 @@ noncomputable def cov_a143 : Coverage := {
     },
     {
       loc := ⟨CE.«a143», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los municipios",
           what := "La iniciativa del proceso autonómico corresponde a todas las Diputaciones interesadas o al órgano interinsular correspondiente y a las dos terceras partes de los municipios cuya...",
           when := "en el plazo de seis meses",
           quote := "2. La iniciativa del proceso autonómico corresponde a todas las Diputaciones interesadas o al órgano interinsular correspondiente y a las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral de cada provincia o isla. Estos requisitos deberán ser cumplidos en el plazo de seis meses desde el primer acuerdo adoptado al respecto por alguna de las Corporaciones locales interesadas."
@@ -5914,10 +6262,11 @@ noncomputable def cov_a143 : Coverage := {
     },
     {
       loc := ⟨CE.«a143», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "La iniciativa, en caso de no prosperar, solamente podrá reiterarse pasados cinco años.",
           cond := ["en caso de no prosperar"],
           quote := "3. La iniciativa, en caso de no prosperar, solamente podrá reiterarse pasados cinco años."
@@ -5936,6 +6285,7 @@ noncomputable def cov_a144 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a144», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -5947,9 +6297,10 @@ noncomputable def cov_a144 : Coverage := {
     },
     {
       loc := ⟨CE.«a144», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "Las Cortes Generales",
           what := "Autorizar la constitución de una comunidad autónoma cuando su ámbito territorial no supere el de una provincia y no reúna las condiciones del apartado 1 del artículo 143.",
           cond := ["cuando su ámbito territorial no supere el de una provincia y no reúna las condiciones d"],
@@ -5960,9 +6311,10 @@ noncomputable def cov_a144 : Coverage := {
     },
     {
       loc := ⟨CE.«a144», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .power,
           who := "Las Cortes Generales",
           what := "Autorizar o acordar, en su caso, un Estatuto de autonomía para territorios que no estén integrados en la organización provincial.",
           quote := "b) Autorizar o acordar, en su caso, un Estatuto de autonomía para territorios que no estén integrados en la organización provincial."
@@ -5971,6 +6323,7 @@ noncomputable def cov_a144 : Coverage := {
     },
     {
       loc := ⟨CE.«a144», "c", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -5993,10 +6346,11 @@ noncomputable def cov_a145 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a145», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .prohibition,
+          who := "",
           what := "En ningún caso se admitirá la federación de Comunidades Autónomas.",
           quote := "1. En ningún caso se admitirá la federación de Comunidades Autónomas."
         }
@@ -6004,6 +6358,7 @@ noncomputable def cov_a145 : Coverage := {
     },
     {
       loc := ⟨CE.«a145», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -6025,10 +6380,11 @@ noncomputable def cov_a146 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a146», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "Los Diputados y Senadores",
           what := "El proyecto de Estatuto será elaborado por una asamblea compuesta por los miembros de la Diputación u órgano interinsular de las provincias afectadas y por los Diputados y Senad...",
           quote := "El proyecto de Estatuto será elaborado por una asamblea compuesta por los miembros de la Diputación u órgano interinsular de las provincias afectadas y por los Diputados y Senadores elegidos en ellas y será elevado a las Cortes Generales para su tramitación como ley."
         }
@@ -6046,10 +6402,11 @@ noncomputable def cov_a147 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a147», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .establishment,
+          who := "Los Estatutos de Autonomía",
           what := "Dentro de los términos de la presente Constitución, los Estatutos serán la norma institucional básica de cada Comunidad Autónoma y el Estado los reconocerá y amparará como parte...",
           quote := "1. Dentro de los términos de la presente Constitución, los Estatutos serán la norma institucional básica de cada Comunidad Autónoma y el Estado los reconocerá y amparará como parte integrante de su ordenamiento jurídico."
         }
@@ -6057,6 +6414,7 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -6068,10 +6426,11 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "2/a", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Estatutos de Autonomía",
           what := "La denominación de la Comunidad que mejor corresponda a su identidad histórica.",
           quote := "a) La denominación de la Comunidad que mejor corresponda a su identidad histórica."
         }
@@ -6079,10 +6438,11 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "2/b", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Estatutos de Autonomía",
           what := "La delimitación de su territorio.",
           quote := "b) La delimitación de su territorio."
         }
@@ -6090,10 +6450,11 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "2/c", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Estatutos de Autonomía",
           what := "La denominación, organización y sede de las instituciones autónomas propias.",
           quote := "c) La denominación, organización y sede de las instituciones autónomas propias."
         }
@@ -6101,10 +6462,11 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "2/d", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Estatutos de Autonomía",
           what := "Las competencias asumidas dentro del marco establecido en la Constitución y las bases para el traspaso de los servicios correspondientes a las mismas.",
           quote := "d) Las competencias asumidas dentro del marco establecido en la Constitución y las bases para el traspaso de los servicios correspondientes a las mismas."
         }
@@ -6112,10 +6474,11 @@ noncomputable def cov_a147 : Coverage := {
     },
     {
       loc := ⟨CE.«a147», "3", some 6⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "Los Estatutos de Autonomía",
           what := "La reforma de los Estatutos se ajustará al procedimiento establecido en los mismos y requerirá, en todo caso, la aprobación por las Cortes Generales, mediante ley orgánica.",
           quote := "3. La reforma de los Estatutos se ajustará al procedimiento establecido en los mismos y requerirá, en todo caso, la aprobación por las Cortes Generales, mediante ley orgánica."
         }
@@ -6133,6 +6496,7 @@ noncomputable def cov_a148 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a148», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6144,6 +6508,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/1ª", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6155,6 +6520,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/2ª", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6166,6 +6532,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/3ª", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6177,6 +6544,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/4ª", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6188,6 +6556,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/5ª", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6199,6 +6568,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/6ª", some 6⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6210,6 +6580,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/7ª", some 7⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6221,6 +6592,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/8ª", some 8⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6232,6 +6604,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/9ª", some 9⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6243,6 +6616,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/10ª", some 10⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6254,6 +6628,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/11ª", some 11⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6265,6 +6640,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/12ª", some 12⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6276,6 +6652,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/13ª", some 13⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6287,6 +6664,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/14ª", some 14⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6298,6 +6676,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/15ª", some 15⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6309,6 +6688,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/16ª", some 16⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6320,6 +6700,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/17ª", some 17⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6331,6 +6712,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/18ª", some 18⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6342,6 +6724,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/19ª", some 19⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6353,6 +6736,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/20ª", some 20⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6364,6 +6748,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/21ª", some 21⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6375,10 +6760,11 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "1/22ª", some 22⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
-          who := "Cortes Generales (ley orgánica)",
+          who := "Las Comunidades Autónomas",
           what := "ª La vigilancia y protección de sus edificios e instalaciones. La coordinación y demás facultades en relación con las policías locales en los términos que establezca una ley org...",
           quote := "22.ª La vigilancia y protección de sus edificios e instalaciones. La coordinación y demás facultades en relación con las policías locales en los términos que establezca una ley orgánica."
         }
@@ -6386,6 +6772,7 @@ noncomputable def cov_a148 : Coverage := {
     },
     {
       loc := ⟨CE.«a148», "2", some 23⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -6408,6 +6795,7 @@ noncomputable def cov_a149 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a149», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6419,10 +6807,11 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/1ª", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
-          who := "Todos los españoles",
+          who := "El Estado",
           what := "ª La regulación de las condiciones básicas que garanticen la igualdad de todos los españoles en el ejercicio de los derechos y en el cumplimiento de los deberes constitucionales.",
           quote := "1.ª La regulación de las condiciones básicas que garanticen la igualdad de todos los españoles en el ejercicio de los derechos y en el cumplimiento de los deberes constitucionales."
         }
@@ -6430,6 +6819,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/2ª", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6441,6 +6831,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/3ª", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6452,6 +6843,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/4ª", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6463,6 +6855,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/5ª", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6474,6 +6867,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/6ª", some 6⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6486,6 +6880,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/7ª", some 7⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6498,6 +6893,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/8ª", some 8⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6510,6 +6906,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/9ª", some 9⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6521,6 +6918,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/10ª", some 10⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6532,6 +6930,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/11ª", some 11⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6543,6 +6942,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/12ª", some 12⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6554,6 +6954,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/13ª", some 13⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6565,6 +6966,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/14ª", some 14⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6576,6 +6978,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/15ª", some 15⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6587,6 +6990,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/16ª", some 16⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6598,6 +7002,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/17ª", some 17⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6610,9 +7015,10 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/18ª", some 18⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .duty,
+          kind := .competence,
           who := "El Estado",
           what := "ª Las bases del régimen jurídico de las Administraciones públicas y del régimen estatutario de sus funcionarios que, en todo caso, garantizarán a los administrados un tratamient...",
           exc := ["sin perjuicio de las especialidades derivadas de la organización propia de las Comunidades Autónomas"],
@@ -6622,6 +7028,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/19ª", some 19⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6634,6 +7041,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/20ª", some 20⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6645,6 +7053,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/21ª", some 21⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6656,6 +7065,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/22ª", some 22⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6668,6 +7078,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/23ª", some 23⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6680,6 +7091,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/24ª", some 24⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6691,6 +7103,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/25ª", some 25⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6702,6 +7115,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/26ª", some 26⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6713,6 +7127,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/27ª", some 27⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6725,6 +7140,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/28ª", some 28⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6737,10 +7153,11 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/29ª", some 29⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
-          who := "Cortes Generales (ley orgánica)",
+          who := "El Estado",
           what := "ª Seguridad pública, sin perjuicio de la posibilidad de creación de policías por las Comunidades Autónomas en la forma que se establezca en los respectivos Estatutos en el marco...",
           exc := ["sin perjuicio de la posibilidad de creación de policías por las Comunidades Autónomas en la forma que se es"],
           quote := "29.ª Seguridad pública, sin perjuicio de la posibilidad de creación de policías por las Comunidades Autónomas en la forma que se establezca en los respectivos Estatutos en el marco de lo que disponga una ley orgánica."
@@ -6749,10 +7166,11 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/30ª", some 30⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
-          who := "Los poderes públicos",
+          who := "El Estado",
           what := "ª Regulación de las condiciones de obtención, expedición y homologación de títulos académicos y profesionales y normas básicas para el desarrollo del artículo 27 de la Constituc...",
           refs := [⟨CE.«a27», "", none⟩],
           quote := "30.ª Regulación de las condiciones de obtención, expedición y homologación de títulos académicos y profesionales y normas básicas para el desarrollo del artículo 27 de la Constitución, a fin de garantizar el cumplimiento de las obligaciones de los poderes públicos en esta materia."
@@ -6761,6 +7179,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/31ª", some 31⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6772,6 +7191,7 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "1/32ª", some 32⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6783,10 +7203,11 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "2", some 33⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "El Estado",
+          who := "Las Comunidades Autónomas",
           what := "Sin perjuicio de las competencias que podrán asumir las Comunidades Autónomas, el Estado considerará el servicio de la cultura como deber y atribución esencial y facilitará la c...",
           exc := ["Sin perjuicio de las competencias que podrán asumir las Comunidades Autónomas, el Estado considerará el ser"],
           quote := "2. Sin perjuicio de las competencias que podrán asumir las Comunidades Autónomas, el Estado considerará el servicio de la cultura como deber y atribución esencial y facilitará la comunicación cultural entre las Comunidades Autónomas, de acuerdo con ellas."
@@ -6795,10 +7216,11 @@ noncomputable def cov_a149 : Coverage := {
     },
     {
       loc := ⟨CE.«a149», "3", some 34⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
-          who := "El Estado",
+          kind := .power,
+          who := "Las Comunidades Autónomas",
           what := "Las materias no atribuidas expresamente al Estado por esta Constitución podrán corresponder a las Comunidades Autónomas, en virtud de sus respectivos Estatutos. La competencia s...",
           cond := ["en caso de conflicto"],
           quote := "3. Las materias no atribuidas expresamente al Estado por esta Constitución podrán corresponder a las Comunidades Autónomas, en virtud de sus respectivos Estatutos. La competencia sobre las materias que no se hayan asumido por los Estatutos de Autonomía corresponderá al Estado, cuyas normas prevalecerán, en caso de conflicto, sobre las de las Comunidades Autónomas en todo lo que no esté atribuido a la exclusiva competencia de éstas. El derecho estatal será, en todo caso, supletorio del derecho de las Comunidades Autónomas."
@@ -6817,6 +7239,7 @@ noncomputable def cov_a150 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a150», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -6829,6 +7252,7 @@ noncomputable def cov_a150 : Coverage := {
     },
     {
       loc := ⟨CE.«a150», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -6840,6 +7264,7 @@ noncomputable def cov_a150 : Coverage := {
     },
     {
       loc := ⟨CE.«a150», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .competence,
@@ -6863,10 +7288,11 @@ noncomputable def cov_a151 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a151», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Cortes Generales (ley orgánica)",
+          who := "Los municipios",
           what := "No será preciso dejar transcurrir el plazo de cinco años, a que se refiere el apartado 2 del artículo 148, cuando la iniciativa del proceso autonómico sea acordada dentro del pl...",
           cond := ["cuando la iniciativa del proceso autonómico sea acordada dentro del plazo del artículo"],
           amt := "mayoría absoluta",
@@ -6877,10 +7303,11 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "En el supuesto previsto en el apartado anterior, el procedimiento para la elaboración del Estatuto será el siguiente:",
           quote := "2. En el supuesto previsto en el apartado anterior, el procedimiento para la elaboración del Estatuto será el siguiente:"
         }
@@ -6888,9 +7315,10 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2/1º", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .procedure,
           who := "El Gobierno",
           what := "º El Gobierno convocará a todos los Diputados y Senadores elegidos en las circunscripciones comprendidas en el ámbito territorial que pretenda acceder al autogobierno, para que...",
           amt := "mayoría absoluta",
@@ -6900,10 +7328,11 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2/2º", some 3⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "º Aprobado el proyecto de Estatuto por la Asamblea de Parlamentarios, se remitirá a la Comisión Constitucional del Congreso, la cual, dentro del plazo de dos meses, lo examinará...",
           quote := "2.º Aprobado el proyecto de Estatuto por la Asamblea de Parlamentarios, se remitirá a la Comisión Constitucional del Congreso, la cual, dentro del plazo de dos meses, lo examinará con el concurso y asistencia de una delegación de la Asamblea proponente para determinar de común acuerdo su formulación definitiva."
         }
@@ -6911,10 +7340,11 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2/3º", some 4⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "º Si se alcanzare dicho acuerdo, el texto resultante será sometido a referéndum del cuerpo electoral de las provincias comprendidas en el ámbito territorial del proyectado Estat...",
           quote := "3.º Si se alcanzare dicho acuerdo, el texto resultante será sometido a referéndum del cuerpo electoral de las provincias comprendidas en el ámbito territorial del proyectado Estatuto."
         }
@@ -6922,10 +7352,11 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2/4º", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "Las Cortes Generales",
           what := "º Si el proyecto de Estatuto es aprobado en cada provincia por la mayoría de los votos válidamente emitidos, será elevado a las Cortes Generales. Los plenos de ambas Cámaras dec...",
           quote := "4.º Si el proyecto de Estatuto es aprobado en cada provincia por la mayoría de los votos válidamente emitidos, será elevado a las Cortes Generales. Los plenos de ambas Cámaras decidirán sobre el texto mediante un voto de ratificación. Aprobado el Estatuto, el Rey lo sancionará y lo promulgará como ley."
         }
@@ -6933,10 +7364,11 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "2/5º", some 6⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "Las Cortes Generales",
           what := "º De no alcanzarse el acuerdo a que se refiere el apartado 2 de este número, el proyecto de Estatuto será tramitado como proyecto de ley ante las Cortes Generales. El texto apro...",
           cond := ["En caso de ser aprobado por la mayoría de los votos válidamente emitidos en cada provincia"],
           quote := "5.º De no alcanzarse el acuerdo a que se refiere el apartado 2 de este número, el proyecto de Estatuto será tramitado como proyecto de ley ante las Cortes Generales. El texto aprobado por éstas será sometido a referéndum del cuerpo electoral de las provincias comprendidas en el ámbito territorial del proyectado Estatuto. En caso de ser aprobado por la mayoría de los votos válidamente emitidos en cada provincia, procederá su promulgación en los términos del párrafo anterior."
@@ -6945,6 +7377,7 @@ noncomputable def cov_a151 : Coverage := {
     },
     {
       loc := ⟨CE.«a151», "3", some 7⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -6966,23 +7399,24 @@ noncomputable def cov_a152 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a152», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los Estatutos de Autonomía",
           what := "En los Estatutos aprobados por el procedimiento a que se refiere el artículo anterior, la organización institucional autonómica se basará en una Asamblea Legislativa, elegida po...",
           quote := "1. En los Estatutos aprobados por el procedimiento a que se refiere el artículo anterior, la organización institucional autonómica se basará en una Asamblea Legislativa, elegida por sufragio universal, con arreglo a un sistema de representación proporcional que asegure, además, la representación de las diversas zonas del territorio; un Consejo de Gobierno con funciones ejecutivas y administrativas y un Presidente, elegido por la Asamblea, de entre sus miembros, y nombrado por el Rey, al que corresponde la dirección del Consejo de Gobierno, la suprema representación de la respectiva Comunidad y la ordinaria del Estado en aquélla. El Presidente y los miembros del Consejo de Gobierno serán políticamente responsables ante la Asamblea."
         },
         {
-          kind := .permission,
-          who := "Cortes Generales (ley orgánica)",
+          kind := .power,
+          who := "Los Estatutos de Autonomía",
           what := "Un Tribunal Superior de Justicia, sin perjuicio de la jurisdicción que corresponde al Tribunal Supremo, culminará la organización judicial en el ámbito territorial de la Comunid...",
           exc := ["sin perjuicio de la jurisdicción que corresponde al Tribunal Supremo, culminará la organización judicial en"],
           quote := "Un Tribunal Superior de Justicia, sin perjuicio de la jurisdicción que corresponde al Tribunal Supremo, culminará la organización judicial en el ámbito territorial de la Comunidad Autónoma. En los Estatutos de las Comunidades Autónomas podrán establecerse los supuestos y las formas de participación de aquéllas en la organización de las demarcaciones judiciales del territorio. Todo ello de conformidad con lo previsto en la ley orgánica del poder judicial y dentro de la unidad e independencia de éste."
         },
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "",
           what := "Sin perjuicio de lo dispuesto en el artículo 123, las sucesivas instancias procesales, en su caso, se agotarán ante órganos judiciales radicados en el mismo territorio de la Com...",
           exc := ["Sin perjuicio de lo dispuesto en el artículo 123, las sucesivas instancias procesales, en su caso, se agota"],
           refs := [⟨CE.«a123», "", none⟩],
@@ -6992,10 +7426,11 @@ noncomputable def cov_a152 : Coverage := {
     },
     {
       loc := ⟨CE.«a152», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Una vez sancionados y promulgados los respectivos Estatutos, solamente podrán ser modificados mediante los procedimientos en ellos establecidos y con referéndum entre los electo...",
           quote := "2. Una vez sancionados y promulgados los respectivos Estatutos, solamente podrán ser modificados mediante los procedimientos en ellos establecidos y con referéndum entre los electores inscritos en los censos correspondientes."
         }
@@ -7003,10 +7438,11 @@ noncomputable def cov_a152 : Coverage := {
     },
     {
       loc := ⟨CE.«a152», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .permission,
-          who := "Constitución Española",
+          kind := .right,
+          who := "Los Estatutos de Autonomía",
           what := "Mediante la agrupación de municipios limítrofes, los Estatutos podrán establecer circunscripciones territoriales propias, que gozarán de plena personalidad jurídica.",
           quote := "3. Mediante la agrupación de municipios limítrofes, los Estatutos podrán establecer circunscripciones territoriales propias, que gozarán de plena personalidad jurídica."
         }
@@ -7024,10 +7460,11 @@ noncomputable def cov_a153 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a153», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Las Comunidades Autónomas",
           what := "El control de la actividad de los órganos de las Comunidades Autónomas se ejercerá:",
           quote := "El control de la actividad de los órganos de las Comunidades Autónomas se ejercerá:"
         }
@@ -7035,10 +7472,11 @@ noncomputable def cov_a153 : Coverage := {
     },
     {
       loc := ⟨CE.«a153», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Las Comunidades Autónomas",
           what := "Por el Tribunal Constitucional, el relativo a la constitucionalidad de sus disposiciones normativas con fuerza de ley.",
           quote := "a) Por el Tribunal Constitucional, el relativo a la constitucionalidad de sus disposiciones normativas con fuerza de ley."
         }
@@ -7046,10 +7484,11 @@ noncomputable def cov_a153 : Coverage := {
     },
     {
       loc := ⟨CE.«a153», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Las Comunidades Autónomas",
           what := "Por el Gobierno, previo dictamen del Consejo de Estado, el del ejercicio de funciones delegadas a que se refiere el apartado 2 del artículo 150.",
           refs := [⟨CE.«a150», "2", some 1⟩],
           quote := "b) Por el Gobierno, previo dictamen del Consejo de Estado, el del ejercicio de funciones delegadas a que se refiere el apartado 2 del artículo 150."
@@ -7058,10 +7497,11 @@ noncomputable def cov_a153 : Coverage := {
     },
     {
       loc := ⟨CE.«a153», "c", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Las Comunidades Autónomas",
           what := "Por la jurisdicción contencioso-administrativa, el de la administración autónoma y sus normas reglamentarias.",
           quote := "c) Por la jurisdicción contencioso-administrativa, el de la administración autónoma y sus normas reglamentarias."
         }
@@ -7069,10 +7509,11 @@ noncomputable def cov_a153 : Coverage := {
     },
     {
       loc := ⟨CE.«a153», "d", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .competence,
+          who := "Las Comunidades Autónomas",
           what := "Por el Tribunal de Cuentas, el económico y presupuestario.",
           quote := "d) Por el Tribunal de Cuentas, el económico y presupuestario."
         }
@@ -7090,10 +7531,11 @@ noncomputable def cov_a154 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a154», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "El Delegado del Gobierno",
           what := "Un Delegado nombrado por el Gobierno dirigirá la Administración del Estado en el territorio de la Comunidad Autónoma y la coordinará, cuando proceda, con la administración propi...",
           cond := ["cuando proceda"],
           quote := "Un Delegado nombrado por el Gobierno dirigirá la Administración del Estado en el territorio de la Comunidad Autónoma y la coordinará, cuando proceda, con la administración propia de la Comunidad."
@@ -7112,10 +7554,11 @@ noncomputable def cov_a155 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a155», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "El Gobierno",
           what := "Si una Comunidad Autónoma no cumpliere las obligaciones que la Constitución u otras leyes le impongan, o actuare de forma que atente gravemente al interés general de España, el...",
           amt := "mayoría absoluta",
           quote := "1. Si una Comunidad Autónoma no cumpliere las obligaciones que la Constitución u otras leyes le impongan, o actuare de forma que atente gravemente al interés general de España, el Gobierno, previo requerimiento al Presidente de la Comunidad Autónoma y, en el caso de no ser atendido, con la aprobación por mayoría absoluta del Senado, podrá adoptar las medidas necesarias para obligar a aquélla al cumplimiento forzoso de dichas obligaciones o para la protección del mencionado interés general."
@@ -7124,10 +7567,11 @@ noncomputable def cov_a155 : Coverage := {
     },
     {
       loc := ⟨CE.«a155», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "El Gobierno",
           what := "Para la ejecución de las medidas previstas en el apartado anterior, el Gobierno podrá dar instrucciones a todas las autoridades de las Comunidades Autónomas.",
           quote := "2. Para la ejecución de las medidas previstas en el apartado anterior, el Gobierno podrá dar instrucciones a todas las autoridades de las Comunidades Autónomas."
         }
@@ -7145,9 +7589,10 @@ noncomputable def cov_a156 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a156», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Las Comunidades Autónomas",
           what := "Las Comunidades Autónomas gozarán de autonomía financiera para el desarrollo y ejecución de sus competencias con arreglo a los principios de coordinación con la Hacienda estatal...",
           quote := "1. Las Comunidades Autónomas gozarán de autonomía financiera para el desarrollo y ejecución de sus competencias con arreglo a los principios de coordinación con la Hacienda estatal y de solidaridad entre todos los españoles."
@@ -7156,6 +7601,7 @@ noncomputable def cov_a156 : Coverage := {
     },
     {
       loc := ⟨CE.«a156», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
@@ -7177,10 +7623,11 @@ noncomputable def cov_a157 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a157», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "Los recursos de las Comunidades Autónomas estarán constituidos por:",
           quote := "1. Los recursos de las Comunidades Autónomas estarán constituidos por:"
         }
@@ -7188,10 +7635,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "Impuestos cedidos total o parcialmente por el Estado; recargos sobre impuestos estatales y otras participaciones en los ingresos del Estado.",
           quote := "a) Impuestos cedidos total o parcialmente por el Estado; recargos sobre impuestos estatales y otras participaciones en los ingresos del Estado."
         }
@@ -7199,10 +7647,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "Sus propios impuestos, tasas y contribuciones especiales.",
           quote := "b) Sus propios impuestos, tasas y contribuciones especiales."
         }
@@ -7210,10 +7659,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "1/c", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "Transferencias de un Fondo de Compensación interterritorial y otras asignaciones con cargo a los Presupuestos Generales del Estado.",
           quote := "c) Transferencias de un Fondo de Compensación interterritorial y otras asignaciones con cargo a los Presupuestos Generales del Estado."
         }
@@ -7221,10 +7671,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "1/d", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "Rendimientos procedentes de su patrimonio e ingresos de derecho privado.",
           quote := "d) Rendimientos procedentes de su patrimonio e ingresos de derecho privado."
         }
@@ -7232,10 +7683,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "1/e", some 5⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Las Comunidades Autónomas",
           what := "El producto de las operaciones de crédito.",
           quote := "e) El producto de las operaciones de crédito."
         }
@@ -7243,6 +7695,7 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "2", some 6⟩,
+      basis := .auto,
       rules := [
         {
           kind := .prohibition,
@@ -7254,10 +7707,11 @@ noncomputable def cov_a157 : Coverage := {
     },
     {
       loc := ⟨CE.«a157», "3", some 7⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "Las Comunidades Autónomas",
           what := "Mediante ley orgánica podrá regularse el ejercicio de las competencias financieras enumeradas en el precedente apartado 1, las normas para resolver los conflictos que pudieran s...",
           quote := "3. Mediante ley orgánica podrá regularse el ejercicio de las competencias financieras enumeradas en el precedente apartado 1, las normas para resolver los conflictos que pudieran surgir y las posibles formas de colaboración financiera entre las Comunidades Autónomas y el Estado."
         }
@@ -7275,10 +7729,11 @@ noncomputable def cov_a158 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a158», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "Las Comunidades Autónomas",
           what := "En los Presupuestos Generales del Estado podrá establecerse una asignación a las Comunidades Autónomas en función del volumen de los servicios y actividades estatales que hayan...",
           quote := "1. En los Presupuestos Generales del Estado podrá establecerse una asignación a las Comunidades Autónomas en función del volumen de los servicios y actividades estatales que hayan asumido y de la garantía de un nivel mínimo en la prestación de los servicios públicos fundamentales en todo el territorio español."
         }
@@ -7286,10 +7741,11 @@ noncomputable def cov_a158 : Coverage := {
     },
     {
       loc := ⟨CE.«a158», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "Las Cortes Generales",
           what := "Con el fin de corregir desequilibrios económicos interterritoriales y hacer efectivo el principio de solidaridad, se constituirá un Fondo de Compensación con destino a gastos de...",
           quote := "2. Con el fin de corregir desequilibrios económicos interterritoriales y hacer efectivo el principio de solidaridad, se constituirá un Fondo de Compensación con destino a gastos de inversión, cuyos recursos serán distribuidos por las Cortes Generales entre las Comunidades Autónomas y provincias, en su caso."
         }
@@ -7307,6 +7763,7 @@ noncomputable def cov_a159 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a159», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .establishment,
@@ -7319,10 +7776,11 @@ noncomputable def cov_a159 : Coverage := {
     },
     {
       loc := ⟨CE.«a159», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
-          who := "Constitución Española",
+          who := "Los miembros del Tribunal Constitucional",
           what := "Los miembros del Tribunal Constitucional deberán ser nombrados entre Magistrados y Fiscales, Profesores de Universidad, funcionarios públicos y Abogados, todos ellos juristas de...",
           quote := "2. Los miembros del Tribunal Constitucional deberán ser nombrados entre Magistrados y Fiscales, Profesores de Universidad, funcionarios públicos y Abogados, todos ellos juristas de reconocida competencia con más de quince años de ejercicio profesional."
         }
@@ -7330,10 +7788,11 @@ noncomputable def cov_a159 : Coverage := {
     },
     {
       loc := ⟨CE.«a159», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "Los miembros del Tribunal Constitucional",
           what := "Los miembros del Tribunal Constitucional serán designados por un período de nueve años y se renovarán por terceras partes cada tres.",
           quote := "3. Los miembros del Tribunal Constitucional serán designados por un período de nueve años y se renovarán por terceras partes cada tres."
         }
@@ -7341,16 +7800,17 @@ noncomputable def cov_a159 : Coverage := {
     },
     {
       loc := ⟨CE.«a159», "4", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "",
           what := "La condición de miembro del Tribunal Constitucional es incompatible: con todo mandato representativo; con los cargos políticos o administrativos; con el desempeño de funciones d...",
           quote := "4. La condición de miembro del Tribunal Constitucional es incompatible: con todo mandato representativo; con los cargos políticos o administrativos; con el desempeño de funciones directivas en un partido político o en un sindicato y con el empleo al servicio de los mismos; con el ejercicio de las carreras judicial y fiscal, y con cualquier actividad profesional o mercantil."
         },
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "Los miembros del Tribunal Constitucional",
           what := "En lo demás los miembros del Tribunal Constitucional tendrán las incompatibilidades propias de los miembros del poder judicial.",
           quote := "En lo demás los miembros del Tribunal Constitucional tendrán las incompatibilidades propias de los miembros del poder judicial."
         }
@@ -7358,10 +7818,11 @@ noncomputable def cov_a159 : Coverage := {
     },
     {
       loc := ⟨CE.«a159», "5", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .exemption,
+          who := "Los miembros del Tribunal Constitucional",
           what := "Los miembros del Tribunal Constitucional serán independientes e inamovibles en el ejercicio de su mandato.",
           quote := "5. Los miembros del Tribunal Constitucional serán independientes e inamovibles en el ejercicio de su mandato."
         }
@@ -7379,10 +7840,11 @@ noncomputable def cov_a160 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a160», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Rey",
           what := "El Presidente del Tribunal Constitucional será nombrado entre sus miembros por el Rey, a propuesta del mismo Tribunal en pleno y por un período de tres años.",
           quote := "El Presidente del Tribunal Constitucional será nombrado entre sus miembros por el Rey, a propuesta del mismo Tribunal en pleno y por un período de tres años."
         }
@@ -7400,6 +7862,7 @@ noncomputable def cov_a161 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a161», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .power,
@@ -7411,10 +7874,11 @@ noncomputable def cov_a161 : Coverage := {
     },
     {
       loc := ⟨CE.«a161», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .effect,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Tribunal Constitucional",
           what := "Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, int...",
           quote := "a) Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada."
         }
@@ -7422,10 +7886,11 @@ noncomputable def cov_a161 : Coverage := {
     },
     {
       loc := ⟨CE.«a161», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "El legislador (la ley)",
+          kind := .power,
+          who := "El Tribunal Constitucional",
           what := "Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca.",
           refs := [⟨CE.«a53», "", none⟩],
           quote := "b) Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca."
@@ -7434,10 +7899,11 @@ noncomputable def cov_a161 : Coverage := {
     },
     {
       loc := ⟨CE.«a161», "1/c", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Tribunal Constitucional",
           what := "De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí.",
           quote := "c) De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí."
         }
@@ -7445,10 +7911,11 @@ noncomputable def cov_a161 : Coverage := {
     },
     {
       loc := ⟨CE.«a161», "1/d", some 4⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "El Tribunal Constitucional",
           what := "De las demás materias que le atribuyan la Constitución o las leyes orgánicas.",
           quote := "d) De las demás materias que le atribuyan la Constitución o las leyes orgánicas."
         }
@@ -7456,6 +7923,7 @@ noncomputable def cov_a161 : Coverage := {
     },
     {
       loc := ⟨CE.«a161», "2", some 5⟩,
+      basis := .auto,
       rules := [
         {
           kind := .duty,
@@ -7477,10 +7945,11 @@ noncomputable def cov_a162 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a162», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "Están legitimados:",
           quote := "1. Están legitimados:"
         }
@@ -7488,10 +7957,11 @@ noncomputable def cov_a162 : Coverage := {
     },
     {
       loc := ⟨CE.«a162», "1/a", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "El Presidente del Gobierno",
           what := "Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comu...",
           quote := "a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas."
         }
@@ -7499,9 +7969,10 @@ noncomputable def cov_a162 : Coverage := {
     },
     {
       loc := ⟨CE.«a162», "1/b", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .right,
           who := "Todas las personas",
           what := "Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.",
           quote := "b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal."
@@ -7510,9 +7981,10 @@ noncomputable def cov_a162 : Coverage := {
     },
     {
       loc := ⟨CE.«a162», "2", some 3⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "En los demás casos, la ley orgánica determinará las personas y órganos legitimados.",
           quote := "2. En los demás casos, la ley orgánica determinará las personas y órganos legitimados."
@@ -7531,10 +8003,11 @@ noncomputable def cov_a163 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a163», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
-          who := "El legislador (la ley)",
+          who := "El Tribunal Constitucional",
           what := "Cuando un órgano judicial considere, en algún proceso, que una norma con rango de ley, aplicable al caso, de cuya validez dependa el fallo, pueda ser contraria a la Constitución...",
           cond := ["Cuando un órgano judicial considere"],
           quote := "Cuando un órgano judicial considere, en algún proceso, que una norma con rango de ley, aplicable al caso, de cuya validez dependa el fallo, pueda ser contraria a la Constitución, planteará la cuestión ante el Tribunal Constitucional en los supuestos, en la forma y con los efectos que establezca la ley, que en ningún caso serán suspensivos."
@@ -7553,10 +8026,11 @@ noncomputable def cov_a164 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a164», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .effect,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "Las sentencias del Tribunal Constitucional se publicarán en el boletín oficial del Estado con los votos particulares, si los hubiere. Tienen el valor de cosa juzgada a partir de...",
           quote := "1. Las sentencias del Tribunal Constitucional se publicarán en el boletín oficial del Estado con los votos particulares, si los hubiere. Tienen el valor de cosa juzgada a partir del día siguiente de su publicación y no cabe recurso alguno contra ellas. Las que declaren la inconstitucionalidad de una ley o de una norma con fuerza de ley y todas las que no se limiten a la estimación subjetiva de un derecho, tienen plenos efectos frente a todos."
         }
@@ -7564,9 +8038,10 @@ noncomputable def cov_a164 : Coverage := {
     },
     {
       loc := ⟨CE.«a164», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
+          kind := .effect,
           who := "El legislador (la ley)",
           what := "Salvo que en el fallo se disponga otra cosa, subsistirá la vigencia de la ley en la parte no afectada por la inconstitucionalidad.",
           exc := ["Salvo que en el fallo se disponga otra cosa, subsistirá la vigencia de la ley en la parte no afe"],
@@ -7586,9 +8061,10 @@ noncomputable def cov_a165 : Coverage := {
   items := [
     {
       loc := ⟨CE.«a165», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
+          kind := .competence,
           who := "Cortes Generales (ley orgánica)",
           what := "Una ley orgánica regulará el funcionamiento del Tribunal Constitucional, el estatuto de sus miembros, el procedimiento ante el mismo y las condiciones para el ejercicio de las a...",
           quote := "Una ley orgánica regulará el funcionamiento del Tribunal Constitucional, el estatuto de sus miembros, el procedimiento ante el mismo y las condiciones para el ejercicio de las acciones."
@@ -7751,16 +8227,17 @@ noncomputable def cov_da1 : Coverage := {
   items := [
     {
       loc := ⟨CE.«da1», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .right,
+          who := "",
           what := "La Constitución ampara y respeta los derechos históricos de los territorios forales.",
           quote := "La Constitución ampara y respeta los derechos históricos de los territorios forales."
         },
         {
           kind := .other,
-          who := "Constitución Española",
+          who := "Los Estatutos de Autonomía",
           what := "La actualización general de dicho régimen foral se llevará a cabo, en su caso, en el marco de la Constitución y de los Estatutos de Autonomía.",
           quote := "La actualización general de dicho régimen foral se llevará a cabo, en su caso, en el marco de la Constitución y de los Estatutos de Autonomía."
         }
@@ -7778,10 +8255,11 @@ noncomputable def cov_da2 : Coverage := {
   items := [
     {
       loc := ⟨CE.«da2», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "La declaración de mayoría de edad contenida en el artículo 12 de esta Constitución no perjudica las situaciones amparadas por los derechos forales en el ámbito del Derecho privado.",
           refs := [⟨CE.«a12», "", none⟩],
           quote := "La declaración de mayoría de edad contenida en el artículo 12 de esta Constitución no perjudica las situaciones amparadas por los derechos forales en el ámbito del Derecho privado."
@@ -7800,10 +8278,11 @@ noncomputable def cov_da3 : Coverage := {
   items := [
     {
       loc := ⟨CE.«da3», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .duty,
+          who := "",
           what := "La modificación del régimen económico y fiscal del archipiélago canario requerirá informe previo de la Comunidad Autónoma o, en su caso, del órgano provisional autonómico.",
           quote := "La modificación del régimen económico y fiscal del archipiélago canario requerirá informe previo de la Comunidad Autónoma o, en su caso, del órgano provisional autonómico."
         }
@@ -7821,10 +8300,11 @@ noncomputable def cov_da4 : Coverage := {
   items := [
     {
       loc := ⟨CE.«da4», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Cortes Generales (ley orgánica)",
+          who := "Las Comunidades Autónomas",
           what := "En las Comunidades Autónomas donde tengan su sede más de una Audiencia Territorial, los Estatutos de Autonomía respectivos podrán mantener las existentes, distribuyendo las comp...",
           quote := "En las Comunidades Autónomas donde tengan su sede más de una Audiencia Territorial, los Estatutos de Autonomía respectivos podrán mantener las existentes, distribuyendo las competencias entre ellas, siempre de conformidad con lo previsto en la ley orgánica del poder judicial y dentro de la unidad e independencia de éste."
         }
@@ -7842,10 +8322,11 @@ noncomputable def cov_dt1 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt1», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "En los territorios dotados de un régimen provisional de autonomía, sus órganos colegiados superiores, mediante acuerdo adoptado por la mayoría absoluta de sus miembros, podrán s...",
           amt := "mayoría absoluta",
           refs := [⟨CE.«a143», "2", some 1⟩],
@@ -7865,10 +8346,11 @@ noncomputable def cov_dt2 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt2», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Los territorios que en el pasado hubiesen plebiscitado afirmativamente proyectos de Estatuto de autonomía y cuenten, al tiempo de promulgarse esta Constitución, con regímenes pr...",
           cond := ["cuando así lo acordaren"],
           amt := "mayoría absoluta",
@@ -7889,10 +8371,11 @@ noncomputable def cov_dt3 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt3», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .definition,
-          who := "Constitución Española",
+          who := "Todas las personas",
           what := "La iniciativa del proceso autonómico por parte de las Corporaciones locales o de sus miembros, prevista en el apartado 2 del artículo 143, se entiende diferida, con todos sus ef...",
           refs := [⟨CE.«a143», "2", some 1⟩],
           quote := "La iniciativa del proceso autonómico por parte de las Corporaciones locales o de sus miembros, prevista en el apartado 2 del artículo 143, se entiende diferida, con todos sus efectos, hasta la celebración de las primeras elecciones locales una vez vigente la Constitución."
@@ -7911,10 +8394,11 @@ noncomputable def cov_dt4 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt4», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .power,
+          who := "",
           what := "En el caso de Navarra, y a efectos de su incorporación al Consejo General Vasco o al régimen autonómico vasco que le sustituya, en lugar de lo que establece el artículo 143 de l...",
           refs := [⟨CE.«a143», "", none⟩],
           quote := "1. En el caso de Navarra, y a efectos de su incorporación al Consejo General Vasco o al régimen autonómico vasco que le sustituya, en lugar de lo que establece el artículo 143 de la Constitución, la iniciativa corresponde al Órgano Foral competente, el cual adoptará su decisión por mayoría de los miembros que lo componen. Para la validez de dicha iniciativa será preciso, además, que la decisión del Órgano Foral competente sea ratificada por referéndum expresamente convocado al efecto, y aprobado por mayoría de los votos válidos emitidos."
@@ -7923,10 +8407,11 @@ noncomputable def cov_dt4 : Coverage := {
     },
     {
       loc := ⟨CE.«dt4», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Si la iniciativa no prosperase, solamente se podrá reproducir la misma en distinto período del mandato del Órgano Foral competente, y en todo caso, cuando haya transcurrido el p...",
           cond := ["cuando haya transcurrido el plazo mínimo que establece el artículo 143"],
           refs := [⟨CE.«a143», "", none⟩],
@@ -7946,10 +8431,11 @@ noncomputable def cov_dt5 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt5», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .permission,
-          who := "Cortes Generales (ley orgánica)",
+          who := "Las Cortes Generales",
           what := "Las ciudades de Ceuta y Melilla podrán constituirse en Comunidades Autónomas si así lo deciden sus respectivos Ayuntamientos, mediante acuerdo adoptado por la mayoría absoluta d...",
           amt := "mayoría absoluta",
           refs := [⟨CE.«a144», "", none⟩],
@@ -7969,10 +8455,11 @@ noncomputable def cov_dt6 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt6», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .procedure,
-          who := "Constitución Española",
+          who := "",
           what := "Cuando se remitieran a la Comisión Constitucional del Congreso varios proyectos de Estatuto, se dictaminarán por el orden de entrada en aquélla, y el plazo de dos meses a que se...",
           cond := ["Cuando se remitieran a la Comisión Constitucional del Congreso varios proyectos de Esta"],
           refs := [⟨CE.«a151», "", none⟩],
@@ -7992,10 +8479,11 @@ noncomputable def cov_dt7 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt7», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "Los organismos provisionales autonómicos se considerarán disueltos en los siguientes casos:",
           quote := "Los organismos provisionales autonómicos se considerarán disueltos en los siguientes casos:"
         }
@@ -8003,10 +8491,11 @@ noncomputable def cov_dt7 : Coverage := {
     },
     {
       loc := ⟨CE.«dt7», "a", some 0⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "Los Estatutos de Autonomía",
           what := "Una vez constituidos los órganos que establezcan los Estatutos de Autonomía aprobados conforme a esta Constitución.",
           quote := "a) Una vez constituidos los órganos que establezcan los Estatutos de Autonomía aprobados conforme a esta Constitución."
         }
@@ -8014,10 +8503,11 @@ noncomputable def cov_dt7 : Coverage := {
     },
     {
       loc := ⟨CE.«dt7», "b", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "En el supuesto de que la iniciativa del proceso autonómico no llegara a prosperar por no cumplir los requisitos previstos en el artículo 143.",
           refs := [⟨CE.«a143», "", none⟩],
           quote := "b) En el supuesto de que la iniciativa del proceso autonómico no llegara a prosperar por no cumplir los requisitos previstos en el artículo 143."
@@ -8026,10 +8516,11 @@ noncomputable def cov_dt7 : Coverage := {
     },
     {
       loc := ⟨CE.«dt7», "c", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "Si el organismo no hubiera ejercido el derecho que le reconoce la disposición transitoria primera en el plazo de tres años.",
           when := "en el plazo de tres años",
           quote := "c) Si el organismo no hubiera ejercido el derecho que le reconoce la disposición transitoria primera en el plazo de tres años."
@@ -8048,6 +8539,7 @@ noncomputable def cov_dt8 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt8», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .other,
@@ -8059,17 +8551,18 @@ noncomputable def cov_dt8 : Coverage := {
     },
     {
       loc := ⟨CE.«dt8», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .effect,
+          who := "",
           what := "A los efectos de lo establecido en el artículo 99, la promulgación de la Constitución se considerará como supuesto constitucional en el que procede su aplicación. A tal efecto,...",
           refs := [⟨CE.«a99», "", none⟩],
           quote := "2. A los efectos de lo establecido en el artículo 99, la promulgación de la Constitución se considerará como supuesto constitucional en el que procede su aplicación. A tal efecto, a partir de la citada promulgación se abrirá un período de treinta días para la aplicación de lo dispuesto en dicho artículo."
         },
         {
           kind := .permission,
-          who := "Constitución Española",
+          who := "",
           what := "Durante este período, el actual Presidente del Gobierno, que asumirá las funciones y competencias que para dicho cargo establece la Constitución, podrá optar por utilizar la fac...",
           refs := [⟨CE.«a101», "2", some 1⟩, ⟨CE.«a115», "", none⟩, ⟨CE.«a99», "", none⟩],
           quote := "Durante este período, el actual Presidente del Gobierno, que asumirá las funciones y competencias que para dicho cargo establece la Constitución, podrá optar por utilizar la facultad que le reconoce el artículo 115 o dar paso, mediante la dimisión, a la aplicación de lo establecido en el artículo 99, quedando en este último caso en la situación prevista en el apartado 2 del artículo 101."
@@ -8078,10 +8571,11 @@ noncomputable def cov_dt8 : Coverage := {
     },
     {
       loc := ⟨CE.«dt8», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .other,
-          who := "Constitución Española",
+          kind := .procedure,
+          who := "",
           what := "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación en las...",
           cond := ["En caso de disolución"],
           refs := [⟨CE.«a70», "1", some 0⟩, ⟨CE.«a68», "", none⟩, ⟨CE.«a69», "", none⟩, ⟨CE.«a115», "", none⟩],
@@ -8101,10 +8595,11 @@ noncomputable def cov_dt9 : Coverage := {
   items := [
     {
       loc := ⟨CE.«dt9», "", none⟩,
+      basis := .auto,
       rules := [
         {
-          kind := .procedure,
-          who := "Constitución Española",
+          kind := .definition,
+          who := "Los miembros del Tribunal Constitucional",
           what := "A los tres años de la elección por vez primera de los miembros del Tribunal Constitucional se procederá por sorteo para la designación de un grupo de cuatro miembros de la misma...",
           refs := [⟨CE.«a159», "", none⟩],
           quote := "A los tres años de la elección por vez primera de los miembros del Tribunal Constitucional se procederá por sorteo para la designación de un grupo de cuatro miembros de la misma procedencia electiva que haya de cesar y renovarse. A estos solos efectos se entenderán agrupados como miembros de la misma procedencia a los dos designados a propuesta del Gobierno y a los dos que proceden de la formulada por el Consejo General del Poder Judicial. Del mismo modo se procederá transcurridos otros tres años entre los dos grupos no afectados por el sorteo anterior. A partir de entonces se estará a lo establecido en el número 3 del artículo 159."
@@ -8123,10 +8618,11 @@ noncomputable def cov_dd : Coverage := {
   items := [
     {
       loc := ⟨CE.«dd», "1", some 0⟩,
+      basis := .auto,
       rules := [
         {
           kind := .effect,
-          who := "Cortes Generales (ley orgánica)",
+          who := "El legislador (la ley)",
           what := "Queda derogada la Ley 1/1977, de 4 de enero, para la Reforma Política, así como, en tanto en cuanto no estuvieran ya derogadas por la anteriormente mencionada Ley, la de Princip...",
           quote := "1. Queda derogada la Ley 1/1977, de 4 de enero, para la Reforma Política, así como, en tanto en cuanto no estuvieran ya derogadas por la anteriormente mencionada Ley, la de Principios del Movimiento Nacional, de 17 de mayo de 1958; el Fuero de los Españoles, de 17 de julio de 1945; el del Trabajo, de 9 de marzo de 1938; la Ley Constitutiva de las Cortes, de 17 de julio de 1942; la Ley de Sucesión en la Jefatura del Estado, de 26 de julio de 1947, todas ellas modificadas por la Ley Orgánica del Estado, de 10 de enero de 1967, y en los mismos términos esta última y la de Referéndum Nacional de 22 de octubre de 1945."
         }
@@ -8134,6 +8630,7 @@ noncomputable def cov_dd : Coverage := {
     },
     {
       loc := ⟨CE.«dd», "2", some 1⟩,
+      basis := .auto,
       rules := [
         {
           kind := .effect,
@@ -8151,10 +8648,11 @@ noncomputable def cov_dd : Coverage := {
     },
     {
       loc := ⟨CE.«dd», "3", some 2⟩,
+      basis := .auto,
       rules := [
         {
           kind := .effect,
-          who := "Constitución Española",
+          who := "",
           what := "Asimismo quedan derogadas cuantas disposiciones se opongan a lo establecido en esta Constitución.",
           quote := "3. Asimismo quedan derogadas cuantas disposiciones se opongan a lo establecido en esta Constitución."
         }
@@ -8172,10 +8670,11 @@ noncomputable def cov_df : Coverage := {
   items := [
     {
       loc := ⟨CE.«df», "", none⟩,
+      basis := .auto,
       rules := [
         {
           kind := .effect,
-          who := "Constitución Española",
+          who := "",
           what := "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado. Se publicará también en las demás lenguas de España.",
           quote := "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado. Se publicará también en las demás lenguas de España."
         }
@@ -8239,6 +8738,17 @@ theorem allCoverages_ok : allCoverages.all Coverage.ok = true := by
 
 theorem allCoverages_complete : allCoverages.all Coverage.complete = true := by
   simp only [allCoverages, List.all_append, Bool.and_true, coverages_0_complete, coverages_1_complete, coverages_2_complete, coverages_3_complete, coverages_4_complete, coverages_5_complete, coverages_6_complete]
+
+/-- Items are exactly each provision's own text plus every official subdivision, in order. -/
+theorem allCoverages_spans : allCoverages.all Coverage.spans = true := by decide +kernel
+
+/-- Read items carry rules; unread items carry none. -/
+theorem allCoverages_honest : allCoverages.all Coverage.honest = true := by decide +kernel
+
+/-- Items whose rules a person wrote, items the keyword classifier wrote, and unread items. -/
+theorem allCoverages_basis : Coverage.countItems allCoverages .curated = 43 ∧
+    Coverage.countItems allCoverages .auto = 499 ∧
+    Coverage.countUnread allCoverages = 0 := by decide +kernel
 
 theorem allCoverages_match_ce :
     allCoverages.map (fun c => c.sec.id) = CE.all.map (fun s => s.id) := by decide +kernel

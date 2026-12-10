@@ -91,11 +91,16 @@ def generate(code: str) -> tuple[str, Stats]:
                 st.refs += len(n.get("refs", []))
                 kinds[n["kind"]] += 1
             idx = "none" if b.idx is None else f"some {b.idx}"
-            norms = ",\n".join(format_norm_lean(locs, n) for n in b.norms)
+            extra = {"curated": "", "auto": "      basis := .auto,\n", "unread": "      read := false,\n"}[b.basis]
+            if b.norms:
+                norms = ",\n".join(format_norm_lean(locs, n) for n in b.norms)
+                rules_txt = f"      rules := [\n{norms}\n      ]\n"
+            else:
+                rules_txt = "      rules := []\n"
             blocks.append(
                 f"    {{\n"
                 f"      loc := ⟨{sec}, {lean_str(b.path)}, {idx}⟩,\n"
-                f"      rules := [\n{norms}\n      ]\n"
+                f"{extra}{rules_txt}"
                 f"    }}"
             )
         body.append(",\n".join(blocks))
@@ -134,6 +139,17 @@ def generate(code: str) -> tuple[str, Stats]:
         "",
         "theorem allCoverages_complete : allCoverages.all Coverage.complete = true := by",
         f"  simp only [allCoverages, List.all_append, Bool.and_true, {', '.join(c + '_complete' for c in chunks)}]",
+        "",
+        "/-- Items are exactly each provision's own text plus every official subdivision, in order. -/",
+        "theorem allCoverages_spans : allCoverages.all Coverage.spans = true := by decide +kernel",
+        "",
+        "/-- Read items carry rules; unread items carry none. -/",
+        "theorem allCoverages_honest : allCoverages.all Coverage.honest = true := by decide +kernel",
+        "",
+        "/-- Items whose rules a person wrote, items the keyword classifier wrote, and unread items. -/",
+        f"theorem allCoverages_basis : Coverage.countItems allCoverages .curated = {st.by_basis['curated']} ∧",
+        f"    Coverage.countItems allCoverages .auto = {st.by_basis['auto']} ∧",
+        f"    Coverage.countUnread allCoverages = {st.by_basis['unread']} := by decide +kernel",
         "",
         f"theorem allCoverages_match_{code.lower()} :",
         f"    allCoverages.map (fun c => c.sec.id) = {locs.sec_term(code, law['provision_order'][0]).rsplit('.', 1)[0]}.all.map (fun s => s.id) := by decide +kernel",
