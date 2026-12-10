@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline check of the generated rules modules against the parsed BOE text.
 
-Usage: python3 tools/rules_check.py [EsLaw/Rules/<CODE>.lean ...]   (default: all)
+Usage: python3 tools/rules_check.py [EsLaw/Rules/<CODE>.lean ...]   (default: one per rules/*.json)
 
 Lean's `Sec` carries no text, so the kernel cannot check that a `Norm.quote` is BOE text.
 This script closes that gap. It parses the *generated Lean file* (not the generator's data) and
@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from rules_lib import OUT_DIR, load_law, provision_items  # noqa: E402
+from rules_lib import OUT_DIR, RULES_DIR, load_law, provision_items  # noqa: E402
 
 COV_RE = re.compile(r"^noncomputable def cov_(\S+) : Coverage := \{$")
 SEC_RE = re.compile(r"^  sec := (?:\S+\.)?«([^»]+)»,$")
@@ -125,7 +125,8 @@ def check_module(code: str, text: str) -> tuple[list[str], dict]:
 
 
 def main(argv: list[str]) -> int:
-    files = [Path(a) for a in argv] or sorted(OUT_DIR.glob("*.lean"))
+    # Default: every generated module, i.e. every `rules/<CODE>.json` (Theorems.lean is hand-written).
+    files = [Path(a) for a in argv] or [OUT_DIR / f"{p.stem}.lean" for p in sorted(RULES_DIR.glob("*.json"))]
     bad = 0
     for f in files:
         errs, st = check_module(f.stem, f.read_text(encoding="utf-8"))

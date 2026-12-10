@@ -32,5 +32,7 @@ import EsLaw.Laws.RIRPF
 import EsLaw.Laws.RIS
 import EsLaw.Laws.RIVA
 import EsLaw.Rules.CE
+import EsLaw.Rules.LGob
+import EsLaw.Rules.Theorems
 import EsLaw.Refs
 import EsLaw.Faults

@@ -37,10 +37,16 @@ def auto_norms(law: dict, key: str, it) -> list[dict]:
 
 def build_provision(law: dict, key: str, spec: dict, policy: str) -> list[Built]:
     prov = law["provisions"][key]
+    items = provision_items(prov)
+    paths = [it.path for it in items]
+    keys: set[str] = set()
     out: list[Built] = []
-    for it in provision_items(prov):
-        if it.path in spec:
-            norms = [curated_norm(law["code"], key, prov, it, s) for s in spec[it.path]]
+    for it in items:
+        # A designation used twice in one provision (BOE numbering fault) is keyed "path@index".
+        k = it.path if paths.count(it.path) == 1 else f"{it.path}@{it.idx}"
+        keys.add(k)
+        if k in spec:
+            norms = [curated_norm(law["code"], key, prov, it, s) for s in spec[k]]
             if not norms:
                 raise ValueError(f"{law['code']}:{key}/{it.path}: curated item with no rules")
             out.append(Built(it.path, it.idx, norms, "curated"))
@@ -48,7 +54,7 @@ def build_provision(law: dict, key: str, spec: dict, policy: str) -> list[Built]
             out.append(Built(it.path, it.idx, auto_norms(law, key, it), "auto"))
         else:
             out.append(Built(it.path, it.idx, [], "unread"))
-    unknown = set(spec) - {it.path for it in provision_items(prov)}
+    unknown = set(spec) - keys
     if unknown:
         raise ValueError(f"{law['code']}:{key}: curated paths not in the text: {sorted(unknown)}")
     return out
