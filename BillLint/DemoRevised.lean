@@ -31,8 +31,8 @@ open EsLaw BillLint BillLint.DemoOriginal
 def revisedBill : LawPatch := [
   -- Artículo primero: modificación de la Ley 39/2015 (LPACAP)
   .replaceText "BOE-A-2015-10565/a30" "7"
-    "La Administración General del Estado y las Administraciones de las Comunidades Autónomas..."
-    "La Administración General del Estado y las Administraciones de las Comunidades Autónomas fijarán el calendario de días inhábiles en sus sedes electrónicas."
+    "La Administración General del Estado y las Administraciones de las Comunidades Autónomas...".toList
+    "La Administración General del Estado y las Administraciones de las Comunidades Autónomas fijarán el calendario de días inhábiles en sus sedes electrónicas.".toList
     "Art. 1.Uno",
   .addSub "BOE-A-2015-10565/a35" "1/j" "Art. 1.Dos",
   .addSub "BOE-A-2015-10565/a53" "3" "Art. 1.Tres",
@@ -45,13 +45,13 @@ def revisedBill : LawPatch := [
     "BOE-A-2000-323/a250" "4"
     "DF 1.Uno",
   .replaceText "BOE-A-2000-323/a135" "1"
-    "Cuando las oficinas judiciales y los sujetos intervinientes en un proceso estén obligados..."
-    "Cuando los escritos se presenten conforme a lo previsto en el artículo 162 de la Ley 1/2000, de 7 de enero..."
+    "Cuando las oficinas judiciales y los sujetos intervinientes en un proceso estén obligados...".toList
+    "Cuando los escritos se presenten conforme a lo previsto en el artículo 162 de la Ley 1/2000, de 7 de enero...".toList
     "Art. 2.Tres",
   -- Artículo tercero: modificación de la Ley Orgánica 10/1995 (CP)
   .replaceText "BOE-A-1995-25444/a80" "1"
-    "Los jueces o tribunales, mediante resolución motivada, podrán dejar en suspenso la ejecución..."
-    "Los jueces o tribunales, mediante resolución motivada, podrán dejar en suspenso la ejecución de las penas privativas de libertad no superiores a dos años."
+    "Los jueces o tribunales, mediante resolución motivada, podrán dejar en suspenso la ejecución...".toList
+    "Los jueces o tribunales, mediante resolución motivada, podrán dejar en suspenso la ejecución de las penas privativas de libertad no superiores a dos años.".toList
     "Art. 3.Uno",
   -- Disposiciones de entrada en vigor armonizadas
   .setEffectiveDate "proyecto" 2027 1 1 "DF 2.1",
@@ -63,9 +63,17 @@ theorem revised_passes :
     lintBill corpusSecs corpusRefs revisedBill = [] := by
   decide +kernel
 
-/-- Todas las referencias cruzadas siguen siendo válidas y vigentes tras aplicar el texto revisado. -/
+/-- Todas las referencias cruzadas siguen siendo válidas y vigentes tras aplicar el texto revisado.
+`liveRefs` vuelve a resolver cada referencia contra los preceptos ya modificados, de modo que el
+enunciado trata del corpus resultante y no de los valores `Sec` anteriores al proyecto. -/
 theorem revised_refs_ok :
-    ((applyPatch corpusSecs corpusRefs revisedBill).refs.map Prod.snd).all Ref.ok = true := by
+    (liveRefs (applyPatch corpusSecs corpusRefs revisedBill)).all Ref.ok = true := by
+  decide +kernel
+
+/-- Contraste: el borrador original sí rompe referencias vivas del corpus resultante, de modo que
+`revised_refs_ok` no es verdadero por construcción. -/
+theorem original_breaks_refs :
+    (liveRefs (applyPatch corpusSecs corpusRefs originalBill)).all Ref.ok = false := by
   decide +kernel
 
 #eval IO.println (formatReport "Proyecto de Ley — Texto revisado" (lintBill evalSecs evalRefs revisedBill))
