@@ -225,7 +225,11 @@ def corpus_levels(catalog_by_id: dict[str, dict[str, Any]], per_law_cites: dict,
         cites = per_law_cites.get(law.code, {})
         l2 = l1 and law.in_scope and not ext_targets and not cites.get("unresolved")
         rules = ROOT / "EsLaw" / "Rules" / f"{law.code}.lean"
-        l3_partial = rules.exists() and "Coverage" in rules.read_text(encoding="utf-8")
+        rules_text = rules.read_text(encoding="utf-8") if rules.exists() else ""
+        has_rules = "Coverage" in rules_text
+        # Items the rules module marks as not yet read, and items classified by heuristic.
+        unread_items = rules_text.count("read := false")
+        auto_items = rules_text.count("basis := .auto")
         l4 = [lib for lib, c in SEMANTIC_LIBS.items() if c["executable"] and law.code in c["models"]]
         l4_linked = [lib for lib in l4 if law.code in lib_imports[lib]]
         l5 = [lib for lib, c in SEMANTIC_LIBS.items() if c["cross_statute"] and law.code in lib_imports[lib]
@@ -240,7 +244,10 @@ def corpus_levels(catalog_by_id: dict[str, dict[str, Any]], per_law_cites: dict,
                 "L0": item is not None,
                 "L1": l1,
                 "L2": l2,
-                "L3": l3_partial,
+                "L3": has_rules and unread_items == 0,
+                "L3_partial": has_rules and unread_items > 0,
+                "L3_unread_items": unread_items,
+                "L3_auto_items": auto_items,
                 "L4_partial_unlinked": [lib for lib in l4 if lib not in l4_linked],
                 "L4": bool(l4_linked),
                 "L5": l5,
@@ -405,6 +412,8 @@ def main() -> int:
         "L1": sum(r["L1"] for r in levels),
         "L2": sum(r["L2"] for r in levels),
         "L3": sum(r["L3"] for r in levels),
+        "L3_partial": sum(r["L3_partial"] for r in levels),
+        "L3_all_curated": sum(r["L3"] and r["L3_auto_items"] == 0 for r in levels),
         "L4": sum(r["L4"] for r in levels),
         "L4_partial_unlinked": sum(bool(r["L4_partial_unlinked"]) for r in levels),
         "L5": sum(bool(r["L5"]) for r in levels),

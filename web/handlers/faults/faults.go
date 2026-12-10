@@ -23,7 +23,7 @@ func readFilters(r *web.Request) map[string]string {
 	}
 }
 
-// Index renders the Inertia Faults Explorer with all 243 corpus faults and
+// Index renders the Inertia Faults Explorer with all corpus faults and
 // initial query-string filters for zero-latency client-side filtering & deep links.
 func Index(r *web.Request) *web.Response {
 	corpus := services.From(r).Corpus

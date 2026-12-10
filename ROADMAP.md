@@ -18,14 +18,14 @@ A law moves up a ladder of levels. Each level has a definition of done that a sc
 | L0 | Catalogued | BOE id, rank, scope, vigencia and update date known | catalog record exists | 12,507 |
 | L1 | Structure | `EsLaw/Laws/<code>.lean` holds every provision as a `Sec` with status and subdivisions; the per-law `Index` and the `size` theorem pass `decide +kernel` | Lean kernel; `tools/audit.sh` | 32 |
 | L2 | References closed | L1, and every numbered statute citation in its in-force text resolves to a law that is itself at L1, so each citation is either a proved `Ref` (`Ref.all_sound`) or a `Fault` | `tools/coverage.py` (zero external and zero unresolved citations) plus Lean kernel | 0 |
-| L3 | Norms | L2, plus `EsLaw/Rules/<code>.lean` where every provision has a `Coverage` value with kernel-proved `Coverage.ok` and `Coverage.complete`, and every `Norm.quote` is verbatim BOE text | Lean kernel; quote check | 1 (CE) |
+| L3 | Norms | `EsLaw/Rules/<code>.lean` where every official subdivision has an item (`Coverage.spans`), no item is unread (`Coverage.honest` with zero `read := false`), cited `Loc`s exist (`Coverage.ok`), and every `Norm.quote` is verbatim BOE text. Each item records its basis: curated or automatic | Lean kernel; `tools/rules_check.py` | 2 (CE, LGob); 1 partial (LOTC) |
 | L4 | Executable semantics | a computable model of a defined scope of the law, which imports the law's L1 module and cites the `Loc` of every rule it implements, with proved properties (bounds, monotonicity, agreement with BOE tables) | Lean kernel; import check | 0 (IRPF partial) |
 | L5 | Cross-statute theorems | kernel-checked theorems whose statements range over `Loc`s of 2 or more laws | Lean kernel; import check | 7 |
 
 Notes on today's counts:
 
-- **L2 is 0 although 4,538 references are proved.** The reference pass proves every citation between corpus laws, and it drops citations to laws outside the corpus. A law with even one citation to an out-of-corpus law does not meet L2. The current corpus has 2,324 resolved statute citations: 1,004 point inside the corpus and 1,320 point to 387 laws outside it. Another 292 do not resolve to the catalog at all.
-- **L3 is the Constitution only**: 184 of 184 preceptos, 571 `Norm` rules (`EsLaw/Rules/CE.lean`).
+- **L2 is 0 although 6,346 references are proved.** The reference pass proves every citation between corpus laws. It cannot prove a citation to a law outside the corpus; it now records each one in `results/external_citations.json` and in the `gaps` section of `results/summary.json`. A law with even one citation to an out-of-corpus law does not meet L2. The current corpus has 2,324 resolved statute citations: 1,004 point inside the corpus and 1,320 point to 387 laws outside it. Another 292 do not resolve to the catalog at all.
+- **L3 is two laws, and only one is curated.** Ley del Gobierno: 34 provisions, 210 items, all curated, 274 rules. Constitution: 184 provisions, 542 items, of which 43 are curated and 499 are classified by a keyword heuristic (measured accuracy on a held-out sample of 40: kind 30, bearer 26). LOTC is partial: 76 of 325 items are curated and 249 are unread. `coverage.py` reports `L3`, `L3_partial` and `L3_all_curated` separately. L3 does not require L2 today; a rule's citation to an out-of-corpus law carries no `Loc`.
 - **L4 is partial.** `TaxCalc` computes IRPF with proved properties, but it does not import `EsLaw.Laws.IRPF`, so its rules are not tied to generated provisions. `coverage.py` reports it as `L4_partial_unlinked`.
 - **L5 counts** the 7 laws imported by `TaxMandate` (CE, CC, CP, LGT, IRPF, RIRPF, IVA). `BillLint` imports several laws but proves facts about a demo bill, so it does not count.
 
@@ -106,7 +106,7 @@ Phases are ordered by legal hierarchy and by citation demand from laws already i
 
 Citation demand (from `citation_demand` in `results/coverage.json`): 387 out-of-corpus laws receive 1,320 mentions. Demand is concentrated: the top 25 targets take 34.1% of mentions, the top 100 take 62.7%, the top 200 take 85.8%. 261 of the 387 targets are cited by a single corpus law. 50 of the targets are agotada.
 
-### Phase 0: Baseline (done in this change)
+### Phase 0: Baseline (done)
 
 - Full catalog fetch with a catch-up pass; `complete: true` recorded.
 - `tools/coverage.py` computes levels, coverage, demand and drift.
@@ -116,7 +116,7 @@ Citation demand (from `citation_demand` in `results/coverage.json`): 387 out-of-
 
 Work:
 
-1. Change the reference pass to emit an explicit record for every citation to a law outside the corpus (target BOE id, provision text, citing `Loc`), instead of dropping it. This makes L2 progress visible per citation, not only per law.
+1. Done: the reference pass records every article citation to a law outside the corpus in `results/external_citations.json` (963 citations to 257 statutes, 105 of them with a BOE id). That file counts only article-level citations ("artículo N de <statute>") and excludes amending provisions; `coverage.py` counts every mention of a numbered statute, which is why its total (1,320 to 387 laws) is higher. Remaining work: reconcile the two counts into one metric, and resolve the 96 numbered statutes that have no BOE id.
 2. Ingest batch 1A as L1, then regenerate refs.
 3. Ingest batch 1B as inactive citation targets, the way `LRJPAC1992` is kept today, so live citations to them become `refToInactive` faults.
 
@@ -222,11 +222,13 @@ All measurements: [docs/coverage-method.md](docs/coverage-method.md#build-measur
 
 ### Measured today
 
+These figures were measured on the corpus before the citation fixes that raised proved references from 4,538 to 6,346, so Refs modules are now larger than the totals below. The per-precepto and per-reference rates still apply.
+
 - Cold `lake build`: 60.9 s wall, 191 jobs, peak child RSS 4,514 MB.
 - One law module compiled alone: `LGob` (34 preceptos) 1.12 s, `CE` (184) 4.08 s, `LGT` (335) 7.84 s, `LOPJ` (790) 17.41 s, `CC` (2,076) 40.08 s and 4,508 MB.
 - Fit over those modules: **0.91 s + 19.1 ms per precepto**, **501 MB + 1.94 MB per precepto**.
 - Generated L1 source: 247.5 bytes per precepto. Refs: 98.5 bytes per reference. L1 `.olean`: 1,329 bytes per precepto.
-- Hub modules: `EsLaw/Faults.lean` (243 faults) takes 11.3 s wall, 20.7 s CPU, 2,371 MB, and imports every law. `EsLaw.lean` imports every module.
+- Hub modules: `EsLaw/Faults.lean` (243 faults when measured; 253 now) takes 11.3 s wall, 20.7 s CPU, 2,371 MB, and imports every law. `EsLaw.lean` imports every module.
 - Cached BOE XML: 53.9 MB for 34 laws. Tracked working tree: 5.3 MB.
 
 ### Extrapolation to the estatal vigente corpus (estimate)
@@ -240,7 +242,7 @@ Assumes the linear fit holds and one module per law. 6,865 laws, about 168,983 p
 | L1 Lean source | 168,983 × 247.5 B | about 42 MB |
 | L1 `.olean` | 168,983 × 1,329 B | about 225 MB |
 | BOE XML cache | 6,834 × 171,191 B + 53.9 MB | about 1.2 GB |
-| Faults (if density stays 243 per 9,931 preceptos) | 168,983 × 243 / 9,931 | about 4,100 faults |
+| Faults (if density stays 253 per 9,931 preceptos) | 168,983 × 253 / 9,931 | about 4,300 faults |
 
 Two thirds of the CPU estimate (6,247 of 9,475 s) is per-module fixed cost, so many small laws cost more than their size suggests. Adding autonómico vigente adds about 6,500 CPU s (3,180 × 0.91 + 186,889 × 0.0191).
 
@@ -275,10 +277,10 @@ Plan:
 
 ## 6. Semantic layer strategy
 
-L3 and L4 do not scale by hand. The CE took 571 hand-curated `Norm`s for 184 preceptos. At that rate the estatal vigente corpus would need on the order of 500,000 rules (168,983 × 571 / 184, estimate).
+L3 and L4 do not scale by hand. The CE has 571 `Norm`s for 184 preceptos, and only 57 of them are hand-curated; the other 514 come from a keyword classifier. At that density the estatal vigente corpus would need on the order of 500,000 rules (168,983 × 571 / 184, estimate).
 
 1. **Deterministic extraction first.** Deadlines ("en el plazo de diez días"), amounts, percentages, actor phrases ("la Administración tributaria", "el contribuyente"), and modal verbs ("deberá", "podrá", "queda prohibido") are regular in Spanish statutory drafting. A pattern extractor proposes `Norm` skeletons with `kind`, `when`, `amt`, `who`.
-2. **LLM-assisted drafting under kernel checks.** A model may draft `Norm`s, but generated modules only keep a rule if (a) `quote` is a verbatim substring of the BOE text of its `Loc` (checked by the generator, as for the CE today), (b) every `refs` entry is a valid `Loc` (`Coverage.ok`), and (c) every worded subdivision has an item (`Coverage.complete`). The kernel then proves coverage. Fidelity of meaning is still a reading claim.
+2. **LLM-assisted drafting under kernel checks.** A model may draft `Norm`s, but generated modules only keep a rule if (a) `quote` is a verbatim substring of the BOE text of its `Loc` (checked by `tools/rules_check.py` on the generated module), (b) every `refs` entry is a valid `Loc` (`Coverage.ok`), (c) every official subdivision has an item (`Coverage.spans`), and (d) the item is marked with its basis, so drafted rules are never counted as curated. The kernel then proves coverage. Fidelity of meaning is still a reading claim.
 3. **Human legal review.** Each L3 law needs a review by someone with Spanish legal training. Review records go in the repo next to the rules, with reviewer and snapshot id. Reading-based claims are labelled as readings, never as proved, and need a second reading, as in lean-us-law.
 4. **Where executable semantics pay off first.** Domains with numbers, dates and closed formulas, where a wrong reading has a measurable cost and tests exist in official tables:
    - tax (IRPF already started; IVA rates and IS next), because the BOE publishes scales and the AEAT publishes worked examples;
@@ -305,16 +307,19 @@ Review rules:
 
 What CI must enforce:
 
-1. `lake build` and `tools/audit.sh` (no `sorry`, no `native_decide`, no custom axioms).
-2. Regenerating from the pinned snapshot gives byte-identical generated files.
+1. `lake build` and `tools/audit.sh` (every declaration: no `sorry`, no `native_decide`, no axiom beyond `propext`, `Classical.choice`, `Quot.sound`). In CI today.
+2. Regenerating from the pinned snapshot gives byte-identical generated files (`tools/pipeline.sh --check`). In CI today.
 3. `python3 tools/coverage.py --allow-partial` runs, and level counts in `results/coverage.json` never decrease without a note in the PR.
-4. Generated modules carry BOE id, update date and attribution.
+4. Generated modules carry BOE id, update date and attribution. Done in the generator; covered by step 2.
+5. Quotes and hand-written figures match the BOE text: `tools/rules_check.py`, `tools/taxcalc_ground.py`, `tools/audit_grounding.py`. In CI today.
+
+Step 3 is not in CI yet: `coverage.py` needs the full catalog, which is fetched from the BOE and is not pinned.
 
 ## 8. Relation to lean-us-law
 
 `lexifina/lean-us-law` is CC0-1.0 and describes itself as "US federal and state law in force, in Lean 4 · Part of global law". This project adapted its kernel design (`Sec`, `Loc`, `Ref`, `Norm`, `Coverage`, `Fault`) for Spanish structure and statuses. Conventions worth adopting:
 
-- a `REPRODUCE.md` that rebuilds every generated layer from official sources;
+- a `REPRODUCE.md` that rebuilds every generated layer from official sources (here: `tools/pipeline.sh` and the pinned snapshot, described in `CONTRIBUTING.md`);
 - a `tests/` directory with mechanical test results for the build (proof mutations, quote fidelity, broken references) and for the law;
 - fault labels proved, mechanical, reading, with second reading for reading faults;
 - `results/SCHEMA.md` and multi-format exports;
@@ -345,7 +350,7 @@ Non-goals and claims the project will not make:
 
 Este proyecto formaliza legislación española en Lean 4 a partir de los datos abiertos del BOE. El catálogo de legislación consolidada contiene **12.507 normas** (8.878 estatales, 3.629 autonómicas; 10.045 con vigencia no agotada). El corpus actual tiene **32 normas**, el 0,45% de las 6.865 normas estatales vigentes, pero cerca del 5,9% de sus preceptos (estimación: unos 169.000 preceptos estatales vigentes).
 
-Niveles de formalización, comprobables por máquina: L0 catalogada (12.507), L1 estructura verificada por el kernel (32), L2 referencias cerradas (0: las 32 citan normas fuera del corpus), L3 normas hohfeldianas con cobertura completa (1, la Constitución), L4 semántica ejecutable enlazada (0; IRPF parcial), L5 teoremas entre leyes (7).
+Niveles de formalización, comprobables por máquina: L0 catalogada (12.507), L1 estructura verificada por el kernel (32), L2 referencias cerradas (0: las 32 citan normas fuera del corpus), L3 normas hohfeldianas con cobertura completa (2: la Constitución, en su mayor parte clasificada automáticamente, y la Ley del Gobierno, revisada a mano; la LOTC está a medias), L4 semántica ejecutable enlazada (0; IRPF parcial), L5 teoremas entre leyes (7).
 
 Fases: 0) línea base (hecha); 1) cerrar las referencias del corpus actual con las 32 normas más citadas; 2) todas las leyes orgánicas y reales decretos legislativos; 3) toda la legislación estatal con rango de ley y tratados; 4) reglamentos estatales; 5) normas autonómicas del catálogo del BOE; 6) fuentes fuera del catálogo tras verificar sus condiciones de reutilización.
 

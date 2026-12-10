@@ -41,7 +41,7 @@ Caveat on precepto counts. `tipo="precepto"` blocks in the 32 corpus texts total
 | L0 | BOE id present in the catalog |
 | L1 | `EsLaw/<module>.lean` exists and contains `by decide +kernel` |
 | L2 | L1, in scope, zero citations to catalog laws outside the corpus, zero unresolved citations |
-| L3 | `EsLaw/Rules/<code>.lean` exists and uses `Coverage` |
+| L3 | `EsLaw/Rules/<code>.lean` exists, uses `Coverage`, and has no `read := false` item. `L3_partial` when it has unread items; `L3_all_curated` when it also has no `basis := .auto` item |
 | L4 | a library flagged `executable` models the law and imports its L1 module |
 | L5 | a library flagged `cross_statute` imports the law's L1 module, imports at least 2 law modules, and has theorems |
 
