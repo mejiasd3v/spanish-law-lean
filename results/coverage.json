@@ -1,0 +1,2096 @@
+{
+ "generated_at": "2026-12-10T22:49:24Z",
+ "generator": "tools/coverage.py",
+ "catalog": {
+  "source": "https://www.boe.es/datosabiertos/api/legislacion-consolidada",
+  "fetched_at": "2026-12-10T22:42:37Z",
+  "complete": true,
+  "count": 12507,
+  "max_fecha_actualizacion": "20261210T125622Z"
+ },
+ "universe": {
+  "total": 12507,
+  "by_ambito": {
+   "Autonómico": {
+    "total": 3629,
+    "vigente": 3180,
+    "agotada": 449
+   },
+   "Estatal": {
+    "total": 8878,
+    "vigente": 6865,
+    "agotada": 2013
+   }
+  },
+  "by_vigencia": {
+   "vigente": 10045,
+   "agotada": 2462
+  },
+  "by_estado_consolidacion": {
+   "Finalizado": 12409,
+   "Desactualizado": 98
+  },
+  "by_decade": {
+   "1830s": {
+    "Estatal": 1
+   },
+   "1850s": {
+    "Estatal": 3
+   },
+   "1860s": {
+    "Estatal": 3
+   },
+   "1870s": {
+    "Estatal": 1
+   },
+   "1880s": {
+    "Estatal": 5
+   },
+   "1890s": {
+    "Estatal": 2
+   },
+   "1900s": {
+    "Estatal": 4
+   },
+   "1910s": {
+    "Estatal": 10
+   },
+   "1920s": {
+    "Estatal": 4
+   },
+   "1930s": {
+    "Estatal": 6
+   },
+   "1940s": {
+    "Estatal": 21
+   },
+   "1950s": {
+    "Estatal": 35
+   },
+   "1960s": {
+    "Estatal": 99
+   },
+   "1970s": {
+    "Estatal": 323
+   },
+   "1980s": {
+    "Estatal": 748,
+    "Autonómico": 275
+   },
+   "1990s": {
+    "Autonómico": 553,
+    "Estatal": 1108
+   },
+   "2000s": {
+    "Autonómico": 1069,
+    "Estatal": 1951
+   },
+   "2010s": {
+    "Autonómico": 1038,
+    "Estatal": 2505
+   },
+   "2020s": {
+    "Autonómico": 694,
+    "Estatal": 2049
+   }
+  },
+  "by_rango": {
+   "Ley": {
+    "total": 3817,
+    "autonomico": 2958,
+    "vigente": 3414,
+    "estatal": 859,
+    "estatal_vigente": 768,
+    "agotada": 403
+   },
+   "Real Decreto": {
+    "total": 3551,
+    "estatal": 3551,
+    "vigente": 2738,
+    "estatal_vigente": 2738,
+    "agotada": 813
+   },
+   "Orden": {
+    "total": 2424,
+    "estatal": 2424,
+    "vigente": 1735,
+    "estatal_vigente": 1735,
+    "agotada": 689
+   },
+   "Resolución": {
+    "total": 844,
+    "estatal": 814,
+    "vigente": 555,
+    "estatal_vigente": 552,
+    "agotada": 289,
+    "autonomico": 30
+   },
+   "Real Decreto-ley": {
+    "total": 322,
+    "estatal": 322,
+    "vigente": 270,
+    "estatal_vigente": 270,
+    "agotada": 52
+   },
+   "Decreto-ley": {
+    "total": 290,
+    "autonomico": 288,
+    "agotada": 63,
+    "vigente": 227,
+    "estatal": 2,
+    "estatal_vigente": 2
+   },
+   "Acuerdo Internacional": {
+    "total": 254,
+    "estatal": 254,
+    "vigente": 240,
+    "estatal_vigente": 240,
+    "agotada": 14
+   },
+   "Ley Foral": {
+    "total": 208,
+    "autonomico": 208,
+    "vigente": 181,
+    "agotada": 27
+   },
+   "Ley Orgánica": {
+    "total": 184,
+    "estatal": 184,
+    "vigente": 175,
+    "estatal_vigente": 175,
+    "agotada": 9
+   },
+   "Circular": {
+    "total": 145,
+    "estatal": 145,
+    "vigente": 118,
+    "estatal_vigente": 118,
+    "agotada": 27
+   },
+   "Decreto": {
+    "total": 123,
+    "estatal": 123,
+    "vigente": 107,
+    "estatal_vigente": 107,
+    "agotada": 16
+   },
+   "Instrucción": {
+    "total": 123,
+    "estatal": 123,
+    "vigente": 101,
+    "estatal_vigente": 101,
+    "agotada": 22
+   },
+   "Decreto Legislativo": {
+    "total": 118,
+    "autonomico": 118,
+    "vigente": 101,
+    "agotada": 17
+   },
+   "Real Decreto Legislativo": {
+    "total": 44,
+    "estatal": 44,
+    "vigente": 32,
+    "estatal_vigente": 32,
+    "agotada": 12
+   },
+   "Acuerdo": {
+    "total": 31,
+    "autonomico": 1,
+    "agotada": 7,
+    "estatal": 30,
+    "vigente": 24,
+    "estatal_vigente": 24
+   },
+   "Decreto-ley Foral": {
+    "total": 16,
+    "autonomico": 16,
+    "vigente": 14,
+    "agotada": 2
+   },
+   "Decreto Foral Legislativo": {
+    "total": 10,
+    "autonomico": 10,
+    "vigente": 10
+   },
+   "Reglamento": {
+    "total": 2,
+    "estatal": 2,
+    "vigente": 2,
+    "estatal_vigente": 2
+   },
+   "Constitución": {
+    "total": 1,
+    "estatal": 1,
+    "vigente": 1,
+    "estatal_vigente": 1
+   }
+  },
+  "autonomico_by_departamento": {
+   "Comunidad Autónoma de Cataluña": {
+    "vigente": 330,
+    "agotada": 51
+   },
+   "Comunidad Autónoma de Aragón": {
+    "vigente": 233,
+    "agotada": 31
+   },
+   "Comunidad Autónoma de Andalucía": {
+    "vigente": 216,
+    "agotada": 27
+   },
+   "Comunidad Foral de Navarra": {
+    "vigente": 206,
+    "agotada": 32
+   },
+   "Comunidad Autónoma de las Illes Balears": {
+    "vigente": 194,
+    "agotada": 32
+   },
+   "Comunidad Autónoma de Galicia": {
+    "vigente": 191,
+    "agotada": 25
+   },
+   "Comunidad Autónoma del País Vasco": {
+    "vigente": 173,
+    "agotada": 40
+   },
+   "Comunidad Autónoma de Canarias": {
+    "vigente": 179,
+    "agotada": 23
+   },
+   "Comunidad de Castilla y León": {
+    "agotada": 9,
+    "vigente": 187
+   },
+   "Comunidad de Madrid": {
+    "vigente": 157,
+    "agotada": 29
+   },
+   "Comunidad Autónoma de Extremadura": {
+    "vigente": 165,
+    "agotada": 19
+   },
+   "Comunidad Autónoma de la Región de Murcia": {
+    "vigente": 164,
+    "agotada": 15
+   },
+   "Comunitat Valenciana": {
+    "agotada": 18,
+    "vigente": 155
+   },
+   "Comunidad Autónoma de Castilla-La Mancha": {
+    "vigente": 146,
+    "agotada": 15
+   },
+   "Comunidad Autónoma de Cantabria": {
+    "vigente": 138,
+    "agotada": 15
+   },
+   "Comunidad Autónoma del Principado de Asturias": {
+    "agotada": 19,
+    "vigente": 123
+   },
+   "Comunidad Autónoma de La Rioja": {
+    "vigente": 120,
+    "agotada": 19
+   },
+   "Comunidad Valenciana": {
+    "vigente": 71,
+    "agotada": 23
+   },
+   "Comunidad Autónoma de las Islas Baleares": {
+    "vigente": 32,
+    "agotada": 7
+   }
+  }
+ },
+ "corpus": {
+  "laws": 32,
+  "in_scope": 30,
+  "in_catalog": 32,
+  "estatal_vigente_universe": 6865,
+  "estatal_vigente_in_corpus": 31,
+  "estatal_vigente_pct": 0.452,
+  "catalog_pct": 0.256,
+  "estatal_vigente_by_rango": {
+   "Real Decreto": {
+    "estatal_vigente": 2738,
+    "in_corpus": 9
+   },
+   "Orden": {
+    "estatal_vigente": 1735,
+    "in_corpus": 0
+   },
+   "Ley": {
+    "estatal_vigente": 768,
+    "in_corpus": 13
+   },
+   "Resolución": {
+    "estatal_vigente": 552,
+    "in_corpus": 0
+   },
+   "Real Decreto-ley": {
+    "estatal_vigente": 270,
+    "in_corpus": 0
+   },
+   "Acuerdo Internacional": {
+    "estatal_vigente": 240,
+    "in_corpus": 0
+   },
+   "Ley Orgánica": {
+    "estatal_vigente": 175,
+    "in_corpus": 5
+   },
+   "Circular": {
+    "estatal_vigente": 118,
+    "in_corpus": 0
+   },
+   "Decreto": {
+    "estatal_vigente": 107,
+    "in_corpus": 0
+   },
+   "Instrucción": {
+    "estatal_vigente": 101,
+    "in_corpus": 0
+   },
+   "Real Decreto Legislativo": {
+    "estatal_vigente": 32,
+    "in_corpus": 3
+   },
+   "Acuerdo": {
+    "estatal_vigente": 24,
+    "in_corpus": 0
+   },
+   "Reglamento": {
+    "estatal_vigente": 2,
+    "in_corpus": 0
+   },
+   "Decreto-ley": {
+    "estatal_vigente": 2,
+    "in_corpus": 0
+   },
+   "Constitución": {
+    "estatal_vigente": 1,
+    "in_corpus": 1
+   }
+  }
+ },
+ "levels": {
+  "counts": {
+   "L0": 32,
+   "L1": 32,
+   "L2": 0,
+   "L3": 1,
+   "L4": 0,
+   "L4_partial_unlinked": 1,
+   "L5": 7
+  },
+  "laws": [
+   {
+    "code": "CE",
+    "boe_id": "BOE-A-1978-31229",
+    "in_scope": true,
+    "rango": "Constitución",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": true,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 0,
+    "cites_external": 0,
+    "cites_unresolved": 1,
+    "external_targets": 0
+   },
+   {
+    "code": "CC",
+    "boe_id": "BOE-A-1889-4763",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 0,
+    "cites_external": 4,
+    "cites_unresolved": 0,
+    "external_targets": 3
+   },
+   {
+    "code": "CP",
+    "boe_id": "BOE-A-1995-25444",
+    "in_scope": true,
+    "rango": "Ley Orgánica",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 1,
+    "cites_external": 13,
+    "cites_unresolved": 9,
+    "external_targets": 11
+   },
+   {
+    "code": "LEC",
+    "boe_id": "BOE-A-2000-323",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 11,
+    "cites_external": 54,
+    "cites_unresolved": 6,
+    "external_targets": 28
+   },
+   {
+    "code": "LECrim",
+    "boe_id": "BOE-A-1882-6036",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 13,
+    "cites_external": 12,
+    "cites_unresolved": 0,
+    "external_targets": 10
+   },
+   {
+    "code": "LPACAP",
+    "boe_id": "BOE-A-2015-10565",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 5,
+    "cites_external": 18,
+    "cites_unresolved": 0,
+    "external_targets": 13
+   },
+   {
+    "code": "LRJSP",
+    "boe_id": "BOE-A-2015-10566",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 16,
+    "cites_external": 117,
+    "cites_unresolved": 4,
+    "external_targets": 43
+   },
+   {
+    "code": "ET",
+    "boe_id": "BOE-A-2015-11430",
+    "in_scope": true,
+    "rango": "Real Decreto Legislativo",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 0,
+    "cites_external": 64,
+    "cites_unresolved": 1,
+    "external_targets": 39
+   },
+   {
+    "code": "LGT",
+    "boe_id": "BOE-A-2003-23186",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 12,
+    "cites_external": 25,
+    "cites_unresolved": 18,
+    "external_targets": 18
+   },
+   {
+    "code": "LCSP",
+    "boe_id": "BOE-A-2017-12902",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 41,
+    "cites_external": 93,
+    "cites_unresolved": 0,
+    "external_targets": 55
+   },
+   {
+    "code": "LOPDGDD",
+    "boe_id": "BOE-A-2018-16673",
+    "in_scope": true,
+    "rango": "Ley Orgánica",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 20,
+    "cites_external": 40,
+    "cites_unresolved": 0,
+    "external_targets": 32
+   },
+   {
+    "code": "LJCA",
+    "boe_id": "BOE-A-1998-16718",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 7,
+    "cites_external": 15,
+    "cites_unresolved": 2,
+    "external_targets": 11
+   },
+   {
+    "code": "LOPJ",
+    "boe_id": "BOE-A-1985-12666",
+    "in_scope": true,
+    "rango": "Ley Orgánica",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 15,
+    "cites_external": 41,
+    "cites_unresolved": 17,
+    "external_targets": 29
+   },
+   {
+    "code": "LOTC",
+    "boe_id": "BOE-A-1979-23709",
+    "in_scope": true,
+    "rango": "Ley Orgánica",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 1,
+    "cites_external": 0,
+    "cites_unresolved": 2,
+    "external_targets": 0
+   },
+   {
+    "code": "LGob",
+    "boe_id": "BOE-A-1997-25336",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 1,
+    "cites_external": 2,
+    "cites_unresolved": 2,
+    "external_targets": 2
+   },
+   {
+    "code": "IRPF",
+    "boe_id": "BOE-A-2006-20764",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [
+     "TaxCalc"
+    ],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 38,
+    "cites_external": 217,
+    "cites_unresolved": 38,
+    "external_targets": 87
+   },
+   {
+    "code": "RIRPF",
+    "boe_id": "BOE-A-2007-6820",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 26,
+    "cites_external": 49,
+    "cites_unresolved": 24,
+    "external_targets": 28
+   },
+   {
+    "code": "IVA",
+    "boe_id": "BOE-A-1992-28740",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [
+     "TaxMandate"
+    ],
+    "cites_in_corpus": 16,
+    "cites_external": 21,
+    "cites_unresolved": 5,
+    "external_targets": 15
+   },
+   {
+    "code": "RIVA",
+    "boe_id": "BOE-A-1992-28925",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 29,
+    "cites_external": 21,
+    "cites_unresolved": 11,
+    "external_targets": 4
+   },
+   {
+    "code": "IS",
+    "boe_id": "BOE-A-2014-12328",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 59,
+    "cites_external": 223,
+    "cites_unresolved": 36,
+    "external_targets": 90
+   },
+   {
+    "code": "RIS",
+    "boe_id": "BOE-A-2015-7771",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 23,
+    "cites_external": 38,
+    "cites_unresolved": 5,
+    "external_targets": 20
+   },
+   {
+    "code": "IP",
+    "boe_id": "BOE-A-1991-14392",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 5,
+    "cites_external": 7,
+    "cites_unresolved": 2,
+    "external_targets": 3
+   },
+   {
+    "code": "ISD",
+    "boe_id": "BOE-A-1987-28141",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 6,
+    "cites_external": 4,
+    "cites_unresolved": 7,
+    "external_targets": 4
+   },
+   {
+    "code": "ITPAJD",
+    "boe_id": "BOE-A-1993-25359",
+    "in_scope": true,
+    "rango": "Real Decreto Legislativo",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 3,
+    "cites_external": 46,
+    "cites_unresolved": 23,
+    "external_targets": 37
+   },
+   {
+    "code": "IRNR",
+    "boe_id": "BOE-A-2004-4527",
+    "in_scope": true,
+    "rango": "Real Decreto Legislativo",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 38,
+    "cites_external": 32,
+    "cites_unresolved": 25,
+    "external_targets": 10
+   },
+   {
+    "code": "IIEE",
+    "boe_id": "BOE-A-1992-28741",
+    "in_scope": true,
+    "rango": "Ley",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 17,
+    "cites_external": 15,
+    "cites_unresolved": 10,
+    "external_targets": 8
+   },
+   {
+    "code": "RGAT",
+    "boe_id": "BOE-A-2007-15984",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 356,
+    "cites_external": 137,
+    "cites_unresolved": 25,
+    "external_targets": 41
+   },
+   {
+    "code": "RGR",
+    "boe_id": "BOE-A-2005-14803",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 117,
+    "cites_external": 6,
+    "cites_unresolved": 4,
+    "external_targets": 4
+   },
+   {
+    "code": "RGRST",
+    "boe_id": "BOE-A-2004-18398",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 58,
+    "cites_external": 5,
+    "cites_unresolved": 7,
+    "external_targets": 2
+   },
+   {
+    "code": "RGRVA",
+    "boe_id": "BOE-A-2005-8662",
+    "in_scope": true,
+    "rango": "Real Decreto",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 70,
+    "cites_external": 1,
+    "cites_unresolved": 8,
+    "external_targets": 1
+   },
+   {
+    "code": "LRJPAC1992",
+    "boe_id": "BOE-A-1992-26318",
+    "in_scope": false,
+    "rango": "Ley",
+    "vigente": false,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 0,
+    "cites_external": 0,
+    "cites_unresolved": 0,
+    "external_targets": 0
+   },
+   {
+    "code": "LOPD1999",
+    "boe_id": "BOE-A-1999-23750",
+    "in_scope": false,
+    "rango": "Ley Orgánica",
+    "vigente": true,
+    "L0": true,
+    "L1": true,
+    "L2": false,
+    "L3": false,
+    "L4_partial_unlinked": [],
+    "L4": false,
+    "L5": [],
+    "cites_in_corpus": 0,
+    "cites_external": 0,
+    "cites_unresolved": 0,
+    "external_targets": 0
+   }
+  ]
+ },
+ "drift": {
+  "corpus_cached_vs_upstream_mismatch": 3,
+  "stale": [
+   {
+    "code": "LRJSP",
+    "boe_id": "BOE-A-2015-10566",
+    "cached": "20261204T103313Z",
+    "upstream": "20261210T083403Z"
+   },
+   {
+    "code": "ET",
+    "boe_id": "BOE-A-2015-11430",
+    "cached": "20261204T104227Z",
+    "upstream": "20261210T081530Z"
+   },
+   {
+    "code": "LOPJ",
+    "boe_id": "BOE-A-1985-12666",
+    "cached": "20261203T093411Z",
+    "upstream": "20261209T102207Z"
+   }
+  ],
+  "catalog_churn": {
+   "updated_last_1d": 54,
+   "updated_last_7d": 139,
+   "updated_last_30d": 662,
+   "updated_last_365d": 12343,
+   "corpus_updated_last_30d": 15
+  }
+ },
+ "citation_demand": {
+  "method": "regex over in-force paragraphs of in-scope corpus laws, resolved via build/alias_index.json",
+  "statute_mentions_resolved": 2324,
+  "statute_mentions_to_corpus": 1004,
+  "statute_mentions_external": 1320,
+  "statute_mentions_unresolved": 292,
+  "distinct_external_targets": 387,
+  "distinct_unresolved_keys": 134,
+  "top_unresolved": {
+   "Real Decreto Legislativo 3/2004": 31,
+   "Ley 43/1995": 22,
+   "Ley 21/2001 [only autonómico match]": 18,
+   "Ley 230/1963": 9,
+   "Ley 61/1978": 7,
+   "Ley 45/1985": 6,
+   "Ley 1/1998 [only autonómico match]": 5,
+   "Real Decreto 939/1986": 5,
+   "Ley 41/1998": 5,
+   "Real Decreto 1684/1990": 5,
+   "Ley Orgánica 5/1981": 4,
+   "Ley 18/1991": 4,
+   "Ley 40/1998": 4,
+   "Ley 12/1995 [only autonómico match]": 3,
+   "Real Decreto 391/1996": 3
+  },
+  "eu_mentions": 560,
+  "eu_distinct": 106,
+  "top_eu": {
+   "Reglamento 2016/679": 206,
+   "Directiva 2011/16": 50,
+   "Reglamento 1215/2012": 20,
+   "Reglamento 650/2012": 17,
+   "Reglamento 1896/2006": 16,
+   "Directiva 2004/39": 13,
+   "Reglamento 2454/1993": 13,
+   "Directiva 2006/112": 11,
+   "Reglamento 861/2007": 10,
+   "Directiva 2009/65": 10,
+   "Directiva 2021/514": 9,
+   "Reglamento 805/2004": 7,
+   "Directiva 95/46": 7,
+   "Directiva 2003/41": 7,
+   "Reglamento 282/2011": 7
+  },
+  "top_external": [
+   {
+    "boe_id": "BOE-A-2004-4456",
+    "cite": "Real Decreto Legislativo 4/2004",
+    "titulo": "Real Decreto Legislativo 4/2004, de 5 de marzo, por el que se aprueba el texto refundido de la Ley del Impuesto sobre Sociedades.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 70,
+    "provisions": 42,
+    "citing_laws": [
+     "IP",
+     "IRNR",
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "IVA",
+     "RGAT",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1988-18764",
+    "cite": "Ley 24/1988",
+    "titulo": "Ley 24/1988, de 28 de julio, del Mercado de Valores.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 17,
+    "provisions": 16,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ISD",
+     "ITPAJD",
+     "IVA",
+     "LRJSP",
+     "RGAT",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2003-13813",
+    "cite": "Ley 22/2003",
+    "titulo": "Ley 22/2003, de 9 de julio, Concursal.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 18,
+    "provisions": 14,
+    "citing_laws": [
+     "ET",
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "IVA",
+     "LCSP",
+     "LGT",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2006-20843",
+    "cite": "Ley 36/2006",
+    "titulo": "Ley 36/2006, de 29 de noviembre, de medidas para la prevención del fraude fiscal.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 23,
+    "provisions": 18,
+    "citing_laws": [
+     "IRNR",
+     "IRPF",
+     "IS",
+     "LCSP",
+     "RGAT",
+     "RIRPF",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2002-24252",
+    "cite": "Real Decreto Legislativo 1/2002",
+    "titulo": "Real Decreto Legislativo 1/2002, de 29 de noviembre, por el que se aprueba el texto refundido de la Ley de Regulación de los Planes y Fondos de Pensiones.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 26,
+    "provisions": 14,
+    "citing_laws": [
+     "IRNR",
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "RGR",
+     "RIRPF",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1985-12534",
+    "cite": "Ley 16/1985",
+    "titulo": "Ley 16/1985, de 25 de junio, del Patrimonio Histórico Español.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 15,
+    "provisions": 12,
+    "citing_laws": [
+     "IP",
+     "IRPF",
+     "IS",
+     "ISD",
+     "LCSP",
+     "LOPDGDD",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2003-20331",
+    "cite": "Ley 35/2003",
+    "titulo": "Ley 35/2003, de 4 de noviembre, de Instituciones de Inversión Colectiva.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 38,
+    "provisions": 28,
+    "citing_laws": [
+     "IRNR",
+     "IRPF",
+     "IS",
+     "RGAT",
+     "RIRPF",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2003-21614",
+    "cite": "Ley 47/2003",
+    "titulo": "Ley 47/2003, de 26 de noviembre, General Presupuestaria.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 28,
+    "provisions": 27,
+    "citing_laws": [
+     "LCSP",
+     "LGT",
+     "LOPDGDD",
+     "LRJSP",
+     "RGAT",
+     "RGR"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2002-25039",
+    "cite": "Ley 49/2002",
+    "titulo": "Ley 49/2002, de 23 de diciembre, de régimen fiscal de las entidades sin fines lucrativos y de los incentivos fiscales al mecenazgo.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 23,
+    "provisions": 19,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "IVA",
+     "RGAT",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1991-14463",
+    "cite": "Ley 20/1991",
+    "titulo": "Ley 20/1991, de 7 de junio, de modificación de los aspectos fiscales del Régimen Económico Fiscal de Canarias.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 10,
+    "provisions": 9,
+    "citing_laws": [
+     "IIEE",
+     "IRPF",
+     "IS",
+     "LGT",
+     "RGAT",
+     "RGRST"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2013-12632",
+    "cite": "Real Decreto Legislativo 1/2013",
+    "titulo": "Real Decreto Legislativo 1/2013, de 29 de noviembre, por el que se aprueba el Texto Refundido de la Ley General de derechos de las personas con discapacidad y d",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 10,
+    "provisions": 9,
+    "citing_laws": [
+     "ET",
+     "LCSP",
+     "LOPDGDD",
+     "LOPJ",
+     "LRJSP",
+     "RIVA"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2006-21990",
+    "cite": "Ley 39/2006",
+    "titulo": "Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención a las personas en situación de dependencia.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 7,
+    "provisions": 7,
+    "citing_laws": [
+     "CC",
+     "IRPF",
+     "IVA",
+     "LEC",
+     "RIRPF",
+     "RIVA"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1985-5392",
+    "cite": "Ley 7/1985",
+    "titulo": "Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 18,
+    "provisions": 14,
+    "citing_laws": [
+     "IS",
+     "LCSP",
+     "LGT",
+     "LPACAP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2013-12887",
+    "cite": "Ley 19/2013",
+    "titulo": "Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 13,
+    "provisions": 12,
+    "citing_laws": [
+     "LCSP",
+     "LGob",
+     "LOPDGDD",
+     "LPACAP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2013-10074",
+    "cite": "Ley 14/2013",
+    "titulo": "Ley 14/2013, de 27 de septiembre, de apoyo a los emprendedores y su internacionalización.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 17,
+    "provisions": 8,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "LGT",
+     "RGAT",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1990-30735",
+    "cite": "Ley 20/1990",
+    "titulo": "Ley 20/1990, de 19 de diciembre, sobre Régimen Fiscal de las Cooperativas.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 10,
+    "provisions": 8,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "LGT",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2007-13022",
+    "cite": "Ley Orgánica 8/2007",
+    "titulo": "Ley Orgánica 8/2007, de 4 de julio, sobre financiación de los partidos políticos.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 10,
+    "provisions": 7,
+    "citing_laws": [
+     "CP",
+     "IRPF",
+     "IS",
+     "LCSP",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1994-26003",
+    "cite": "Ley 29/1994",
+    "titulo": "Ley 29/1994, de 24 de noviembre, de Arrendamientos Urbanos.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 8,
+    "provisions": 7,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ITPAJD",
+     "LEC",
+     "RGR"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2020-4859",
+    "cite": "Real Decreto Legislativo 1/2020",
+    "titulo": "Real Decreto Legislativo 1/2020, de 5 de mayo, por el que se aprueba el texto refundido de la Ley Concursal.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 5,
+    "citing_laws": [
+     "ET",
+     "LEC",
+     "LGT",
+     "LOPJ",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1985-11672",
+    "cite": "Ley Orgánica 5/1985",
+    "titulo": "Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 5,
+    "citing_laws": [
+     "CP",
+     "ITPAJD",
+     "LCSP",
+     "LOPDGDD",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2012-14696",
+    "cite": "Real Decreto 1619/2012",
+    "titulo": "Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación.",
+    "rango": "Real Decreto",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 30,
+    "provisions": 20,
+    "citing_laws": [
+     "IRPF",
+     "RGAT",
+     "RIRPF",
+     "RIVA"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2015-3444",
+    "cite": "Ley 3/2015",
+    "titulo": "Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 16,
+    "provisions": 13,
+    "citing_laws": [
+     "LCSP",
+     "LGob",
+     "LOPJ",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2011-17887",
+    "cite": "Real Decreto Legislativo 3/2011",
+    "titulo": "Real Decreto Legislativo 3/2011, de 14 de noviembre, por el que se aprueba el texto refundido de la Ley de Contratos del Sector Público.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 11,
+    "provisions": 11,
+    "citing_laws": [
+     "IVA",
+     "LCSP",
+     "LRJSP",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2009-20375",
+    "cite": "Ley 22/2009",
+    "titulo": "Ley 22/2009, de 18 de diciembre, por la que se regula el sistema de financiación de las Comunidades Autónomas de régimen común y Ciudades con Estatuto de Autono",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 12,
+    "provisions": 10,
+    "citing_laws": [
+     "IP",
+     "IRPF",
+     "LGT",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2004-14600",
+    "cite": "Real Decreto 1777/2004",
+    "titulo": "Real Decreto 1777/2004, de 30 de julio, por el que se aprueba el Reglamento del Impuesto sobre Sociedades.",
+    "rango": "Real Decreto",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 9,
+    "provisions": 8,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "RGAT",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2004-4214",
+    "cite": "Real Decreto Legislativo 2/2004",
+    "titulo": "Real Decreto Legislativo 2/2004, de 5 de marzo, por el que se aprueba el texto refundido de la Ley Reguladora de las Haciendas Locales.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 9,
+    "provisions": 6,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "LCSP",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2007-12946",
+    "cite": "Ley 15/2007",
+    "titulo": "Ley 15/2007, de 3 de julio, de Defensa de la Competencia.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 8,
+    "provisions": 6,
+    "citing_laws": [
+     "LCSP",
+     "LEC",
+     "LOPDGDD",
+     "LOPJ"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2012-9716",
+    "cite": "Real Decreto 1082/2012",
+    "titulo": "Real Decreto 1082/2012, de 13 de julio, por el que se aprueba el Reglamento de desarrollo de la Ley 35/2003, de 4 de noviembre, de instituciones de inversión co",
+    "rango": "Real Decreto",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 7,
+    "provisions": 6,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "RIRPF",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1999-1826",
+    "cite": "Real Decreto 2822/1998",
+    "titulo": "Real Decreto 2822/1998, de 23 de diciembre, por el que se aprueba el Reglamento General de Vehículos.",
+    "rango": "Real Decreto",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 6,
+    "citing_laws": [
+     "IIEE",
+     "IS",
+     "IVA",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2010-10544",
+    "cite": "Real Decreto Legislativo 1/2010",
+    "titulo": "Real Decreto Legislativo 1/2010, de 2 de julio, por el que se aprueba el texto refundido de la Ley de Sociedades de Capital.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 6,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "LCSP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2015-11719",
+    "cite": "Real Decreto Legislativo 5/2015",
+    "titulo": "Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto Básico del Empleado Público.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 6,
+    "citing_laws": [
+     "ET",
+     "IRPF",
+     "LCSP",
+     "LOPDGDD"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2013-13723",
+    "cite": "Ley 26/2013",
+    "titulo": "Ley 26/2013, de 27 de diciembre, de cajas de ahorros y fundaciones bancarias.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 7,
+    "provisions": 5,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "IVA",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2000-15060",
+    "cite": "Real Decreto Legislativo 5/2000",
+    "titulo": "Real Decreto Legislativo 5/2000, de 4 de agosto, por el que se aprueba el texto refundido de la Ley sobre Infracciones y Sanciones en el Orden Social.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 5,
+    "citing_laws": [
+     "ET",
+     "IRPF",
+     "LCSP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1996-8930",
+    "cite": "Real Decreto Legislativo 1/1996",
+    "titulo": "Real Decreto Legislativo 1/1996, de 12 de abril, por el que se aprueba el texto refundido de la Ley de Propiedad Intelectual, regularizando, aclarando y armoniz",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "IRNR",
+     "LCSP",
+     "LOPJ",
+     "RGR"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2015-11724",
+    "cite": "Real Decreto Legislativo 8/2015",
+    "titulo": "Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "ET",
+     "IRPF",
+     "LCSP",
+     "LECrim"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1994-15794",
+    "cite": "Ley 19/1994",
+    "titulo": "Ley 19/1994, de 6 de julio, de modificación del Régimen Económico y Fiscal de Canarias.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 17,
+    "provisions": 11,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "LGT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2012-5730",
+    "cite": "Ley Orgánica 2/2012",
+    "titulo": "Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 9,
+    "provisions": 9,
+    "citing_laws": [
+     "LCSP",
+     "LPACAP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2009-17000",
+    "cite": "Ley 11/2009",
+    "titulo": "Ley 11/2009, de 26 de octubre, por la que se regulan las Sociedades Anónimas Cotizadas de Inversión en el Mercado Inmobiliario.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 10,
+    "provisions": 8,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ITPAJD"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2011-15936",
+    "cite": "Ley 36/2011",
+    "titulo": "Ley 36/2011, de 10 de octubre, reguladora de la jurisdicción social.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 9,
+    "provisions": 8,
+    "citing_laws": [
+     "ET",
+     "IRPF",
+     "LPACAP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1985-9680",
+    "cite": "Ley 13/1985",
+    "titulo": "Ley 13/1985, de 25 de mayo, de coeficientes de inversión, recursos propios y obligaciones de información de los intermediarios financieros.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 7,
+    "provisions": 7,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1991-10511",
+    "cite": "Ley 12/1991",
+    "titulo": "Ley 12/1991, de 29 de abril, de Agrupaciones de Interés Económico.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 6,
+    "citing_laws": [
+     "IS",
+     "ITPAJD",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2023-7053",
+    "cite": "Ley 6/2023",
+    "titulo": "Ley 6/2023, de 17 de marzo, de los Mercados de Valores y de los Servicios de Inversión.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 11,
+    "provisions": 5,
+    "citing_laws": [
+     "IRPF",
+     "RGAT",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1990-23930",
+    "cite": "Real Decreto Legislativo 1175/1990",
+    "titulo": "Real Decreto Legislativo 1175/1990, de 28 de septiembre, por el que se aprueban las tarifas y la instrucción del Impuesto sobre Actividades Económicas.",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 5,
+    "citing_laws": [
+     "IRPF",
+     "RIRPF",
+     "RIS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1984-17004",
+    "cite": "Ley 27/1984",
+    "titulo": "Ley 27/1984, de 26 de julio, sobre reconversión y reindustrialización.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 5,
+    "citing_laws": [
+     "IS",
+     "LCSP",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1986-7900",
+    "cite": "Ley 11/1986",
+    "titulo": "Ley 11/1986, de 20 de marzo, de Patentes.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 4,
+    "citing_laws": [
+     "IRNR",
+     "LEC",
+     "LOPJ"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2002-9969",
+    "cite": "Ley 12/2002",
+    "titulo": "Ley 12/2002, de 23 de mayo, por la que se aprueba el Concierto Económico con la Comunidad Autónoma del País Vasco.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 4,
+    "citing_laws": [
+     "LCSP",
+     "LGT",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2021-17910",
+    "cite": "Real Decreto-ley 24/2021",
+    "titulo": "Real Decreto-ley 24/2021, de 2 de noviembre, de transposición de directivas de la Unión Europea en las materias de bonos garantizados, distribución transfronter",
+    "rango": "Real Decreto-ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 5,
+    "provisions": 4,
+    "citing_laws": [
+     "CC",
+     "ITPAJD",
+     "LEC"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1980-21166",
+    "cite": "Ley Orgánica 8/1980",
+    "titulo": "Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "IRPF",
+     "LJCA",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1985-151",
+    "cite": "Ley 53/1984",
+    "titulo": "Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "LCSP",
+     "LOPJ",
+     "LRJSP"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1988-18845",
+    "cite": "Ley 26/1988",
+    "titulo": "Ley 26/1988, de 29 de julio, sobre Disciplina e Intervención de las Entidades de Crédito.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "ITPAJD"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1990-6396",
+    "cite": "Real Decreto Legislativo 339/1990",
+    "titulo": "Real Decreto Legislativo 339/1990, de 2 de marzo, por el que se aprueba el texto articulado de la Ley sobre Tráfico, Circulación de Vehículos a Motor y Segurida",
+    "rango": "Real Decreto Legislativo",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "IIEE",
+     "IVA",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2003-21053",
+    "cite": "Ley 41/2003",
+    "titulo": "Ley 41/2003, de 18 de noviembre, de protección patrimonial de las personas con discapacidad y de modificación del Código Civil, de la Ley de Enjuiciamiento Civi",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "CC",
+     "IRPF",
+     "RIRPF"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2003-23936",
+    "cite": "Ley 62/2003",
+    "titulo": "Ley 62/2003, de 30 de diciembre, de medidas fiscales, administrativas y del orden social.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "IRPF",
+     "IS",
+     "RGAT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2007-6115",
+    "cite": "Ley Orgánica 3/2007",
+    "titulo": "Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 4,
+    "provisions": 4,
+    "citing_laws": [
+     "ET",
+     "LCSP",
+     "LOPJ"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2019-5089",
+    "cite": "Real Decreto 244/2019",
+    "titulo": "Real Decreto 244/2019, de 5 de abril, por el que se regulan las condiciones administrativas, técnicas y económicas del autoconsumo de energía eléctrica.",
+    "rango": "Real Decreto",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 6,
+    "provisions": 3,
+    "citing_laws": [
+     "IIEE",
+     "IRPF",
+     "IS"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1982-11196",
+    "cite": "Ley Orgánica 1/1982",
+    "titulo": "Ley Orgánica 1/1982, de 5 de mayo, de protección civil del derecho al honor, a la intimidad personal y familiar y a la propia imagen.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 3,
+    "provisions": 3,
+    "citing_laws": [
+     "CP",
+     "ET",
+     "LGT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-1989-8508",
+    "cite": "Ley 8/1989",
+    "titulo": "Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 3,
+    "provisions": 3,
+    "citing_laws": [
+     "ITPAJD",
+     "LCSP",
+     "LGT"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2001-24515",
+    "cite": "Ley Orgánica 6/2001",
+    "titulo": "Ley Orgánica 6/2001, de 21 de diciembre, de Universidades.",
+    "rango": "Ley Orgánica",
+    "ambito": "Estatal",
+    "vigente": false,
+    "in_corpus": false,
+    "mentions": 3,
+    "provisions": 3,
+    "citing_laws": [
+     "ET",
+     "LCSP",
+     "LOPDGDD"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2014-6726",
+    "cite": "Ley 10/2014",
+    "titulo": "Ley 10/2014, de 26 de junio, de ordenación, supervisión y solvencia de entidades de crédito.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 3,
+    "provisions": 3,
+    "citing_laws": [
+     "IS",
+     "IVA",
+     "LOPDGDD"
+    ]
+   },
+   {
+    "boe_id": "BOE-A-2010-6737",
+    "cite": "Ley 10/2010",
+    "titulo": "Ley 10/2010, de 28 de abril, de prevención del blanqueo de capitales y de la financiación del terrorismo.",
+    "rango": "Ley",
+    "ambito": "Estatal",
+    "vigente": true,
+    "in_corpus": false,
+    "mentions": 13,
+    "provisions": 11,
+    "citing_laws": [
+     "LGT",
+     "RGAT"
+    ]
+   }
+  ]
+ }
+}
