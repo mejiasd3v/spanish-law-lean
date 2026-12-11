@@ -9,18 +9,20 @@ Steps:
    changes to that law took effect (`bill_state.build_state`). The cut-off is the earliest
    `fecha_vigencia` of the act's versions in that law's consolidated XML.
 4. Turn the parsed instructions into `BillLint.AmendmentOp` values against that state, and
-   generate `BillLint/Replay/<Name>.lean` with the pre-amendment provisions, the live
-   cross-references that point into amended provisions, the patch, and two theorems proved
-   with `decide +kernel`: `pre_refs_ok` and `replay_faults` (the exact fault list).
-5. Write a measurement record (`build/bill_replay/<id>.json`): instructions found / parsed /
-   linted, unhandled forms, and recall/precision of the parsed targets against the blocks that
-   the BOE consolidated XML records as changed by the act (ground truth).
+   generate `BillLint/Replay/<Name>.lean` (plus `<Name>_T<k>.lean` parts holding the replacement
+   texts) with the pre-amendment provisions, the live cross-references that point into amended
+   provisions, the patch, and kernel proofs (`decide +kernel`): `pre_refs_ok` and
+   `replay_faults` (the exact fault list), per bin when the patch is split into independent bins.
+5. Write a measurement record (`build/bill_replay/<Name>.json`): instructions found / parsed /
+   linted, unhandled forms, recall/precision of the parsed targets against the blocks that the
+   BOE consolidated XML records as changed by the act (ground truth), and wall time and peak RSS
+   of every generated module.
 
 The expected fault list in the module is computed by Lean itself (a first pass with `#eval`)
 and then proved by the kernel; this tool does not reimplement the linter.
 
 Usage:
-    python3 tools/bill_replay.py BOE-A-2015-8167 --name LO7_2015 --laws BOE-A-1998-16718
+    python3 tools/bill_replay.py BOE-A-2015-8167 --name LO7_2015_LJCA --laws BOE-A-1998-16718 --jobs 8
 """
 
 from __future__ import annotations
