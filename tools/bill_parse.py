@@ -74,7 +74,7 @@ VERB_ANY = rf"(?:{VERB_MODIFY}|{VERB_ADD}|{VERB_SUPPRESS}|{VERB_RENUMBER})"
 LABEL_RE = re.compile(
     r"^(?P<label>(?:Uno|Dos|Tres|Cuatro|Cinco|Seis|Siete|Ocho|Nueve|Diez|Once|Doce|Trece|Catorce|"
     r"Quince|Dieciséis|Diecisiete|Dieciocho|Diecinueve|Veinte|Veinti\w+|Treinta|Cuarenta|Cincuenta|"
-    r"Sesenta|Setenta|Ochenta|Noventa|Cien|Ciento|\w+cientos)(?:\s+(?:y\s+)?[a-zé]+)*|\d+)\.\s+(?P<rest>.*)$"
+    r"Sesenta|Setenta|Ochenta|Noventa|Cien|Ciento|\w+cientos)(?:\s+(?:y\s+)?[a-záéíóú]+)*|\d+)\.\s+(?P<rest>.*)$"
 )
 
 

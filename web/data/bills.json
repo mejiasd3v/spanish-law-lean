@@ -350,176 +350,176 @@
         "lean_modules": [
           {
             "module": "BillLint.Replay.LO1_2015_CP",
-            "seconds": 27.7,
-            "peak_rss_mb": 2449
+            "seconds": 28.5,
+            "peak_rss_mb": 2508
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T0",
-            "seconds": 26.6,
-            "peak_rss_mb": 1760,
+            "seconds": 27.0,
+            "peak_rss_mb": 1768,
             "text_chars": 9817
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T1",
-            "seconds": 25.4,
-            "peak_rss_mb": 986,
+            "seconds": 26.0,
+            "peak_rss_mb": 1004,
             "text_chars": 9109
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T2",
-            "seconds": 26.6,
-            "peak_rss_mb": 1224,
+            "seconds": 28.0,
+            "peak_rss_mb": 1226,
             "text_chars": 9823
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T3",
-            "seconds": 21.6,
+            "seconds": 22.0,
             "peak_rss_mb": 1777,
             "text_chars": 7942
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T4",
-            "seconds": 25.3,
-            "peak_rss_mb": 1579,
+            "seconds": 25.9,
+            "peak_rss_mb": 1578,
             "text_chars": 9372
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T5",
-            "seconds": 13.3,
-            "peak_rss_mb": 1764,
+            "seconds": 13.8,
+            "peak_rss_mb": 1762,
             "text_chars": 4671
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T6",
-            "seconds": 27.7,
+            "seconds": 28.2,
             "peak_rss_mb": 2629,
             "text_chars": 9929
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T7",
-            "seconds": 22.3,
+            "seconds": 23.0,
             "peak_rss_mb": 1627,
             "text_chars": 8199
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T8",
-            "seconds": 25.9,
-            "peak_rss_mb": 1282,
+            "seconds": 27.3,
+            "peak_rss_mb": 1300,
             "text_chars": 9568
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T9",
-            "seconds": 26.1,
-            "peak_rss_mb": 1387,
+            "seconds": 27.1,
+            "peak_rss_mb": 1386,
             "text_chars": 9846
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T10",
-            "seconds": 23.6,
-            "peak_rss_mb": 1075,
+            "seconds": 25.4,
+            "peak_rss_mb": 1061,
             "text_chars": 8977
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T11",
-            "seconds": 25.3,
-            "peak_rss_mb": 1234,
+            "seconds": 26.6,
+            "peak_rss_mb": 1225,
             "text_chars": 9487
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T12",
-            "seconds": 21.6,
-            "peak_rss_mb": 1251,
+            "seconds": 22.4,
+            "peak_rss_mb": 1266,
             "text_chars": 7989
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T13",
-            "seconds": 19.7,
-            "peak_rss_mb": 1983,
+            "seconds": 20.3,
+            "peak_rss_mb": 1977,
             "text_chars": 7170
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T14",
-            "seconds": 26.1,
-            "peak_rss_mb": 1468,
+            "seconds": 27.6,
+            "peak_rss_mb": 1464,
             "text_chars": 9704
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T15",
-            "seconds": 27.2,
-            "peak_rss_mb": 1082,
-            "text_chars": 9787
+            "seconds": 28.8,
+            "peak_rss_mb": 1080,
+            "text_chars": 9949
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T16",
-            "seconds": 26.8,
-            "peak_rss_mb": 1473,
-            "text_chars": 9937
+            "seconds": 26.6,
+            "peak_rss_mb": 1478,
+            "text_chars": 9628
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T17",
-            "seconds": 22.9,
-            "peak_rss_mb": 1848,
-            "text_chars": 8398
+            "seconds": 25.6,
+            "peak_rss_mb": 1867,
+            "text_chars": 9034
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T18",
-            "seconds": 23.1,
-            "peak_rss_mb": 1280,
+            "seconds": 23.6,
+            "peak_rss_mb": 1287,
             "text_chars": 8529
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T19",
-            "seconds": 25.8,
-            "peak_rss_mb": 1261,
+            "seconds": 27.1,
+            "peak_rss_mb": 1256,
             "text_chars": 9505
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T20",
-            "seconds": 24.1,
-            "peak_rss_mb": 1200,
+            "seconds": 25.3,
+            "peak_rss_mb": 1211,
             "text_chars": 9228
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T21",
-            "seconds": 26.3,
-            "peak_rss_mb": 1082,
+            "seconds": 28.4,
+            "peak_rss_mb": 1065,
             "text_chars": 9931
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T22",
-            "seconds": 24.4,
+            "seconds": 25.4,
             "peak_rss_mb": 1011,
             "text_chars": 9144
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T23",
-            "seconds": 25.8,
-            "peak_rss_mb": 979,
+            "seconds": 27.9,
+            "peak_rss_mb": 964,
             "text_chars": 9870
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T24",
-            "seconds": 25.3,
-            "peak_rss_mb": 938,
-            "text_chars": 9900
+            "seconds": 24.1,
+            "peak_rss_mb": 962,
+            "text_chars": 9269
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T25",
-            "seconds": 24.1,
-            "peak_rss_mb": 2069,
-            "text_chars": 9429
+            "seconds": 23.2,
+            "peak_rss_mb": 2082,
+            "text_chars": 8816
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T26",
-            "seconds": 24.8,
-            "peak_rss_mb": 968,
-            "text_chars": 9779
+            "seconds": 23.8,
+            "peak_rss_mb": 951,
+            "text_chars": 9498
           },
           {
             "module": "BillLint.Replay.LO1_2015_CP_T27",
-            "seconds": 13.5,
-            "peak_rss_mb": 952,
-            "text_chars": 5362
+            "seconds": 17.8,
+            "peak_rss_mb": 983,
+            "text_chars": 7170
           }
         ],
         "laws": {
@@ -527,8 +527,8 @@
             "code": "CP",
             "cutoff": "20150331",
             "boe_changed_provisions": 295,
-            "parsed_targets": 240,
-            "found": 240,
+            "parsed_targets": 242,
+            "found": 242,
             "missed": [
               "a148",
               "a149",
@@ -547,13 +547,11 @@
               "a230",
               "a231",
               "a232",
-              "a244",
               "a267",
               "a287",
               "a296",
               "a314",
               "a358bis",
-              "a435",
               "a451",
               "a46",
               "a472",
@@ -593,10 +591,10 @@
             "boe_changed_by_term_substitution_only": 0
           }
         },
-        "instructions_found": 263,
-        "instructions_parsed": 241,
-        "act_instructions_corpus": 281,
-        "act_instructions_corpus_parsed": 258,
+        "instructions_found": 265,
+        "instructions_parsed": 243,
+        "act_instructions_corpus": 283,
+        "act_instructions_corpus_parsed": 260,
         "unhandled": [
           {
             "site": "Art. único.1",
@@ -714,8 +712,8 @@
             "text": "Se modifica la rúbrica del Libro VI de la Ley de Enjuiciamiento Criminal, que queda redactada del siguiente modo:"
           }
         ],
-        "operations": 758,
-        "references_checked": 211,
+        "operations": 763,
+        "references_checked": 213,
         "citations_checked": 196,
         "faults": [
           {

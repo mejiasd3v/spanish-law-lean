@@ -253,6 +253,10 @@ class SegmentationTests(unittest.TestCase):
 <p class="parrafo">Esta ley entrará en vigor el día siguiente.</p>
 </texto></documento>"""
 
+    def test_accented_compound_label(self):
+        m = bp.LABEL_RE.match("Ciento veintidós. Se modifica el artículo 235, que queda redactado como sigue:")
+        self.assertEqual(m.group("label"), "Ciento veintidós")
+
     def test_instructions_and_quotes(self):
         disps = bp.parse_act(ET.fromstring(self.XML))
         self.assertEqual([d.site for d in disps], ["DF 2"])

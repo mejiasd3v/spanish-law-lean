@@ -41,7 +41,7 @@ string comparisons short.
 Cut-off per law (state in force before this date, `fecha_vigencia` of the act's versions):
 * `BOE-A-1995-25444` (CP): 20150331
 
-Instructions: 241 parsed of 263 for these laws; operations: 758; references: 211.
+Instructions: 243 parsed of 265 for these laws; operations: 763; references: 213.
 
 The patch is split into 10 bins (`patch_b0` ..), each a union of whole connected
 components of the graph whose edges are references (citing and cited provision) and
@@ -268,6 +268,7 @@ def s_BOE_A_1995_25444_a431 : Sec := ⟨"a431/CP", .inForce, []⟩
 def s_BOE_A_1995_25444_a432 : Sec := ⟨"a432/CP", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 def s_BOE_A_1995_25444_a433 : Sec := ⟨"a433/CP", .inForce, []⟩
 def s_BOE_A_1995_25444_a434 : Sec := ⟨"a434/CP", .inForce, []⟩
+def s_BOE_A_1995_25444_a435 : Sec := ⟨"a435/CP", .inForce, [("1º", .inForce), ("2º", .inForce), ("3º", .inForce)]⟩
 def s_BOE_A_1995_25444_a436 : Sec := ⟨"a436/CP", .inForce, []⟩
 def s_BOE_A_1995_25444_a438 : Sec := ⟨"a438/CP", .inForce, []⟩
 def s_BOE_A_1995_25444_a439 : Sec := ⟨"a439/CP", .inForce, []⟩
@@ -511,358 +512,361 @@ def op272 : AmendmentOp := .setSubs "a237/CP" "" [] "Art. único.Ciento diecioch
 def op274 : AmendmentOp := .setSubs "a240/CP" "" ["1", "2"] "Art. único.Ciento diecinueve"
 def op276 : AmendmentOp := .setSubs "a241/CP" "" ["1", "2", "3", "4"] "Art. único.Ciento veinte"
 def op278 : AmendmentOp := .setSubs "a242/CP" "2" [] "Art. único.Ciento veintiuno"
-def op280 : AmendmentOp := .setSubs "a246/CP" "" ["1", "2"] "Art. único.Ciento veintitrés"
-def op282 : AmendmentOp := .setSubs "a247/CP" "" ["1", "2"] "Art. único.Ciento veinticuatro"
-def op284 : AmendmentOp := .setSubs "a249/CP" "" [] "Art. único.Ciento veinticinco"
-def op286 : AmendmentOp := .setSubs "a250/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "1/6º", "1/7º", "1/8º", "2"] "Art. único.Ciento veintiséis"
-def op288 : AmendmentOp := .setSubs "a252/CP" "" ["1", "2"] "Art. único.Ciento veintiocho"
-def op290 : AmendmentOp := .setSubs "a253/CP" "" ["1", "2"] "Art. único.Ciento treinta"
-def op292 : AmendmentOp := .setSubs "a254/CP" "" ["1", "2"] "Art. único.Ciento treinta y uno"
-def op294 : AmendmentOp := .setSubs "a255/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Ciento treinta y dos"
-def op296 : AmendmentOp := .setSubs "a256/CP" "" ["1", "2"] "Art. único.Ciento treinta y tres"
-def op298 : AmendmentOp := .setSubs "a257/CP" "" ["1", "1/1º", "1/2º", "2", "3", "4", "5"] "Art. único.Ciento treinta y cinco"
-def op300 : AmendmentOp := .setSubs "a258/CP" "" ["1", "2", "3"] "Art. único.Ciento treinta y seis"
-def op301 : AmendmentOp := .addSec "a258bis/CP" "Art. único.Ciento treinta y siete"
-def op303 : AmendmentOp := .setSubs "a258bis/CP" "" [] "Art. único.Ciento treinta y siete"
-def op304 : AmendmentOp := .addSec "a258ter/CP" "Art. único.Ciento treinta y ocho"
-def op306 : AmendmentOp := .setSubs "a258ter/CP" "" ["a", "b", "c"] "Art. único.Ciento treinta y ocho"
-def op308 : AmendmentOp := .setSubs "a259/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "1/7ª", "1/8ª", "1/9ª", "2", "3", "4", "5", "6"] "Art. único.Ciento cuarenta"
-def op309 : AmendmentOp := .addSec "a259bis/CP" "Art. único.Ciento cuarenta y uno"
-def op311 : AmendmentOp := .setSubs "a259bis/CP" "" ["1ª", "2ª", "3ª"] "Art. único.Ciento cuarenta y uno"
-def op313 : AmendmentOp := .setSubs "a260/CP" "" ["1", "2"] "Art. único.Ciento cuarenta y dos"
-def op315 : AmendmentOp := .setSubs "a263/CP" "1" [] "Art. único.Ciento cuarenta y tres"
-def op316 : AmendmentOp := .addSub "a263/CP" "2/6º" "Art. único.Ciento cuarenta y tres"
-def op319 : AmendmentOp := .setSubs "a264/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª", "2/4ª", "2/5ª", "3"] "Art. único.Ciento cuarenta y cuatro"
-def op320 : AmendmentOp := .addSec "a264bis/CP" "Art. único.Ciento cuarenta y cinco"
-def op322 : AmendmentOp := .setSubs "a264bis/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento cuarenta y cinco"
-def op323 : AmendmentOp := .addSec "a264ter/CP" "Art. único.Ciento cuarenta y seis"
-def op325 : AmendmentOp := .setSubs "a264ter/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y seis"
-def op326 : AmendmentOp := .addSec "a264quater/CP" "Art. único.Ciento cuarenta y siete"
-def op328 : AmendmentOp := .setSubs "a264quater/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y siete"
-def op330 : AmendmentOp := .setSubs "a265/CP" "" [] "Art. único.Ciento cuarenta y ocho"
-def op332 : AmendmentOp := .setSubs "a266/CP" "1" [] "Art. único.Ciento cuarenta y nueve"
-def op334 : AmendmentOp := .setSubs "a266/CP" "2" [] "Art. único.Ciento cuarenta y nueve"
-def op336 : AmendmentOp := .setSubs "a268/CP" "" ["1", "2"] "Art. único.Ciento cincuenta"
-def op338 : AmendmentOp := .setSubs "a270/CP" "" ["1", "2", "3", "4", "5", "5/a", "5/b", "5/c", "5/d", "6"] "Art. único.Ciento cincuenta y uno"
-def op340 : AmendmentOp := .setSubs "a271/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y dos"
-def op342 : AmendmentOp := .setSubs "a274/CP" "" ["1", "1/a", "1/b", "2", "3", "4"] "Art. único.Ciento cincuenta y tres"
-def op344 : AmendmentOp := .setSubs "a276/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y cuatro"
-def op345 : AmendmentOp := .addSec "a286bis/CP" "Art. único.Ciento cincuenta y seis"
-def op347 : AmendmentOp := .setSubs "a286bis/CP" "" ["1", "2", "3", "4", "5"] "Art. único.Ciento cincuenta y seis"
-def op348 : AmendmentOp := .addSec "a286ter/CP" "Art. único.Ciento cincuenta y siete"
-def op350 : AmendmentOp := .setSubs "a286ter/CP" "" ["1", "2"] "Art. único.Ciento cincuenta y siete"
-def op351 : AmendmentOp := .addSec "a286quater/CP" "Art. único.Ciento cincuenta y ocho"
-def op353 : AmendmentOp := .setSubs "a286quater/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y ocho"
-def op355 : AmendmentOp := .setSubs "a288/CP" "" ["1º", "1º/a", "1º/b", "2º"] "Art. único.Ciento cincuenta y nueve"
-def op356 : AmendmentOp := .suppressSec "a295/CP" "Art. único.Ciento sesenta"
-def op358 : AmendmentOp := .setSubs "a298/CP" "1" ["a", "b", "c"] "Art. único.Ciento sesenta y uno"
-def op360 : AmendmentOp := .setSubs "a298/CP" "2" [] "Art. único.Ciento sesenta y uno"
-def op361 : AmendmentOp := .suppressSec "a299/CP" "Art. único.Ciento sesenta y dos"
-def op362 : AmendmentOp := .addSec "a304bis/CP" "Art. único.Ciento sesenta y cuatro"
-def op364 : AmendmentOp := .setSubs "a304bis/CP" "" ["1", "2", "2/a", "2/b", "3", "4", "5"] "Art. único.Ciento sesenta y cuatro"
-def op365 : AmendmentOp := .addSec "a304ter/CP" "Art. único.Ciento sesenta y cinco"
-def op367 : AmendmentOp := .setSubs "a304ter/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y cinco"
-def op369 : AmendmentOp := .addSec "a308bis/CP" "Art. único.Ciento sesenta y siete"
-def op371 : AmendmentOp := .setSubs "a308bis/CP" "" ["1", "1/1ª", "1/2ª", "2"] "Art. único.Ciento sesenta y siete"
-def op372 : AmendmentOp := .addSec "a311bis/CP" "Art. único.Ciento sesenta y ocho"
-def op374 : AmendmentOp := .setSubs "a311bis/CP" "" ["a", "b"] "Art. único.Ciento sesenta y ocho"
-def op376 : AmendmentOp := .setSubs "a315/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y nueve"
-def op378 : AmendmentOp := .setSubs "a318bis/CP" "" ["1", "2", "3", "3/a", "3/b", "4", "5", "6"] "Art. único.Ciento setenta"
-def op380 : AmendmentOp := .setSubs "a319/CP" "3" [] "Art. único.Ciento setenta y uno"
-def op382 : AmendmentOp := .setSubs "a323/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y dos"
-def op384 : AmendmentOp := .setSubs "a325/CP" "" ["1", "2"] "Art. único.Ciento setenta y tres"
-def op386 : AmendmentOp := .setSubs "a326/CP" "" ["1", "2"] "Art. único.Ciento setenta y cuatro"
-def op388 : AmendmentOp := .setSubs "a326bis/CP" "" [] "Art. único.Ciento setenta y cinco"
-def op390 : AmendmentOp := .setSubs "a327/CP" "" ["a", "b", "c", "d", "e", "f"] "Art. único.Ciento setenta y seis"
-def op392 : AmendmentOp := .setSubs "a328/CP" "" ["a", "b"] "Art. único.Ciento setenta y siete"
-def op394 : AmendmentOp := .setSubs "a332/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y ocho"
-def op396 : AmendmentOp := .setSubs "a334/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento setenta y nueve"
-def op398 : AmendmentOp := .setSubs "a335/CP" "" ["1", "2", "3", "4"] "Art. único.Ciento ochenta"
-def op400 : AmendmentOp := .setSubs "a337/CP" "" ["1", "1/a", "1/b", "1/c", "1/d", "2", "2/a", "2/b", "2/c", "2/d", "3", "4"] "Art. único.Ciento ochenta y uno"
-def op401 : AmendmentOp := .addSec "a337bis/CP" "Art. único.Ciento ochenta y dos"
-def op403 : AmendmentOp := .setSubs "a337bis/CP" "" [] "Art. único.Ciento ochenta y dos"
-def op404 : AmendmentOp := .addSec "a345/CP" "Art. único.Ciento ochenta y tres"
-def op406 : AmendmentOp := .setSubs "a345/CP" "" ["1", "2", "3"] "Art. único.Ciento ochenta y tres"
-def op408 : AmendmentOp := .setSubs "a346/CP" "1" [] "Art. único.Ciento ochenta y cuatro"
-def op410 : AmendmentOp := .setSubs "a346/CP" "2" [] "Art. único.Ciento ochenta y cuatro"
-def op412 : AmendmentOp := .setSubs "a353/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "2"] "Art. único.Ciento ochenta y cinco"
-def op414 : AmendmentOp := .setSubs "a361/CP" "" [] "Art. único.Ciento ochenta y siete"
-def op415 : AmendmentOp := .suppressSec "a361bis/CP" "Art. único.Ciento ochenta y ocho"
-def op417 : AmendmentOp := .setSubs "a362/CP" "" ["1", "1/a", "1/b", "2"] "Art. único.Ciento ochenta y nueve"
-def op418 : AmendmentOp := .addSec "a362bis/CP" "Art. único.Ciento noventa"
-def op420 : AmendmentOp := .setSubs "a362bis/CP" "" [] "Art. único.Ciento noventa"
-def op421 : AmendmentOp := .addSec "a362ter/CP" "Art. único.Ciento noventa y uno"
-def op423 : AmendmentOp := .setSubs "a362ter/CP" "" [] "Art. único.Ciento noventa y uno"
-def op424 : AmendmentOp := .addSec "a362quater/CP" "Art. único.Ciento noventa y dos"
-def op426 : AmendmentOp := .setSubs "a362quater/CP" "" ["1ª", "2ª", "2ª/a", "2ª/b", "3ª", "4ª"] "Art. único.Ciento noventa y dos"
-def op427 : AmendmentOp := .addSec "a362quinquies/CP" "Art. único.Ciento noventa y tres"
-def op429 : AmendmentOp := .setSubs "a362quinquies/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª"] "Art. único.Ciento noventa y tres"
-def op430 : AmendmentOp := .addSec "a362sexies/CP" "Art. único.Ciento noventa y cuatro"
-def op432 : AmendmentOp := .setSubs "a362sexies/CP" "" [] "Art. único.Ciento noventa y cuatro"
-def op434 : AmendmentOp := .setSubs "a366/CP" "" [] "Art. único.Ciento noventa y cinco"
-def op436 : AmendmentOp := .setSubs "a374/CP" "" ["1ª", "2ª"] "Art. único.Ciento noventa y seis"
-def op438 : AmendmentOp := .setSubs "a375/CP" "" [] "Art. único.Ciento noventa y siete"
-def op440 : AmendmentOp := .setSubs "a376/CP" "" [] "Art. único.Ciento noventa y ocho"
-def op442 : AmendmentOp := .setSubs "a378/CP" "" ["1º", "2º", "3º", "4º", "5º"] "Art. único.Ciento noventa y nueve"
-def op444 : AmendmentOp := .setSubs "a386/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2", "3", "4", "5"] "Art. único.Doscientos"
-def op446 : AmendmentOp := .setSubs "a387/CP" "" [] "Art. único.Doscientos uno"
-def op449 : AmendmentOp := .setSubs "a400/CP" "" [] "Art. único.Doscientos tres"
-def op450 : AmendmentOp := .addSec "a402bis/CP" "Art. único.Doscientos cuatro"
-def op452 : AmendmentOp := .setSubs "a402bis/CP" "" [] "Art. único.Doscientos cuatro"
-def op454 : AmendmentOp := .setSubs "a403/CP" "" ["1", "2", "2/a", "2/b"] "Art. único.Doscientos cinco"
-def op456 : AmendmentOp := .setSubs "a404/CP" "" [] "Art. único.Doscientos seis"
-def op458 : AmendmentOp := .setSubs "a405/CP" "" [] "Art. único.Doscientos siete"
-def op460 : AmendmentOp := .setSubs "a418/CP" "" [] "Art. único.Doscientos ocho"
-def op462 : AmendmentOp := .setSubs "a419/CP" "" [] "Art. único.Doscientos nueve"
-def op464 : AmendmentOp := .setSubs "a420/CP" "" [] "Art. único.Doscientos diez"
-def op466 : AmendmentOp := .setSubs "a423/CP" "" [] "Art. único.Doscientos once"
-def op468 : AmendmentOp := .setSubs "a424/CP" "" ["1", "2", "3"] "Art. único.Doscientos doce"
-def op470 : AmendmentOp := .setSubs "a427/CP" "" ["a", "b", "c"] "Art. único.Doscientos trece"
-def op471 : AmendmentOp := .addSec "a427bis/CP" "Art. único.Doscientos catorce"
-def op473 : AmendmentOp := .setSubs "a427bis/CP" "" ["a", "b", "c"] "Art. único.Doscientos catorce"
-def op475 : AmendmentOp := .setSubs "a428/CP" "" [] "Art. único.Doscientos quince"
-def op477 : AmendmentOp := .setSubs "a429/CP" "" [] "Art. único.Doscientos dieciséis"
-def op479 : AmendmentOp := .setSubs "a430/CP" "" [] "Art. único.Doscientos diecisiete"
-def op480 : AmendmentOp := .suppressSec "a431/CP" "Art. único.Doscientos dieciocho"
-def op482 : AmendmentOp := .setSubs "a432/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos diecinueve"
-def op484 : AmendmentOp := .setSubs "a433/CP" "" [] "Art. único.Doscientos veinte"
-def op486 : AmendmentOp := .setSubs "a434/CP" "" [] "Art. único.Doscientos veintiuno"
-def op488 : AmendmentOp := .setSubs "a436/CP" "" [] "Art. único.Doscientos veintitrés"
-def op490 : AmendmentOp := .setSubs "a438/CP" "" [] "Art. único.Doscientos veinticuatro"
-def op492 : AmendmentOp := .setSubs "a439/CP" "" [] "Art. único.Doscientos veinticinco"
-def op494 : AmendmentOp := .setSubs "a440/CP" "" [] "Art. único.Doscientos veintiséis"
-def op496 : AmendmentOp := .setSubs "a441/CP" "" [] "Art. único.Doscientos veintisiete"
-def op498 : AmendmentOp := .setSubs "a442/CP" "" [] "Art. único.Doscientos veintiocho"
-def op500 : AmendmentOp := .setSubs "a445/CP" "" [] "Art. único.Doscientos treinta"
-def op502 : AmendmentOp := .setSubs "a446/CP" "" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y uno"
-def op504 : AmendmentOp := .setSubs "a456/CP" "1" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y dos"
-def op505 : AmendmentOp := .addSub "a468/CP" "3" "Art. único.Doscientos treinta y tres"
-def op507 : AmendmentOp := .setSubs "a468/CP" "3" [] "Art. único.Doscientos treinta y tres"
-def op509 : AmendmentOp := .setSubs "a485/CP" "" ["1", "2", "3"] "Art. único.Doscientos treinta y cuatro"
-def op511 : AmendmentOp := .setSubs "a510/CP" "" ["1", "1/a", "1/b", "1/c", "2", "2/a", "2/b", "3", "4", "5", "6"] "Art. único.Doscientos treinta y cinco"
-def op512 : AmendmentOp := .addSec "a510bis/CP" "Art. único.Doscientos treinta y seis"
-def op514 : AmendmentOp := .setSubs "a510bis/CP" "" [] "Art. único.Doscientos treinta y seis"
-def op516 : AmendmentOp := .setSubs "a511/CP" "" ["1", "2", "3", "4"] "Art. único.Doscientos treinta y siete"
-def op518 : AmendmentOp := .setSubs "a512/CP" "" [] "Art. único.Doscientos treinta y ocho"
-def op520 : AmendmentOp := .setSubs "a515/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos treinta y nueve"
-def op522 : AmendmentOp := .setSubs "a550/CP" "" ["1", "2", "3"] "Art. único.Doscientos cuarenta"
-def op524 : AmendmentOp := .setSubs "a551/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos cuarenta y uno"
-def op525 : AmendmentOp := .suppressSec "a552/CP" "Art. único.Doscientos cuarenta y dos"
-def op527 : AmendmentOp := .setSubs "a554/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos cuarenta y tres"
-def op528 : AmendmentOp := .suppressSec "a555/CP" "Art. único.Doscientos cuarenta y cuatro"
-def op530 : AmendmentOp := .setSubs "a556/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y cinco"
-def op532 : AmendmentOp := .setSubs "a557/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y seis"
-def op533 : AmendmentOp := .addSec "a557bis/CP" "Art. único.Doscientos cuarenta y siete"
-def op535 : AmendmentOp := .setSubs "a557bis/CP" "" ["1ª", "2ª", "3ª", "4ª", "5ª", "6ª"] "Art. único.Doscientos cuarenta y siete"
-def op536 : AmendmentOp := .addSec "a557ter/CP" "Art. único.Doscientos cuarenta y ocho"
-def op538 : AmendmentOp := .setSubs "a557ter/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y ocho"
-def op540 : AmendmentOp := .setSubs "a559/CP" "" [] "Art. único.Doscientos cuarenta y nueve"
-def op542 : AmendmentOp := .setSubs "a561/CP" "" [] "Art. único.Doscientos cincuenta"
-def op544 : AmendmentOp := .setSubs "a566/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Doscientos cincuenta y uno"
-def op546 : AmendmentOp := .setSubs "a567/CP" "1" [] "Art. único.Doscientos cincuenta y dos"
-def op548 : AmendmentOp := .setSubs "a567/CP" "2" [] "Art. único.Doscientos cincuenta y dos"
-def op550 : AmendmentOp := .setSubs "a570bis/CP" "1" [] "Art. único.Doscientos cincuenta y tres"
-def op552 : AmendmentOp := .setSubs "a570ter/CP" "1" ["a", "b", "c"] "Art. único.Doscientos cincuenta y cuatro"
-def op554 : AmendmentOp := .setSubs "a605/CP" "1" [] "Art. único.Doscientos cincuenta y cinco"
-def op556 : AmendmentOp := .setSubs "a607/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "2"] "Art. único.Doscientos cincuenta y seis"
-def op558 : AmendmentOp := .setSubs "a607bis/CP" "2/1º" [] "Art. único.Doscientos cincuenta y siete"
-def op560 : AmendmentOp := .addSub "a607bis/CP" "3" "Art. único.Doscientos cincuenta y siete"
-def op562 : AmendmentOp := .cite "a31quinquies/CP" "a33/CP" "" "Art. único.Veintitrés"
-def op563 : AmendmentOp := .cite "a36/CP" "a92/CP" "" "Art. único.Veintiséis"
-def op564 : AmendmentOp := .cite "a36/CP" "a183/CP" "" "Art. único.Veintiséis"
-def op565 : AmendmentOp := .cite "a53/CP" "a37/CP" "" "Art. único.Veintinueve"
-def op566 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
-def op567 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
-def op568 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
-def op569 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
-def op570 : AmendmentOp := .cite "a66bis/CP" "a31bis/CP" "" "Art. único.Treinta y dos"
-def op571 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
-def op572 : AmendmentOp := .cite "a66bis/CP" "a66/CP" "" "Art. único.Treinta y dos"
-def op573 : AmendmentOp := .cite "a76/CP" "a92/CP" "" "Art. único.Treinta y cinco"
-def op574 : AmendmentOp := .cite "a76/CP" "a78bis/CP" "" "Art. único.Treinta y cinco"
-def op575 : AmendmentOp := .cite "a77/CP" "a66/CP" "" "Art. único.Treinta y seis"
-def op576 : AmendmentOp := .cite "a80/CP" "a136/CP" "" "Art. único.Treinta y nueve"
-def op577 : AmendmentOp := .cite "a80/CP" "a127/CP" "" "Art. único.Treinta y nueve"
-def op578 : AmendmentOp := .cite "a80/CP" "a84/CP" "" "Art. único.Treinta y nueve"
-def op579 : AmendmentOp := .cite "a80/CP" "a20/CP" "" "Art. único.Treinta y nueve"
-def op580 : AmendmentOp := .cite "a81/CP" "a80/CP" "" "Art. único.Cuarenta"
-def op581 : AmendmentOp := .cite "a85/CP" "a83/CP" "" "Art. único.Cuarenta y cuatro"
-def op582 : AmendmentOp := .cite "a85/CP" "a84/CP" "" "Art. único.Cuarenta y cuatro"
-def op583 : AmendmentOp := .cite "a86/CP" "a83/CP" "" "Art. único.Cuarenta y cinco"
-def op584 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
-def op585 : AmendmentOp := .cite "a86/CP" "a589/LEC" "" "Art. único.Cuarenta y cinco"
-def op586 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
-def op587 : AmendmentOp := .cite "a87/CP" "a80/CP" "" "Art. único.Cuarenta y seis"
-def op588 : AmendmentOp := .cite "a89/CP" "a177bis/CP" "" "Art. único.Cuarenta y ocho"
-def op589 : AmendmentOp := .cite "a89/CP" "a312/CP" "" "Art. único.Cuarenta y ocho"
-def op590 : AmendmentOp := .cite "a89/CP" "a313/CP" "" "Art. único.Cuarenta y ocho"
-def op591 : AmendmentOp := .cite "a89/CP" "a318bis/CP" "" "Art. único.Cuarenta y ocho"
-def op592 : AmendmentOp := .cite "a90/CP" "a589/LEC" "" "Art. único.Cuarenta y nueve"
-def op593 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
-def op594 : AmendmentOp := .cite "a90/CP" "a86/CP" "" "Art. único.Cuarenta y nueve"
-def op595 : AmendmentOp := .cite "a90/CP" "a87/CP" "" "Art. único.Cuarenta y nueve"
-def op596 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
-def op597 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
-def op598 : AmendmentOp := .cite "a92/CP" "a80/CP" "" "Art. único.Cincuenta y uno"
-def op599 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
-def op600 : AmendmentOp := .cite "a92/CP" "a86/CP" "" "Art. único.Cincuenta y uno"
-def op601 : AmendmentOp := .cite "a92/CP" "a87/CP" "" "Art. único.Cincuenta y uno"
-def op602 : AmendmentOp := .cite "a92/CP" "a91/CP" "" "Art. único.Cincuenta y uno"
-def op603 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
-def op604 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
-def op605 : AmendmentOp := .cite "a120/CP" "a212/CP" "" "Art. único.Cincuenta y ocho"
-def op606 : AmendmentOp := .cite "a127bis/CP" "a197/CP" "" "Art. único.Sesenta y dos"
-def op607 : AmendmentOp := .cite "a127bis/CP" "a264/CP" "" "Art. único.Sesenta y dos"
-def op608 : AmendmentOp := .cite "a127bis/CP" "a298/CP" "" "Art. único.Sesenta y dos"
-def op609 : AmendmentOp := .cite "a127bis/CP" "a311/CP" "" "Art. único.Sesenta y dos"
-def op610 : AmendmentOp := .cite "a127bis/CP" "a313/CP" "" "Art. único.Sesenta y dos"
-def op611 : AmendmentOp := .cite "a127bis/CP" "a368/CP" "" "Art. único.Sesenta y dos"
-def op612 : AmendmentOp := .cite "a127bis/CP" "a373/CP" "" "Art. único.Sesenta y dos"
-def op613 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "1" "Art. único.Sesenta y cinco"
-def op614 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "" "Art. único.Sesenta y cinco"
-def op615 : AmendmentOp := .cite "a129/CP" "a31bis/CP" "" "Art. único.Sesenta y nueve"
-def op616 : AmendmentOp := .cite "a129/CP" "a33/CP" "" "Art. único.Sesenta y nueve"
-def op617 : AmendmentOp := .cite "a130/CP" "a87/CP" "" "Art. único.Setenta y uno"
-def op618 : AmendmentOp := .cite "a131/CP" "a614/CP" "" "Art. único.Setenta y dos"
-def op619 : AmendmentOp := .cite "a134/CP" "a75/CP" "" "Art. único.Setenta y cuatro"
-def op620 : AmendmentOp := .cite "a136/CP" "a129/CP" "" "Art. único.Setenta y cinco"
-def op621 : AmendmentOp := .cite "a138/CP" "a140/CP" "" "Art. único.Setenta y seis"
-def op622 : AmendmentOp := .cite "a138/CP" "a550/CP" "" "Art. único.Setenta y seis"
-def op623 : AmendmentOp := .cite "a140/CP" "a78bis/CP" "" "Art. único.Setenta y ocho"
-def op624 : AmendmentOp := .cite "a152/CP" "a147/CP" "" "Art. único.Ochenta y dos"
-def op625 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
-def op626 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
-def op627 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
-def op628 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
-def op629 : AmendmentOp := .cite "a153/CP" "a147/CP" "" "Art. único.Ochenta y tres"
-def op630 : AmendmentOp := .cite "a156ter/CP" "a173/CP" "" "Art. único.Ochenta y cinco"
-def op631 : AmendmentOp := .cite "a171/CP" "a173/CP" "" "Art. único.Ochenta y ocho"
-def op632 : AmendmentOp := .cite "a171/CP" "a84/CP" "" "Art. único.Ochenta y ocho"
-def op633 : AmendmentOp := .cite "a172/CP" "a173/CP" "" "Art. único.Ochenta y nueve"
-def op634 : AmendmentOp := .cite "a172/CP" "a84/CP" "" "Art. único.Ochenta y nueve"
-def op635 : AmendmentOp := .cite "a172ter/CP" "a173/CP" "" "Art. único.Noventa y uno"
-def op636 : AmendmentOp := .cite "a173/CP" "a48/CP" "" "Art. único.Noventa y dos"
-def op637 : AmendmentOp := .cite "a173/CP" "a84/CP" "" "Art. único.Noventa y dos"
-def op638 : AmendmentOp := .cite "a183ter/CP" "a183/CP" "" "Art. único.Noventa y nueve"
-def op639 : AmendmentOp := .cite "a183ter/CP" "a189/CP" "" "Art. único.Noventa y nueve"
-def op640 : AmendmentOp := .cite "a197ter/CP" "a197/CP" "" "Art. único.Ciento ocho"
-def op641 : AmendmentOp := .cite "a197ter/CP" "a197bis/CP" "" "Art. único.Ciento ocho"
-def op642 : AmendmentOp := .cite "a197quinquies/CP" "a31bis/CP" "" "Art. único.Ciento diez"
-def op643 : AmendmentOp := .cite "a197quinquies/CP" "a197/CP" "" "Art. único.Ciento diez"
-def op644 : AmendmentOp := .cite "a197quinquies/CP" "a197bis/CP" "" "Art. único.Ciento diez"
-def op645 : AmendmentOp := .cite "a197quinquies/CP" "a197ter/CP" "" "Art. único.Ciento diez"
-def op646 : AmendmentOp := .cite "a197quinquies/CP" "a66bis/CP" "" "Art. único.Ciento diez"
-def op647 : AmendmentOp := .cite "a197quinquies/CP" "a33/CP" "" "Art. único.Ciento diez"
-def op648 : AmendmentOp := .cite "a208/CP" "a173/CP" "" "Art. único.Ciento doce"
-def op649 : AmendmentOp := .cite "a234/CP" "a235/CP" "" "Art. único.Ciento quince"
-def op650 : AmendmentOp := .cite "a240/CP" "a235/CP" "" "Art. único.Ciento diecinueve"
-def op651 : AmendmentOp := .cite "a241/CP" "a235/CP" "" "Art. único.Ciento veinte"
-def op652 : AmendmentOp := .cite "a252/CP" "a249/CP" "" "Art. único.Ciento veintiocho"
-def op653 : AmendmentOp := .cite "a252/CP" "a250/CP" "" "Art. único.Ciento veintiocho"
-def op654 : AmendmentOp := .cite "a253/CP" "a249/CP" "" "Art. único.Ciento treinta"
-def op655 : AmendmentOp := .cite "a253/CP" "a250/CP" "" "Art. único.Ciento treinta"
-def op656 : AmendmentOp := .cite "a257/CP" "a250/CP" "" "Art. único.Ciento treinta y cinco"
-def op657 : AmendmentOp := .cite "a258ter/CP" "a31bis/CP" "" "Art. único.Ciento treinta y ocho"
-def op658 : AmendmentOp := .cite "a258ter/CP" "a66bis/CP" "" "Art. único.Ciento treinta y ocho"
-def op659 : AmendmentOp := .cite "a258ter/CP" "a33/CP" "" "Art. único.Ciento treinta y ocho"
-def op660 : AmendmentOp := .cite "a264/CP" "a264ter/CP" "" "Art. único.Ciento cuarenta y cuatro"
-def op661 : AmendmentOp := .cite "a264quater/CP" "a31bis/CP" "" "Art. único.Ciento cuarenta y siete"
-def op662 : AmendmentOp := .cite "a264quater/CP" "a66bis/CP" "" "Art. único.Ciento cuarenta y siete"
-def op663 : AmendmentOp := .cite "a264quater/CP" "a33/CP" "" "Art. único.Ciento cuarenta y siete"
-def op664 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
-def op665 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
-def op666 : AmendmentOp := .cite "a270/CP" "a271/CP" "" "Art. único.Ciento cincuenta y uno"
-def op667 : AmendmentOp := .cite "a274/CP" "a276/CP" "" "Art. único.Ciento cincuenta y tres"
-def op668 : AmendmentOp := .cite "a286bis/CP" "a297/CP" "" "Art. único.Ciento cincuenta y seis"
-def op669 : AmendmentOp := .cite "a286ter/CP" "a24/CP" "" "Art. único.Ciento cincuenta y siete"
-def op670 : AmendmentOp := .cite "a286ter/CP" "a427/CP" "" "Art. único.Ciento cincuenta y siete"
-def op671 : AmendmentOp := .cite "a286quater/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y ocho"
-def op672 : AmendmentOp := .cite "a288/CP" "a31bis/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op673 : AmendmentOp := .cite "a288/CP" "a270/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op674 : AmendmentOp := .cite "a288/CP" "a271/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op675 : AmendmentOp := .cite "a288/CP" "a273/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op676 : AmendmentOp := .cite "a288/CP" "a274/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op677 : AmendmentOp := .cite "a288/CP" "a275/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op678 : AmendmentOp := .cite "a288/CP" "a276/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op679 : AmendmentOp := .cite "a288/CP" "a283/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op680 : AmendmentOp := .cite "a288/CP" "a285/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op681 : AmendmentOp := .cite "a288/CP" "a286/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op682 : AmendmentOp := .cite "a288/CP" "a277/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op683 : AmendmentOp := .cite "a288/CP" "a278/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op684 : AmendmentOp := .cite "a288/CP" "a279/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op685 : AmendmentOp := .cite "a288/CP" "a280/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op686 : AmendmentOp := .cite "a288/CP" "a281/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op687 : AmendmentOp := .cite "a288/CP" "a282/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op688 : AmendmentOp := .cite "a288/CP" "a282bis/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op689 : AmendmentOp := .cite "a288/CP" "a284/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op690 : AmendmentOp := .cite "a288/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op691 : AmendmentOp := .cite "a288/CP" "a286quinquies/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op692 : AmendmentOp := .cite "a288/CP" "a66bis/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op693 : AmendmentOp := .cite "a288/CP" "a33/CP" "" "Art. único.Ciento cincuenta y nueve"
-def op694 : AmendmentOp := .cite "a304bis/CP" "a31bis/CP" "" "Art. único.Ciento sesenta y cuatro"
-def op695 : AmendmentOp := .cite "a304bis/CP" "a66bis/CP" "" "Art. único.Ciento sesenta y cuatro"
-def op696 : AmendmentOp := .cite "a304bis/CP" "a33/CP" "" "Art. único.Ciento sesenta y cuatro"
-def op697 : AmendmentOp := .cite "a306/CP" "a305/CP" "" "Art. único.Ciento sesenta y seis"
-def op698 : AmendmentOp := .cite "a308bis/CP" "a80/CP" "" "Art. único.Ciento sesenta y siete"
-def op699 : AmendmentOp := .cite "a308bis/CP" "a86/CP" "" "Art. único.Ciento sesenta y siete"
-def op700 : AmendmentOp := .cite "a308bis/CP" "a125/CP" "" "Art. único.Ciento sesenta y siete"
-def op701 : AmendmentOp := .cite "a318bis/CP" "a31bis/CP" "" "Art. único.Ciento setenta"
-def op702 : AmendmentOp := .cite "a318bis/CP" "a66bis/CP" "" "Art. único.Ciento setenta"
-def op703 : AmendmentOp := .cite "a318bis/CP" "a33/CP" "" "Art. único.Ciento setenta"
-def op704 : AmendmentOp := .cite "a326bis/CP" "a325/CP" "" "Art. único.Ciento setenta y cinco"
-def op705 : AmendmentOp := .cite "a328/CP" "a31bis/CP" "" "Art. único.Ciento setenta y siete"
-def op706 : AmendmentOp := .cite "a328/CP" "a66bis/CP" "" "Art. único.Ciento setenta y siete"
-def op707 : AmendmentOp := .cite "a328/CP" "a33/CP" "" "Art. único.Ciento setenta y siete"
-def op708 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
-def op709 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
-def op710 : AmendmentOp := .cite "a362quater/CP" "a361/CP" "" "Art. único.Ciento noventa y dos"
-def op711 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
-def op712 : AmendmentOp := .cite "a362quater/CP" "a362bis/CP" "" "Art. único.Ciento noventa y dos"
-def op713 : AmendmentOp := .cite "a362quater/CP" "a362ter/CP" "" "Art. único.Ciento noventa y dos"
-def op714 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
-def op715 : AmendmentOp := .cite "a362sexies/CP" "a127/CP" "" "Art. único.Ciento noventa y cuatro"
-def op716 : AmendmentOp := .cite "a362sexies/CP" "a128/CP" "" "Art. único.Ciento noventa y cuatro"
-def op717 : AmendmentOp := .cite "a366/CP" "a31bis/CP" "" "Art. único.Ciento noventa y cinco"
-def op718 : AmendmentOp := .cite "a366/CP" "a66bis/CP" "" "Art. único.Ciento noventa y cinco"
-def op719 : AmendmentOp := .cite "a366/CP" "a33/CP" "" "Art. único.Ciento noventa y cinco"
-def op720 : AmendmentOp := .cite "a374/CP" "a301/CP" "" "Art. único.Ciento noventa y seis"
-def op721 : AmendmentOp := .cite "a374/CP" "a368/CP" "" "Art. único.Ciento noventa y seis"
-def op722 : AmendmentOp := .cite "a374/CP" "a372/CP" "" "Art. único.Ciento noventa y seis"
-def op723 : AmendmentOp := .cite "a374/CP" "a371/CP" "" "Art. único.Ciento noventa y seis"
-def op724 : AmendmentOp := .cite "a374/CP" "a127/CP" "" "Art. único.Ciento noventa y seis"
-def op725 : AmendmentOp := .cite "a374/CP" "a128/CP" "" "Art. único.Ciento noventa y seis"
-def op726 : AmendmentOp := .cite "a375/CP" "a361/CP" "" "Art. único.Ciento noventa y siete"
-def op727 : AmendmentOp := .cite "a375/CP" "a372/CP" "" "Art. único.Ciento noventa y siete"
-def op728 : AmendmentOp := .cite "a376/CP" "a361/CP" "" "Art. único.Ciento noventa y ocho"
-def op729 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
-def op730 : AmendmentOp := .cite "a376/CP" "a368/CP" "" "Art. único.Ciento noventa y ocho"
-def op731 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
-def op732 : AmendmentOp := .cite "a378/CP" "a361/CP" "" "Art. único.Ciento noventa y nueve"
-def op733 : AmendmentOp := .cite "a378/CP" "a372/CP" "" "Art. único.Ciento noventa y nueve"
-def op734 : AmendmentOp := .cite "a386/CP" "a129/CP" "" "Art. único.Doscientos"
-def op735 : AmendmentOp := .cite "a386/CP" "a31bis/CP" "" "Art. único.Doscientos"
-def op736 : AmendmentOp := .cite "a427bis/CP" "a31bis/CP" "" "Art. único.Doscientos catorce"
-def op737 : AmendmentOp := .cite "a427bis/CP" "a66bis/CP" "" "Art. único.Doscientos catorce"
-def op738 : AmendmentOp := .cite "a427bis/CP" "a33/CP" "" "Art. único.Doscientos catorce"
-def op739 : AmendmentOp := .cite "a430/CP" "a31bis/CP" "" "Art. único.Doscientos diecisiete"
-def op740 : AmendmentOp := .cite "a430/CP" "a66bis/CP" "" "Art. único.Doscientos diecisiete"
-def op741 : AmendmentOp := .cite "a430/CP" "a33/CP" "" "Art. único.Doscientos diecisiete"
-def op742 : AmendmentOp := .cite "a432/CP" "a252/CP" "" "Art. único.Doscientos diecinueve"
-def op743 : AmendmentOp := .cite "a432/CP" "a253/CP" "" "Art. único.Doscientos diecinueve"
-def op744 : AmendmentOp := .cite "a438/CP" "a307ter/CP" "" "Art. único.Doscientos veinticuatro"
-def op745 : AmendmentOp := .cite "a510bis/CP" "a31bis/CP" "" "Art. único.Doscientos treinta y seis"
-def op746 : AmendmentOp := .cite "a510bis/CP" "a66bis/CP" "" "Art. único.Doscientos treinta y seis"
-def op747 : AmendmentOp := .cite "a510bis/CP" "a33/CP" "" "Art. único.Doscientos treinta y seis"
-def op748 : AmendmentOp := .cite "a510bis/CP" "a510/CP" "" "Art. único.Doscientos treinta y seis"
-def op749 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
-def op750 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
-def op751 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
-def op752 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
-def op753 : AmendmentOp := .cite "a556/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y cinco"
-def op754 : AmendmentOp := .cite "a557ter/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y ocho"
-def op755 : AmendmentOp := .cite "a559/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y nueve"
-def op756 : AmendmentOp := .cite "a607/CP" "a149/CP" "" "Art. único.Doscientos cincuenta y seis"
-def op757 : AmendmentOp := .cite "a607/CP" "a150/CP" "" "Art. único.Doscientos cincuenta y seis"
+def op280 : AmendmentOp := .setSubs "a244/CP" "1" [] "Art. único.Ciento veintidós"
+def op282 : AmendmentOp := .setSubs "a246/CP" "" ["1", "2"] "Art. único.Ciento veintitrés"
+def op284 : AmendmentOp := .setSubs "a247/CP" "" ["1", "2"] "Art. único.Ciento veinticuatro"
+def op286 : AmendmentOp := .setSubs "a249/CP" "" [] "Art. único.Ciento veinticinco"
+def op288 : AmendmentOp := .setSubs "a250/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "1/6º", "1/7º", "1/8º", "2"] "Art. único.Ciento veintiséis"
+def op290 : AmendmentOp := .setSubs "a252/CP" "" ["1", "2"] "Art. único.Ciento veintiocho"
+def op292 : AmendmentOp := .setSubs "a253/CP" "" ["1", "2"] "Art. único.Ciento treinta"
+def op294 : AmendmentOp := .setSubs "a254/CP" "" ["1", "2"] "Art. único.Ciento treinta y uno"
+def op296 : AmendmentOp := .setSubs "a255/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Ciento treinta y dos"
+def op298 : AmendmentOp := .setSubs "a256/CP" "" ["1", "2"] "Art. único.Ciento treinta y tres"
+def op300 : AmendmentOp := .setSubs "a257/CP" "" ["1", "1/1º", "1/2º", "2", "3", "4", "5"] "Art. único.Ciento treinta y cinco"
+def op302 : AmendmentOp := .setSubs "a258/CP" "" ["1", "2", "3"] "Art. único.Ciento treinta y seis"
+def op303 : AmendmentOp := .addSec "a258bis/CP" "Art. único.Ciento treinta y siete"
+def op305 : AmendmentOp := .setSubs "a258bis/CP" "" [] "Art. único.Ciento treinta y siete"
+def op306 : AmendmentOp := .addSec "a258ter/CP" "Art. único.Ciento treinta y ocho"
+def op308 : AmendmentOp := .setSubs "a258ter/CP" "" ["a", "b", "c"] "Art. único.Ciento treinta y ocho"
+def op310 : AmendmentOp := .setSubs "a259/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "1/7ª", "1/8ª", "1/9ª", "2", "3", "4", "5", "6"] "Art. único.Ciento cuarenta"
+def op311 : AmendmentOp := .addSec "a259bis/CP" "Art. único.Ciento cuarenta y uno"
+def op313 : AmendmentOp := .setSubs "a259bis/CP" "" ["1ª", "2ª", "3ª"] "Art. único.Ciento cuarenta y uno"
+def op315 : AmendmentOp := .setSubs "a260/CP" "" ["1", "2"] "Art. único.Ciento cuarenta y dos"
+def op317 : AmendmentOp := .setSubs "a263/CP" "1" [] "Art. único.Ciento cuarenta y tres"
+def op318 : AmendmentOp := .addSub "a263/CP" "2/6º" "Art. único.Ciento cuarenta y tres"
+def op321 : AmendmentOp := .setSubs "a264/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª", "2/4ª", "2/5ª", "3"] "Art. único.Ciento cuarenta y cuatro"
+def op322 : AmendmentOp := .addSec "a264bis/CP" "Art. único.Ciento cuarenta y cinco"
+def op324 : AmendmentOp := .setSubs "a264bis/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento cuarenta y cinco"
+def op325 : AmendmentOp := .addSec "a264ter/CP" "Art. único.Ciento cuarenta y seis"
+def op327 : AmendmentOp := .setSubs "a264ter/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y seis"
+def op328 : AmendmentOp := .addSec "a264quater/CP" "Art. único.Ciento cuarenta y siete"
+def op330 : AmendmentOp := .setSubs "a264quater/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y siete"
+def op332 : AmendmentOp := .setSubs "a265/CP" "" [] "Art. único.Ciento cuarenta y ocho"
+def op334 : AmendmentOp := .setSubs "a266/CP" "1" [] "Art. único.Ciento cuarenta y nueve"
+def op336 : AmendmentOp := .setSubs "a266/CP" "2" [] "Art. único.Ciento cuarenta y nueve"
+def op338 : AmendmentOp := .setSubs "a268/CP" "" ["1", "2"] "Art. único.Ciento cincuenta"
+def op340 : AmendmentOp := .setSubs "a270/CP" "" ["1", "2", "3", "4", "5", "5/a", "5/b", "5/c", "5/d", "6"] "Art. único.Ciento cincuenta y uno"
+def op342 : AmendmentOp := .setSubs "a271/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y dos"
+def op344 : AmendmentOp := .setSubs "a274/CP" "" ["1", "1/a", "1/b", "2", "3", "4"] "Art. único.Ciento cincuenta y tres"
+def op346 : AmendmentOp := .setSubs "a276/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y cuatro"
+def op347 : AmendmentOp := .addSec "a286bis/CP" "Art. único.Ciento cincuenta y seis"
+def op349 : AmendmentOp := .setSubs "a286bis/CP" "" ["1", "2", "3", "4", "5"] "Art. único.Ciento cincuenta y seis"
+def op350 : AmendmentOp := .addSec "a286ter/CP" "Art. único.Ciento cincuenta y siete"
+def op352 : AmendmentOp := .setSubs "a286ter/CP" "" ["1", "2"] "Art. único.Ciento cincuenta y siete"
+def op353 : AmendmentOp := .addSec "a286quater/CP" "Art. único.Ciento cincuenta y ocho"
+def op355 : AmendmentOp := .setSubs "a286quater/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y ocho"
+def op357 : AmendmentOp := .setSubs "a288/CP" "" ["1º", "1º/a", "1º/b", "2º"] "Art. único.Ciento cincuenta y nueve"
+def op358 : AmendmentOp := .suppressSec "a295/CP" "Art. único.Ciento sesenta"
+def op360 : AmendmentOp := .setSubs "a298/CP" "1" ["a", "b", "c"] "Art. único.Ciento sesenta y uno"
+def op362 : AmendmentOp := .setSubs "a298/CP" "2" [] "Art. único.Ciento sesenta y uno"
+def op363 : AmendmentOp := .suppressSec "a299/CP" "Art. único.Ciento sesenta y dos"
+def op364 : AmendmentOp := .addSec "a304bis/CP" "Art. único.Ciento sesenta y cuatro"
+def op366 : AmendmentOp := .setSubs "a304bis/CP" "" ["1", "2", "2/a", "2/b", "3", "4", "5"] "Art. único.Ciento sesenta y cuatro"
+def op367 : AmendmentOp := .addSec "a304ter/CP" "Art. único.Ciento sesenta y cinco"
+def op369 : AmendmentOp := .setSubs "a304ter/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y cinco"
+def op371 : AmendmentOp := .addSec "a308bis/CP" "Art. único.Ciento sesenta y siete"
+def op373 : AmendmentOp := .setSubs "a308bis/CP" "" ["1", "1/1ª", "1/2ª", "2"] "Art. único.Ciento sesenta y siete"
+def op374 : AmendmentOp := .addSec "a311bis/CP" "Art. único.Ciento sesenta y ocho"
+def op376 : AmendmentOp := .setSubs "a311bis/CP" "" ["a", "b"] "Art. único.Ciento sesenta y ocho"
+def op378 : AmendmentOp := .setSubs "a315/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y nueve"
+def op380 : AmendmentOp := .setSubs "a318bis/CP" "" ["1", "2", "3", "3/a", "3/b", "4", "5", "6"] "Art. único.Ciento setenta"
+def op382 : AmendmentOp := .setSubs "a319/CP" "3" [] "Art. único.Ciento setenta y uno"
+def op384 : AmendmentOp := .setSubs "a323/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y dos"
+def op386 : AmendmentOp := .setSubs "a325/CP" "" ["1", "2"] "Art. único.Ciento setenta y tres"
+def op388 : AmendmentOp := .setSubs "a326/CP" "" ["1", "2"] "Art. único.Ciento setenta y cuatro"
+def op390 : AmendmentOp := .setSubs "a326bis/CP" "" [] "Art. único.Ciento setenta y cinco"
+def op392 : AmendmentOp := .setSubs "a327/CP" "" ["a", "b", "c", "d", "e", "f"] "Art. único.Ciento setenta y seis"
+def op394 : AmendmentOp := .setSubs "a328/CP" "" ["a", "b"] "Art. único.Ciento setenta y siete"
+def op396 : AmendmentOp := .setSubs "a332/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y ocho"
+def op398 : AmendmentOp := .setSubs "a334/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento setenta y nueve"
+def op400 : AmendmentOp := .setSubs "a335/CP" "" ["1", "2", "3", "4"] "Art. único.Ciento ochenta"
+def op402 : AmendmentOp := .setSubs "a337/CP" "" ["1", "1/a", "1/b", "1/c", "1/d", "2", "2/a", "2/b", "2/c", "2/d", "3", "4"] "Art. único.Ciento ochenta y uno"
+def op403 : AmendmentOp := .addSec "a337bis/CP" "Art. único.Ciento ochenta y dos"
+def op405 : AmendmentOp := .setSubs "a337bis/CP" "" [] "Art. único.Ciento ochenta y dos"
+def op406 : AmendmentOp := .addSec "a345/CP" "Art. único.Ciento ochenta y tres"
+def op408 : AmendmentOp := .setSubs "a345/CP" "" ["1", "2", "3"] "Art. único.Ciento ochenta y tres"
+def op410 : AmendmentOp := .setSubs "a346/CP" "1" [] "Art. único.Ciento ochenta y cuatro"
+def op412 : AmendmentOp := .setSubs "a346/CP" "2" [] "Art. único.Ciento ochenta y cuatro"
+def op414 : AmendmentOp := .setSubs "a353/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "2"] "Art. único.Ciento ochenta y cinco"
+def op416 : AmendmentOp := .setSubs "a361/CP" "" [] "Art. único.Ciento ochenta y siete"
+def op417 : AmendmentOp := .suppressSec "a361bis/CP" "Art. único.Ciento ochenta y ocho"
+def op419 : AmendmentOp := .setSubs "a362/CP" "" ["1", "1/a", "1/b", "2"] "Art. único.Ciento ochenta y nueve"
+def op420 : AmendmentOp := .addSec "a362bis/CP" "Art. único.Ciento noventa"
+def op422 : AmendmentOp := .setSubs "a362bis/CP" "" [] "Art. único.Ciento noventa"
+def op423 : AmendmentOp := .addSec "a362ter/CP" "Art. único.Ciento noventa y uno"
+def op425 : AmendmentOp := .setSubs "a362ter/CP" "" [] "Art. único.Ciento noventa y uno"
+def op426 : AmendmentOp := .addSec "a362quater/CP" "Art. único.Ciento noventa y dos"
+def op428 : AmendmentOp := .setSubs "a362quater/CP" "" ["1ª", "2ª", "2ª/a", "2ª/b", "3ª", "4ª"] "Art. único.Ciento noventa y dos"
+def op429 : AmendmentOp := .addSec "a362quinquies/CP" "Art. único.Ciento noventa y tres"
+def op431 : AmendmentOp := .setSubs "a362quinquies/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª"] "Art. único.Ciento noventa y tres"
+def op432 : AmendmentOp := .addSec "a362sexies/CP" "Art. único.Ciento noventa y cuatro"
+def op434 : AmendmentOp := .setSubs "a362sexies/CP" "" [] "Art. único.Ciento noventa y cuatro"
+def op436 : AmendmentOp := .setSubs "a366/CP" "" [] "Art. único.Ciento noventa y cinco"
+def op438 : AmendmentOp := .setSubs "a374/CP" "" ["1ª", "2ª"] "Art. único.Ciento noventa y seis"
+def op440 : AmendmentOp := .setSubs "a375/CP" "" [] "Art. único.Ciento noventa y siete"
+def op442 : AmendmentOp := .setSubs "a376/CP" "" [] "Art. único.Ciento noventa y ocho"
+def op444 : AmendmentOp := .setSubs "a378/CP" "" ["1º", "2º", "3º", "4º", "5º"] "Art. único.Ciento noventa y nueve"
+def op446 : AmendmentOp := .setSubs "a386/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2", "3", "4", "5"] "Art. único.Doscientos"
+def op448 : AmendmentOp := .setSubs "a387/CP" "" [] "Art. único.Doscientos uno"
+def op451 : AmendmentOp := .setSubs "a400/CP" "" [] "Art. único.Doscientos tres"
+def op452 : AmendmentOp := .addSec "a402bis/CP" "Art. único.Doscientos cuatro"
+def op454 : AmendmentOp := .setSubs "a402bis/CP" "" [] "Art. único.Doscientos cuatro"
+def op456 : AmendmentOp := .setSubs "a403/CP" "" ["1", "2", "2/a", "2/b"] "Art. único.Doscientos cinco"
+def op458 : AmendmentOp := .setSubs "a404/CP" "" [] "Art. único.Doscientos seis"
+def op460 : AmendmentOp := .setSubs "a405/CP" "" [] "Art. único.Doscientos siete"
+def op462 : AmendmentOp := .setSubs "a418/CP" "" [] "Art. único.Doscientos ocho"
+def op464 : AmendmentOp := .setSubs "a419/CP" "" [] "Art. único.Doscientos nueve"
+def op466 : AmendmentOp := .setSubs "a420/CP" "" [] "Art. único.Doscientos diez"
+def op468 : AmendmentOp := .setSubs "a423/CP" "" [] "Art. único.Doscientos once"
+def op470 : AmendmentOp := .setSubs "a424/CP" "" ["1", "2", "3"] "Art. único.Doscientos doce"
+def op472 : AmendmentOp := .setSubs "a427/CP" "" ["a", "b", "c"] "Art. único.Doscientos trece"
+def op473 : AmendmentOp := .addSec "a427bis/CP" "Art. único.Doscientos catorce"
+def op475 : AmendmentOp := .setSubs "a427bis/CP" "" ["a", "b", "c"] "Art. único.Doscientos catorce"
+def op477 : AmendmentOp := .setSubs "a428/CP" "" [] "Art. único.Doscientos quince"
+def op479 : AmendmentOp := .setSubs "a429/CP" "" [] "Art. único.Doscientos dieciséis"
+def op481 : AmendmentOp := .setSubs "a430/CP" "" [] "Art. único.Doscientos diecisiete"
+def op482 : AmendmentOp := .suppressSec "a431/CP" "Art. único.Doscientos dieciocho"
+def op484 : AmendmentOp := .setSubs "a432/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos diecinueve"
+def op486 : AmendmentOp := .setSubs "a433/CP" "" [] "Art. único.Doscientos veinte"
+def op488 : AmendmentOp := .setSubs "a434/CP" "" [] "Art. único.Doscientos veintiuno"
+def op489 : AmendmentOp := .addSub "a435/CP" "4º" "Art. único.Doscientos veintidós"
+def op491 : AmendmentOp := .setSubs "a435/CP" "4º" [] "Art. único.Doscientos veintidós"
+def op493 : AmendmentOp := .setSubs "a436/CP" "" [] "Art. único.Doscientos veintitrés"
+def op495 : AmendmentOp := .setSubs "a438/CP" "" [] "Art. único.Doscientos veinticuatro"
+def op497 : AmendmentOp := .setSubs "a439/CP" "" [] "Art. único.Doscientos veinticinco"
+def op499 : AmendmentOp := .setSubs "a440/CP" "" [] "Art. único.Doscientos veintiséis"
+def op501 : AmendmentOp := .setSubs "a441/CP" "" [] "Art. único.Doscientos veintisiete"
+def op503 : AmendmentOp := .setSubs "a442/CP" "" [] "Art. único.Doscientos veintiocho"
+def op505 : AmendmentOp := .setSubs "a445/CP" "" [] "Art. único.Doscientos treinta"
+def op507 : AmendmentOp := .setSubs "a446/CP" "" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y uno"
+def op509 : AmendmentOp := .setSubs "a456/CP" "1" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y dos"
+def op510 : AmendmentOp := .addSub "a468/CP" "3" "Art. único.Doscientos treinta y tres"
+def op512 : AmendmentOp := .setSubs "a468/CP" "3" [] "Art. único.Doscientos treinta y tres"
+def op514 : AmendmentOp := .setSubs "a485/CP" "" ["1", "2", "3"] "Art. único.Doscientos treinta y cuatro"
+def op516 : AmendmentOp := .setSubs "a510/CP" "" ["1", "1/a", "1/b", "1/c", "2", "2/a", "2/b", "3", "4", "5", "6"] "Art. único.Doscientos treinta y cinco"
+def op517 : AmendmentOp := .addSec "a510bis/CP" "Art. único.Doscientos treinta y seis"
+def op519 : AmendmentOp := .setSubs "a510bis/CP" "" [] "Art. único.Doscientos treinta y seis"
+def op521 : AmendmentOp := .setSubs "a511/CP" "" ["1", "2", "3", "4"] "Art. único.Doscientos treinta y siete"
+def op523 : AmendmentOp := .setSubs "a512/CP" "" [] "Art. único.Doscientos treinta y ocho"
+def op525 : AmendmentOp := .setSubs "a515/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos treinta y nueve"
+def op527 : AmendmentOp := .setSubs "a550/CP" "" ["1", "2", "3"] "Art. único.Doscientos cuarenta"
+def op529 : AmendmentOp := .setSubs "a551/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos cuarenta y uno"
+def op530 : AmendmentOp := .suppressSec "a552/CP" "Art. único.Doscientos cuarenta y dos"
+def op532 : AmendmentOp := .setSubs "a554/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos cuarenta y tres"
+def op533 : AmendmentOp := .suppressSec "a555/CP" "Art. único.Doscientos cuarenta y cuatro"
+def op535 : AmendmentOp := .setSubs "a556/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y cinco"
+def op537 : AmendmentOp := .setSubs "a557/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y seis"
+def op538 : AmendmentOp := .addSec "a557bis/CP" "Art. único.Doscientos cuarenta y siete"
+def op540 : AmendmentOp := .setSubs "a557bis/CP" "" ["1ª", "2ª", "3ª", "4ª", "5ª", "6ª"] "Art. único.Doscientos cuarenta y siete"
+def op541 : AmendmentOp := .addSec "a557ter/CP" "Art. único.Doscientos cuarenta y ocho"
+def op543 : AmendmentOp := .setSubs "a557ter/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y ocho"
+def op545 : AmendmentOp := .setSubs "a559/CP" "" [] "Art. único.Doscientos cuarenta y nueve"
+def op547 : AmendmentOp := .setSubs "a561/CP" "" [] "Art. único.Doscientos cincuenta"
+def op549 : AmendmentOp := .setSubs "a566/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Doscientos cincuenta y uno"
+def op551 : AmendmentOp := .setSubs "a567/CP" "1" [] "Art. único.Doscientos cincuenta y dos"
+def op553 : AmendmentOp := .setSubs "a567/CP" "2" [] "Art. único.Doscientos cincuenta y dos"
+def op555 : AmendmentOp := .setSubs "a570bis/CP" "1" [] "Art. único.Doscientos cincuenta y tres"
+def op557 : AmendmentOp := .setSubs "a570ter/CP" "1" ["a", "b", "c"] "Art. único.Doscientos cincuenta y cuatro"
+def op559 : AmendmentOp := .setSubs "a605/CP" "1" [] "Art. único.Doscientos cincuenta y cinco"
+def op561 : AmendmentOp := .setSubs "a607/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "2"] "Art. único.Doscientos cincuenta y seis"
+def op563 : AmendmentOp := .setSubs "a607bis/CP" "2/1º" [] "Art. único.Doscientos cincuenta y siete"
+def op565 : AmendmentOp := .addSub "a607bis/CP" "3" "Art. único.Doscientos cincuenta y siete"
+def op567 : AmendmentOp := .cite "a31quinquies/CP" "a33/CP" "" "Art. único.Veintitrés"
+def op568 : AmendmentOp := .cite "a36/CP" "a92/CP" "" "Art. único.Veintiséis"
+def op569 : AmendmentOp := .cite "a36/CP" "a183/CP" "" "Art. único.Veintiséis"
+def op570 : AmendmentOp := .cite "a53/CP" "a37/CP" "" "Art. único.Veintinueve"
+def op571 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
+def op572 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
+def op573 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
+def op574 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
+def op575 : AmendmentOp := .cite "a66bis/CP" "a31bis/CP" "" "Art. único.Treinta y dos"
+def op576 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
+def op577 : AmendmentOp := .cite "a66bis/CP" "a66/CP" "" "Art. único.Treinta y dos"
+def op578 : AmendmentOp := .cite "a76/CP" "a92/CP" "" "Art. único.Treinta y cinco"
+def op579 : AmendmentOp := .cite "a76/CP" "a78bis/CP" "" "Art. único.Treinta y cinco"
+def op580 : AmendmentOp := .cite "a77/CP" "a66/CP" "" "Art. único.Treinta y seis"
+def op581 : AmendmentOp := .cite "a80/CP" "a136/CP" "" "Art. único.Treinta y nueve"
+def op582 : AmendmentOp := .cite "a80/CP" "a127/CP" "" "Art. único.Treinta y nueve"
+def op583 : AmendmentOp := .cite "a80/CP" "a84/CP" "" "Art. único.Treinta y nueve"
+def op584 : AmendmentOp := .cite "a80/CP" "a20/CP" "" "Art. único.Treinta y nueve"
+def op585 : AmendmentOp := .cite "a81/CP" "a80/CP" "" "Art. único.Cuarenta"
+def op586 : AmendmentOp := .cite "a85/CP" "a83/CP" "" "Art. único.Cuarenta y cuatro"
+def op587 : AmendmentOp := .cite "a85/CP" "a84/CP" "" "Art. único.Cuarenta y cuatro"
+def op588 : AmendmentOp := .cite "a86/CP" "a83/CP" "" "Art. único.Cuarenta y cinco"
+def op589 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
+def op590 : AmendmentOp := .cite "a86/CP" "a589/LEC" "" "Art. único.Cuarenta y cinco"
+def op591 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
+def op592 : AmendmentOp := .cite "a87/CP" "a80/CP" "" "Art. único.Cuarenta y seis"
+def op593 : AmendmentOp := .cite "a89/CP" "a177bis/CP" "" "Art. único.Cuarenta y ocho"
+def op594 : AmendmentOp := .cite "a89/CP" "a312/CP" "" "Art. único.Cuarenta y ocho"
+def op595 : AmendmentOp := .cite "a89/CP" "a313/CP" "" "Art. único.Cuarenta y ocho"
+def op596 : AmendmentOp := .cite "a89/CP" "a318bis/CP" "" "Art. único.Cuarenta y ocho"
+def op597 : AmendmentOp := .cite "a90/CP" "a589/LEC" "" "Art. único.Cuarenta y nueve"
+def op598 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
+def op599 : AmendmentOp := .cite "a90/CP" "a86/CP" "" "Art. único.Cuarenta y nueve"
+def op600 : AmendmentOp := .cite "a90/CP" "a87/CP" "" "Art. único.Cuarenta y nueve"
+def op601 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
+def op602 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
+def op603 : AmendmentOp := .cite "a92/CP" "a80/CP" "" "Art. único.Cincuenta y uno"
+def op604 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
+def op605 : AmendmentOp := .cite "a92/CP" "a86/CP" "" "Art. único.Cincuenta y uno"
+def op606 : AmendmentOp := .cite "a92/CP" "a87/CP" "" "Art. único.Cincuenta y uno"
+def op607 : AmendmentOp := .cite "a92/CP" "a91/CP" "" "Art. único.Cincuenta y uno"
+def op608 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
+def op609 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
+def op610 : AmendmentOp := .cite "a120/CP" "a212/CP" "" "Art. único.Cincuenta y ocho"
+def op611 : AmendmentOp := .cite "a127bis/CP" "a197/CP" "" "Art. único.Sesenta y dos"
+def op612 : AmendmentOp := .cite "a127bis/CP" "a264/CP" "" "Art. único.Sesenta y dos"
+def op613 : AmendmentOp := .cite "a127bis/CP" "a298/CP" "" "Art. único.Sesenta y dos"
+def op614 : AmendmentOp := .cite "a127bis/CP" "a311/CP" "" "Art. único.Sesenta y dos"
+def op615 : AmendmentOp := .cite "a127bis/CP" "a313/CP" "" "Art. único.Sesenta y dos"
+def op616 : AmendmentOp := .cite "a127bis/CP" "a368/CP" "" "Art. único.Sesenta y dos"
+def op617 : AmendmentOp := .cite "a127bis/CP" "a373/CP" "" "Art. único.Sesenta y dos"
+def op618 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "1" "Art. único.Sesenta y cinco"
+def op619 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "" "Art. único.Sesenta y cinco"
+def op620 : AmendmentOp := .cite "a129/CP" "a31bis/CP" "" "Art. único.Sesenta y nueve"
+def op621 : AmendmentOp := .cite "a129/CP" "a33/CP" "" "Art. único.Sesenta y nueve"
+def op622 : AmendmentOp := .cite "a130/CP" "a87/CP" "" "Art. único.Setenta y uno"
+def op623 : AmendmentOp := .cite "a131/CP" "a614/CP" "" "Art. único.Setenta y dos"
+def op624 : AmendmentOp := .cite "a134/CP" "a75/CP" "" "Art. único.Setenta y cuatro"
+def op625 : AmendmentOp := .cite "a136/CP" "a129/CP" "" "Art. único.Setenta y cinco"
+def op626 : AmendmentOp := .cite "a138/CP" "a140/CP" "" "Art. único.Setenta y seis"
+def op627 : AmendmentOp := .cite "a138/CP" "a550/CP" "" "Art. único.Setenta y seis"
+def op628 : AmendmentOp := .cite "a140/CP" "a78bis/CP" "" "Art. único.Setenta y ocho"
+def op629 : AmendmentOp := .cite "a152/CP" "a147/CP" "" "Art. único.Ochenta y dos"
+def op630 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
+def op631 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
+def op632 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
+def op633 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
+def op634 : AmendmentOp := .cite "a153/CP" "a147/CP" "" "Art. único.Ochenta y tres"
+def op635 : AmendmentOp := .cite "a156ter/CP" "a173/CP" "" "Art. único.Ochenta y cinco"
+def op636 : AmendmentOp := .cite "a171/CP" "a173/CP" "" "Art. único.Ochenta y ocho"
+def op637 : AmendmentOp := .cite "a171/CP" "a84/CP" "" "Art. único.Ochenta y ocho"
+def op638 : AmendmentOp := .cite "a172/CP" "a173/CP" "" "Art. único.Ochenta y nueve"
+def op639 : AmendmentOp := .cite "a172/CP" "a84/CP" "" "Art. único.Ochenta y nueve"
+def op640 : AmendmentOp := .cite "a172ter/CP" "a173/CP" "" "Art. único.Noventa y uno"
+def op641 : AmendmentOp := .cite "a173/CP" "a48/CP" "" "Art. único.Noventa y dos"
+def op642 : AmendmentOp := .cite "a173/CP" "a84/CP" "" "Art. único.Noventa y dos"
+def op643 : AmendmentOp := .cite "a183ter/CP" "a183/CP" "" "Art. único.Noventa y nueve"
+def op644 : AmendmentOp := .cite "a183ter/CP" "a189/CP" "" "Art. único.Noventa y nueve"
+def op645 : AmendmentOp := .cite "a197ter/CP" "a197/CP" "" "Art. único.Ciento ocho"
+def op646 : AmendmentOp := .cite "a197ter/CP" "a197bis/CP" "" "Art. único.Ciento ocho"
+def op647 : AmendmentOp := .cite "a197quinquies/CP" "a31bis/CP" "" "Art. único.Ciento diez"
+def op648 : AmendmentOp := .cite "a197quinquies/CP" "a197/CP" "" "Art. único.Ciento diez"
+def op649 : AmendmentOp := .cite "a197quinquies/CP" "a197bis/CP" "" "Art. único.Ciento diez"
+def op650 : AmendmentOp := .cite "a197quinquies/CP" "a197ter/CP" "" "Art. único.Ciento diez"
+def op651 : AmendmentOp := .cite "a197quinquies/CP" "a66bis/CP" "" "Art. único.Ciento diez"
+def op652 : AmendmentOp := .cite "a197quinquies/CP" "a33/CP" "" "Art. único.Ciento diez"
+def op653 : AmendmentOp := .cite "a208/CP" "a173/CP" "" "Art. único.Ciento doce"
+def op654 : AmendmentOp := .cite "a234/CP" "a235/CP" "" "Art. único.Ciento quince"
+def op655 : AmendmentOp := .cite "a240/CP" "a235/CP" "" "Art. único.Ciento diecinueve"
+def op656 : AmendmentOp := .cite "a241/CP" "a235/CP" "" "Art. único.Ciento veinte"
+def op657 : AmendmentOp := .cite "a252/CP" "a249/CP" "" "Art. único.Ciento veintiocho"
+def op658 : AmendmentOp := .cite "a252/CP" "a250/CP" "" "Art. único.Ciento veintiocho"
+def op659 : AmendmentOp := .cite "a253/CP" "a249/CP" "" "Art. único.Ciento treinta"
+def op660 : AmendmentOp := .cite "a253/CP" "a250/CP" "" "Art. único.Ciento treinta"
+def op661 : AmendmentOp := .cite "a257/CP" "a250/CP" "" "Art. único.Ciento treinta y cinco"
+def op662 : AmendmentOp := .cite "a258ter/CP" "a31bis/CP" "" "Art. único.Ciento treinta y ocho"
+def op663 : AmendmentOp := .cite "a258ter/CP" "a66bis/CP" "" "Art. único.Ciento treinta y ocho"
+def op664 : AmendmentOp := .cite "a258ter/CP" "a33/CP" "" "Art. único.Ciento treinta y ocho"
+def op665 : AmendmentOp := .cite "a264/CP" "a264ter/CP" "" "Art. único.Ciento cuarenta y cuatro"
+def op666 : AmendmentOp := .cite "a264quater/CP" "a31bis/CP" "" "Art. único.Ciento cuarenta y siete"
+def op667 : AmendmentOp := .cite "a264quater/CP" "a66bis/CP" "" "Art. único.Ciento cuarenta y siete"
+def op668 : AmendmentOp := .cite "a264quater/CP" "a33/CP" "" "Art. único.Ciento cuarenta y siete"
+def op669 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
+def op670 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
+def op671 : AmendmentOp := .cite "a270/CP" "a271/CP" "" "Art. único.Ciento cincuenta y uno"
+def op672 : AmendmentOp := .cite "a274/CP" "a276/CP" "" "Art. único.Ciento cincuenta y tres"
+def op673 : AmendmentOp := .cite "a286bis/CP" "a297/CP" "" "Art. único.Ciento cincuenta y seis"
+def op674 : AmendmentOp := .cite "a286ter/CP" "a24/CP" "" "Art. único.Ciento cincuenta y siete"
+def op675 : AmendmentOp := .cite "a286ter/CP" "a427/CP" "" "Art. único.Ciento cincuenta y siete"
+def op676 : AmendmentOp := .cite "a286quater/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y ocho"
+def op677 : AmendmentOp := .cite "a288/CP" "a31bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op678 : AmendmentOp := .cite "a288/CP" "a270/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op679 : AmendmentOp := .cite "a288/CP" "a271/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op680 : AmendmentOp := .cite "a288/CP" "a273/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op681 : AmendmentOp := .cite "a288/CP" "a274/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op682 : AmendmentOp := .cite "a288/CP" "a275/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op683 : AmendmentOp := .cite "a288/CP" "a276/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op684 : AmendmentOp := .cite "a288/CP" "a283/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op685 : AmendmentOp := .cite "a288/CP" "a285/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op686 : AmendmentOp := .cite "a288/CP" "a286/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op687 : AmendmentOp := .cite "a288/CP" "a277/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op688 : AmendmentOp := .cite "a288/CP" "a278/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op689 : AmendmentOp := .cite "a288/CP" "a279/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op690 : AmendmentOp := .cite "a288/CP" "a280/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op691 : AmendmentOp := .cite "a288/CP" "a281/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op692 : AmendmentOp := .cite "a288/CP" "a282/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op693 : AmendmentOp := .cite "a288/CP" "a282bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op694 : AmendmentOp := .cite "a288/CP" "a284/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op695 : AmendmentOp := .cite "a288/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op696 : AmendmentOp := .cite "a288/CP" "a286quinquies/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op697 : AmendmentOp := .cite "a288/CP" "a66bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op698 : AmendmentOp := .cite "a288/CP" "a33/CP" "" "Art. único.Ciento cincuenta y nueve"
+def op699 : AmendmentOp := .cite "a304bis/CP" "a31bis/CP" "" "Art. único.Ciento sesenta y cuatro"
+def op700 : AmendmentOp := .cite "a304bis/CP" "a66bis/CP" "" "Art. único.Ciento sesenta y cuatro"
+def op701 : AmendmentOp := .cite "a304bis/CP" "a33/CP" "" "Art. único.Ciento sesenta y cuatro"
+def op702 : AmendmentOp := .cite "a306/CP" "a305/CP" "" "Art. único.Ciento sesenta y seis"
+def op703 : AmendmentOp := .cite "a308bis/CP" "a80/CP" "" "Art. único.Ciento sesenta y siete"
+def op704 : AmendmentOp := .cite "a308bis/CP" "a86/CP" "" "Art. único.Ciento sesenta y siete"
+def op705 : AmendmentOp := .cite "a308bis/CP" "a125/CP" "" "Art. único.Ciento sesenta y siete"
+def op706 : AmendmentOp := .cite "a318bis/CP" "a31bis/CP" "" "Art. único.Ciento setenta"
+def op707 : AmendmentOp := .cite "a318bis/CP" "a66bis/CP" "" "Art. único.Ciento setenta"
+def op708 : AmendmentOp := .cite "a318bis/CP" "a33/CP" "" "Art. único.Ciento setenta"
+def op709 : AmendmentOp := .cite "a326bis/CP" "a325/CP" "" "Art. único.Ciento setenta y cinco"
+def op710 : AmendmentOp := .cite "a328/CP" "a31bis/CP" "" "Art. único.Ciento setenta y siete"
+def op711 : AmendmentOp := .cite "a328/CP" "a66bis/CP" "" "Art. único.Ciento setenta y siete"
+def op712 : AmendmentOp := .cite "a328/CP" "a33/CP" "" "Art. único.Ciento setenta y siete"
+def op713 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
+def op714 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
+def op715 : AmendmentOp := .cite "a362quater/CP" "a361/CP" "" "Art. único.Ciento noventa y dos"
+def op716 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
+def op717 : AmendmentOp := .cite "a362quater/CP" "a362bis/CP" "" "Art. único.Ciento noventa y dos"
+def op718 : AmendmentOp := .cite "a362quater/CP" "a362ter/CP" "" "Art. único.Ciento noventa y dos"
+def op719 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
+def op720 : AmendmentOp := .cite "a362sexies/CP" "a127/CP" "" "Art. único.Ciento noventa y cuatro"
+def op721 : AmendmentOp := .cite "a362sexies/CP" "a128/CP" "" "Art. único.Ciento noventa y cuatro"
+def op722 : AmendmentOp := .cite "a366/CP" "a31bis/CP" "" "Art. único.Ciento noventa y cinco"
+def op723 : AmendmentOp := .cite "a366/CP" "a66bis/CP" "" "Art. único.Ciento noventa y cinco"
+def op724 : AmendmentOp := .cite "a366/CP" "a33/CP" "" "Art. único.Ciento noventa y cinco"
+def op725 : AmendmentOp := .cite "a374/CP" "a301/CP" "" "Art. único.Ciento noventa y seis"
+def op726 : AmendmentOp := .cite "a374/CP" "a368/CP" "" "Art. único.Ciento noventa y seis"
+def op727 : AmendmentOp := .cite "a374/CP" "a372/CP" "" "Art. único.Ciento noventa y seis"
+def op728 : AmendmentOp := .cite "a374/CP" "a371/CP" "" "Art. único.Ciento noventa y seis"
+def op729 : AmendmentOp := .cite "a374/CP" "a127/CP" "" "Art. único.Ciento noventa y seis"
+def op730 : AmendmentOp := .cite "a374/CP" "a128/CP" "" "Art. único.Ciento noventa y seis"
+def op731 : AmendmentOp := .cite "a375/CP" "a361/CP" "" "Art. único.Ciento noventa y siete"
+def op732 : AmendmentOp := .cite "a375/CP" "a372/CP" "" "Art. único.Ciento noventa y siete"
+def op733 : AmendmentOp := .cite "a376/CP" "a361/CP" "" "Art. único.Ciento noventa y ocho"
+def op734 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
+def op735 : AmendmentOp := .cite "a376/CP" "a368/CP" "" "Art. único.Ciento noventa y ocho"
+def op736 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
+def op737 : AmendmentOp := .cite "a378/CP" "a361/CP" "" "Art. único.Ciento noventa y nueve"
+def op738 : AmendmentOp := .cite "a378/CP" "a372/CP" "" "Art. único.Ciento noventa y nueve"
+def op739 : AmendmentOp := .cite "a386/CP" "a129/CP" "" "Art. único.Doscientos"
+def op740 : AmendmentOp := .cite "a386/CP" "a31bis/CP" "" "Art. único.Doscientos"
+def op741 : AmendmentOp := .cite "a427bis/CP" "a31bis/CP" "" "Art. único.Doscientos catorce"
+def op742 : AmendmentOp := .cite "a427bis/CP" "a66bis/CP" "" "Art. único.Doscientos catorce"
+def op743 : AmendmentOp := .cite "a427bis/CP" "a33/CP" "" "Art. único.Doscientos catorce"
+def op744 : AmendmentOp := .cite "a430/CP" "a31bis/CP" "" "Art. único.Doscientos diecisiete"
+def op745 : AmendmentOp := .cite "a430/CP" "a66bis/CP" "" "Art. único.Doscientos diecisiete"
+def op746 : AmendmentOp := .cite "a430/CP" "a33/CP" "" "Art. único.Doscientos diecisiete"
+def op747 : AmendmentOp := .cite "a432/CP" "a252/CP" "" "Art. único.Doscientos diecinueve"
+def op748 : AmendmentOp := .cite "a432/CP" "a253/CP" "" "Art. único.Doscientos diecinueve"
+def op749 : AmendmentOp := .cite "a438/CP" "a307ter/CP" "" "Art. único.Doscientos veinticuatro"
+def op750 : AmendmentOp := .cite "a510bis/CP" "a31bis/CP" "" "Art. único.Doscientos treinta y seis"
+def op751 : AmendmentOp := .cite "a510bis/CP" "a66bis/CP" "" "Art. único.Doscientos treinta y seis"
+def op752 : AmendmentOp := .cite "a510bis/CP" "a33/CP" "" "Art. único.Doscientos treinta y seis"
+def op753 : AmendmentOp := .cite "a510bis/CP" "a510/CP" "" "Art. único.Doscientos treinta y seis"
+def op754 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
+def op755 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
+def op756 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
+def op757 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
+def op758 : AmendmentOp := .cite "a556/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y cinco"
+def op759 : AmendmentOp := .cite "a557ter/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y ocho"
+def op760 : AmendmentOp := .cite "a559/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y nueve"
+def op761 : AmendmentOp := .cite "a607/CP" "a149/CP" "" "Art. único.Doscientos cincuenta y seis"
+def op762 : AmendmentOp := .cite "a607/CP" "a150/CP" "" "Art. único.Doscientos cincuenta y seis"
 
 def sop1 : AmendmentOp := .setSubs "a1/CP" "1" [] "Art. único.Uno"
 theorem strip1 : stripText op1 = sop1 := rfl
@@ -1170,710 +1174,716 @@ def sop276 : AmendmentOp := .setSubs "a241/CP" "" ["1", "2", "3", "4"] "Art. ún
 theorem strip276 : stripText op276 = sop276 := rfl
 def sop278 : AmendmentOp := .setSubs "a242/CP" "2" [] "Art. único.Ciento veintiuno"
 theorem strip278 : stripText op278 = sop278 := rfl
-def sop280 : AmendmentOp := .setSubs "a246/CP" "" ["1", "2"] "Art. único.Ciento veintitrés"
+def sop280 : AmendmentOp := .setSubs "a244/CP" "1" [] "Art. único.Ciento veintidós"
 theorem strip280 : stripText op280 = sop280 := rfl
-def sop282 : AmendmentOp := .setSubs "a247/CP" "" ["1", "2"] "Art. único.Ciento veinticuatro"
+def sop282 : AmendmentOp := .setSubs "a246/CP" "" ["1", "2"] "Art. único.Ciento veintitrés"
 theorem strip282 : stripText op282 = sop282 := rfl
-def sop284 : AmendmentOp := .setSubs "a249/CP" "" [] "Art. único.Ciento veinticinco"
+def sop284 : AmendmentOp := .setSubs "a247/CP" "" ["1", "2"] "Art. único.Ciento veinticuatro"
 theorem strip284 : stripText op284 = sop284 := rfl
-def sop286 : AmendmentOp := .setSubs "a250/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "1/6º", "1/7º", "1/8º", "2"] "Art. único.Ciento veintiséis"
+def sop286 : AmendmentOp := .setSubs "a249/CP" "" [] "Art. único.Ciento veinticinco"
 theorem strip286 : stripText op286 = sop286 := rfl
-def sop288 : AmendmentOp := .setSubs "a252/CP" "" ["1", "2"] "Art. único.Ciento veintiocho"
+def sop288 : AmendmentOp := .setSubs "a250/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "1/6º", "1/7º", "1/8º", "2"] "Art. único.Ciento veintiséis"
 theorem strip288 : stripText op288 = sop288 := rfl
-def sop290 : AmendmentOp := .setSubs "a253/CP" "" ["1", "2"] "Art. único.Ciento treinta"
+def sop290 : AmendmentOp := .setSubs "a252/CP" "" ["1", "2"] "Art. único.Ciento veintiocho"
 theorem strip290 : stripText op290 = sop290 := rfl
-def sop292 : AmendmentOp := .setSubs "a254/CP" "" ["1", "2"] "Art. único.Ciento treinta y uno"
+def sop292 : AmendmentOp := .setSubs "a253/CP" "" ["1", "2"] "Art. único.Ciento treinta"
 theorem strip292 : stripText op292 = sop292 := rfl
-def sop294 : AmendmentOp := .setSubs "a255/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Ciento treinta y dos"
+def sop294 : AmendmentOp := .setSubs "a254/CP" "" ["1", "2"] "Art. único.Ciento treinta y uno"
 theorem strip294 : stripText op294 = sop294 := rfl
-def sop296 : AmendmentOp := .setSubs "a256/CP" "" ["1", "2"] "Art. único.Ciento treinta y tres"
+def sop296 : AmendmentOp := .setSubs "a255/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Ciento treinta y dos"
 theorem strip296 : stripText op296 = sop296 := rfl
-def sop298 : AmendmentOp := .setSubs "a257/CP" "" ["1", "1/1º", "1/2º", "2", "3", "4", "5"] "Art. único.Ciento treinta y cinco"
+def sop298 : AmendmentOp := .setSubs "a256/CP" "" ["1", "2"] "Art. único.Ciento treinta y tres"
 theorem strip298 : stripText op298 = sop298 := rfl
-def sop300 : AmendmentOp := .setSubs "a258/CP" "" ["1", "2", "3"] "Art. único.Ciento treinta y seis"
+def sop300 : AmendmentOp := .setSubs "a257/CP" "" ["1", "1/1º", "1/2º", "2", "3", "4", "5"] "Art. único.Ciento treinta y cinco"
 theorem strip300 : stripText op300 = sop300 := rfl
-def sop301 : AmendmentOp := .addSec "a258bis/CP" "Art. único.Ciento treinta y siete"
-theorem strip301 : stripText op301 = sop301 := rfl
-def sop303 : AmendmentOp := .setSubs "a258bis/CP" "" [] "Art. único.Ciento treinta y siete"
+def sop302 : AmendmentOp := .setSubs "a258/CP" "" ["1", "2", "3"] "Art. único.Ciento treinta y seis"
+theorem strip302 : stripText op302 = sop302 := rfl
+def sop303 : AmendmentOp := .addSec "a258bis/CP" "Art. único.Ciento treinta y siete"
 theorem strip303 : stripText op303 = sop303 := rfl
-def sop304 : AmendmentOp := .addSec "a258ter/CP" "Art. único.Ciento treinta y ocho"
-theorem strip304 : stripText op304 = sop304 := rfl
-def sop306 : AmendmentOp := .setSubs "a258ter/CP" "" ["a", "b", "c"] "Art. único.Ciento treinta y ocho"
+def sop305 : AmendmentOp := .setSubs "a258bis/CP" "" [] "Art. único.Ciento treinta y siete"
+theorem strip305 : stripText op305 = sop305 := rfl
+def sop306 : AmendmentOp := .addSec "a258ter/CP" "Art. único.Ciento treinta y ocho"
 theorem strip306 : stripText op306 = sop306 := rfl
-def sop308 : AmendmentOp := .setSubs "a259/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "1/7ª", "1/8ª", "1/9ª", "2", "3", "4", "5", "6"] "Art. único.Ciento cuarenta"
+def sop308 : AmendmentOp := .setSubs "a258ter/CP" "" ["a", "b", "c"] "Art. único.Ciento treinta y ocho"
 theorem strip308 : stripText op308 = sop308 := rfl
-def sop309 : AmendmentOp := .addSec "a259bis/CP" "Art. único.Ciento cuarenta y uno"
-theorem strip309 : stripText op309 = sop309 := rfl
-def sop311 : AmendmentOp := .setSubs "a259bis/CP" "" ["1ª", "2ª", "3ª"] "Art. único.Ciento cuarenta y uno"
+def sop310 : AmendmentOp := .setSubs "a259/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "1/7ª", "1/8ª", "1/9ª", "2", "3", "4", "5", "6"] "Art. único.Ciento cuarenta"
+theorem strip310 : stripText op310 = sop310 := rfl
+def sop311 : AmendmentOp := .addSec "a259bis/CP" "Art. único.Ciento cuarenta y uno"
 theorem strip311 : stripText op311 = sop311 := rfl
-def sop313 : AmendmentOp := .setSubs "a260/CP" "" ["1", "2"] "Art. único.Ciento cuarenta y dos"
+def sop313 : AmendmentOp := .setSubs "a259bis/CP" "" ["1ª", "2ª", "3ª"] "Art. único.Ciento cuarenta y uno"
 theorem strip313 : stripText op313 = sop313 := rfl
-def sop315 : AmendmentOp := .setSubs "a263/CP" "1" [] "Art. único.Ciento cuarenta y tres"
+def sop315 : AmendmentOp := .setSubs "a260/CP" "" ["1", "2"] "Art. único.Ciento cuarenta y dos"
 theorem strip315 : stripText op315 = sop315 := rfl
-def sop316 : AmendmentOp := .addSub "a263/CP" "2/6º" "Art. único.Ciento cuarenta y tres"
-theorem strip316 : stripText op316 = sop316 := rfl
-def sop319 : AmendmentOp := .setSubs "a264/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª", "2/4ª", "2/5ª", "3"] "Art. único.Ciento cuarenta y cuatro"
-theorem strip319 : stripText op319 = sop319 := rfl
-def sop320 : AmendmentOp := .addSec "a264bis/CP" "Art. único.Ciento cuarenta y cinco"
-theorem strip320 : stripText op320 = sop320 := rfl
-def sop322 : AmendmentOp := .setSubs "a264bis/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento cuarenta y cinco"
+def sop317 : AmendmentOp := .setSubs "a263/CP" "1" [] "Art. único.Ciento cuarenta y tres"
+theorem strip317 : stripText op317 = sop317 := rfl
+def sop318 : AmendmentOp := .addSub "a263/CP" "2/6º" "Art. único.Ciento cuarenta y tres"
+theorem strip318 : stripText op318 = sop318 := rfl
+def sop321 : AmendmentOp := .setSubs "a264/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª", "2/4ª", "2/5ª", "3"] "Art. único.Ciento cuarenta y cuatro"
+theorem strip321 : stripText op321 = sop321 := rfl
+def sop322 : AmendmentOp := .addSec "a264bis/CP" "Art. único.Ciento cuarenta y cinco"
 theorem strip322 : stripText op322 = sop322 := rfl
-def sop323 : AmendmentOp := .addSec "a264ter/CP" "Art. único.Ciento cuarenta y seis"
-theorem strip323 : stripText op323 = sop323 := rfl
-def sop325 : AmendmentOp := .setSubs "a264ter/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y seis"
+def sop324 : AmendmentOp := .setSubs "a264bis/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento cuarenta y cinco"
+theorem strip324 : stripText op324 = sop324 := rfl
+def sop325 : AmendmentOp := .addSec "a264ter/CP" "Art. único.Ciento cuarenta y seis"
 theorem strip325 : stripText op325 = sop325 := rfl
-def sop326 : AmendmentOp := .addSec "a264quater/CP" "Art. único.Ciento cuarenta y siete"
-theorem strip326 : stripText op326 = sop326 := rfl
-def sop328 : AmendmentOp := .setSubs "a264quater/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y siete"
+def sop327 : AmendmentOp := .setSubs "a264ter/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y seis"
+theorem strip327 : stripText op327 = sop327 := rfl
+def sop328 : AmendmentOp := .addSec "a264quater/CP" "Art. único.Ciento cuarenta y siete"
 theorem strip328 : stripText op328 = sop328 := rfl
-def sop330 : AmendmentOp := .setSubs "a265/CP" "" [] "Art. único.Ciento cuarenta y ocho"
+def sop330 : AmendmentOp := .setSubs "a264quater/CP" "" ["a", "b"] "Art. único.Ciento cuarenta y siete"
 theorem strip330 : stripText op330 = sop330 := rfl
-def sop332 : AmendmentOp := .setSubs "a266/CP" "1" [] "Art. único.Ciento cuarenta y nueve"
+def sop332 : AmendmentOp := .setSubs "a265/CP" "" [] "Art. único.Ciento cuarenta y ocho"
 theorem strip332 : stripText op332 = sop332 := rfl
-def sop334 : AmendmentOp := .setSubs "a266/CP" "2" [] "Art. único.Ciento cuarenta y nueve"
+def sop334 : AmendmentOp := .setSubs "a266/CP" "1" [] "Art. único.Ciento cuarenta y nueve"
 theorem strip334 : stripText op334 = sop334 := rfl
-def sop336 : AmendmentOp := .setSubs "a268/CP" "" ["1", "2"] "Art. único.Ciento cincuenta"
+def sop336 : AmendmentOp := .setSubs "a266/CP" "2" [] "Art. único.Ciento cuarenta y nueve"
 theorem strip336 : stripText op336 = sop336 := rfl
-def sop338 : AmendmentOp := .setSubs "a270/CP" "" ["1", "2", "3", "4", "5", "5/a", "5/b", "5/c", "5/d", "6"] "Art. único.Ciento cincuenta y uno"
+def sop338 : AmendmentOp := .setSubs "a268/CP" "" ["1", "2"] "Art. único.Ciento cincuenta"
 theorem strip338 : stripText op338 = sop338 := rfl
-def sop340 : AmendmentOp := .setSubs "a271/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y dos"
+def sop340 : AmendmentOp := .setSubs "a270/CP" "" ["1", "2", "3", "4", "5", "5/a", "5/b", "5/c", "5/d", "6"] "Art. único.Ciento cincuenta y uno"
 theorem strip340 : stripText op340 = sop340 := rfl
-def sop342 : AmendmentOp := .setSubs "a274/CP" "" ["1", "1/a", "1/b", "2", "3", "4"] "Art. único.Ciento cincuenta y tres"
+def sop342 : AmendmentOp := .setSubs "a271/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y dos"
 theorem strip342 : stripText op342 = sop342 := rfl
-def sop344 : AmendmentOp := .setSubs "a276/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y cuatro"
+def sop344 : AmendmentOp := .setSubs "a274/CP" "" ["1", "1/a", "1/b", "2", "3", "4"] "Art. único.Ciento cincuenta y tres"
 theorem strip344 : stripText op344 = sop344 := rfl
-def sop345 : AmendmentOp := .addSec "a286bis/CP" "Art. único.Ciento cincuenta y seis"
-theorem strip345 : stripText op345 = sop345 := rfl
-def sop347 : AmendmentOp := .setSubs "a286bis/CP" "" ["1", "2", "3", "4", "5"] "Art. único.Ciento cincuenta y seis"
+def sop346 : AmendmentOp := .setSubs "a276/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y cuatro"
+theorem strip346 : stripText op346 = sop346 := rfl
+def sop347 : AmendmentOp := .addSec "a286bis/CP" "Art. único.Ciento cincuenta y seis"
 theorem strip347 : stripText op347 = sop347 := rfl
-def sop348 : AmendmentOp := .addSec "a286ter/CP" "Art. único.Ciento cincuenta y siete"
-theorem strip348 : stripText op348 = sop348 := rfl
-def sop350 : AmendmentOp := .setSubs "a286ter/CP" "" ["1", "2"] "Art. único.Ciento cincuenta y siete"
+def sop349 : AmendmentOp := .setSubs "a286bis/CP" "" ["1", "2", "3", "4", "5"] "Art. único.Ciento cincuenta y seis"
+theorem strip349 : stripText op349 = sop349 := rfl
+def sop350 : AmendmentOp := .addSec "a286ter/CP" "Art. único.Ciento cincuenta y siete"
 theorem strip350 : stripText op350 = sop350 := rfl
-def sop351 : AmendmentOp := .addSec "a286quater/CP" "Art. único.Ciento cincuenta y ocho"
-theorem strip351 : stripText op351 = sop351 := rfl
-def sop353 : AmendmentOp := .setSubs "a286quater/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y ocho"
+def sop352 : AmendmentOp := .setSubs "a286ter/CP" "" ["1", "2"] "Art. único.Ciento cincuenta y siete"
+theorem strip352 : stripText op352 = sop352 := rfl
+def sop353 : AmendmentOp := .addSec "a286quater/CP" "Art. único.Ciento cincuenta y ocho"
 theorem strip353 : stripText op353 = sop353 := rfl
-def sop355 : AmendmentOp := .setSubs "a288/CP" "" ["1º", "1º/a", "1º/b", "2º"] "Art. único.Ciento cincuenta y nueve"
+def sop355 : AmendmentOp := .setSubs "a286quater/CP" "" ["a", "b", "c", "d"] "Art. único.Ciento cincuenta y ocho"
 theorem strip355 : stripText op355 = sop355 := rfl
-def sop356 : AmendmentOp := .suppressSec "a295/CP" "Art. único.Ciento sesenta"
-theorem strip356 : stripText op356 = sop356 := rfl
-def sop358 : AmendmentOp := .setSubs "a298/CP" "1" ["a", "b", "c"] "Art. único.Ciento sesenta y uno"
+def sop357 : AmendmentOp := .setSubs "a288/CP" "" ["1º", "1º/a", "1º/b", "2º"] "Art. único.Ciento cincuenta y nueve"
+theorem strip357 : stripText op357 = sop357 := rfl
+def sop358 : AmendmentOp := .suppressSec "a295/CP" "Art. único.Ciento sesenta"
 theorem strip358 : stripText op358 = sop358 := rfl
-def sop360 : AmendmentOp := .setSubs "a298/CP" "2" [] "Art. único.Ciento sesenta y uno"
+def sop360 : AmendmentOp := .setSubs "a298/CP" "1" ["a", "b", "c"] "Art. único.Ciento sesenta y uno"
 theorem strip360 : stripText op360 = sop360 := rfl
-def sop361 : AmendmentOp := .suppressSec "a299/CP" "Art. único.Ciento sesenta y dos"
-theorem strip361 : stripText op361 = sop361 := rfl
-def sop362 : AmendmentOp := .addSec "a304bis/CP" "Art. único.Ciento sesenta y cuatro"
+def sop362 : AmendmentOp := .setSubs "a298/CP" "2" [] "Art. único.Ciento sesenta y uno"
 theorem strip362 : stripText op362 = sop362 := rfl
-def sop364 : AmendmentOp := .setSubs "a304bis/CP" "" ["1", "2", "2/a", "2/b", "3", "4", "5"] "Art. único.Ciento sesenta y cuatro"
+def sop363 : AmendmentOp := .suppressSec "a299/CP" "Art. único.Ciento sesenta y dos"
+theorem strip363 : stripText op363 = sop363 := rfl
+def sop364 : AmendmentOp := .addSec "a304bis/CP" "Art. único.Ciento sesenta y cuatro"
 theorem strip364 : stripText op364 = sop364 := rfl
-def sop365 : AmendmentOp := .addSec "a304ter/CP" "Art. único.Ciento sesenta y cinco"
-theorem strip365 : stripText op365 = sop365 := rfl
-def sop367 : AmendmentOp := .setSubs "a304ter/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y cinco"
+def sop366 : AmendmentOp := .setSubs "a304bis/CP" "" ["1", "2", "2/a", "2/b", "3", "4", "5"] "Art. único.Ciento sesenta y cuatro"
+theorem strip366 : stripText op366 = sop366 := rfl
+def sop367 : AmendmentOp := .addSec "a304ter/CP" "Art. único.Ciento sesenta y cinco"
 theorem strip367 : stripText op367 = sop367 := rfl
-def sop369 : AmendmentOp := .addSec "a308bis/CP" "Art. único.Ciento sesenta y siete"
+def sop369 : AmendmentOp := .setSubs "a304ter/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y cinco"
 theorem strip369 : stripText op369 = sop369 := rfl
-def sop371 : AmendmentOp := .setSubs "a308bis/CP" "" ["1", "1/1ª", "1/2ª", "2"] "Art. único.Ciento sesenta y siete"
+def sop371 : AmendmentOp := .addSec "a308bis/CP" "Art. único.Ciento sesenta y siete"
 theorem strip371 : stripText op371 = sop371 := rfl
-def sop372 : AmendmentOp := .addSec "a311bis/CP" "Art. único.Ciento sesenta y ocho"
-theorem strip372 : stripText op372 = sop372 := rfl
-def sop374 : AmendmentOp := .setSubs "a311bis/CP" "" ["a", "b"] "Art. único.Ciento sesenta y ocho"
+def sop373 : AmendmentOp := .setSubs "a308bis/CP" "" ["1", "1/1ª", "1/2ª", "2"] "Art. único.Ciento sesenta y siete"
+theorem strip373 : stripText op373 = sop373 := rfl
+def sop374 : AmendmentOp := .addSec "a311bis/CP" "Art. único.Ciento sesenta y ocho"
 theorem strip374 : stripText op374 = sop374 := rfl
-def sop376 : AmendmentOp := .setSubs "a315/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y nueve"
+def sop376 : AmendmentOp := .setSubs "a311bis/CP" "" ["a", "b"] "Art. único.Ciento sesenta y ocho"
 theorem strip376 : stripText op376 = sop376 := rfl
-def sop378 : AmendmentOp := .setSubs "a318bis/CP" "" ["1", "2", "3", "3/a", "3/b", "4", "5", "6"] "Art. único.Ciento setenta"
+def sop378 : AmendmentOp := .setSubs "a315/CP" "" ["1", "2", "3"] "Art. único.Ciento sesenta y nueve"
 theorem strip378 : stripText op378 = sop378 := rfl
-def sop380 : AmendmentOp := .setSubs "a319/CP" "3" [] "Art. único.Ciento setenta y uno"
+def sop380 : AmendmentOp := .setSubs "a318bis/CP" "" ["1", "2", "3", "3/a", "3/b", "4", "5", "6"] "Art. único.Ciento setenta"
 theorem strip380 : stripText op380 = sop380 := rfl
-def sop382 : AmendmentOp := .setSubs "a323/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y dos"
+def sop382 : AmendmentOp := .setSubs "a319/CP" "3" [] "Art. único.Ciento setenta y uno"
 theorem strip382 : stripText op382 = sop382 := rfl
-def sop384 : AmendmentOp := .setSubs "a325/CP" "" ["1", "2"] "Art. único.Ciento setenta y tres"
+def sop384 : AmendmentOp := .setSubs "a323/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y dos"
 theorem strip384 : stripText op384 = sop384 := rfl
-def sop386 : AmendmentOp := .setSubs "a326/CP" "" ["1", "2"] "Art. único.Ciento setenta y cuatro"
+def sop386 : AmendmentOp := .setSubs "a325/CP" "" ["1", "2"] "Art. único.Ciento setenta y tres"
 theorem strip386 : stripText op386 = sop386 := rfl
-def sop388 : AmendmentOp := .setSubs "a326bis/CP" "" [] "Art. único.Ciento setenta y cinco"
+def sop388 : AmendmentOp := .setSubs "a326/CP" "" ["1", "2"] "Art. único.Ciento setenta y cuatro"
 theorem strip388 : stripText op388 = sop388 := rfl
-def sop390 : AmendmentOp := .setSubs "a327/CP" "" ["a", "b", "c", "d", "e", "f"] "Art. único.Ciento setenta y seis"
+def sop390 : AmendmentOp := .setSubs "a326bis/CP" "" [] "Art. único.Ciento setenta y cinco"
 theorem strip390 : stripText op390 = sop390 := rfl
-def sop392 : AmendmentOp := .setSubs "a328/CP" "" ["a", "b"] "Art. único.Ciento setenta y siete"
+def sop392 : AmendmentOp := .setSubs "a327/CP" "" ["a", "b", "c", "d", "e", "f"] "Art. único.Ciento setenta y seis"
 theorem strip392 : stripText op392 = sop392 := rfl
-def sop394 : AmendmentOp := .setSubs "a332/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y ocho"
+def sop394 : AmendmentOp := .setSubs "a328/CP" "" ["a", "b"] "Art. único.Ciento setenta y siete"
 theorem strip394 : stripText op394 = sop394 := rfl
-def sop396 : AmendmentOp := .setSubs "a334/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento setenta y nueve"
+def sop396 : AmendmentOp := .setSubs "a332/CP" "" ["1", "2", "3"] "Art. único.Ciento setenta y ocho"
 theorem strip396 : stripText op396 = sop396 := rfl
-def sop398 : AmendmentOp := .setSubs "a335/CP" "" ["1", "2", "3", "4"] "Art. único.Ciento ochenta"
+def sop398 : AmendmentOp := .setSubs "a334/CP" "" ["1", "1/a", "1/b", "1/c", "2", "3"] "Art. único.Ciento setenta y nueve"
 theorem strip398 : stripText op398 = sop398 := rfl
-def sop400 : AmendmentOp := .setSubs "a337/CP" "" ["1", "1/a", "1/b", "1/c", "1/d", "2", "2/a", "2/b", "2/c", "2/d", "3", "4"] "Art. único.Ciento ochenta y uno"
+def sop400 : AmendmentOp := .setSubs "a335/CP" "" ["1", "2", "3", "4"] "Art. único.Ciento ochenta"
 theorem strip400 : stripText op400 = sop400 := rfl
-def sop401 : AmendmentOp := .addSec "a337bis/CP" "Art. único.Ciento ochenta y dos"
-theorem strip401 : stripText op401 = sop401 := rfl
-def sop403 : AmendmentOp := .setSubs "a337bis/CP" "" [] "Art. único.Ciento ochenta y dos"
+def sop402 : AmendmentOp := .setSubs "a337/CP" "" ["1", "1/a", "1/b", "1/c", "1/d", "2", "2/a", "2/b", "2/c", "2/d", "3", "4"] "Art. único.Ciento ochenta y uno"
+theorem strip402 : stripText op402 = sop402 := rfl
+def sop403 : AmendmentOp := .addSec "a337bis/CP" "Art. único.Ciento ochenta y dos"
 theorem strip403 : stripText op403 = sop403 := rfl
-def sop404 : AmendmentOp := .addSec "a345/CP" "Art. único.Ciento ochenta y tres"
-theorem strip404 : stripText op404 = sop404 := rfl
-def sop406 : AmendmentOp := .setSubs "a345/CP" "" ["1", "2", "3"] "Art. único.Ciento ochenta y tres"
+def sop405 : AmendmentOp := .setSubs "a337bis/CP" "" [] "Art. único.Ciento ochenta y dos"
+theorem strip405 : stripText op405 = sop405 := rfl
+def sop406 : AmendmentOp := .addSec "a345/CP" "Art. único.Ciento ochenta y tres"
 theorem strip406 : stripText op406 = sop406 := rfl
-def sop408 : AmendmentOp := .setSubs "a346/CP" "1" [] "Art. único.Ciento ochenta y cuatro"
+def sop408 : AmendmentOp := .setSubs "a345/CP" "" ["1", "2", "3"] "Art. único.Ciento ochenta y tres"
 theorem strip408 : stripText op408 = sop408 := rfl
-def sop410 : AmendmentOp := .setSubs "a346/CP" "2" [] "Art. único.Ciento ochenta y cuatro"
+def sop410 : AmendmentOp := .setSubs "a346/CP" "1" [] "Art. único.Ciento ochenta y cuatro"
 theorem strip410 : stripText op410 = sop410 := rfl
-def sop412 : AmendmentOp := .setSubs "a353/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "2"] "Art. único.Ciento ochenta y cinco"
+def sop412 : AmendmentOp := .setSubs "a346/CP" "2" [] "Art. único.Ciento ochenta y cuatro"
 theorem strip412 : stripText op412 = sop412 := rfl
-def sop414 : AmendmentOp := .setSubs "a361/CP" "" [] "Art. único.Ciento ochenta y siete"
+def sop414 : AmendmentOp := .setSubs "a353/CP" "" ["1", "1/1ª", "1/2ª", "1/3ª", "1/4ª", "1/5ª", "1/6ª", "2"] "Art. único.Ciento ochenta y cinco"
 theorem strip414 : stripText op414 = sop414 := rfl
-def sop415 : AmendmentOp := .suppressSec "a361bis/CP" "Art. único.Ciento ochenta y ocho"
-theorem strip415 : stripText op415 = sop415 := rfl
-def sop417 : AmendmentOp := .setSubs "a362/CP" "" ["1", "1/a", "1/b", "2"] "Art. único.Ciento ochenta y nueve"
+def sop416 : AmendmentOp := .setSubs "a361/CP" "" [] "Art. único.Ciento ochenta y siete"
+theorem strip416 : stripText op416 = sop416 := rfl
+def sop417 : AmendmentOp := .suppressSec "a361bis/CP" "Art. único.Ciento ochenta y ocho"
 theorem strip417 : stripText op417 = sop417 := rfl
-def sop418 : AmendmentOp := .addSec "a362bis/CP" "Art. único.Ciento noventa"
-theorem strip418 : stripText op418 = sop418 := rfl
-def sop420 : AmendmentOp := .setSubs "a362bis/CP" "" [] "Art. único.Ciento noventa"
+def sop419 : AmendmentOp := .setSubs "a362/CP" "" ["1", "1/a", "1/b", "2"] "Art. único.Ciento ochenta y nueve"
+theorem strip419 : stripText op419 = sop419 := rfl
+def sop420 : AmendmentOp := .addSec "a362bis/CP" "Art. único.Ciento noventa"
 theorem strip420 : stripText op420 = sop420 := rfl
-def sop421 : AmendmentOp := .addSec "a362ter/CP" "Art. único.Ciento noventa y uno"
-theorem strip421 : stripText op421 = sop421 := rfl
-def sop423 : AmendmentOp := .setSubs "a362ter/CP" "" [] "Art. único.Ciento noventa y uno"
+def sop422 : AmendmentOp := .setSubs "a362bis/CP" "" [] "Art. único.Ciento noventa"
+theorem strip422 : stripText op422 = sop422 := rfl
+def sop423 : AmendmentOp := .addSec "a362ter/CP" "Art. único.Ciento noventa y uno"
 theorem strip423 : stripText op423 = sop423 := rfl
-def sop424 : AmendmentOp := .addSec "a362quater/CP" "Art. único.Ciento noventa y dos"
-theorem strip424 : stripText op424 = sop424 := rfl
-def sop426 : AmendmentOp := .setSubs "a362quater/CP" "" ["1ª", "2ª", "2ª/a", "2ª/b", "3ª", "4ª"] "Art. único.Ciento noventa y dos"
+def sop425 : AmendmentOp := .setSubs "a362ter/CP" "" [] "Art. único.Ciento noventa y uno"
+theorem strip425 : stripText op425 = sop425 := rfl
+def sop426 : AmendmentOp := .addSec "a362quater/CP" "Art. único.Ciento noventa y dos"
 theorem strip426 : stripText op426 = sop426 := rfl
-def sop427 : AmendmentOp := .addSec "a362quinquies/CP" "Art. único.Ciento noventa y tres"
-theorem strip427 : stripText op427 = sop427 := rfl
-def sop429 : AmendmentOp := .setSubs "a362quinquies/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª"] "Art. único.Ciento noventa y tres"
+def sop428 : AmendmentOp := .setSubs "a362quater/CP" "" ["1ª", "2ª", "2ª/a", "2ª/b", "3ª", "4ª"] "Art. único.Ciento noventa y dos"
+theorem strip428 : stripText op428 = sop428 := rfl
+def sop429 : AmendmentOp := .addSec "a362quinquies/CP" "Art. único.Ciento noventa y tres"
 theorem strip429 : stripText op429 = sop429 := rfl
-def sop430 : AmendmentOp := .addSec "a362sexies/CP" "Art. único.Ciento noventa y cuatro"
-theorem strip430 : stripText op430 = sop430 := rfl
-def sop432 : AmendmentOp := .setSubs "a362sexies/CP" "" [] "Art. único.Ciento noventa y cuatro"
+def sop431 : AmendmentOp := .setSubs "a362quinquies/CP" "" ["1", "2", "2/1ª", "2/2ª", "2/3ª"] "Art. único.Ciento noventa y tres"
+theorem strip431 : stripText op431 = sop431 := rfl
+def sop432 : AmendmentOp := .addSec "a362sexies/CP" "Art. único.Ciento noventa y cuatro"
 theorem strip432 : stripText op432 = sop432 := rfl
-def sop434 : AmendmentOp := .setSubs "a366/CP" "" [] "Art. único.Ciento noventa y cinco"
+def sop434 : AmendmentOp := .setSubs "a362sexies/CP" "" [] "Art. único.Ciento noventa y cuatro"
 theorem strip434 : stripText op434 = sop434 := rfl
-def sop436 : AmendmentOp := .setSubs "a374/CP" "" ["1ª", "2ª"] "Art. único.Ciento noventa y seis"
+def sop436 : AmendmentOp := .setSubs "a366/CP" "" [] "Art. único.Ciento noventa y cinco"
 theorem strip436 : stripText op436 = sop436 := rfl
-def sop438 : AmendmentOp := .setSubs "a375/CP" "" [] "Art. único.Ciento noventa y siete"
+def sop438 : AmendmentOp := .setSubs "a374/CP" "" ["1ª", "2ª"] "Art. único.Ciento noventa y seis"
 theorem strip438 : stripText op438 = sop438 := rfl
-def sop440 : AmendmentOp := .setSubs "a376/CP" "" [] "Art. único.Ciento noventa y ocho"
+def sop440 : AmendmentOp := .setSubs "a375/CP" "" [] "Art. único.Ciento noventa y siete"
 theorem strip440 : stripText op440 = sop440 := rfl
-def sop442 : AmendmentOp := .setSubs "a378/CP" "" ["1º", "2º", "3º", "4º", "5º"] "Art. único.Ciento noventa y nueve"
+def sop442 : AmendmentOp := .setSubs "a376/CP" "" [] "Art. único.Ciento noventa y ocho"
 theorem strip442 : stripText op442 = sop442 := rfl
-def sop444 : AmendmentOp := .setSubs "a386/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2", "3", "4", "5"] "Art. único.Doscientos"
+def sop444 : AmendmentOp := .setSubs "a378/CP" "" ["1º", "2º", "3º", "4º", "5º"] "Art. único.Ciento noventa y nueve"
 theorem strip444 : stripText op444 = sop444 := rfl
-def sop446 : AmendmentOp := .setSubs "a387/CP" "" [] "Art. único.Doscientos uno"
+def sop446 : AmendmentOp := .setSubs "a386/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2", "3", "4", "5"] "Art. único.Doscientos"
 theorem strip446 : stripText op446 = sop446 := rfl
-def sop449 : AmendmentOp := .setSubs "a400/CP" "" [] "Art. único.Doscientos tres"
-theorem strip449 : stripText op449 = sop449 := rfl
-def sop450 : AmendmentOp := .addSec "a402bis/CP" "Art. único.Doscientos cuatro"
-theorem strip450 : stripText op450 = sop450 := rfl
-def sop452 : AmendmentOp := .setSubs "a402bis/CP" "" [] "Art. único.Doscientos cuatro"
+def sop448 : AmendmentOp := .setSubs "a387/CP" "" [] "Art. único.Doscientos uno"
+theorem strip448 : stripText op448 = sop448 := rfl
+def sop451 : AmendmentOp := .setSubs "a400/CP" "" [] "Art. único.Doscientos tres"
+theorem strip451 : stripText op451 = sop451 := rfl
+def sop452 : AmendmentOp := .addSec "a402bis/CP" "Art. único.Doscientos cuatro"
 theorem strip452 : stripText op452 = sop452 := rfl
-def sop454 : AmendmentOp := .setSubs "a403/CP" "" ["1", "2", "2/a", "2/b"] "Art. único.Doscientos cinco"
+def sop454 : AmendmentOp := .setSubs "a402bis/CP" "" [] "Art. único.Doscientos cuatro"
 theorem strip454 : stripText op454 = sop454 := rfl
-def sop456 : AmendmentOp := .setSubs "a404/CP" "" [] "Art. único.Doscientos seis"
+def sop456 : AmendmentOp := .setSubs "a403/CP" "" ["1", "2", "2/a", "2/b"] "Art. único.Doscientos cinco"
 theorem strip456 : stripText op456 = sop456 := rfl
-def sop458 : AmendmentOp := .setSubs "a405/CP" "" [] "Art. único.Doscientos siete"
+def sop458 : AmendmentOp := .setSubs "a404/CP" "" [] "Art. único.Doscientos seis"
 theorem strip458 : stripText op458 = sop458 := rfl
-def sop460 : AmendmentOp := .setSubs "a418/CP" "" [] "Art. único.Doscientos ocho"
+def sop460 : AmendmentOp := .setSubs "a405/CP" "" [] "Art. único.Doscientos siete"
 theorem strip460 : stripText op460 = sop460 := rfl
-def sop462 : AmendmentOp := .setSubs "a419/CP" "" [] "Art. único.Doscientos nueve"
+def sop462 : AmendmentOp := .setSubs "a418/CP" "" [] "Art. único.Doscientos ocho"
 theorem strip462 : stripText op462 = sop462 := rfl
-def sop464 : AmendmentOp := .setSubs "a420/CP" "" [] "Art. único.Doscientos diez"
+def sop464 : AmendmentOp := .setSubs "a419/CP" "" [] "Art. único.Doscientos nueve"
 theorem strip464 : stripText op464 = sop464 := rfl
-def sop466 : AmendmentOp := .setSubs "a423/CP" "" [] "Art. único.Doscientos once"
+def sop466 : AmendmentOp := .setSubs "a420/CP" "" [] "Art. único.Doscientos diez"
 theorem strip466 : stripText op466 = sop466 := rfl
-def sop468 : AmendmentOp := .setSubs "a424/CP" "" ["1", "2", "3"] "Art. único.Doscientos doce"
+def sop468 : AmendmentOp := .setSubs "a423/CP" "" [] "Art. único.Doscientos once"
 theorem strip468 : stripText op468 = sop468 := rfl
-def sop470 : AmendmentOp := .setSubs "a427/CP" "" ["a", "b", "c"] "Art. único.Doscientos trece"
+def sop470 : AmendmentOp := .setSubs "a424/CP" "" ["1", "2", "3"] "Art. único.Doscientos doce"
 theorem strip470 : stripText op470 = sop470 := rfl
-def sop471 : AmendmentOp := .addSec "a427bis/CP" "Art. único.Doscientos catorce"
-theorem strip471 : stripText op471 = sop471 := rfl
-def sop473 : AmendmentOp := .setSubs "a427bis/CP" "" ["a", "b", "c"] "Art. único.Doscientos catorce"
+def sop472 : AmendmentOp := .setSubs "a427/CP" "" ["a", "b", "c"] "Art. único.Doscientos trece"
+theorem strip472 : stripText op472 = sop472 := rfl
+def sop473 : AmendmentOp := .addSec "a427bis/CP" "Art. único.Doscientos catorce"
 theorem strip473 : stripText op473 = sop473 := rfl
-def sop475 : AmendmentOp := .setSubs "a428/CP" "" [] "Art. único.Doscientos quince"
+def sop475 : AmendmentOp := .setSubs "a427bis/CP" "" ["a", "b", "c"] "Art. único.Doscientos catorce"
 theorem strip475 : stripText op475 = sop475 := rfl
-def sop477 : AmendmentOp := .setSubs "a429/CP" "" [] "Art. único.Doscientos dieciséis"
+def sop477 : AmendmentOp := .setSubs "a428/CP" "" [] "Art. único.Doscientos quince"
 theorem strip477 : stripText op477 = sop477 := rfl
-def sop479 : AmendmentOp := .setSubs "a430/CP" "" [] "Art. único.Doscientos diecisiete"
+def sop479 : AmendmentOp := .setSubs "a429/CP" "" [] "Art. único.Doscientos dieciséis"
 theorem strip479 : stripText op479 = sop479 := rfl
-def sop480 : AmendmentOp := .suppressSec "a431/CP" "Art. único.Doscientos dieciocho"
-theorem strip480 : stripText op480 = sop480 := rfl
-def sop482 : AmendmentOp := .setSubs "a432/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos diecinueve"
+def sop481 : AmendmentOp := .setSubs "a430/CP" "" [] "Art. único.Doscientos diecisiete"
+theorem strip481 : stripText op481 = sop481 := rfl
+def sop482 : AmendmentOp := .suppressSec "a431/CP" "Art. único.Doscientos dieciocho"
 theorem strip482 : stripText op482 = sop482 := rfl
-def sop484 : AmendmentOp := .setSubs "a433/CP" "" [] "Art. único.Doscientos veinte"
+def sop484 : AmendmentOp := .setSubs "a432/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos diecinueve"
 theorem strip484 : stripText op484 = sop484 := rfl
-def sop486 : AmendmentOp := .setSubs "a434/CP" "" [] "Art. único.Doscientos veintiuno"
+def sop486 : AmendmentOp := .setSubs "a433/CP" "" [] "Art. único.Doscientos veinte"
 theorem strip486 : stripText op486 = sop486 := rfl
-def sop488 : AmendmentOp := .setSubs "a436/CP" "" [] "Art. único.Doscientos veintitrés"
+def sop488 : AmendmentOp := .setSubs "a434/CP" "" [] "Art. único.Doscientos veintiuno"
 theorem strip488 : stripText op488 = sop488 := rfl
-def sop490 : AmendmentOp := .setSubs "a438/CP" "" [] "Art. único.Doscientos veinticuatro"
-theorem strip490 : stripText op490 = sop490 := rfl
-def sop492 : AmendmentOp := .setSubs "a439/CP" "" [] "Art. único.Doscientos veinticinco"
-theorem strip492 : stripText op492 = sop492 := rfl
-def sop494 : AmendmentOp := .setSubs "a440/CP" "" [] "Art. único.Doscientos veintiséis"
-theorem strip494 : stripText op494 = sop494 := rfl
-def sop496 : AmendmentOp := .setSubs "a441/CP" "" [] "Art. único.Doscientos veintisiete"
-theorem strip496 : stripText op496 = sop496 := rfl
-def sop498 : AmendmentOp := .setSubs "a442/CP" "" [] "Art. único.Doscientos veintiocho"
-theorem strip498 : stripText op498 = sop498 := rfl
-def sop500 : AmendmentOp := .setSubs "a445/CP" "" [] "Art. único.Doscientos treinta"
-theorem strip500 : stripText op500 = sop500 := rfl
-def sop502 : AmendmentOp := .setSubs "a446/CP" "" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y uno"
-theorem strip502 : stripText op502 = sop502 := rfl
-def sop504 : AmendmentOp := .setSubs "a456/CP" "1" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y dos"
-theorem strip504 : stripText op504 = sop504 := rfl
-def sop505 : AmendmentOp := .addSub "a468/CP" "3" "Art. único.Doscientos treinta y tres"
+def sop489 : AmendmentOp := .addSub "a435/CP" "4º" "Art. único.Doscientos veintidós"
+theorem strip489 : stripText op489 = sop489 := rfl
+def sop491 : AmendmentOp := .setSubs "a435/CP" "4º" [] "Art. único.Doscientos veintidós"
+theorem strip491 : stripText op491 = sop491 := rfl
+def sop493 : AmendmentOp := .setSubs "a436/CP" "" [] "Art. único.Doscientos veintitrés"
+theorem strip493 : stripText op493 = sop493 := rfl
+def sop495 : AmendmentOp := .setSubs "a438/CP" "" [] "Art. único.Doscientos veinticuatro"
+theorem strip495 : stripText op495 = sop495 := rfl
+def sop497 : AmendmentOp := .setSubs "a439/CP" "" [] "Art. único.Doscientos veinticinco"
+theorem strip497 : stripText op497 = sop497 := rfl
+def sop499 : AmendmentOp := .setSubs "a440/CP" "" [] "Art. único.Doscientos veintiséis"
+theorem strip499 : stripText op499 = sop499 := rfl
+def sop501 : AmendmentOp := .setSubs "a441/CP" "" [] "Art. único.Doscientos veintisiete"
+theorem strip501 : stripText op501 = sop501 := rfl
+def sop503 : AmendmentOp := .setSubs "a442/CP" "" [] "Art. único.Doscientos veintiocho"
+theorem strip503 : stripText op503 = sop503 := rfl
+def sop505 : AmendmentOp := .setSubs "a445/CP" "" [] "Art. único.Doscientos treinta"
 theorem strip505 : stripText op505 = sop505 := rfl
-def sop507 : AmendmentOp := .setSubs "a468/CP" "3" [] "Art. único.Doscientos treinta y tres"
+def sop507 : AmendmentOp := .setSubs "a446/CP" "" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y uno"
 theorem strip507 : stripText op507 = sop507 := rfl
-def sop509 : AmendmentOp := .setSubs "a485/CP" "" ["1", "2", "3"] "Art. único.Doscientos treinta y cuatro"
+def sop509 : AmendmentOp := .setSubs "a456/CP" "1" ["1º", "2º", "3º"] "Art. único.Doscientos treinta y dos"
 theorem strip509 : stripText op509 = sop509 := rfl
-def sop511 : AmendmentOp := .setSubs "a510/CP" "" ["1", "1/a", "1/b", "1/c", "2", "2/a", "2/b", "3", "4", "5", "6"] "Art. único.Doscientos treinta y cinco"
-theorem strip511 : stripText op511 = sop511 := rfl
-def sop512 : AmendmentOp := .addSec "a510bis/CP" "Art. único.Doscientos treinta y seis"
+def sop510 : AmendmentOp := .addSub "a468/CP" "3" "Art. único.Doscientos treinta y tres"
+theorem strip510 : stripText op510 = sop510 := rfl
+def sop512 : AmendmentOp := .setSubs "a468/CP" "3" [] "Art. único.Doscientos treinta y tres"
 theorem strip512 : stripText op512 = sop512 := rfl
-def sop514 : AmendmentOp := .setSubs "a510bis/CP" "" [] "Art. único.Doscientos treinta y seis"
+def sop514 : AmendmentOp := .setSubs "a485/CP" "" ["1", "2", "3"] "Art. único.Doscientos treinta y cuatro"
 theorem strip514 : stripText op514 = sop514 := rfl
-def sop516 : AmendmentOp := .setSubs "a511/CP" "" ["1", "2", "3", "4"] "Art. único.Doscientos treinta y siete"
+def sop516 : AmendmentOp := .setSubs "a510/CP" "" ["1", "1/a", "1/b", "1/c", "2", "2/a", "2/b", "3", "4", "5", "6"] "Art. único.Doscientos treinta y cinco"
 theorem strip516 : stripText op516 = sop516 := rfl
-def sop518 : AmendmentOp := .setSubs "a512/CP" "" [] "Art. único.Doscientos treinta y ocho"
-theorem strip518 : stripText op518 = sop518 := rfl
-def sop520 : AmendmentOp := .setSubs "a515/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos treinta y nueve"
-theorem strip520 : stripText op520 = sop520 := rfl
-def sop522 : AmendmentOp := .setSubs "a550/CP" "" ["1", "2", "3"] "Art. único.Doscientos cuarenta"
-theorem strip522 : stripText op522 = sop522 := rfl
-def sop524 : AmendmentOp := .setSubs "a551/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos cuarenta y uno"
-theorem strip524 : stripText op524 = sop524 := rfl
-def sop525 : AmendmentOp := .suppressSec "a552/CP" "Art. único.Doscientos cuarenta y dos"
+def sop517 : AmendmentOp := .addSec "a510bis/CP" "Art. único.Doscientos treinta y seis"
+theorem strip517 : stripText op517 = sop517 := rfl
+def sop519 : AmendmentOp := .setSubs "a510bis/CP" "" [] "Art. único.Doscientos treinta y seis"
+theorem strip519 : stripText op519 = sop519 := rfl
+def sop521 : AmendmentOp := .setSubs "a511/CP" "" ["1", "2", "3", "4"] "Art. único.Doscientos treinta y siete"
+theorem strip521 : stripText op521 = sop521 := rfl
+def sop523 : AmendmentOp := .setSubs "a512/CP" "" [] "Art. único.Doscientos treinta y ocho"
+theorem strip523 : stripText op523 = sop523 := rfl
+def sop525 : AmendmentOp := .setSubs "a515/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos treinta y nueve"
 theorem strip525 : stripText op525 = sop525 := rfl
-def sop527 : AmendmentOp := .setSubs "a554/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos cuarenta y tres"
+def sop527 : AmendmentOp := .setSubs "a550/CP" "" ["1", "2", "3"] "Art. único.Doscientos cuarenta"
 theorem strip527 : stripText op527 = sop527 := rfl
-def sop528 : AmendmentOp := .suppressSec "a555/CP" "Art. único.Doscientos cuarenta y cuatro"
-theorem strip528 : stripText op528 = sop528 := rfl
-def sop530 : AmendmentOp := .setSubs "a556/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y cinco"
+def sop529 : AmendmentOp := .setSubs "a551/CP" "" ["1º", "2º", "3º", "4º"] "Art. único.Doscientos cuarenta y uno"
+theorem strip529 : stripText op529 = sop529 := rfl
+def sop530 : AmendmentOp := .suppressSec "a552/CP" "Art. único.Doscientos cuarenta y dos"
 theorem strip530 : stripText op530 = sop530 := rfl
-def sop532 : AmendmentOp := .setSubs "a557/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y seis"
+def sop532 : AmendmentOp := .setSubs "a554/CP" "" ["1", "2", "3", "3/a", "3/b"] "Art. único.Doscientos cuarenta y tres"
 theorem strip532 : stripText op532 = sop532 := rfl
-def sop533 : AmendmentOp := .addSec "a557bis/CP" "Art. único.Doscientos cuarenta y siete"
+def sop533 : AmendmentOp := .suppressSec "a555/CP" "Art. único.Doscientos cuarenta y cuatro"
 theorem strip533 : stripText op533 = sop533 := rfl
-def sop535 : AmendmentOp := .setSubs "a557bis/CP" "" ["1ª", "2ª", "3ª", "4ª", "5ª", "6ª"] "Art. único.Doscientos cuarenta y siete"
+def sop535 : AmendmentOp := .setSubs "a556/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y cinco"
 theorem strip535 : stripText op535 = sop535 := rfl
-def sop536 : AmendmentOp := .addSec "a557ter/CP" "Art. único.Doscientos cuarenta y ocho"
-theorem strip536 : stripText op536 = sop536 := rfl
-def sop538 : AmendmentOp := .setSubs "a557ter/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y ocho"
+def sop537 : AmendmentOp := .setSubs "a557/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y seis"
+theorem strip537 : stripText op537 = sop537 := rfl
+def sop538 : AmendmentOp := .addSec "a557bis/CP" "Art. único.Doscientos cuarenta y siete"
 theorem strip538 : stripText op538 = sop538 := rfl
-def sop540 : AmendmentOp := .setSubs "a559/CP" "" [] "Art. único.Doscientos cuarenta y nueve"
+def sop540 : AmendmentOp := .setSubs "a557bis/CP" "" ["1ª", "2ª", "3ª", "4ª", "5ª", "6ª"] "Art. único.Doscientos cuarenta y siete"
 theorem strip540 : stripText op540 = sop540 := rfl
-def sop542 : AmendmentOp := .setSubs "a561/CP" "" [] "Art. único.Doscientos cincuenta"
-theorem strip542 : stripText op542 = sop542 := rfl
-def sop544 : AmendmentOp := .setSubs "a566/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Doscientos cincuenta y uno"
-theorem strip544 : stripText op544 = sop544 := rfl
-def sop546 : AmendmentOp := .setSubs "a567/CP" "1" [] "Art. único.Doscientos cincuenta y dos"
-theorem strip546 : stripText op546 = sop546 := rfl
-def sop548 : AmendmentOp := .setSubs "a567/CP" "2" [] "Art. único.Doscientos cincuenta y dos"
-theorem strip548 : stripText op548 = sop548 := rfl
-def sop550 : AmendmentOp := .setSubs "a570bis/CP" "1" [] "Art. único.Doscientos cincuenta y tres"
-theorem strip550 : stripText op550 = sop550 := rfl
-def sop552 : AmendmentOp := .setSubs "a570ter/CP" "1" ["a", "b", "c"] "Art. único.Doscientos cincuenta y cuatro"
-theorem strip552 : stripText op552 = sop552 := rfl
-def sop554 : AmendmentOp := .setSubs "a605/CP" "1" [] "Art. único.Doscientos cincuenta y cinco"
-theorem strip554 : stripText op554 = sop554 := rfl
-def sop556 : AmendmentOp := .setSubs "a607/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "2"] "Art. único.Doscientos cincuenta y seis"
-theorem strip556 : stripText op556 = sop556 := rfl
-def sop558 : AmendmentOp := .setSubs "a607bis/CP" "2/1º" [] "Art. único.Doscientos cincuenta y siete"
-theorem strip558 : stripText op558 = sop558 := rfl
-def sop560 : AmendmentOp := .addSub "a607bis/CP" "3" "Art. único.Doscientos cincuenta y siete"
-theorem strip560 : stripText op560 = sop560 := rfl
-def sop562 : AmendmentOp := .cite "a31quinquies/CP" "a33/CP" "" "Art. único.Veintitrés"
-theorem strip562 : stripText op562 = sop562 := rfl
-def sop563 : AmendmentOp := .cite "a36/CP" "a92/CP" "" "Art. único.Veintiséis"
+def sop541 : AmendmentOp := .addSec "a557ter/CP" "Art. único.Doscientos cuarenta y ocho"
+theorem strip541 : stripText op541 = sop541 := rfl
+def sop543 : AmendmentOp := .setSubs "a557ter/CP" "" ["1", "2"] "Art. único.Doscientos cuarenta y ocho"
+theorem strip543 : stripText op543 = sop543 := rfl
+def sop545 : AmendmentOp := .setSubs "a559/CP" "" [] "Art. único.Doscientos cuarenta y nueve"
+theorem strip545 : stripText op545 = sop545 := rfl
+def sop547 : AmendmentOp := .setSubs "a561/CP" "" [] "Art. único.Doscientos cincuenta"
+theorem strip547 : stripText op547 = sop547 := rfl
+def sop549 : AmendmentOp := .setSubs "a566/CP" "" ["1", "1/1º", "1/2º", "1/3º", "2"] "Art. único.Doscientos cincuenta y uno"
+theorem strip549 : stripText op549 = sop549 := rfl
+def sop551 : AmendmentOp := .setSubs "a567/CP" "1" [] "Art. único.Doscientos cincuenta y dos"
+theorem strip551 : stripText op551 = sop551 := rfl
+def sop553 : AmendmentOp := .setSubs "a567/CP" "2" [] "Art. único.Doscientos cincuenta y dos"
+theorem strip553 : stripText op553 = sop553 := rfl
+def sop555 : AmendmentOp := .setSubs "a570bis/CP" "1" [] "Art. único.Doscientos cincuenta y tres"
+theorem strip555 : stripText op555 = sop555 := rfl
+def sop557 : AmendmentOp := .setSubs "a570ter/CP" "1" ["a", "b", "c"] "Art. único.Doscientos cincuenta y cuatro"
+theorem strip557 : stripText op557 = sop557 := rfl
+def sop559 : AmendmentOp := .setSubs "a605/CP" "1" [] "Art. único.Doscientos cincuenta y cinco"
+theorem strip559 : stripText op559 = sop559 := rfl
+def sop561 : AmendmentOp := .setSubs "a607/CP" "" ["1", "1/1º", "1/2º", "1/3º", "1/4º", "1/5º", "2"] "Art. único.Doscientos cincuenta y seis"
+theorem strip561 : stripText op561 = sop561 := rfl
+def sop563 : AmendmentOp := .setSubs "a607bis/CP" "2/1º" [] "Art. único.Doscientos cincuenta y siete"
 theorem strip563 : stripText op563 = sop563 := rfl
-def sop564 : AmendmentOp := .cite "a36/CP" "a183/CP" "" "Art. único.Veintiséis"
-theorem strip564 : stripText op564 = sop564 := rfl
-def sop565 : AmendmentOp := .cite "a53/CP" "a37/CP" "" "Art. único.Veintinueve"
+def sop565 : AmendmentOp := .addSub "a607bis/CP" "3" "Art. único.Doscientos cincuenta y siete"
 theorem strip565 : stripText op565 = sop565 := rfl
-def sop566 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
-theorem strip566 : stripText op566 = sop566 := rfl
-def sop567 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
+def sop567 : AmendmentOp := .cite "a31quinquies/CP" "a33/CP" "" "Art. único.Veintitrés"
 theorem strip567 : stripText op567 = sop567 := rfl
-def sop568 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
+def sop568 : AmendmentOp := .cite "a36/CP" "a92/CP" "" "Art. único.Veintiséis"
 theorem strip568 : stripText op568 = sop568 := rfl
-def sop569 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
+def sop569 : AmendmentOp := .cite "a36/CP" "a183/CP" "" "Art. único.Veintiséis"
 theorem strip569 : stripText op569 = sop569 := rfl
-def sop570 : AmendmentOp := .cite "a66bis/CP" "a31bis/CP" "" "Art. único.Treinta y dos"
+def sop570 : AmendmentOp := .cite "a53/CP" "a37/CP" "" "Art. único.Veintinueve"
 theorem strip570 : stripText op570 = sop570 := rfl
-def sop571 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
+def sop571 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
 theorem strip571 : stripText op571 = sop571 := rfl
-def sop572 : AmendmentOp := .cite "a66bis/CP" "a66/CP" "" "Art. único.Treinta y dos"
+def sop572 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
 theorem strip572 : stripText op572 = sop572 := rfl
-def sop573 : AmendmentOp := .cite "a76/CP" "a92/CP" "" "Art. único.Treinta y cinco"
+def sop573 : AmendmentOp := .cite "a57/CP" "a48/CP" "" "Art. único.Treinta"
 theorem strip573 : stripText op573 = sop573 := rfl
-def sop574 : AmendmentOp := .cite "a76/CP" "a78bis/CP" "" "Art. único.Treinta y cinco"
+def sop574 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
 theorem strip574 : stripText op574 = sop574 := rfl
-def sop575 : AmendmentOp := .cite "a77/CP" "a66/CP" "" "Art. único.Treinta y seis"
+def sop575 : AmendmentOp := .cite "a66bis/CP" "a31bis/CP" "" "Art. único.Treinta y dos"
 theorem strip575 : stripText op575 = sop575 := rfl
-def sop576 : AmendmentOp := .cite "a80/CP" "a136/CP" "" "Art. único.Treinta y nueve"
+def sop576 : AmendmentOp := .cite "a66bis/CP" "a33/CP" "" "Art. único.Treinta y dos"
 theorem strip576 : stripText op576 = sop576 := rfl
-def sop577 : AmendmentOp := .cite "a80/CP" "a127/CP" "" "Art. único.Treinta y nueve"
+def sop577 : AmendmentOp := .cite "a66bis/CP" "a66/CP" "" "Art. único.Treinta y dos"
 theorem strip577 : stripText op577 = sop577 := rfl
-def sop578 : AmendmentOp := .cite "a80/CP" "a84/CP" "" "Art. único.Treinta y nueve"
+def sop578 : AmendmentOp := .cite "a76/CP" "a92/CP" "" "Art. único.Treinta y cinco"
 theorem strip578 : stripText op578 = sop578 := rfl
-def sop579 : AmendmentOp := .cite "a80/CP" "a20/CP" "" "Art. único.Treinta y nueve"
+def sop579 : AmendmentOp := .cite "a76/CP" "a78bis/CP" "" "Art. único.Treinta y cinco"
 theorem strip579 : stripText op579 = sop579 := rfl
-def sop580 : AmendmentOp := .cite "a81/CP" "a80/CP" "" "Art. único.Cuarenta"
+def sop580 : AmendmentOp := .cite "a77/CP" "a66/CP" "" "Art. único.Treinta y seis"
 theorem strip580 : stripText op580 = sop580 := rfl
-def sop581 : AmendmentOp := .cite "a85/CP" "a83/CP" "" "Art. único.Cuarenta y cuatro"
+def sop581 : AmendmentOp := .cite "a80/CP" "a136/CP" "" "Art. único.Treinta y nueve"
 theorem strip581 : stripText op581 = sop581 := rfl
-def sop582 : AmendmentOp := .cite "a85/CP" "a84/CP" "" "Art. único.Cuarenta y cuatro"
+def sop582 : AmendmentOp := .cite "a80/CP" "a127/CP" "" "Art. único.Treinta y nueve"
 theorem strip582 : stripText op582 = sop582 := rfl
-def sop583 : AmendmentOp := .cite "a86/CP" "a83/CP" "" "Art. único.Cuarenta y cinco"
+def sop583 : AmendmentOp := .cite "a80/CP" "a84/CP" "" "Art. único.Treinta y nueve"
 theorem strip583 : stripText op583 = sop583 := rfl
-def sop584 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
+def sop584 : AmendmentOp := .cite "a80/CP" "a20/CP" "" "Art. único.Treinta y nueve"
 theorem strip584 : stripText op584 = sop584 := rfl
-def sop585 : AmendmentOp := .cite "a86/CP" "a589/LEC" "" "Art. único.Cuarenta y cinco"
+def sop585 : AmendmentOp := .cite "a81/CP" "a80/CP" "" "Art. único.Cuarenta"
 theorem strip585 : stripText op585 = sop585 := rfl
-def sop586 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
+def sop586 : AmendmentOp := .cite "a85/CP" "a83/CP" "" "Art. único.Cuarenta y cuatro"
 theorem strip586 : stripText op586 = sop586 := rfl
-def sop587 : AmendmentOp := .cite "a87/CP" "a80/CP" "" "Art. único.Cuarenta y seis"
+def sop587 : AmendmentOp := .cite "a85/CP" "a84/CP" "" "Art. único.Cuarenta y cuatro"
 theorem strip587 : stripText op587 = sop587 := rfl
-def sop588 : AmendmentOp := .cite "a89/CP" "a177bis/CP" "" "Art. único.Cuarenta y ocho"
+def sop588 : AmendmentOp := .cite "a86/CP" "a83/CP" "" "Art. único.Cuarenta y cinco"
 theorem strip588 : stripText op588 = sop588 := rfl
-def sop589 : AmendmentOp := .cite "a89/CP" "a312/CP" "" "Art. único.Cuarenta y ocho"
+def sop589 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
 theorem strip589 : stripText op589 = sop589 := rfl
-def sop590 : AmendmentOp := .cite "a89/CP" "a313/CP" "" "Art. único.Cuarenta y ocho"
+def sop590 : AmendmentOp := .cite "a86/CP" "a589/LEC" "" "Art. único.Cuarenta y cinco"
 theorem strip590 : stripText op590 = sop590 := rfl
-def sop591 : AmendmentOp := .cite "a89/CP" "a318bis/CP" "" "Art. único.Cuarenta y ocho"
+def sop591 : AmendmentOp := .cite "a86/CP" "a84/CP" "" "Art. único.Cuarenta y cinco"
 theorem strip591 : stripText op591 = sop591 := rfl
-def sop592 : AmendmentOp := .cite "a90/CP" "a589/LEC" "" "Art. único.Cuarenta y nueve"
+def sop592 : AmendmentOp := .cite "a87/CP" "a80/CP" "" "Art. único.Cuarenta y seis"
 theorem strip592 : stripText op592 = sop592 := rfl
-def sop593 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
+def sop593 : AmendmentOp := .cite "a89/CP" "a177bis/CP" "" "Art. único.Cuarenta y ocho"
 theorem strip593 : stripText op593 = sop593 := rfl
-def sop594 : AmendmentOp := .cite "a90/CP" "a86/CP" "" "Art. único.Cuarenta y nueve"
+def sop594 : AmendmentOp := .cite "a89/CP" "a312/CP" "" "Art. único.Cuarenta y ocho"
 theorem strip594 : stripText op594 = sop594 := rfl
-def sop595 : AmendmentOp := .cite "a90/CP" "a87/CP" "" "Art. único.Cuarenta y nueve"
+def sop595 : AmendmentOp := .cite "a89/CP" "a313/CP" "" "Art. único.Cuarenta y ocho"
 theorem strip595 : stripText op595 = sop595 := rfl
-def sop596 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
+def sop596 : AmendmentOp := .cite "a89/CP" "a318bis/CP" "" "Art. único.Cuarenta y ocho"
 theorem strip596 : stripText op596 = sop596 := rfl
-def sop597 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
+def sop597 : AmendmentOp := .cite "a90/CP" "a589/LEC" "" "Art. único.Cuarenta y nueve"
 theorem strip597 : stripText op597 = sop597 := rfl
-def sop598 : AmendmentOp := .cite "a92/CP" "a80/CP" "" "Art. único.Cincuenta y uno"
+def sop598 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
 theorem strip598 : stripText op598 = sop598 := rfl
-def sop599 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
+def sop599 : AmendmentOp := .cite "a90/CP" "a86/CP" "" "Art. único.Cuarenta y nueve"
 theorem strip599 : stripText op599 = sop599 := rfl
-def sop600 : AmendmentOp := .cite "a92/CP" "a86/CP" "" "Art. único.Cincuenta y uno"
+def sop600 : AmendmentOp := .cite "a90/CP" "a87/CP" "" "Art. único.Cuarenta y nueve"
 theorem strip600 : stripText op600 = sop600 := rfl
-def sop601 : AmendmentOp := .cite "a92/CP" "a87/CP" "" "Art. único.Cincuenta y uno"
+def sop601 : AmendmentOp := .cite "a90/CP" "a83/CP" "" "Art. único.Cuarenta y nueve"
 theorem strip601 : stripText op601 = sop601 := rfl
-def sop602 : AmendmentOp := .cite "a92/CP" "a91/CP" "" "Art. único.Cincuenta y uno"
+def sop602 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
 theorem strip602 : stripText op602 = sop602 := rfl
-def sop603 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
+def sop603 : AmendmentOp := .cite "a92/CP" "a80/CP" "" "Art. único.Cincuenta y uno"
 theorem strip603 : stripText op603 = sop603 := rfl
-def sop604 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
+def sop604 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
 theorem strip604 : stripText op604 = sop604 := rfl
-def sop605 : AmendmentOp := .cite "a120/CP" "a212/CP" "" "Art. único.Cincuenta y ocho"
+def sop605 : AmendmentOp := .cite "a92/CP" "a86/CP" "" "Art. único.Cincuenta y uno"
 theorem strip605 : stripText op605 = sop605 := rfl
-def sop606 : AmendmentOp := .cite "a127bis/CP" "a197/CP" "" "Art. único.Sesenta y dos"
+def sop606 : AmendmentOp := .cite "a92/CP" "a87/CP" "" "Art. único.Cincuenta y uno"
 theorem strip606 : stripText op606 = sop606 := rfl
-def sop607 : AmendmentOp := .cite "a127bis/CP" "a264/CP" "" "Art. único.Sesenta y dos"
+def sop607 : AmendmentOp := .cite "a92/CP" "a91/CP" "" "Art. único.Cincuenta y uno"
 theorem strip607 : stripText op607 = sop607 := rfl
-def sop608 : AmendmentOp := .cite "a127bis/CP" "a298/CP" "" "Art. único.Sesenta y dos"
+def sop608 : AmendmentOp := .cite "a92/CP" "a83/CP" "" "Art. único.Cincuenta y uno"
 theorem strip608 : stripText op608 = sop608 := rfl
-def sop609 : AmendmentOp := .cite "a127bis/CP" "a311/CP" "" "Art. único.Sesenta y dos"
+def sop609 : AmendmentOp := .cite "a92/CP" "a78bis/CP" "" "Art. único.Cincuenta y uno"
 theorem strip609 : stripText op609 = sop609 := rfl
-def sop610 : AmendmentOp := .cite "a127bis/CP" "a313/CP" "" "Art. único.Sesenta y dos"
+def sop610 : AmendmentOp := .cite "a120/CP" "a212/CP" "" "Art. único.Cincuenta y ocho"
 theorem strip610 : stripText op610 = sop610 := rfl
-def sop611 : AmendmentOp := .cite "a127bis/CP" "a368/CP" "" "Art. único.Sesenta y dos"
+def sop611 : AmendmentOp := .cite "a127bis/CP" "a197/CP" "" "Art. único.Sesenta y dos"
 theorem strip611 : stripText op611 = sop611 := rfl
-def sop612 : AmendmentOp := .cite "a127bis/CP" "a373/CP" "" "Art. único.Sesenta y dos"
+def sop612 : AmendmentOp := .cite "a127bis/CP" "a264/CP" "" "Art. único.Sesenta y dos"
 theorem strip612 : stripText op612 = sop612 := rfl
-def sop613 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "1" "Art. único.Sesenta y cinco"
+def sop613 : AmendmentOp := .cite "a127bis/CP" "a298/CP" "" "Art. único.Sesenta y dos"
 theorem strip613 : stripText op613 = sop613 := rfl
-def sop614 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "" "Art. único.Sesenta y cinco"
+def sop614 : AmendmentOp := .cite "a127bis/CP" "a311/CP" "" "Art. único.Sesenta y dos"
 theorem strip614 : stripText op614 = sop614 := rfl
-def sop615 : AmendmentOp := .cite "a129/CP" "a31bis/CP" "" "Art. único.Sesenta y nueve"
+def sop615 : AmendmentOp := .cite "a127bis/CP" "a313/CP" "" "Art. único.Sesenta y dos"
 theorem strip615 : stripText op615 = sop615 := rfl
-def sop616 : AmendmentOp := .cite "a129/CP" "a33/CP" "" "Art. único.Sesenta y nueve"
+def sop616 : AmendmentOp := .cite "a127bis/CP" "a368/CP" "" "Art. único.Sesenta y dos"
 theorem strip616 : stripText op616 = sop616 := rfl
-def sop617 : AmendmentOp := .cite "a130/CP" "a87/CP" "" "Art. único.Setenta y uno"
+def sop617 : AmendmentOp := .cite "a127bis/CP" "a373/CP" "" "Art. único.Sesenta y dos"
 theorem strip617 : stripText op617 = sop617 := rfl
-def sop618 : AmendmentOp := .cite "a131/CP" "a614/CP" "" "Art. único.Setenta y dos"
+def sop618 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "1" "Art. único.Sesenta y cinco"
 theorem strip618 : stripText op618 = sop618 := rfl
-def sop619 : AmendmentOp := .cite "a134/CP" "a75/CP" "" "Art. único.Setenta y cuatro"
+def sop619 : AmendmentOp := .cite "a127quinquies/CP" "a127bis/CP" "" "Art. único.Sesenta y cinco"
 theorem strip619 : stripText op619 = sop619 := rfl
-def sop620 : AmendmentOp := .cite "a136/CP" "a129/CP" "" "Art. único.Setenta y cinco"
+def sop620 : AmendmentOp := .cite "a129/CP" "a31bis/CP" "" "Art. único.Sesenta y nueve"
 theorem strip620 : stripText op620 = sop620 := rfl
-def sop621 : AmendmentOp := .cite "a138/CP" "a140/CP" "" "Art. único.Setenta y seis"
+def sop621 : AmendmentOp := .cite "a129/CP" "a33/CP" "" "Art. único.Sesenta y nueve"
 theorem strip621 : stripText op621 = sop621 := rfl
-def sop622 : AmendmentOp := .cite "a138/CP" "a550/CP" "" "Art. único.Setenta y seis"
+def sop622 : AmendmentOp := .cite "a130/CP" "a87/CP" "" "Art. único.Setenta y uno"
 theorem strip622 : stripText op622 = sop622 := rfl
-def sop623 : AmendmentOp := .cite "a140/CP" "a78bis/CP" "" "Art. único.Setenta y ocho"
+def sop623 : AmendmentOp := .cite "a131/CP" "a614/CP" "" "Art. único.Setenta y dos"
 theorem strip623 : stripText op623 = sop623 := rfl
-def sop624 : AmendmentOp := .cite "a152/CP" "a147/CP" "" "Art. único.Ochenta y dos"
+def sop624 : AmendmentOp := .cite "a134/CP" "a75/CP" "" "Art. único.Setenta y cuatro"
 theorem strip624 : stripText op624 = sop624 := rfl
-def sop625 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
+def sop625 : AmendmentOp := .cite "a136/CP" "a129/CP" "" "Art. único.Setenta y cinco"
 theorem strip625 : stripText op625 = sop625 := rfl
-def sop626 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
+def sop626 : AmendmentOp := .cite "a138/CP" "a140/CP" "" "Art. único.Setenta y seis"
 theorem strip626 : stripText op626 = sop626 := rfl
-def sop627 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
+def sop627 : AmendmentOp := .cite "a138/CP" "a550/CP" "" "Art. único.Setenta y seis"
 theorem strip627 : stripText op627 = sop627 := rfl
-def sop628 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
+def sop628 : AmendmentOp := .cite "a140/CP" "a78bis/CP" "" "Art. único.Setenta y ocho"
 theorem strip628 : stripText op628 = sop628 := rfl
-def sop629 : AmendmentOp := .cite "a153/CP" "a147/CP" "" "Art. único.Ochenta y tres"
+def sop629 : AmendmentOp := .cite "a152/CP" "a147/CP" "" "Art. único.Ochenta y dos"
 theorem strip629 : stripText op629 = sop629 := rfl
-def sop630 : AmendmentOp := .cite "a156ter/CP" "a173/CP" "" "Art. único.Ochenta y cinco"
+def sop630 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
 theorem strip630 : stripText op630 = sop630 := rfl
-def sop631 : AmendmentOp := .cite "a171/CP" "a173/CP" "" "Art. único.Ochenta y ocho"
+def sop631 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
 theorem strip631 : stripText op631 = sop631 := rfl
-def sop632 : AmendmentOp := .cite "a171/CP" "a84/CP" "" "Art. único.Ochenta y ocho"
+def sop632 : AmendmentOp := .cite "a152/CP" "a149/CP" "" "Art. único.Ochenta y dos"
 theorem strip632 : stripText op632 = sop632 := rfl
-def sop633 : AmendmentOp := .cite "a172/CP" "a173/CP" "" "Art. único.Ochenta y nueve"
+def sop633 : AmendmentOp := .cite "a152/CP" "a150/CP" "" "Art. único.Ochenta y dos"
 theorem strip633 : stripText op633 = sop633 := rfl
-def sop634 : AmendmentOp := .cite "a172/CP" "a84/CP" "" "Art. único.Ochenta y nueve"
+def sop634 : AmendmentOp := .cite "a153/CP" "a147/CP" "" "Art. único.Ochenta y tres"
 theorem strip634 : stripText op634 = sop634 := rfl
-def sop635 : AmendmentOp := .cite "a172ter/CP" "a173/CP" "" "Art. único.Noventa y uno"
+def sop635 : AmendmentOp := .cite "a156ter/CP" "a173/CP" "" "Art. único.Ochenta y cinco"
 theorem strip635 : stripText op635 = sop635 := rfl
-def sop636 : AmendmentOp := .cite "a173/CP" "a48/CP" "" "Art. único.Noventa y dos"
+def sop636 : AmendmentOp := .cite "a171/CP" "a173/CP" "" "Art. único.Ochenta y ocho"
 theorem strip636 : stripText op636 = sop636 := rfl
-def sop637 : AmendmentOp := .cite "a173/CP" "a84/CP" "" "Art. único.Noventa y dos"
+def sop637 : AmendmentOp := .cite "a171/CP" "a84/CP" "" "Art. único.Ochenta y ocho"
 theorem strip637 : stripText op637 = sop637 := rfl
-def sop638 : AmendmentOp := .cite "a183ter/CP" "a183/CP" "" "Art. único.Noventa y nueve"
+def sop638 : AmendmentOp := .cite "a172/CP" "a173/CP" "" "Art. único.Ochenta y nueve"
 theorem strip638 : stripText op638 = sop638 := rfl
-def sop639 : AmendmentOp := .cite "a183ter/CP" "a189/CP" "" "Art. único.Noventa y nueve"
+def sop639 : AmendmentOp := .cite "a172/CP" "a84/CP" "" "Art. único.Ochenta y nueve"
 theorem strip639 : stripText op639 = sop639 := rfl
-def sop640 : AmendmentOp := .cite "a197ter/CP" "a197/CP" "" "Art. único.Ciento ocho"
+def sop640 : AmendmentOp := .cite "a172ter/CP" "a173/CP" "" "Art. único.Noventa y uno"
 theorem strip640 : stripText op640 = sop640 := rfl
-def sop641 : AmendmentOp := .cite "a197ter/CP" "a197bis/CP" "" "Art. único.Ciento ocho"
+def sop641 : AmendmentOp := .cite "a173/CP" "a48/CP" "" "Art. único.Noventa y dos"
 theorem strip641 : stripText op641 = sop641 := rfl
-def sop642 : AmendmentOp := .cite "a197quinquies/CP" "a31bis/CP" "" "Art. único.Ciento diez"
+def sop642 : AmendmentOp := .cite "a173/CP" "a84/CP" "" "Art. único.Noventa y dos"
 theorem strip642 : stripText op642 = sop642 := rfl
-def sop643 : AmendmentOp := .cite "a197quinquies/CP" "a197/CP" "" "Art. único.Ciento diez"
+def sop643 : AmendmentOp := .cite "a183ter/CP" "a183/CP" "" "Art. único.Noventa y nueve"
 theorem strip643 : stripText op643 = sop643 := rfl
-def sop644 : AmendmentOp := .cite "a197quinquies/CP" "a197bis/CP" "" "Art. único.Ciento diez"
+def sop644 : AmendmentOp := .cite "a183ter/CP" "a189/CP" "" "Art. único.Noventa y nueve"
 theorem strip644 : stripText op644 = sop644 := rfl
-def sop645 : AmendmentOp := .cite "a197quinquies/CP" "a197ter/CP" "" "Art. único.Ciento diez"
+def sop645 : AmendmentOp := .cite "a197ter/CP" "a197/CP" "" "Art. único.Ciento ocho"
 theorem strip645 : stripText op645 = sop645 := rfl
-def sop646 : AmendmentOp := .cite "a197quinquies/CP" "a66bis/CP" "" "Art. único.Ciento diez"
+def sop646 : AmendmentOp := .cite "a197ter/CP" "a197bis/CP" "" "Art. único.Ciento ocho"
 theorem strip646 : stripText op646 = sop646 := rfl
-def sop647 : AmendmentOp := .cite "a197quinquies/CP" "a33/CP" "" "Art. único.Ciento diez"
+def sop647 : AmendmentOp := .cite "a197quinquies/CP" "a31bis/CP" "" "Art. único.Ciento diez"
 theorem strip647 : stripText op647 = sop647 := rfl
-def sop648 : AmendmentOp := .cite "a208/CP" "a173/CP" "" "Art. único.Ciento doce"
+def sop648 : AmendmentOp := .cite "a197quinquies/CP" "a197/CP" "" "Art. único.Ciento diez"
 theorem strip648 : stripText op648 = sop648 := rfl
-def sop649 : AmendmentOp := .cite "a234/CP" "a235/CP" "" "Art. único.Ciento quince"
+def sop649 : AmendmentOp := .cite "a197quinquies/CP" "a197bis/CP" "" "Art. único.Ciento diez"
 theorem strip649 : stripText op649 = sop649 := rfl
-def sop650 : AmendmentOp := .cite "a240/CP" "a235/CP" "" "Art. único.Ciento diecinueve"
+def sop650 : AmendmentOp := .cite "a197quinquies/CP" "a197ter/CP" "" "Art. único.Ciento diez"
 theorem strip650 : stripText op650 = sop650 := rfl
-def sop651 : AmendmentOp := .cite "a241/CP" "a235/CP" "" "Art. único.Ciento veinte"
+def sop651 : AmendmentOp := .cite "a197quinquies/CP" "a66bis/CP" "" "Art. único.Ciento diez"
 theorem strip651 : stripText op651 = sop651 := rfl
-def sop652 : AmendmentOp := .cite "a252/CP" "a249/CP" "" "Art. único.Ciento veintiocho"
+def sop652 : AmendmentOp := .cite "a197quinquies/CP" "a33/CP" "" "Art. único.Ciento diez"
 theorem strip652 : stripText op652 = sop652 := rfl
-def sop653 : AmendmentOp := .cite "a252/CP" "a250/CP" "" "Art. único.Ciento veintiocho"
+def sop653 : AmendmentOp := .cite "a208/CP" "a173/CP" "" "Art. único.Ciento doce"
 theorem strip653 : stripText op653 = sop653 := rfl
-def sop654 : AmendmentOp := .cite "a253/CP" "a249/CP" "" "Art. único.Ciento treinta"
+def sop654 : AmendmentOp := .cite "a234/CP" "a235/CP" "" "Art. único.Ciento quince"
 theorem strip654 : stripText op654 = sop654 := rfl
-def sop655 : AmendmentOp := .cite "a253/CP" "a250/CP" "" "Art. único.Ciento treinta"
+def sop655 : AmendmentOp := .cite "a240/CP" "a235/CP" "" "Art. único.Ciento diecinueve"
 theorem strip655 : stripText op655 = sop655 := rfl
-def sop656 : AmendmentOp := .cite "a257/CP" "a250/CP" "" "Art. único.Ciento treinta y cinco"
+def sop656 : AmendmentOp := .cite "a241/CP" "a235/CP" "" "Art. único.Ciento veinte"
 theorem strip656 : stripText op656 = sop656 := rfl
-def sop657 : AmendmentOp := .cite "a258ter/CP" "a31bis/CP" "" "Art. único.Ciento treinta y ocho"
+def sop657 : AmendmentOp := .cite "a252/CP" "a249/CP" "" "Art. único.Ciento veintiocho"
 theorem strip657 : stripText op657 = sop657 := rfl
-def sop658 : AmendmentOp := .cite "a258ter/CP" "a66bis/CP" "" "Art. único.Ciento treinta y ocho"
+def sop658 : AmendmentOp := .cite "a252/CP" "a250/CP" "" "Art. único.Ciento veintiocho"
 theorem strip658 : stripText op658 = sop658 := rfl
-def sop659 : AmendmentOp := .cite "a258ter/CP" "a33/CP" "" "Art. único.Ciento treinta y ocho"
+def sop659 : AmendmentOp := .cite "a253/CP" "a249/CP" "" "Art. único.Ciento treinta"
 theorem strip659 : stripText op659 = sop659 := rfl
-def sop660 : AmendmentOp := .cite "a264/CP" "a264ter/CP" "" "Art. único.Ciento cuarenta y cuatro"
+def sop660 : AmendmentOp := .cite "a253/CP" "a250/CP" "" "Art. único.Ciento treinta"
 theorem strip660 : stripText op660 = sop660 := rfl
-def sop661 : AmendmentOp := .cite "a264quater/CP" "a31bis/CP" "" "Art. único.Ciento cuarenta y siete"
+def sop661 : AmendmentOp := .cite "a257/CP" "a250/CP" "" "Art. único.Ciento treinta y cinco"
 theorem strip661 : stripText op661 = sop661 := rfl
-def sop662 : AmendmentOp := .cite "a264quater/CP" "a66bis/CP" "" "Art. único.Ciento cuarenta y siete"
+def sop662 : AmendmentOp := .cite "a258ter/CP" "a31bis/CP" "" "Art. único.Ciento treinta y ocho"
 theorem strip662 : stripText op662 = sop662 := rfl
-def sop663 : AmendmentOp := .cite "a264quater/CP" "a33/CP" "" "Art. único.Ciento cuarenta y siete"
+def sop663 : AmendmentOp := .cite "a258ter/CP" "a66bis/CP" "" "Art. único.Ciento treinta y ocho"
 theorem strip663 : stripText op663 = sop663 := rfl
-def sop664 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
+def sop664 : AmendmentOp := .cite "a258ter/CP" "a33/CP" "" "Art. único.Ciento treinta y ocho"
 theorem strip664 : stripText op664 = sop664 := rfl
-def sop665 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
+def sop665 : AmendmentOp := .cite "a264/CP" "a264ter/CP" "" "Art. único.Ciento cuarenta y cuatro"
 theorem strip665 : stripText op665 = sop665 := rfl
-def sop666 : AmendmentOp := .cite "a270/CP" "a271/CP" "" "Art. único.Ciento cincuenta y uno"
+def sop666 : AmendmentOp := .cite "a264quater/CP" "a31bis/CP" "" "Art. único.Ciento cuarenta y siete"
 theorem strip666 : stripText op666 = sop666 := rfl
-def sop667 : AmendmentOp := .cite "a274/CP" "a276/CP" "" "Art. único.Ciento cincuenta y tres"
+def sop667 : AmendmentOp := .cite "a264quater/CP" "a66bis/CP" "" "Art. único.Ciento cuarenta y siete"
 theorem strip667 : stripText op667 = sop667 := rfl
-def sop668 : AmendmentOp := .cite "a286bis/CP" "a297/CP" "" "Art. único.Ciento cincuenta y seis"
+def sop668 : AmendmentOp := .cite "a264quater/CP" "a33/CP" "" "Art. único.Ciento cuarenta y siete"
 theorem strip668 : stripText op668 = sop668 := rfl
-def sop669 : AmendmentOp := .cite "a286ter/CP" "a24/CP" "" "Art. único.Ciento cincuenta y siete"
+def sop669 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
 theorem strip669 : stripText op669 = sop669 := rfl
-def sop670 : AmendmentOp := .cite "a286ter/CP" "a427/CP" "" "Art. único.Ciento cincuenta y siete"
+def sop670 : AmendmentOp := .cite "a266/CP" "a263/CP" "" "Art. único.Ciento cuarenta y nueve"
 theorem strip670 : stripText op670 = sop670 := rfl
-def sop671 : AmendmentOp := .cite "a286quater/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y ocho"
+def sop671 : AmendmentOp := .cite "a270/CP" "a271/CP" "" "Art. único.Ciento cincuenta y uno"
 theorem strip671 : stripText op671 = sop671 := rfl
-def sop672 : AmendmentOp := .cite "a288/CP" "a31bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop672 : AmendmentOp := .cite "a274/CP" "a276/CP" "" "Art. único.Ciento cincuenta y tres"
 theorem strip672 : stripText op672 = sop672 := rfl
-def sop673 : AmendmentOp := .cite "a288/CP" "a270/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop673 : AmendmentOp := .cite "a286bis/CP" "a297/CP" "" "Art. único.Ciento cincuenta y seis"
 theorem strip673 : stripText op673 = sop673 := rfl
-def sop674 : AmendmentOp := .cite "a288/CP" "a271/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop674 : AmendmentOp := .cite "a286ter/CP" "a24/CP" "" "Art. único.Ciento cincuenta y siete"
 theorem strip674 : stripText op674 = sop674 := rfl
-def sop675 : AmendmentOp := .cite "a288/CP" "a273/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop675 : AmendmentOp := .cite "a286ter/CP" "a427/CP" "" "Art. único.Ciento cincuenta y siete"
 theorem strip675 : stripText op675 = sop675 := rfl
-def sop676 : AmendmentOp := .cite "a288/CP" "a274/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop676 : AmendmentOp := .cite "a286quater/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y ocho"
 theorem strip676 : stripText op676 = sop676 := rfl
-def sop677 : AmendmentOp := .cite "a288/CP" "a275/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop677 : AmendmentOp := .cite "a288/CP" "a31bis/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip677 : stripText op677 = sop677 := rfl
-def sop678 : AmendmentOp := .cite "a288/CP" "a276/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop678 : AmendmentOp := .cite "a288/CP" "a270/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip678 : stripText op678 = sop678 := rfl
-def sop679 : AmendmentOp := .cite "a288/CP" "a283/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop679 : AmendmentOp := .cite "a288/CP" "a271/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip679 : stripText op679 = sop679 := rfl
-def sop680 : AmendmentOp := .cite "a288/CP" "a285/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop680 : AmendmentOp := .cite "a288/CP" "a273/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip680 : stripText op680 = sop680 := rfl
-def sop681 : AmendmentOp := .cite "a288/CP" "a286/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop681 : AmendmentOp := .cite "a288/CP" "a274/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip681 : stripText op681 = sop681 := rfl
-def sop682 : AmendmentOp := .cite "a288/CP" "a277/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop682 : AmendmentOp := .cite "a288/CP" "a275/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip682 : stripText op682 = sop682 := rfl
-def sop683 : AmendmentOp := .cite "a288/CP" "a278/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop683 : AmendmentOp := .cite "a288/CP" "a276/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip683 : stripText op683 = sop683 := rfl
-def sop684 : AmendmentOp := .cite "a288/CP" "a279/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop684 : AmendmentOp := .cite "a288/CP" "a283/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip684 : stripText op684 = sop684 := rfl
-def sop685 : AmendmentOp := .cite "a288/CP" "a280/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop685 : AmendmentOp := .cite "a288/CP" "a285/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip685 : stripText op685 = sop685 := rfl
-def sop686 : AmendmentOp := .cite "a288/CP" "a281/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop686 : AmendmentOp := .cite "a288/CP" "a286/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip686 : stripText op686 = sop686 := rfl
-def sop687 : AmendmentOp := .cite "a288/CP" "a282/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop687 : AmendmentOp := .cite "a288/CP" "a277/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip687 : stripText op687 = sop687 := rfl
-def sop688 : AmendmentOp := .cite "a288/CP" "a282bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop688 : AmendmentOp := .cite "a288/CP" "a278/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip688 : stripText op688 = sop688 := rfl
-def sop689 : AmendmentOp := .cite "a288/CP" "a284/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop689 : AmendmentOp := .cite "a288/CP" "a279/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip689 : stripText op689 = sop689 := rfl
-def sop690 : AmendmentOp := .cite "a288/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop690 : AmendmentOp := .cite "a288/CP" "a280/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip690 : stripText op690 = sop690 := rfl
-def sop691 : AmendmentOp := .cite "a288/CP" "a286quinquies/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop691 : AmendmentOp := .cite "a288/CP" "a281/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip691 : stripText op691 = sop691 := rfl
-def sop692 : AmendmentOp := .cite "a288/CP" "a66bis/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop692 : AmendmentOp := .cite "a288/CP" "a282/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip692 : stripText op692 = sop692 := rfl
-def sop693 : AmendmentOp := .cite "a288/CP" "a33/CP" "" "Art. único.Ciento cincuenta y nueve"
+def sop693 : AmendmentOp := .cite "a288/CP" "a282bis/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip693 : stripText op693 = sop693 := rfl
-def sop694 : AmendmentOp := .cite "a304bis/CP" "a31bis/CP" "" "Art. único.Ciento sesenta y cuatro"
+def sop694 : AmendmentOp := .cite "a288/CP" "a284/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip694 : stripText op694 = sop694 := rfl
-def sop695 : AmendmentOp := .cite "a304bis/CP" "a66bis/CP" "" "Art. único.Ciento sesenta y cuatro"
+def sop695 : AmendmentOp := .cite "a288/CP" "a286bis/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip695 : stripText op695 = sop695 := rfl
-def sop696 : AmendmentOp := .cite "a304bis/CP" "a33/CP" "" "Art. único.Ciento sesenta y cuatro"
+def sop696 : AmendmentOp := .cite "a288/CP" "a286quinquies/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip696 : stripText op696 = sop696 := rfl
-def sop697 : AmendmentOp := .cite "a306/CP" "a305/CP" "" "Art. único.Ciento sesenta y seis"
+def sop697 : AmendmentOp := .cite "a288/CP" "a66bis/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip697 : stripText op697 = sop697 := rfl
-def sop698 : AmendmentOp := .cite "a308bis/CP" "a80/CP" "" "Art. único.Ciento sesenta y siete"
+def sop698 : AmendmentOp := .cite "a288/CP" "a33/CP" "" "Art. único.Ciento cincuenta y nueve"
 theorem strip698 : stripText op698 = sop698 := rfl
-def sop699 : AmendmentOp := .cite "a308bis/CP" "a86/CP" "" "Art. único.Ciento sesenta y siete"
+def sop699 : AmendmentOp := .cite "a304bis/CP" "a31bis/CP" "" "Art. único.Ciento sesenta y cuatro"
 theorem strip699 : stripText op699 = sop699 := rfl
-def sop700 : AmendmentOp := .cite "a308bis/CP" "a125/CP" "" "Art. único.Ciento sesenta y siete"
+def sop700 : AmendmentOp := .cite "a304bis/CP" "a66bis/CP" "" "Art. único.Ciento sesenta y cuatro"
 theorem strip700 : stripText op700 = sop700 := rfl
-def sop701 : AmendmentOp := .cite "a318bis/CP" "a31bis/CP" "" "Art. único.Ciento setenta"
+def sop701 : AmendmentOp := .cite "a304bis/CP" "a33/CP" "" "Art. único.Ciento sesenta y cuatro"
 theorem strip701 : stripText op701 = sop701 := rfl
-def sop702 : AmendmentOp := .cite "a318bis/CP" "a66bis/CP" "" "Art. único.Ciento setenta"
+def sop702 : AmendmentOp := .cite "a306/CP" "a305/CP" "" "Art. único.Ciento sesenta y seis"
 theorem strip702 : stripText op702 = sop702 := rfl
-def sop703 : AmendmentOp := .cite "a318bis/CP" "a33/CP" "" "Art. único.Ciento setenta"
+def sop703 : AmendmentOp := .cite "a308bis/CP" "a80/CP" "" "Art. único.Ciento sesenta y siete"
 theorem strip703 : stripText op703 = sop703 := rfl
-def sop704 : AmendmentOp := .cite "a326bis/CP" "a325/CP" "" "Art. único.Ciento setenta y cinco"
+def sop704 : AmendmentOp := .cite "a308bis/CP" "a86/CP" "" "Art. único.Ciento sesenta y siete"
 theorem strip704 : stripText op704 = sop704 := rfl
-def sop705 : AmendmentOp := .cite "a328/CP" "a31bis/CP" "" "Art. único.Ciento setenta y siete"
+def sop705 : AmendmentOp := .cite "a308bis/CP" "a125/CP" "" "Art. único.Ciento sesenta y siete"
 theorem strip705 : stripText op705 = sop705 := rfl
-def sop706 : AmendmentOp := .cite "a328/CP" "a66bis/CP" "" "Art. único.Ciento setenta y siete"
+def sop706 : AmendmentOp := .cite "a318bis/CP" "a31bis/CP" "" "Art. único.Ciento setenta"
 theorem strip706 : stripText op706 = sop706 := rfl
-def sop707 : AmendmentOp := .cite "a328/CP" "a33/CP" "" "Art. único.Ciento setenta y siete"
+def sop707 : AmendmentOp := .cite "a318bis/CP" "a66bis/CP" "" "Art. único.Ciento setenta"
 theorem strip707 : stripText op707 = sop707 := rfl
-def sop708 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
+def sop708 : AmendmentOp := .cite "a318bis/CP" "a33/CP" "" "Art. único.Ciento setenta"
 theorem strip708 : stripText op708 = sop708 := rfl
-def sop709 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
+def sop709 : AmendmentOp := .cite "a326bis/CP" "a325/CP" "" "Art. único.Ciento setenta y cinco"
 theorem strip709 : stripText op709 = sop709 := rfl
-def sop710 : AmendmentOp := .cite "a362quater/CP" "a361/CP" "" "Art. único.Ciento noventa y dos"
+def sop710 : AmendmentOp := .cite "a328/CP" "a31bis/CP" "" "Art. único.Ciento setenta y siete"
 theorem strip710 : stripText op710 = sop710 := rfl
-def sop711 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
+def sop711 : AmendmentOp := .cite "a328/CP" "a66bis/CP" "" "Art. único.Ciento setenta y siete"
 theorem strip711 : stripText op711 = sop711 := rfl
-def sop712 : AmendmentOp := .cite "a362quater/CP" "a362bis/CP" "" "Art. único.Ciento noventa y dos"
+def sop712 : AmendmentOp := .cite "a328/CP" "a33/CP" "" "Art. único.Ciento setenta y siete"
 theorem strip712 : stripText op712 = sop712 := rfl
-def sop713 : AmendmentOp := .cite "a362quater/CP" "a362ter/CP" "" "Art. único.Ciento noventa y dos"
+def sop713 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
 theorem strip713 : stripText op713 = sop713 := rfl
-def sop714 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
+def sop714 : AmendmentOp := .cite "a362ter/CP" "a362/CP" "" "Art. único.Ciento noventa y uno"
 theorem strip714 : stripText op714 = sop714 := rfl
-def sop715 : AmendmentOp := .cite "a362sexies/CP" "a127/CP" "" "Art. único.Ciento noventa y cuatro"
+def sop715 : AmendmentOp := .cite "a362quater/CP" "a361/CP" "" "Art. único.Ciento noventa y dos"
 theorem strip715 : stripText op715 = sop715 := rfl
-def sop716 : AmendmentOp := .cite "a362sexies/CP" "a128/CP" "" "Art. único.Ciento noventa y cuatro"
+def sop716 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
 theorem strip716 : stripText op716 = sop716 := rfl
-def sop717 : AmendmentOp := .cite "a366/CP" "a31bis/CP" "" "Art. único.Ciento noventa y cinco"
+def sop717 : AmendmentOp := .cite "a362quater/CP" "a362bis/CP" "" "Art. único.Ciento noventa y dos"
 theorem strip717 : stripText op717 = sop717 := rfl
-def sop718 : AmendmentOp := .cite "a366/CP" "a66bis/CP" "" "Art. único.Ciento noventa y cinco"
+def sop718 : AmendmentOp := .cite "a362quater/CP" "a362ter/CP" "" "Art. único.Ciento noventa y dos"
 theorem strip718 : stripText op718 = sop718 := rfl
-def sop719 : AmendmentOp := .cite "a366/CP" "a33/CP" "" "Art. único.Ciento noventa y cinco"
+def sop719 : AmendmentOp := .cite "a362quater/CP" "a362/CP" "" "Art. único.Ciento noventa y dos"
 theorem strip719 : stripText op719 = sop719 := rfl
-def sop720 : AmendmentOp := .cite "a374/CP" "a301/CP" "" "Art. único.Ciento noventa y seis"
+def sop720 : AmendmentOp := .cite "a362sexies/CP" "a127/CP" "" "Art. único.Ciento noventa y cuatro"
 theorem strip720 : stripText op720 = sop720 := rfl
-def sop721 : AmendmentOp := .cite "a374/CP" "a368/CP" "" "Art. único.Ciento noventa y seis"
+def sop721 : AmendmentOp := .cite "a362sexies/CP" "a128/CP" "" "Art. único.Ciento noventa y cuatro"
 theorem strip721 : stripText op721 = sop721 := rfl
-def sop722 : AmendmentOp := .cite "a374/CP" "a372/CP" "" "Art. único.Ciento noventa y seis"
+def sop722 : AmendmentOp := .cite "a366/CP" "a31bis/CP" "" "Art. único.Ciento noventa y cinco"
 theorem strip722 : stripText op722 = sop722 := rfl
-def sop723 : AmendmentOp := .cite "a374/CP" "a371/CP" "" "Art. único.Ciento noventa y seis"
+def sop723 : AmendmentOp := .cite "a366/CP" "a66bis/CP" "" "Art. único.Ciento noventa y cinco"
 theorem strip723 : stripText op723 = sop723 := rfl
-def sop724 : AmendmentOp := .cite "a374/CP" "a127/CP" "" "Art. único.Ciento noventa y seis"
+def sop724 : AmendmentOp := .cite "a366/CP" "a33/CP" "" "Art. único.Ciento noventa y cinco"
 theorem strip724 : stripText op724 = sop724 := rfl
-def sop725 : AmendmentOp := .cite "a374/CP" "a128/CP" "" "Art. único.Ciento noventa y seis"
+def sop725 : AmendmentOp := .cite "a374/CP" "a301/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip725 : stripText op725 = sop725 := rfl
-def sop726 : AmendmentOp := .cite "a375/CP" "a361/CP" "" "Art. único.Ciento noventa y siete"
+def sop726 : AmendmentOp := .cite "a374/CP" "a368/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip726 : stripText op726 = sop726 := rfl
-def sop727 : AmendmentOp := .cite "a375/CP" "a372/CP" "" "Art. único.Ciento noventa y siete"
+def sop727 : AmendmentOp := .cite "a374/CP" "a372/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip727 : stripText op727 = sop727 := rfl
-def sop728 : AmendmentOp := .cite "a376/CP" "a361/CP" "" "Art. único.Ciento noventa y ocho"
+def sop728 : AmendmentOp := .cite "a374/CP" "a371/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip728 : stripText op728 = sop728 := rfl
-def sop729 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
+def sop729 : AmendmentOp := .cite "a374/CP" "a127/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip729 : stripText op729 = sop729 := rfl
-def sop730 : AmendmentOp := .cite "a376/CP" "a368/CP" "" "Art. único.Ciento noventa y ocho"
+def sop730 : AmendmentOp := .cite "a374/CP" "a128/CP" "" "Art. único.Ciento noventa y seis"
 theorem strip730 : stripText op730 = sop730 := rfl
-def sop731 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
+def sop731 : AmendmentOp := .cite "a375/CP" "a361/CP" "" "Art. único.Ciento noventa y siete"
 theorem strip731 : stripText op731 = sop731 := rfl
-def sop732 : AmendmentOp := .cite "a378/CP" "a361/CP" "" "Art. único.Ciento noventa y nueve"
+def sop732 : AmendmentOp := .cite "a375/CP" "a372/CP" "" "Art. único.Ciento noventa y siete"
 theorem strip732 : stripText op732 = sop732 := rfl
-def sop733 : AmendmentOp := .cite "a378/CP" "a372/CP" "" "Art. único.Ciento noventa y nueve"
+def sop733 : AmendmentOp := .cite "a376/CP" "a361/CP" "" "Art. único.Ciento noventa y ocho"
 theorem strip733 : stripText op733 = sop733 := rfl
-def sop734 : AmendmentOp := .cite "a386/CP" "a129/CP" "" "Art. único.Doscientos"
+def sop734 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
 theorem strip734 : stripText op734 = sop734 := rfl
-def sop735 : AmendmentOp := .cite "a386/CP" "a31bis/CP" "" "Art. único.Doscientos"
+def sop735 : AmendmentOp := .cite "a376/CP" "a368/CP" "" "Art. único.Ciento noventa y ocho"
 theorem strip735 : stripText op735 = sop735 := rfl
-def sop736 : AmendmentOp := .cite "a427bis/CP" "a31bis/CP" "" "Art. único.Doscientos catorce"
+def sop736 : AmendmentOp := .cite "a376/CP" "a372/CP" "" "Art. único.Ciento noventa y ocho"
 theorem strip736 : stripText op736 = sop736 := rfl
-def sop737 : AmendmentOp := .cite "a427bis/CP" "a66bis/CP" "" "Art. único.Doscientos catorce"
+def sop737 : AmendmentOp := .cite "a378/CP" "a361/CP" "" "Art. único.Ciento noventa y nueve"
 theorem strip737 : stripText op737 = sop737 := rfl
-def sop738 : AmendmentOp := .cite "a427bis/CP" "a33/CP" "" "Art. único.Doscientos catorce"
+def sop738 : AmendmentOp := .cite "a378/CP" "a372/CP" "" "Art. único.Ciento noventa y nueve"
 theorem strip738 : stripText op738 = sop738 := rfl
-def sop739 : AmendmentOp := .cite "a430/CP" "a31bis/CP" "" "Art. único.Doscientos diecisiete"
+def sop739 : AmendmentOp := .cite "a386/CP" "a129/CP" "" "Art. único.Doscientos"
 theorem strip739 : stripText op739 = sop739 := rfl
-def sop740 : AmendmentOp := .cite "a430/CP" "a66bis/CP" "" "Art. único.Doscientos diecisiete"
+def sop740 : AmendmentOp := .cite "a386/CP" "a31bis/CP" "" "Art. único.Doscientos"
 theorem strip740 : stripText op740 = sop740 := rfl
-def sop741 : AmendmentOp := .cite "a430/CP" "a33/CP" "" "Art. único.Doscientos diecisiete"
+def sop741 : AmendmentOp := .cite "a427bis/CP" "a31bis/CP" "" "Art. único.Doscientos catorce"
 theorem strip741 : stripText op741 = sop741 := rfl
-def sop742 : AmendmentOp := .cite "a432/CP" "a252/CP" "" "Art. único.Doscientos diecinueve"
+def sop742 : AmendmentOp := .cite "a427bis/CP" "a66bis/CP" "" "Art. único.Doscientos catorce"
 theorem strip742 : stripText op742 = sop742 := rfl
-def sop743 : AmendmentOp := .cite "a432/CP" "a253/CP" "" "Art. único.Doscientos diecinueve"
+def sop743 : AmendmentOp := .cite "a427bis/CP" "a33/CP" "" "Art. único.Doscientos catorce"
 theorem strip743 : stripText op743 = sop743 := rfl
-def sop744 : AmendmentOp := .cite "a438/CP" "a307ter/CP" "" "Art. único.Doscientos veinticuatro"
+def sop744 : AmendmentOp := .cite "a430/CP" "a31bis/CP" "" "Art. único.Doscientos diecisiete"
 theorem strip744 : stripText op744 = sop744 := rfl
-def sop745 : AmendmentOp := .cite "a510bis/CP" "a31bis/CP" "" "Art. único.Doscientos treinta y seis"
+def sop745 : AmendmentOp := .cite "a430/CP" "a66bis/CP" "" "Art. único.Doscientos diecisiete"
 theorem strip745 : stripText op745 = sop745 := rfl
-def sop746 : AmendmentOp := .cite "a510bis/CP" "a66bis/CP" "" "Art. único.Doscientos treinta y seis"
+def sop746 : AmendmentOp := .cite "a430/CP" "a33/CP" "" "Art. único.Doscientos diecisiete"
 theorem strip746 : stripText op746 = sop746 := rfl
-def sop747 : AmendmentOp := .cite "a510bis/CP" "a33/CP" "" "Art. único.Doscientos treinta y seis"
+def sop747 : AmendmentOp := .cite "a432/CP" "a252/CP" "" "Art. único.Doscientos diecinueve"
 theorem strip747 : stripText op747 = sop747 := rfl
-def sop748 : AmendmentOp := .cite "a510bis/CP" "a510/CP" "" "Art. único.Doscientos treinta y seis"
+def sop748 : AmendmentOp := .cite "a432/CP" "a253/CP" "" "Art. único.Doscientos diecinueve"
 theorem strip748 : stripText op748 = sop748 := rfl
-def sop749 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
+def sop749 : AmendmentOp := .cite "a438/CP" "a307ter/CP" "" "Art. único.Doscientos veinticuatro"
 theorem strip749 : stripText op749 = sop749 := rfl
-def sop750 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
+def sop750 : AmendmentOp := .cite "a510bis/CP" "a31bis/CP" "" "Art. único.Doscientos treinta y seis"
 theorem strip750 : stripText op750 = sop750 := rfl
-def sop751 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
+def sop751 : AmendmentOp := .cite "a510bis/CP" "a66bis/CP" "" "Art. único.Doscientos treinta y seis"
 theorem strip751 : stripText op751 = sop751 := rfl
-def sop752 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
+def sop752 : AmendmentOp := .cite "a510bis/CP" "a33/CP" "" "Art. único.Doscientos treinta y seis"
 theorem strip752 : stripText op752 = sop752 := rfl
-def sop753 : AmendmentOp := .cite "a556/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y cinco"
+def sop753 : AmendmentOp := .cite "a510bis/CP" "a510/CP" "" "Art. único.Doscientos treinta y seis"
 theorem strip753 : stripText op753 = sop753 := rfl
-def sop754 : AmendmentOp := .cite "a557ter/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y ocho"
+def sop754 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
 theorem strip754 : stripText op754 = sop754 := rfl
-def sop755 : AmendmentOp := .cite "a559/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y nueve"
+def sop755 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
 theorem strip755 : stripText op755 = sop755 := rfl
-def sop756 : AmendmentOp := .cite "a607/CP" "a149/CP" "" "Art. único.Doscientos cincuenta y seis"
+def sop756 : AmendmentOp := .cite "a554/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y tres"
 theorem strip756 : stripText op756 = sop756 := rfl
-def sop757 : AmendmentOp := .cite "a607/CP" "a150/CP" "" "Art. único.Doscientos cincuenta y seis"
+def sop757 : AmendmentOp := .cite "a554/CP" "a551/CP" "" "Art. único.Doscientos cuarenta y tres"
 theorem strip757 : stripText op757 = sop757 := rfl
+def sop758 : AmendmentOp := .cite "a556/CP" "a550/CP" "" "Art. único.Doscientos cuarenta y cinco"
+theorem strip758 : stripText op758 = sop758 := rfl
+def sop759 : AmendmentOp := .cite "a557ter/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y ocho"
+theorem strip759 : stripText op759 = sop759 := rfl
+def sop760 : AmendmentOp := .cite "a559/CP" "a557bis/CP" "" "Art. único.Doscientos cuarenta y nueve"
+theorem strip760 : stripText op760 = sop760 := rfl
+def sop761 : AmendmentOp := .cite "a607/CP" "a149/CP" "" "Art. único.Doscientos cincuenta y seis"
+theorem strip761 : stripText op761 = sop761 := rfl
+def sop762 : AmendmentOp := .cite "a607/CP" "a150/CP" "" "Art. único.Doscientos cincuenta y seis"
+theorem strip762 : stripText op762 = sop762 := rfl
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
@@ -1900,7 +1910,7 @@ def refs_b0 : List (String × Ref) := [
 
 def chunk_b0_0 : LawPatch := [op0, op1, op2, op3, op4, op5, op6, op7, op8, op9, op10, op11, op12, op13, op14, op15]
 def chunk_b0_1 : LawPatch := [op16, op17, op18, op19, op20, op21, op22, op23, op24, op25, op26, op27, op28, op29, op30, op31]
-def chunk_b0_2 : LawPatch := [op32, op33, op34, op35, op93, op94, op105, op106, op174, op175, op576, op579, op595, op601, op617]
+def chunk_b0_2 : LawPatch := [op32, op33, op34, op35, op93, op94, op105, op106, op174, op175, op581, op584, op600, op606, op622]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b0 : LawPatch := chunk_b0_0 ++ chunk_b0_1 ++ chunk_b0_2
 
@@ -1914,9 +1924,9 @@ theorem chunk_b0_0_strip : chunk_b0_0.map stripText = schunk_b0_0 := by
 def schunk_b0_1 : LawPatch := [sop16, sop17, sop18, sop19, sop20, sop21, sop22, sop23, sop24, sop25, sop26, sop27, sop28, sop29, sop30, sop31]
 theorem chunk_b0_1_strip : chunk_b0_1.map stripText = schunk_b0_1 := by
   simp only [chunk_b0_1, schunk_b0_1, List.map_cons, List.map_nil, strip16, strip17, strip18, strip19, strip20, strip21, strip22, strip23, strip24, strip25, strip26, strip27, strip28, strip29, strip30, strip31]
-def schunk_b0_2 : LawPatch := [sop32, sop33, sop34, sop35, sop93, sop94, sop105, sop106, sop174, sop175, sop576, sop579, sop595, sop601, sop617]
+def schunk_b0_2 : LawPatch := [sop32, sop33, sop34, sop35, sop93, sop94, sop105, sop106, sop174, sop175, sop581, sop584, sop600, sop606, sop622]
 theorem chunk_b0_2_strip : chunk_b0_2.map stripText = schunk_b0_2 := by
-  simp only [chunk_b0_2, schunk_b0_2, List.map_cons, List.map_nil, strip32, strip33, strip34, strip35, strip93, strip94, strip105, strip106, strip174, strip175, strip576, strip579, strip595, strip601, strip617]
+  simp only [chunk_b0_2, schunk_b0_2, List.map_cons, List.map_nil, strip32, strip33, strip34, strip35, strip93, strip94, strip105, strip106, strip174, strip175, strip581, strip584, strip600, strip606, strip622]
 def patchStripped_b0 : LawPatch := schunk_b0_0 ++ schunk_b0_1 ++ schunk_b0_2
 theorem patch_strip_b0 : patch_b0.map stripText = patchStripped_b0 := by
   rw [patch_b0, patchStripped_b0]
@@ -1935,7 +1945,7 @@ theorem replay_faults_b0 : lintBill secs_b0 refs_b0 patch_b0 = expectedFaults_b0
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b1 : List Sec := [s_BOE_A_1882_6036_a109, s_BOE_A_1882_6036_a282bis, s_BOE_A_1882_6036_a503, s_BOE_A_1882_6036_a544bis, s_BOE_A_1882_6036_a544ter, s_BOE_A_1882_6036_a795, s_BOE_A_1995_25444_a106, s_BOE_A_1995_25444_a129, s_BOE_A_1995_25444_a139, s_BOE_A_1995_25444_a147, s_BOE_A_1995_25444_a152, s_BOE_A_1995_25444_a153, s_BOE_A_1995_25444_a156bis, s_BOE_A_1995_25444_a162, s_BOE_A_1995_25444_a166, s_BOE_A_1995_25444_a171, s_BOE_A_1995_25444_a172, s_BOE_A_1995_25444_a173, s_BOE_A_1995_25444_a177bis, s_BOE_A_1995_25444_a180, s_BOE_A_1995_25444_a183, s_BOE_A_1995_25444_a183bis, s_BOE_A_1995_25444_a187, s_BOE_A_1995_25444_a188, s_BOE_A_1995_25444_a189, s_BOE_A_1995_25444_a189bis, s_BOE_A_1995_25444_a197, s_BOE_A_1995_25444_a236, s_BOE_A_1995_25444_a237, s_BOE_A_1995_25444_a251bis, s_BOE_A_1995_25444_a261bis, s_BOE_A_1995_25444_a262, s_BOE_A_1995_25444_a263, s_BOE_A_1995_25444_a264, s_BOE_A_1995_25444_a265, s_BOE_A_1995_25444_a266, s_BOE_A_1995_25444_a270, s_BOE_A_1995_25444_a271, s_BOE_A_1995_25444_a274, s_BOE_A_1995_25444_a276, s_BOE_A_1995_25444_a278, s_BOE_A_1995_25444_a286bis, s_BOE_A_1995_25444_a288, s_BOE_A_1995_25444_a294, s_BOE_A_1995_25444_a302, s_BOE_A_1995_25444_a310bis, s_BOE_A_1995_25444_a318, s_BOE_A_1995_25444_a318bis, s_BOE_A_1995_25444_a319, s_BOE_A_1995_25444_a31bis, s_BOE_A_1995_25444_a323, s_BOE_A_1995_25444_a326, s_BOE_A_1995_25444_a327, s_BOE_A_1995_25444_a328, s_BOE_A_1995_25444_a33, s_BOE_A_1995_25444_a332, s_BOE_A_1995_25444_a334, s_BOE_A_1995_25444_a343, s_BOE_A_1995_25444_a345, s_BOE_A_1995_25444_a346, s_BOE_A_1995_25444_a348, s_BOE_A_1995_25444_a351, s_BOE_A_1995_25444_a36, s_BOE_A_1995_25444_a366, s_BOE_A_1995_25444_a369bis, s_BOE_A_1995_25444_a37, s_BOE_A_1995_25444_a386, s_BOE_A_1995_25444_a399bis, s_BOE_A_1995_25444_a427, s_BOE_A_1995_25444_a430, s_BOE_A_1995_25444_a445, s_BOE_A_1995_25444_a468, s_BOE_A_1995_25444_a48, s_BOE_A_1995_25444_a49, s_BOE_A_1995_25444_a515, s_BOE_A_1995_25444_a517, s_BOE_A_1995_25444_a518, s_BOE_A_1995_25444_a520, s_BOE_A_1995_25444_a551, s_BOE_A_1995_25444_a552, s_BOE_A_1995_25444_a554, s_BOE_A_1995_25444_a555, s_BOE_A_1995_25444_a566, s_BOE_A_1995_25444_a57, s_BOE_A_1995_25444_a570quater, s_BOE_A_1995_25444_a572, s_BOE_A_1995_25444_a576bis, s_BOE_A_1995_25444_a577, s_BOE_A_1995_25444_a578, s_BOE_A_1995_25444_a607bis, s_BOE_A_1995_25444_a620, s_BOE_A_1995_25444_a621, s_BOE_A_1995_25444_a623, s_BOE_A_1995_25444_a625, s_BOE_A_1995_25444_a66, s_BOE_A_1995_25444_a66bis, s_BOE_A_1995_25444_a68, s_BOE_A_1995_25444_a80, s_BOE_A_1995_25444_a83, s_BOE_A_1995_25444_a84, s_BOE_A_1995_25444_a88, s_BOE_A_1995_25444_a89, s_BOE_A_1995_25444_a90, s_BOE_A_1995_25444_a94]
+def secs_b1 : List Sec := [s_BOE_A_1882_6036_a109, s_BOE_A_1882_6036_a282bis, s_BOE_A_1882_6036_a503, s_BOE_A_1882_6036_a544bis, s_BOE_A_1882_6036_a544ter, s_BOE_A_1882_6036_a795, s_BOE_A_1995_25444_a106, s_BOE_A_1995_25444_a129, s_BOE_A_1995_25444_a139, s_BOE_A_1995_25444_a147, s_BOE_A_1995_25444_a152, s_BOE_A_1995_25444_a153, s_BOE_A_1995_25444_a156bis, s_BOE_A_1995_25444_a162, s_BOE_A_1995_25444_a166, s_BOE_A_1995_25444_a171, s_BOE_A_1995_25444_a172, s_BOE_A_1995_25444_a173, s_BOE_A_1995_25444_a177bis, s_BOE_A_1995_25444_a180, s_BOE_A_1995_25444_a183, s_BOE_A_1995_25444_a183bis, s_BOE_A_1995_25444_a187, s_BOE_A_1995_25444_a188, s_BOE_A_1995_25444_a189, s_BOE_A_1995_25444_a189bis, s_BOE_A_1995_25444_a197, s_BOE_A_1995_25444_a236, s_BOE_A_1995_25444_a237, s_BOE_A_1995_25444_a242, s_BOE_A_1995_25444_a244, s_BOE_A_1995_25444_a251bis, s_BOE_A_1995_25444_a261bis, s_BOE_A_1995_25444_a262, s_BOE_A_1995_25444_a263, s_BOE_A_1995_25444_a264, s_BOE_A_1995_25444_a265, s_BOE_A_1995_25444_a266, s_BOE_A_1995_25444_a270, s_BOE_A_1995_25444_a271, s_BOE_A_1995_25444_a274, s_BOE_A_1995_25444_a276, s_BOE_A_1995_25444_a278, s_BOE_A_1995_25444_a286bis, s_BOE_A_1995_25444_a288, s_BOE_A_1995_25444_a294, s_BOE_A_1995_25444_a302, s_BOE_A_1995_25444_a310bis, s_BOE_A_1995_25444_a318, s_BOE_A_1995_25444_a318bis, s_BOE_A_1995_25444_a319, s_BOE_A_1995_25444_a31bis, s_BOE_A_1995_25444_a323, s_BOE_A_1995_25444_a326, s_BOE_A_1995_25444_a327, s_BOE_A_1995_25444_a328, s_BOE_A_1995_25444_a33, s_BOE_A_1995_25444_a332, s_BOE_A_1995_25444_a334, s_BOE_A_1995_25444_a343, s_BOE_A_1995_25444_a345, s_BOE_A_1995_25444_a346, s_BOE_A_1995_25444_a348, s_BOE_A_1995_25444_a351, s_BOE_A_1995_25444_a36, s_BOE_A_1995_25444_a366, s_BOE_A_1995_25444_a369bis, s_BOE_A_1995_25444_a37, s_BOE_A_1995_25444_a386, s_BOE_A_1995_25444_a399bis, s_BOE_A_1995_25444_a427, s_BOE_A_1995_25444_a430, s_BOE_A_1995_25444_a445, s_BOE_A_1995_25444_a468, s_BOE_A_1995_25444_a48, s_BOE_A_1995_25444_a49, s_BOE_A_1995_25444_a515, s_BOE_A_1995_25444_a517, s_BOE_A_1995_25444_a518, s_BOE_A_1995_25444_a520, s_BOE_A_1995_25444_a551, s_BOE_A_1995_25444_a552, s_BOE_A_1995_25444_a554, s_BOE_A_1995_25444_a555, s_BOE_A_1995_25444_a566, s_BOE_A_1995_25444_a57, s_BOE_A_1995_25444_a570quater, s_BOE_A_1995_25444_a572, s_BOE_A_1995_25444_a576bis, s_BOE_A_1995_25444_a577, s_BOE_A_1995_25444_a578, s_BOE_A_1995_25444_a607bis, s_BOE_A_1995_25444_a620, s_BOE_A_1995_25444_a621, s_BOE_A_1995_25444_a623, s_BOE_A_1995_25444_a625, s_BOE_A_1995_25444_a66, s_BOE_A_1995_25444_a66bis, s_BOE_A_1995_25444_a68, s_BOE_A_1995_25444_a80, s_BOE_A_1995_25444_a83, s_BOE_A_1995_25444_a84, s_BOE_A_1995_25444_a88, s_BOE_A_1995_25444_a89, s_BOE_A_1995_25444_a90, s_BOE_A_1995_25444_a94]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b1 : List (String × Ref) := [
@@ -1945,6 +1955,7 @@ def refs_b1 : List (String × Ref) := [
   ("LECrim a282bis → CP a187", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/d", some 7⟩, ⟨s_BOE_A_1995_25444_a187, "", none⟩⟩),
   ("LECrim a282bis → CP a189", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/d", some 7⟩, ⟨s_BOE_A_1995_25444_a189, "", none⟩⟩),
   ("LECrim a282bis → CP a237", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/e", some 8⟩, ⟨s_BOE_A_1995_25444_a237, "", none⟩⟩),
+  ("LECrim a282bis → CP a244", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/e", some 8⟩, ⟨s_BOE_A_1995_25444_a244, "", none⟩⟩),
   ("LECrim a282bis → CP a270", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/f", some 9⟩, ⟨s_BOE_A_1995_25444_a270, "", none⟩⟩),
   ("LECrim a282bis → CP a318bis", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/h", some 11⟩, ⟨s_BOE_A_1995_25444_a318bis, "", none⟩⟩),
   ("LECrim a282bis → CP a332", ⟨⟨s_BOE_A_1882_6036_a282bis, "4/i", some 12⟩, ⟨s_BOE_A_1995_25444_a332, "", none⟩⟩),
@@ -2000,6 +2011,7 @@ def refs_b1 : List (String × Ref) := [
   ("CP a197 → CP a31bis", ⟨⟨s_BOE_A_1995_25444_a197, "3", some 2⟩, ⟨s_BOE_A_1995_25444_a31bis, "", none⟩⟩),
   ("CP a197 → CP a66bis", ⟨⟨s_BOE_A_1995_25444_a197, "3", some 2⟩, ⟨s_BOE_A_1995_25444_a66bis, "", none⟩⟩),
   ("CP a197 → CP a33", ⟨⟨s_BOE_A_1995_25444_a197, "3", some 2⟩, ⟨s_BOE_A_1995_25444_a33, "", none⟩⟩),
+  ("CP a244 → CP a242", ⟨⟨s_BOE_A_1995_25444_a244, "4", some 3⟩, ⟨s_BOE_A_1995_25444_a242, "", none⟩⟩),
   ("CP a251bis → CP a31bis", ⟨⟨s_BOE_A_1995_25444_a251bis, "", none⟩, ⟨s_BOE_A_1995_25444_a31bis, "", none⟩⟩),
   ("CP a251bis → CP a66bis", ⟨⟨s_BOE_A_1995_25444_a251bis, "b", some 1⟩, ⟨s_BOE_A_1995_25444_a66bis, "", none⟩⟩),
   ("CP a251bis → CP a33", ⟨⟨s_BOE_A_1995_25444_a251bis, "b", some 1⟩, ⟨s_BOE_A_1995_25444_a33, "", none⟩⟩),
@@ -2099,6 +2111,7 @@ def refs_b1 : List (String × Ref) := [
   ("CP a620 → CP a173.2", ⟨⟨s_BOE_A_1995_25444_a620, "2º", some 1⟩, ⟨s_BOE_A_1995_25444_a173, "2", some 1⟩⟩),
   ("CP a621 → CP a147", ⟨⟨s_BOE_A_1995_25444_a621, "1", some 0⟩, ⟨s_BOE_A_1995_25444_a147, "", none⟩⟩),
   ("CP a623 → CP a236", ⟨⟨s_BOE_A_1995_25444_a623, "2", some 1⟩, ⟨s_BOE_A_1995_25444_a236, "", none⟩⟩),
+  ("CP a623 → CP a244", ⟨⟨s_BOE_A_1995_25444_a623, "3", some 2⟩, ⟨s_BOE_A_1995_25444_a244, "", none⟩⟩),
   ("CP a623 → CP a270.1", ⟨⟨s_BOE_A_1995_25444_a623, "5", some 4⟩, ⟨s_BOE_A_1995_25444_a270, "1", some 0⟩⟩),
   ("CP a623 → CP a274.2", ⟨⟨s_BOE_A_1995_25444_a623, "5", some 4⟩, ⟨s_BOE_A_1995_25444_a274, "2", some 1⟩⟩),
   ("CP a623 → CP a271", ⟨⟨s_BOE_A_1995_25444_a623, "5", some 4⟩, ⟨s_BOE_A_1995_25444_a271, "", none⟩⟩),
@@ -2110,18 +2123,18 @@ def chunk_b1_0 : LawPatch := [op36, op37, op47, op48, op49, op50, op51, op52, op
 def chunk_b1_1 : LawPatch := [op65, op68, op69, op70, op71, op72, op73, op91, op92, op97, op98, op99, op100, op107, op108, op109]
 def chunk_b1_2 : LawPatch := [op110, op111, op155, op156, op157, op158, op178, op179, op187, op188, op189, op190, op191, op192, op198, op199]
 def chunk_b1_3 : LawPatch := [op202, op203, op204, op205, op206, op207, op214, op215, op216, op217, op220, op221, op222, op225, op226, op227]
-def chunk_b1_4 : LawPatch := [op228, op235, op236, op237, op238, op239, op240, op244, op245, op269, op270, op271, op272, op314, op315, op316]
-def chunk_b1_5 : LawPatch := [op317, op318, op319, op329, op330, op331, op332, op333, op334, op337, op338, op339, op340, op341, op342, op343]
-def chunk_b1_6 : LawPatch := [op344, op345, op346, op347, op354, op355, op377, op378, op379, op380, op381, op382, op385, op386, op389, op390]
-def chunk_b1_7 : LawPatch := [op391, op392, op393, op394, op395, op396, op404, op405, op406, op407, op408, op409, op410, op433, op434, op443]
-def chunk_b1_8 : LawPatch := [op444, op469, op470, op478, op479, op499, op500, op505, op506, op507, op519, op520, op523, op524, op525, op526]
-def chunk_b1_9 : LawPatch := [op527, op528, op543, op544, op557, op558, op559, op560, op561, op562, op564, op565, op566, op567, op568, op569]
-def chunk_b1_10 : LawPatch := [op570, op571, op572, op575, op578, op580, op581, op582, op583, op584, op586, op587, op588, op591, op593, op596]
-def chunk_b1_11 : LawPatch := [op598, op599, op603, op606, op607, op615, op616, op620, op624, op629, op630, op631, op632, op633, op634, op635]
-def chunk_b1_12 : LawPatch := [op636, op637, op638, op639, op640, op642, op643, op646, op647, op648, op657, op658, op659, op661, op662, op663]
-def chunk_b1_13 : LawPatch := [op664, op665, op666, op667, op670, op671, op672, op673, op674, op676, op678, op683, op690, op692, op693, op694]
-def chunk_b1_14 : LawPatch := [op695, op696, op698, op701, op702, op703, op705, op706, op707, op717, op718, op719, op734, op735, op736, op737]
-def chunk_b1_15 : LawPatch := [op738, op739, op740, op741, op745, op746, op747, op750, op752]
+def chunk_b1_4 : LawPatch := [op228, op235, op236, op237, op238, op239, op240, op244, op245, op269, op270, op271, op272, op277, op278, op279]
+def chunk_b1_5 : LawPatch := [op280, op316, op317, op318, op319, op320, op321, op331, op332, op333, op334, op335, op336, op339, op340, op341]
+def chunk_b1_6 : LawPatch := [op342, op343, op344, op345, op346, op347, op348, op349, op356, op357, op379, op380, op381, op382, op383, op384]
+def chunk_b1_7 : LawPatch := [op387, op388, op391, op392, op393, op394, op395, op396, op397, op398, op406, op407, op408, op409, op410, op411]
+def chunk_b1_8 : LawPatch := [op412, op435, op436, op445, op446, op471, op472, op480, op481, op504, op505, op510, op511, op512, op524, op525]
+def chunk_b1_9 : LawPatch := [op528, op529, op530, op531, op532, op533, op548, op549, op562, op563, op564, op565, op566, op567, op569, op570]
+def chunk_b1_10 : LawPatch := [op571, op572, op573, op574, op575, op576, op577, op580, op583, op585, op586, op587, op588, op589, op591, op592]
+def chunk_b1_11 : LawPatch := [op593, op596, op598, op601, op603, op604, op608, op611, op612, op620, op621, op625, op629, op634, op635, op636]
+def chunk_b1_12 : LawPatch := [op637, op638, op639, op640, op641, op642, op643, op644, op645, op647, op648, op651, op652, op653, op662, op663]
+def chunk_b1_13 : LawPatch := [op664, op666, op667, op668, op669, op670, op671, op672, op675, op676, op677, op678, op679, op681, op683, op688]
+def chunk_b1_14 : LawPatch := [op695, op697, op698, op699, op700, op701, op703, op706, op707, op708, op710, op711, op712, op722, op723, op724]
+def chunk_b1_15 : LawPatch := [op739, op740, op741, op742, op743, op744, op745, op746, op750, op751, op752, op755, op757]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b1 : LawPatch := chunk_b1_0 ++ chunk_b1_1 ++ chunk_b1_2 ++ chunk_b1_3 ++ chunk_b1_4 ++ chunk_b1_5 ++ chunk_b1_6 ++ chunk_b1_7 ++ chunk_b1_8 ++ chunk_b1_9 ++ chunk_b1_10 ++ chunk_b1_11 ++ chunk_b1_12 ++ chunk_b1_13 ++ chunk_b1_14 ++ chunk_b1_15
 
@@ -2141,42 +2154,42 @@ theorem chunk_b1_2_strip : chunk_b1_2.map stripText = schunk_b1_2 := by
 def schunk_b1_3 : LawPatch := [sop202, sop203, sop204, sop205, sop206, sop207, sop214, sop215, sop216, sop217, sop220, sop221, sop222, sop225, sop226, sop227]
 theorem chunk_b1_3_strip : chunk_b1_3.map stripText = schunk_b1_3 := by
   simp only [chunk_b1_3, schunk_b1_3, List.map_cons, List.map_nil, strip202, strip203, strip204, strip205, strip206, strip207, strip214, strip215, strip216, strip217, strip220, strip221, strip222, strip225, strip226, strip227]
-def schunk_b1_4 : LawPatch := [sop228, sop235, sop236, sop237, sop238, sop239, sop240, sop244, sop245, sop269, sop270, sop271, sop272, sop314, sop315, sop316]
+def schunk_b1_4 : LawPatch := [sop228, sop235, sop236, sop237, sop238, sop239, sop240, sop244, sop245, sop269, sop270, sop271, sop272, sop277, sop278, sop279]
 theorem chunk_b1_4_strip : chunk_b1_4.map stripText = schunk_b1_4 := by
-  simp only [chunk_b1_4, schunk_b1_4, List.map_cons, List.map_nil, strip228, strip235, strip236, strip237, strip238, strip239, strip240, strip244, strip245, strip269, strip270, strip271, strip272, strip314, strip315, strip316]
-def schunk_b1_5 : LawPatch := [sop317, sop318, sop319, sop329, sop330, sop331, sop332, sop333, sop334, sop337, sop338, sop339, sop340, sop341, sop342, sop343]
+  simp only [chunk_b1_4, schunk_b1_4, List.map_cons, List.map_nil, strip228, strip235, strip236, strip237, strip238, strip239, strip240, strip244, strip245, strip269, strip270, strip271, strip272, strip277, strip278, strip279]
+def schunk_b1_5 : LawPatch := [sop280, sop316, sop317, sop318, sop319, sop320, sop321, sop331, sop332, sop333, sop334, sop335, sop336, sop339, sop340, sop341]
 theorem chunk_b1_5_strip : chunk_b1_5.map stripText = schunk_b1_5 := by
-  simp only [chunk_b1_5, schunk_b1_5, List.map_cons, List.map_nil, strip317, strip318, strip319, strip329, strip330, strip331, strip332, strip333, strip334, strip337, strip338, strip339, strip340, strip341, strip342, strip343]
-def schunk_b1_6 : LawPatch := [sop344, sop345, sop346, sop347, sop354, sop355, sop377, sop378, sop379, sop380, sop381, sop382, sop385, sop386, sop389, sop390]
+  simp only [chunk_b1_5, schunk_b1_5, List.map_cons, List.map_nil, strip280, strip316, strip317, strip318, strip319, strip320, strip321, strip331, strip332, strip333, strip334, strip335, strip336, strip339, strip340, strip341]
+def schunk_b1_6 : LawPatch := [sop342, sop343, sop344, sop345, sop346, sop347, sop348, sop349, sop356, sop357, sop379, sop380, sop381, sop382, sop383, sop384]
 theorem chunk_b1_6_strip : chunk_b1_6.map stripText = schunk_b1_6 := by
-  simp only [chunk_b1_6, schunk_b1_6, List.map_cons, List.map_nil, strip344, strip345, strip346, strip347, strip354, strip355, strip377, strip378, strip379, strip380, strip381, strip382, strip385, strip386, strip389, strip390]
-def schunk_b1_7 : LawPatch := [sop391, sop392, sop393, sop394, sop395, sop396, sop404, sop405, sop406, sop407, sop408, sop409, sop410, sop433, sop434, sop443]
+  simp only [chunk_b1_6, schunk_b1_6, List.map_cons, List.map_nil, strip342, strip343, strip344, strip345, strip346, strip347, strip348, strip349, strip356, strip357, strip379, strip380, strip381, strip382, strip383, strip384]
+def schunk_b1_7 : LawPatch := [sop387, sop388, sop391, sop392, sop393, sop394, sop395, sop396, sop397, sop398, sop406, sop407, sop408, sop409, sop410, sop411]
 theorem chunk_b1_7_strip : chunk_b1_7.map stripText = schunk_b1_7 := by
-  simp only [chunk_b1_7, schunk_b1_7, List.map_cons, List.map_nil, strip391, strip392, strip393, strip394, strip395, strip396, strip404, strip405, strip406, strip407, strip408, strip409, strip410, strip433, strip434, strip443]
-def schunk_b1_8 : LawPatch := [sop444, sop469, sop470, sop478, sop479, sop499, sop500, sop505, sop506, sop507, sop519, sop520, sop523, sop524, sop525, sop526]
+  simp only [chunk_b1_7, schunk_b1_7, List.map_cons, List.map_nil, strip387, strip388, strip391, strip392, strip393, strip394, strip395, strip396, strip397, strip398, strip406, strip407, strip408, strip409, strip410, strip411]
+def schunk_b1_8 : LawPatch := [sop412, sop435, sop436, sop445, sop446, sop471, sop472, sop480, sop481, sop504, sop505, sop510, sop511, sop512, sop524, sop525]
 theorem chunk_b1_8_strip : chunk_b1_8.map stripText = schunk_b1_8 := by
-  simp only [chunk_b1_8, schunk_b1_8, List.map_cons, List.map_nil, strip444, strip469, strip470, strip478, strip479, strip499, strip500, strip505, strip506, strip507, strip519, strip520, strip523, strip524, strip525, strip526]
-def schunk_b1_9 : LawPatch := [sop527, sop528, sop543, sop544, sop557, sop558, sop559, sop560, sop561, sop562, sop564, sop565, sop566, sop567, sop568, sop569]
+  simp only [chunk_b1_8, schunk_b1_8, List.map_cons, List.map_nil, strip412, strip435, strip436, strip445, strip446, strip471, strip472, strip480, strip481, strip504, strip505, strip510, strip511, strip512, strip524, strip525]
+def schunk_b1_9 : LawPatch := [sop528, sop529, sop530, sop531, sop532, sop533, sop548, sop549, sop562, sop563, sop564, sop565, sop566, sop567, sop569, sop570]
 theorem chunk_b1_9_strip : chunk_b1_9.map stripText = schunk_b1_9 := by
-  simp only [chunk_b1_9, schunk_b1_9, List.map_cons, List.map_nil, strip527, strip528, strip543, strip544, strip557, strip558, strip559, strip560, strip561, strip562, strip564, strip565, strip566, strip567, strip568, strip569]
-def schunk_b1_10 : LawPatch := [sop570, sop571, sop572, sop575, sop578, sop580, sop581, sop582, sop583, sop584, sop586, sop587, sop588, sop591, sop593, sop596]
+  simp only [chunk_b1_9, schunk_b1_9, List.map_cons, List.map_nil, strip528, strip529, strip530, strip531, strip532, strip533, strip548, strip549, strip562, strip563, strip564, strip565, strip566, strip567, strip569, strip570]
+def schunk_b1_10 : LawPatch := [sop571, sop572, sop573, sop574, sop575, sop576, sop577, sop580, sop583, sop585, sop586, sop587, sop588, sop589, sop591, sop592]
 theorem chunk_b1_10_strip : chunk_b1_10.map stripText = schunk_b1_10 := by
-  simp only [chunk_b1_10, schunk_b1_10, List.map_cons, List.map_nil, strip570, strip571, strip572, strip575, strip578, strip580, strip581, strip582, strip583, strip584, strip586, strip587, strip588, strip591, strip593, strip596]
-def schunk_b1_11 : LawPatch := [sop598, sop599, sop603, sop606, sop607, sop615, sop616, sop620, sop624, sop629, sop630, sop631, sop632, sop633, sop634, sop635]
+  simp only [chunk_b1_10, schunk_b1_10, List.map_cons, List.map_nil, strip571, strip572, strip573, strip574, strip575, strip576, strip577, strip580, strip583, strip585, strip586, strip587, strip588, strip589, strip591, strip592]
+def schunk_b1_11 : LawPatch := [sop593, sop596, sop598, sop601, sop603, sop604, sop608, sop611, sop612, sop620, sop621, sop625, sop629, sop634, sop635, sop636]
 theorem chunk_b1_11_strip : chunk_b1_11.map stripText = schunk_b1_11 := by
-  simp only [chunk_b1_11, schunk_b1_11, List.map_cons, List.map_nil, strip598, strip599, strip603, strip606, strip607, strip615, strip616, strip620, strip624, strip629, strip630, strip631, strip632, strip633, strip634, strip635]
-def schunk_b1_12 : LawPatch := [sop636, sop637, sop638, sop639, sop640, sop642, sop643, sop646, sop647, sop648, sop657, sop658, sop659, sop661, sop662, sop663]
+  simp only [chunk_b1_11, schunk_b1_11, List.map_cons, List.map_nil, strip593, strip596, strip598, strip601, strip603, strip604, strip608, strip611, strip612, strip620, strip621, strip625, strip629, strip634, strip635, strip636]
+def schunk_b1_12 : LawPatch := [sop637, sop638, sop639, sop640, sop641, sop642, sop643, sop644, sop645, sop647, sop648, sop651, sop652, sop653, sop662, sop663]
 theorem chunk_b1_12_strip : chunk_b1_12.map stripText = schunk_b1_12 := by
-  simp only [chunk_b1_12, schunk_b1_12, List.map_cons, List.map_nil, strip636, strip637, strip638, strip639, strip640, strip642, strip643, strip646, strip647, strip648, strip657, strip658, strip659, strip661, strip662, strip663]
-def schunk_b1_13 : LawPatch := [sop664, sop665, sop666, sop667, sop670, sop671, sop672, sop673, sop674, sop676, sop678, sop683, sop690, sop692, sop693, sop694]
+  simp only [chunk_b1_12, schunk_b1_12, List.map_cons, List.map_nil, strip637, strip638, strip639, strip640, strip641, strip642, strip643, strip644, strip645, strip647, strip648, strip651, strip652, strip653, strip662, strip663]
+def schunk_b1_13 : LawPatch := [sop664, sop666, sop667, sop668, sop669, sop670, sop671, sop672, sop675, sop676, sop677, sop678, sop679, sop681, sop683, sop688]
 theorem chunk_b1_13_strip : chunk_b1_13.map stripText = schunk_b1_13 := by
-  simp only [chunk_b1_13, schunk_b1_13, List.map_cons, List.map_nil, strip664, strip665, strip666, strip667, strip670, strip671, strip672, strip673, strip674, strip676, strip678, strip683, strip690, strip692, strip693, strip694]
-def schunk_b1_14 : LawPatch := [sop695, sop696, sop698, sop701, sop702, sop703, sop705, sop706, sop707, sop717, sop718, sop719, sop734, sop735, sop736, sop737]
+  simp only [chunk_b1_13, schunk_b1_13, List.map_cons, List.map_nil, strip664, strip666, strip667, strip668, strip669, strip670, strip671, strip672, strip675, strip676, strip677, strip678, strip679, strip681, strip683, strip688]
+def schunk_b1_14 : LawPatch := [sop695, sop697, sop698, sop699, sop700, sop701, sop703, sop706, sop707, sop708, sop710, sop711, sop712, sop722, sop723, sop724]
 theorem chunk_b1_14_strip : chunk_b1_14.map stripText = schunk_b1_14 := by
-  simp only [chunk_b1_14, schunk_b1_14, List.map_cons, List.map_nil, strip695, strip696, strip698, strip701, strip702, strip703, strip705, strip706, strip707, strip717, strip718, strip719, strip734, strip735, strip736, strip737]
-def schunk_b1_15 : LawPatch := [sop738, sop739, sop740, sop741, sop745, sop746, sop747, sop750, sop752]
+  simp only [chunk_b1_14, schunk_b1_14, List.map_cons, List.map_nil, strip695, strip697, strip698, strip699, strip700, strip701, strip703, strip706, strip707, strip708, strip710, strip711, strip712, strip722, strip723, strip724]
+def schunk_b1_15 : LawPatch := [sop739, sop740, sop741, sop742, sop743, sop744, sop745, sop746, sop750, sop751, sop752, sop755, sop757]
 theorem chunk_b1_15_strip : chunk_b1_15.map stripText = schunk_b1_15 := by
-  simp only [chunk_b1_15, schunk_b1_15, List.map_cons, List.map_nil, strip738, strip739, strip740, strip741, strip745, strip746, strip747, strip750, strip752]
+  simp only [chunk_b1_15, schunk_b1_15, List.map_cons, List.map_nil, strip739, strip740, strip741, strip742, strip743, strip744, strip745, strip746, strip750, strip751, strip752, strip755, strip757]
 def patchStripped_b1 : LawPatch := schunk_b1_0 ++ schunk_b1_1 ++ schunk_b1_2 ++ schunk_b1_3 ++ schunk_b1_4 ++ schunk_b1_5 ++ schunk_b1_6 ++ schunk_b1_7 ++ schunk_b1_8 ++ schunk_b1_9 ++ schunk_b1_10 ++ schunk_b1_11 ++ schunk_b1_12 ++ schunk_b1_13 ++ schunk_b1_14 ++ schunk_b1_15
 theorem patch_strip_b1 : patch_b1.map stripText = patchStripped_b1 := by
   rw [patch_b1, patchStripped_b1]
@@ -2214,7 +2227,7 @@ def refs_b2 : List (String × Ref) := [
 def chunk_b2_0 : LawPatch := [op38, op39, op40, op41, op42, op43, op44, op45, op46, op53, op54, op62, op63, op66, op67, op74]
 def chunk_b2_1 : LawPatch := [op75, op76, op77, op78, op79, op80, op81, op82, op83, op84, op85, op86, op87, op88, op89, op90]
 def chunk_b2_2 : LawPatch := [op95, op96, op101, op102, op103, op104, op112, op113, op114, op115, op116, op117, op118, op119, op162, op163]
-def chunk_b2_3 : LawPatch := [op164, op563, op573, op574, op594, op597, op600, op602, op604, op623, op699]
+def chunk_b2_3 : LawPatch := [op164, op568, op578, op579, op599, op602, op605, op607, op609, op628, op704]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b2 : LawPatch := chunk_b2_0 ++ chunk_b2_1 ++ chunk_b2_2 ++ chunk_b2_3
 
@@ -2231,9 +2244,9 @@ theorem chunk_b2_1_strip : chunk_b2_1.map stripText = schunk_b2_1 := by
 def schunk_b2_2 : LawPatch := [sop95, sop96, sop101, sop102, sop103, sop104, sop112, sop113, sop114, sop115, sop116, sop117, sop118, sop119, sop162, sop163]
 theorem chunk_b2_2_strip : chunk_b2_2.map stripText = schunk_b2_2 := by
   simp only [chunk_b2_2, schunk_b2_2, List.map_cons, List.map_nil, strip95, strip96, strip101, strip102, strip103, strip104, strip112, strip113, strip114, strip115, strip116, strip117, strip118, strip119, strip162, strip163]
-def schunk_b2_3 : LawPatch := [sop164, sop563, sop573, sop574, sop594, sop597, sop600, sop602, sop604, sop623, sop699]
+def schunk_b2_3 : LawPatch := [sop164, sop568, sop578, sop579, sop599, sop602, sop605, sop607, sop609, sop628, sop704]
 theorem chunk_b2_3_strip : chunk_b2_3.map stripText = schunk_b2_3 := by
-  simp only [chunk_b2_3, schunk_b2_3, List.map_cons, List.map_nil, strip164, strip563, strip573, strip574, strip594, strip597, strip600, strip602, strip604, strip623, strip699]
+  simp only [chunk_b2_3, schunk_b2_3, List.map_cons, List.map_nil, strip164, strip568, strip578, strip579, strip599, strip602, strip605, strip607, strip609, strip628, strip704]
 def patchStripped_b2 : LawPatch := schunk_b2_0 ++ schunk_b2_1 ++ schunk_b2_2 ++ schunk_b2_3
 theorem patch_strip_b2 : patch_b2.map stripText = patchStripped_b2 := by
   rw [patch_b2, patchStripped_b2]
@@ -2265,7 +2278,7 @@ def refs_b3 : List (String × Ref) := [
 def chunk_b3_0 : LawPatch := [op120, op121, op122, op123, op124, op125, op126, op127, op128, op129, op130, op131, op132, op133, op134, op135]
 def chunk_b3_1 : LawPatch := [op136, op137, op138, op139, op140, op141, op142, op143, op144, op145, op146, op147, op148, op149, op150, op151]
 def chunk_b3_2 : LawPatch := [op152, op153, op154, op159, op160, op161, op165, op166, op167, op168, op169, op170, op171, op172, op173, op176]
-def chunk_b3_3 : LawPatch := [op177, op180, op181, op435, op436, op577, op613, op614, op621, op715, op720, op724]
+def chunk_b3_3 : LawPatch := [op177, op180, op181, op437, op438, op582, op618, op619, op626, op720, op725, op729]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b3 : LawPatch := chunk_b3_0 ++ chunk_b3_1 ++ chunk_b3_2 ++ chunk_b3_3
 
@@ -2282,9 +2295,9 @@ theorem chunk_b3_1_strip : chunk_b3_1.map stripText = schunk_b3_1 := by
 def schunk_b3_2 : LawPatch := [sop152, sop153, sop154, sop159, sop160, sop161, sop165, sop166, sop167, sop168, sop169, sop170, sop171, sop172, sop173, sop176]
 theorem chunk_b3_2_strip : chunk_b3_2.map stripText = schunk_b3_2 := by
   simp only [chunk_b3_2, schunk_b3_2, List.map_cons, List.map_nil, strip152, strip153, strip154, strip159, strip160, strip161, strip165, strip166, strip167, strip168, strip169, strip170, strip171, strip172, strip173, strip176]
-def schunk_b3_3 : LawPatch := [sop177, sop180, sop181, sop435, sop436, sop577, sop613, sop614, sop621, sop715, sop720, sop724]
+def schunk_b3_3 : LawPatch := [sop177, sop180, sop181, sop437, sop438, sop582, sop618, sop619, sop626, sop720, sop725, sop729]
 theorem chunk_b3_3_strip : chunk_b3_3.map stripText = schunk_b3_3 := by
-  simp only [chunk_b3_3, schunk_b3_3, List.map_cons, List.map_nil, strip177, strip180, strip181, strip435, strip436, strip577, strip613, strip614, strip621, strip715, strip720, strip724]
+  simp only [chunk_b3_3, schunk_b3_3, List.map_cons, List.map_nil, strip177, strip180, strip181, strip437, strip438, strip582, strip618, strip619, strip626, strip720, strip725, strip729]
 def patchStripped_b3 : LawPatch := schunk_b3_0 ++ schunk_b3_1 ++ schunk_b3_2 ++ schunk_b3_3
 theorem patch_strip_b3 : patch_b3.map stripText = patchStripped_b3 := by
   rw [patch_b3, patchStripped_b3]
@@ -2315,7 +2328,7 @@ def refs_b4 : List (String × Ref) := [
 def chunk_b4_0 : LawPatch := [op182, op183, op184, op185, op186, op193, op194, op195, op196, op197, op200, op201, op208, op209, op210, op211]
 def chunk_b4_1 : LawPatch := [op212, op213, op218, op219, op223, op224, op229, op230, op231, op232, op233, op234, op241, op242, op243, op246]
 def chunk_b4_2 : LawPatch := [op247, op248, op249, op250, op251, op252, op253, op254, op255, op256, op257, op258, op259, op260, op261, op262]
-def chunk_b4_3 : LawPatch := [op263, op264, op265, op266, op641, op644, op645]
+def chunk_b4_3 : LawPatch := [op263, op264, op265, op266, op646, op649, op650]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b4 : LawPatch := chunk_b4_0 ++ chunk_b4_1 ++ chunk_b4_2 ++ chunk_b4_3
 
@@ -2332,9 +2345,9 @@ theorem chunk_b4_1_strip : chunk_b4_1.map stripText = schunk_b4_1 := by
 def schunk_b4_2 : LawPatch := [sop247, sop248, sop249, sop250, sop251, sop252, sop253, sop254, sop255, sop256, sop257, sop258, sop259, sop260, sop261, sop262]
 theorem chunk_b4_2_strip : chunk_b4_2.map stripText = schunk_b4_2 := by
   simp only [chunk_b4_2, schunk_b4_2, List.map_cons, List.map_nil, strip247, strip248, strip249, strip250, strip251, strip252, strip253, strip254, strip255, strip256, strip257, strip258, strip259, strip260, strip261, strip262]
-def schunk_b4_3 : LawPatch := [sop263, sop264, sop265, sop266, sop641, sop644, sop645]
+def schunk_b4_3 : LawPatch := [sop263, sop264, sop265, sop266, sop646, sop649, sop650]
 theorem chunk_b4_3_strip : chunk_b4_3.map stripText = schunk_b4_3 := by
-  simp only [chunk_b4_3, schunk_b4_3, List.map_cons, List.map_nil, strip263, strip264, strip265, strip266, strip641, strip644, strip645]
+  simp only [chunk_b4_3, schunk_b4_3, List.map_cons, List.map_nil, strip263, strip264, strip265, strip266, strip646, strip649, strip650]
 def patchStripped_b4 : LawPatch := schunk_b4_0 ++ schunk_b4_1 ++ schunk_b4_2 ++ schunk_b4_3
 theorem patch_strip_b4 : patch_b4.map stripText = patchStripped_b4 := by
   rw [patch_b4, patchStripped_b4]
@@ -2353,12 +2366,11 @@ theorem replay_faults_b4 : lintBill secs_b4 refs_b4 patch_b4 = expectedFaults_b4
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b5 : List Sec := [s_BOE_A_1995_25444_a235, s_BOE_A_1995_25444_a240, s_BOE_A_1995_25444_a241, s_BOE_A_1995_25444_a242, s_BOE_A_1995_25444_a244, s_BOE_A_1995_25444_a246, s_BOE_A_1995_25444_a247, s_BOE_A_1995_25444_a249, s_BOE_A_1995_25444_a250, s_BOE_A_1995_25444_a252, s_BOE_A_1995_25444_a253, s_BOE_A_1995_25444_a254, s_BOE_A_1995_25444_a255, s_BOE_A_1995_25444_a256, s_BOE_A_1995_25444_a257, s_BOE_A_1995_25444_a258, s_BOE_A_1995_25444_a259, s_BOE_A_1995_25444_a260, s_BOE_A_1995_25444_a286, s_BOE_A_1995_25444_a624]
+def secs_b5 : List Sec := [s_BOE_A_1995_25444_a235, s_BOE_A_1995_25444_a240, s_BOE_A_1995_25444_a241, s_BOE_A_1995_25444_a246, s_BOE_A_1995_25444_a247, s_BOE_A_1995_25444_a249, s_BOE_A_1995_25444_a250, s_BOE_A_1995_25444_a252, s_BOE_A_1995_25444_a253, s_BOE_A_1995_25444_a254, s_BOE_A_1995_25444_a255, s_BOE_A_1995_25444_a256, s_BOE_A_1995_25444_a257, s_BOE_A_1995_25444_a258, s_BOE_A_1995_25444_a259, s_BOE_A_1995_25444_a260, s_BOE_A_1995_25444_a286, s_BOE_A_1995_25444_a624]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b5 : List (String × Ref) := [
   ("CP a241 → CP a235", ⟨⟨s_BOE_A_1995_25444_a241, "1", some 0⟩, ⟨s_BOE_A_1995_25444_a235, "", none⟩⟩),
-  ("CP a244 → CP a242", ⟨⟨s_BOE_A_1995_25444_a244, "4", some 3⟩, ⟨s_BOE_A_1995_25444_a242, "", none⟩⟩),
   ("CP a252 → CP a249", ⟨⟨s_BOE_A_1995_25444_a252, "", none⟩, ⟨s_BOE_A_1995_25444_a249, "", none⟩⟩),
   ("CP a257 → CP a250", ⟨⟨s_BOE_A_1995_25444_a257, "4", some 5⟩, ⟨s_BOE_A_1995_25444_a250, "", none⟩⟩),
   ("CP a286 → CP a255", ⟨⟨s_BOE_A_1995_25444_a286, "4", some 5⟩, ⟨s_BOE_A_1995_25444_a255, "", none⟩⟩),
@@ -2366,10 +2378,10 @@ def refs_b5 : List (String × Ref) := [
   ("CP a624 → CP a247", ⟨⟨s_BOE_A_1995_25444_a624, "2", some 1⟩, ⟨s_BOE_A_1995_25444_a247, "", none⟩⟩)
 ]
 
-def chunk_b5_0 : LawPatch := [op267, op268, op273, op274, op275, op276, op277, op278, op279, op280, op281, op282, op283, op284, op285, op286]
-def chunk_b5_1 : LawPatch := [op287, op288, op289, op290, op291, op292, op293, op294, op295, op296, op297, op298, op299, op300, op301, op302]
-def chunk_b5_2 : LawPatch := [op303, op304, op305, op306, op307, op308, op309, op310, op311, op312, op313, op320, op321, op322, op649, op650]
-def chunk_b5_3 : LawPatch := [op651, op652, op653, op654, op655, op656, op681, op742, op743]
+def chunk_b5_0 : LawPatch := [op267, op268, op273, op274, op275, op276, op281, op282, op283, op284, op285, op286, op287, op288, op289, op290]
+def chunk_b5_1 : LawPatch := [op291, op292, op293, op294, op295, op296, op297, op298, op299, op300, op301, op302, op303, op304, op305, op306]
+def chunk_b5_2 : LawPatch := [op307, op308, op309, op310, op311, op312, op313, op314, op315, op322, op323, op324, op325, op326, op327, op654]
+def chunk_b5_3 : LawPatch := [op655, op656, op657, op658, op659, op660, op661, op665, op686, op747, op748]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b5 : LawPatch := chunk_b5_0 ++ chunk_b5_1 ++ chunk_b5_2 ++ chunk_b5_3
 
@@ -2377,18 +2389,18 @@ def patch_b5 : LawPatch := chunk_b5_0 ++ chunk_b5_1 ++ chunk_b5_2 ++ chunk_b5_3
 theorem pre_refs_ok_b5 : (refs_b5.map Prod.snd).all Ref.ok = true := by
   decide +kernel
 
-def schunk_b5_0 : LawPatch := [sop267, sop268, sop273, sop274, sop275, sop276, sop277, sop278, sop279, sop280, sop281, sop282, sop283, sop284, sop285, sop286]
+def schunk_b5_0 : LawPatch := [sop267, sop268, sop273, sop274, sop275, sop276, sop281, sop282, sop283, sop284, sop285, sop286, sop287, sop288, sop289, sop290]
 theorem chunk_b5_0_strip : chunk_b5_0.map stripText = schunk_b5_0 := by
-  simp only [chunk_b5_0, schunk_b5_0, List.map_cons, List.map_nil, strip267, strip268, strip273, strip274, strip275, strip276, strip277, strip278, strip279, strip280, strip281, strip282, strip283, strip284, strip285, strip286]
-def schunk_b5_1 : LawPatch := [sop287, sop288, sop289, sop290, sop291, sop292, sop293, sop294, sop295, sop296, sop297, sop298, sop299, sop300, sop301, sop302]
+  simp only [chunk_b5_0, schunk_b5_0, List.map_cons, List.map_nil, strip267, strip268, strip273, strip274, strip275, strip276, strip281, strip282, strip283, strip284, strip285, strip286, strip287, strip288, strip289, strip290]
+def schunk_b5_1 : LawPatch := [sop291, sop292, sop293, sop294, sop295, sop296, sop297, sop298, sop299, sop300, sop301, sop302, sop303, sop304, sop305, sop306]
 theorem chunk_b5_1_strip : chunk_b5_1.map stripText = schunk_b5_1 := by
-  simp only [chunk_b5_1, schunk_b5_1, List.map_cons, List.map_nil, strip287, strip288, strip289, strip290, strip291, strip292, strip293, strip294, strip295, strip296, strip297, strip298, strip299, strip300, strip301, strip302]
-def schunk_b5_2 : LawPatch := [sop303, sop304, sop305, sop306, sop307, sop308, sop309, sop310, sop311, sop312, sop313, sop320, sop321, sop322, sop649, sop650]
+  simp only [chunk_b5_1, schunk_b5_1, List.map_cons, List.map_nil, strip291, strip292, strip293, strip294, strip295, strip296, strip297, strip298, strip299, strip300, strip301, strip302, strip303, strip304, strip305, strip306]
+def schunk_b5_2 : LawPatch := [sop307, sop308, sop309, sop310, sop311, sop312, sop313, sop314, sop315, sop322, sop323, sop324, sop325, sop326, sop327, sop654]
 theorem chunk_b5_2_strip : chunk_b5_2.map stripText = schunk_b5_2 := by
-  simp only [chunk_b5_2, schunk_b5_2, List.map_cons, List.map_nil, strip303, strip304, strip305, strip306, strip307, strip308, strip309, strip310, strip311, strip312, strip313, strip320, strip321, strip322, strip649, strip650]
-def schunk_b5_3 : LawPatch := [sop651, sop652, sop653, sop654, sop655, sop656, sop681, sop742, sop743]
+  simp only [chunk_b5_2, schunk_b5_2, List.map_cons, List.map_nil, strip307, strip308, strip309, strip310, strip311, strip312, strip313, strip314, strip315, strip322, strip323, strip324, strip325, strip326, strip327, strip654]
+def schunk_b5_3 : LawPatch := [sop655, sop656, sop657, sop658, sop659, sop660, sop661, sop665, sop686, sop747, sop748]
 theorem chunk_b5_3_strip : chunk_b5_3.map stripText = schunk_b5_3 := by
-  simp only [chunk_b5_3, schunk_b5_3, List.map_cons, List.map_nil, strip651, strip652, strip653, strip654, strip655, strip656, strip681, strip742, strip743]
+  simp only [chunk_b5_3, schunk_b5_3, List.map_cons, List.map_nil, strip655, strip656, strip657, strip658, strip659, strip660, strip661, strip665, strip686, strip747, strip748]
 def patchStripped_b5 : LawPatch := schunk_b5_0 ++ schunk_b5_1 ++ schunk_b5_2 ++ schunk_b5_3
 theorem patch_strip_b5 : patch_b5.map stripText = patchStripped_b5 := by
   rw [patch_b5, patchStripped_b5]
@@ -2407,7 +2419,7 @@ theorem replay_faults_b5 : lintBill secs_b5 refs_b5 patch_b5 = expectedFaults_b5
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b6 : List Sec := [s_BOE_A_1995_25444_a268, s_BOE_A_1995_25444_a295, s_BOE_A_1995_25444_a298, s_BOE_A_1995_25444_a299, s_BOE_A_1995_25444_a306, s_BOE_A_1995_25444_a315, s_BOE_A_1995_25444_a325, s_BOE_A_1995_25444_a335, s_BOE_A_1995_25444_a337, s_BOE_A_1995_25444_a353, s_BOE_A_1995_25444_a361, s_BOE_A_1995_25444_a361bis, s_BOE_A_1995_25444_a632, s_BOE_A_2004_18398_a33]
+def secs_b6 : List Sec := [s_BOE_A_1995_25444_a268, s_BOE_A_1995_25444_a295, s_BOE_A_1995_25444_a298, s_BOE_A_1995_25444_a299, s_BOE_A_1995_25444_a306, s_BOE_A_1995_25444_a315, s_BOE_A_1995_25444_a325, s_BOE_A_1995_25444_a335, s_BOE_A_1995_25444_a337, s_BOE_A_1995_25444_a353, s_BOE_A_1995_25444_a361, s_BOE_A_1995_25444_a361bis, s_BOE_A_1995_25444_a362, s_BOE_A_1995_25444_a632, s_BOE_A_2004_18398_a33]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b6 : List (String × Ref) := [
@@ -2415,10 +2427,10 @@ def refs_b6 : List (String × Ref) := [
   ("RGRST a33 → CP a306", ⟨⟨s_BOE_A_2004_18398_a33, "2", some 1⟩, ⟨s_BOE_A_1995_25444_a306, "", none⟩⟩)
 ]
 
-def chunk_b6_0 : LawPatch := [op323, op324, op325, op326, op327, op328, op335, op336, op348, op349, op350, op351, op352, op353, op356, op357]
-def chunk_b6_1 : LawPatch := [op358, op359, op360, op361, op362, op363, op364, op365, op366, op367, op368, op369, op370, op371, op372, op373]
-def chunk_b6_2 : LawPatch := [op374, op375, op376, op383, op384, op387, op388, op397, op398, op399, op400, op401, op402, op403, op411, op412]
-def chunk_b6_3 : LawPatch := [op413, op414, op415, op608, op660, op704, op710, op726, op728, op732]
+def chunk_b6_0 : LawPatch := [op328, op329, op330, op337, op338, op350, op351, op352, op353, op354, op355, op358, op359, op360, op361, op362]
+def chunk_b6_1 : LawPatch := [op363, op364, op365, op366, op367, op368, op369, op370, op371, op372, op373, op374, op375, op376, op377, op378]
+def chunk_b6_2 : LawPatch := [op385, op386, op389, op390, op399, op400, op401, op402, op403, op404, op405, op413, op414, op415, op416, op417]
+def chunk_b6_3 : LawPatch := [op418, op419, op613, op709, op713, op714, op715, op716, op719, op731, op733, op737]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b6 : LawPatch := chunk_b6_0 ++ chunk_b6_1 ++ chunk_b6_2 ++ chunk_b6_3
 
@@ -2426,18 +2438,18 @@ def patch_b6 : LawPatch := chunk_b6_0 ++ chunk_b6_1 ++ chunk_b6_2 ++ chunk_b6_3
 theorem pre_refs_ok_b6 : (refs_b6.map Prod.snd).all Ref.ok = true := by
   decide +kernel
 
-def schunk_b6_0 : LawPatch := [sop323, sop324, sop325, sop326, sop327, sop328, sop335, sop336, sop348, sop349, sop350, sop351, sop352, sop353, sop356, sop357]
+def schunk_b6_0 : LawPatch := [sop328, sop329, sop330, sop337, sop338, sop350, sop351, sop352, sop353, sop354, sop355, sop358, sop359, sop360, sop361, sop362]
 theorem chunk_b6_0_strip : chunk_b6_0.map stripText = schunk_b6_0 := by
-  simp only [chunk_b6_0, schunk_b6_0, List.map_cons, List.map_nil, strip323, strip324, strip325, strip326, strip327, strip328, strip335, strip336, strip348, strip349, strip350, strip351, strip352, strip353, strip356, strip357]
-def schunk_b6_1 : LawPatch := [sop358, sop359, sop360, sop361, sop362, sop363, sop364, sop365, sop366, sop367, sop368, sop369, sop370, sop371, sop372, sop373]
+  simp only [chunk_b6_0, schunk_b6_0, List.map_cons, List.map_nil, strip328, strip329, strip330, strip337, strip338, strip350, strip351, strip352, strip353, strip354, strip355, strip358, strip359, strip360, strip361, strip362]
+def schunk_b6_1 : LawPatch := [sop363, sop364, sop365, sop366, sop367, sop368, sop369, sop370, sop371, sop372, sop373, sop374, sop375, sop376, sop377, sop378]
 theorem chunk_b6_1_strip : chunk_b6_1.map stripText = schunk_b6_1 := by
-  simp only [chunk_b6_1, schunk_b6_1, List.map_cons, List.map_nil, strip358, strip359, strip360, strip361, strip362, strip363, strip364, strip365, strip366, strip367, strip368, strip369, strip370, strip371, strip372, strip373]
-def schunk_b6_2 : LawPatch := [sop374, sop375, sop376, sop383, sop384, sop387, sop388, sop397, sop398, sop399, sop400, sop401, sop402, sop403, sop411, sop412]
+  simp only [chunk_b6_1, schunk_b6_1, List.map_cons, List.map_nil, strip363, strip364, strip365, strip366, strip367, strip368, strip369, strip370, strip371, strip372, strip373, strip374, strip375, strip376, strip377, strip378]
+def schunk_b6_2 : LawPatch := [sop385, sop386, sop389, sop390, sop399, sop400, sop401, sop402, sop403, sop404, sop405, sop413, sop414, sop415, sop416, sop417]
 theorem chunk_b6_2_strip : chunk_b6_2.map stripText = schunk_b6_2 := by
-  simp only [chunk_b6_2, schunk_b6_2, List.map_cons, List.map_nil, strip374, strip375, strip376, strip383, strip384, strip387, strip388, strip397, strip398, strip399, strip400, strip401, strip402, strip403, strip411, strip412]
-def schunk_b6_3 : LawPatch := [sop413, sop414, sop415, sop608, sop660, sop704, sop710, sop726, sop728, sop732]
+  simp only [chunk_b6_2, schunk_b6_2, List.map_cons, List.map_nil, strip385, strip386, strip389, strip390, strip399, strip400, strip401, strip402, strip403, strip404, strip405, strip413, strip414, strip415, strip416, strip417]
+def schunk_b6_3 : LawPatch := [sop418, sop419, sop613, sop709, sop713, sop714, sop715, sop716, sop719, sop731, sop733, sop737]
 theorem chunk_b6_3_strip : chunk_b6_3.map stripText = schunk_b6_3 := by
-  simp only [chunk_b6_3, schunk_b6_3, List.map_cons, List.map_nil, strip413, strip414, strip415, strip608, strip660, strip704, strip710, strip726, strip728, strip732]
+  simp only [chunk_b6_3, schunk_b6_3, List.map_cons, List.map_nil, strip418, strip419, strip613, strip709, strip713, strip714, strip715, strip716, strip719, strip731, strip733, strip737]
 def patchStripped_b6 : LawPatch := schunk_b6_0 ++ schunk_b6_1 ++ schunk_b6_2 ++ schunk_b6_3
 theorem patch_strip_b6 : patch_b6.map stripText = patchStripped_b6 := by
   rw [patch_b6, patchStripped_b6]
@@ -2456,7 +2468,7 @@ theorem replay_faults_b6 : lintBill secs_b6 refs_b6 patch_b6 = expectedFaults_b6
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b7 : List Sec := [s_BOE_A_1995_25444_a320, s_BOE_A_1995_25444_a322, s_BOE_A_1995_25444_a329, s_BOE_A_1995_25444_a362, s_BOE_A_1995_25444_a375, s_BOE_A_1995_25444_a376, s_BOE_A_1995_25444_a378, s_BOE_A_1995_25444_a387, s_BOE_A_1995_25444_a389, s_BOE_A_1995_25444_a400, s_BOE_A_1995_25444_a403, s_BOE_A_1995_25444_a404, s_BOE_A_1995_25444_a405, s_BOE_A_1995_25444_a418, s_BOE_A_1995_25444_a419, s_BOE_A_1995_25444_a420, s_BOE_A_1995_25444_a423, s_BOE_A_1995_25444_a424, s_BOE_A_1995_25444_a428, s_BOE_A_1995_25444_a429]
+def secs_b7 : List Sec := [s_BOE_A_1995_25444_a320, s_BOE_A_1995_25444_a322, s_BOE_A_1995_25444_a329, s_BOE_A_1995_25444_a375, s_BOE_A_1995_25444_a376, s_BOE_A_1995_25444_a378, s_BOE_A_1995_25444_a387, s_BOE_A_1995_25444_a389, s_BOE_A_1995_25444_a400, s_BOE_A_1995_25444_a403, s_BOE_A_1995_25444_a404, s_BOE_A_1995_25444_a405, s_BOE_A_1995_25444_a418, s_BOE_A_1995_25444_a419, s_BOE_A_1995_25444_a420, s_BOE_A_1995_25444_a423, s_BOE_A_1995_25444_a424, s_BOE_A_1995_25444_a428, s_BOE_A_1995_25444_a429, s_BOE_A_1995_25444_a431, s_BOE_A_1995_25444_a432, s_BOE_A_1995_25444_a433]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b7 : List (String × Ref) := [
@@ -2465,10 +2477,10 @@ def refs_b7 : List (String × Ref) := [
   ("CP a329 → CP a404", ⟨⟨s_BOE_A_1995_25444_a329, "1", some 0⟩, ⟨s_BOE_A_1995_25444_a404, "", none⟩⟩)
 ]
 
-def chunk_b7_0 : LawPatch := [op416, op417, op418, op419, op420, op421, op422, op423, op424, op425, op426, op427, op428, op429, op430, op431]
-def chunk_b7_1 : LawPatch := [op432, op437, op438, op439, op440, op441, op442, op445, op446, op447, op448, op449, op450, op451, op452, op453]
-def chunk_b7_2 : LawPatch := [op454, op455, op456, op457, op458, op459, op460, op461, op462, op463, op464, op465, op466, op467, op468, op471]
-def chunk_b7_3 : LawPatch := [op472, op473, op474, op475, op476, op477, op708, op709, op711, op712, op713, op714]
+def chunk_b7_0 : LawPatch := [op420, op421, op422, op423, op424, op425, op426, op427, op428, op429, op430, op431, op432, op433, op434, op439]
+def chunk_b7_1 : LawPatch := [op440, op441, op442, op443, op444, op447, op448, op449, op450, op451, op452, op453, op454, op455, op456, op457]
+def chunk_b7_2 : LawPatch := [op458, op459, op460, op461, op462, op463, op464, op465, op466, op467, op468, op469, op470, op473, op474, op475]
+def chunk_b7_3 : LawPatch := [op476, op477, op478, op479, op482, op483, op484, op485, op486, op717, op718]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b7 : LawPatch := chunk_b7_0 ++ chunk_b7_1 ++ chunk_b7_2 ++ chunk_b7_3
 
@@ -2476,18 +2488,18 @@ def patch_b7 : LawPatch := chunk_b7_0 ++ chunk_b7_1 ++ chunk_b7_2 ++ chunk_b7_3
 theorem pre_refs_ok_b7 : (refs_b7.map Prod.snd).all Ref.ok = true := by
   decide +kernel
 
-def schunk_b7_0 : LawPatch := [sop416, sop417, sop418, sop419, sop420, sop421, sop422, sop423, sop424, sop425, sop426, sop427, sop428, sop429, sop430, sop431]
+def schunk_b7_0 : LawPatch := [sop420, sop421, sop422, sop423, sop424, sop425, sop426, sop427, sop428, sop429, sop430, sop431, sop432, sop433, sop434, sop439]
 theorem chunk_b7_0_strip : chunk_b7_0.map stripText = schunk_b7_0 := by
-  simp only [chunk_b7_0, schunk_b7_0, List.map_cons, List.map_nil, strip416, strip417, strip418, strip419, strip420, strip421, strip422, strip423, strip424, strip425, strip426, strip427, strip428, strip429, strip430, strip431]
-def schunk_b7_1 : LawPatch := [sop432, sop437, sop438, sop439, sop440, sop441, sop442, sop445, sop446, sop447, sop448, sop449, sop450, sop451, sop452, sop453]
+  simp only [chunk_b7_0, schunk_b7_0, List.map_cons, List.map_nil, strip420, strip421, strip422, strip423, strip424, strip425, strip426, strip427, strip428, strip429, strip430, strip431, strip432, strip433, strip434, strip439]
+def schunk_b7_1 : LawPatch := [sop440, sop441, sop442, sop443, sop444, sop447, sop448, sop449, sop450, sop451, sop452, sop453, sop454, sop455, sop456, sop457]
 theorem chunk_b7_1_strip : chunk_b7_1.map stripText = schunk_b7_1 := by
-  simp only [chunk_b7_1, schunk_b7_1, List.map_cons, List.map_nil, strip432, strip437, strip438, strip439, strip440, strip441, strip442, strip445, strip446, strip447, strip448, strip449, strip450, strip451, strip452, strip453]
-def schunk_b7_2 : LawPatch := [sop454, sop455, sop456, sop457, sop458, sop459, sop460, sop461, sop462, sop463, sop464, sop465, sop466, sop467, sop468, sop471]
+  simp only [chunk_b7_1, schunk_b7_1, List.map_cons, List.map_nil, strip440, strip441, strip442, strip443, strip444, strip447, strip448, strip449, strip450, strip451, strip452, strip453, strip454, strip455, strip456, strip457]
+def schunk_b7_2 : LawPatch := [sop458, sop459, sop460, sop461, sop462, sop463, sop464, sop465, sop466, sop467, sop468, sop469, sop470, sop473, sop474, sop475]
 theorem chunk_b7_2_strip : chunk_b7_2.map stripText = schunk_b7_2 := by
-  simp only [chunk_b7_2, schunk_b7_2, List.map_cons, List.map_nil, strip454, strip455, strip456, strip457, strip458, strip459, strip460, strip461, strip462, strip463, strip464, strip465, strip466, strip467, strip468, strip471]
-def schunk_b7_3 : LawPatch := [sop472, sop473, sop474, sop475, sop476, sop477, sop708, sop709, sop711, sop712, sop713, sop714]
+  simp only [chunk_b7_2, schunk_b7_2, List.map_cons, List.map_nil, strip458, strip459, strip460, strip461, strip462, strip463, strip464, strip465, strip466, strip467, strip468, strip469, strip470, strip473, strip474, strip475]
+def schunk_b7_3 : LawPatch := [sop476, sop477, sop478, sop479, sop482, sop483, sop484, sop485, sop486, sop717, sop718]
 theorem chunk_b7_3_strip : chunk_b7_3.map stripText = schunk_b7_3 := by
-  simp only [chunk_b7_3, schunk_b7_3, List.map_cons, List.map_nil, strip472, strip473, strip474, strip475, strip476, strip477, strip708, strip709, strip711, strip712, strip713, strip714]
+  simp only [chunk_b7_3, schunk_b7_3, List.map_cons, List.map_nil, strip476, strip477, strip478, strip479, strip482, strip483, strip484, strip485, strip486, strip717, strip718]
 def patchStripped_b7 : LawPatch := schunk_b7_0 ++ schunk_b7_1 ++ schunk_b7_2 ++ schunk_b7_3
 theorem patch_strip_b7 : patch_b7.map stripText = patchStripped_b7 := by
   rw [patch_b7, patchStripped_b7]
@@ -2506,7 +2518,7 @@ theorem replay_faults_b7 : lintBill secs_b7 refs_b7 patch_b7 = expectedFaults_b7
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b8 : List Sec := [s_BOE_A_1882_6036_a764, s_BOE_A_1995_25444_a431, s_BOE_A_1995_25444_a432, s_BOE_A_1995_25444_a433, s_BOE_A_1995_25444_a434, s_BOE_A_1995_25444_a436, s_BOE_A_1995_25444_a438, s_BOE_A_1995_25444_a439, s_BOE_A_1995_25444_a440, s_BOE_A_1995_25444_a441, s_BOE_A_1995_25444_a442, s_BOE_A_1995_25444_a446, s_BOE_A_1995_25444_a456, s_BOE_A_1995_25444_a485, s_BOE_A_1995_25444_a510, s_BOE_A_1995_25444_a511, s_BOE_A_1995_25444_a512, s_BOE_A_1995_25444_a550, s_BOE_A_1995_25444_a556, s_BOE_A_1995_25444_a557, s_BOE_A_1995_25444_a559, s_BOE_A_1995_25444_a561]
+def secs_b8 : List Sec := [s_BOE_A_1882_6036_a764, s_BOE_A_1995_25444_a434, s_BOE_A_1995_25444_a435, s_BOE_A_1995_25444_a436, s_BOE_A_1995_25444_a438, s_BOE_A_1995_25444_a439, s_BOE_A_1995_25444_a440, s_BOE_A_1995_25444_a441, s_BOE_A_1995_25444_a442, s_BOE_A_1995_25444_a446, s_BOE_A_1995_25444_a456, s_BOE_A_1995_25444_a485, s_BOE_A_1995_25444_a510, s_BOE_A_1995_25444_a511, s_BOE_A_1995_25444_a512, s_BOE_A_1995_25444_a550, s_BOE_A_1995_25444_a556, s_BOE_A_1995_25444_a557, s_BOE_A_1995_25444_a559, s_BOE_A_1995_25444_a561, s_BOE_A_1995_25444_a567]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b8 : List (String × Ref) := [
@@ -2514,10 +2526,10 @@ def refs_b8 : List (String × Ref) := [
   ("CP a556 → CP a550", ⟨⟨s_BOE_A_1995_25444_a556, "", none⟩, ⟨s_BOE_A_1995_25444_a550, "", none⟩⟩)
 ]
 
-def chunk_b8_0 : LawPatch := [op480, op481, op482, op483, op484, op485, op486, op487, op488, op489, op490, op491, op492, op493, op494, op495]
-def chunk_b8_1 : LawPatch := [op496, op497, op498, op501, op502, op503, op504, op508, op509, op510, op511, op512, op513, op514, op515, op516]
-def chunk_b8_2 : LawPatch := [op517, op518, op521, op522, op529, op530, op531, op532, op533, op534, op535, op536, op537, op538, op539, op540]
-def chunk_b8_3 : LawPatch := [op541, op542, op622, op748, op749, op751, op753, op754, op755]
+def chunk_b8_0 : LawPatch := [op487, op488, op489, op490, op491, op492, op493, op494, op495, op496, op497, op498, op499, op500, op501, op502]
+def chunk_b8_1 : LawPatch := [op503, op506, op507, op508, op509, op513, op514, op515, op516, op517, op518, op519, op520, op521, op522, op523]
+def chunk_b8_2 : LawPatch := [op526, op527, op534, op535, op536, op537, op538, op539, op540, op541, op542, op543, op544, op545, op546, op547]
+def chunk_b8_3 : LawPatch := [op550, op551, op552, op553, op627, op753, op754, op756, op758, op759, op760]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b8 : LawPatch := chunk_b8_0 ++ chunk_b8_1 ++ chunk_b8_2 ++ chunk_b8_3
 
@@ -2525,18 +2537,18 @@ def patch_b8 : LawPatch := chunk_b8_0 ++ chunk_b8_1 ++ chunk_b8_2 ++ chunk_b8_3
 theorem pre_refs_ok_b8 : (refs_b8.map Prod.snd).all Ref.ok = true := by
   decide +kernel
 
-def schunk_b8_0 : LawPatch := [sop480, sop481, sop482, sop483, sop484, sop485, sop486, sop487, sop488, sop489, sop490, sop491, sop492, sop493, sop494, sop495]
+def schunk_b8_0 : LawPatch := [sop487, sop488, sop489, sop490, sop491, sop492, sop493, sop494, sop495, sop496, sop497, sop498, sop499, sop500, sop501, sop502]
 theorem chunk_b8_0_strip : chunk_b8_0.map stripText = schunk_b8_0 := by
-  simp only [chunk_b8_0, schunk_b8_0, List.map_cons, List.map_nil, strip480, strip481, strip482, strip483, strip484, strip485, strip486, strip487, strip488, strip489, strip490, strip491, strip492, strip493, strip494, strip495]
-def schunk_b8_1 : LawPatch := [sop496, sop497, sop498, sop501, sop502, sop503, sop504, sop508, sop509, sop510, sop511, sop512, sop513, sop514, sop515, sop516]
+  simp only [chunk_b8_0, schunk_b8_0, List.map_cons, List.map_nil, strip487, strip488, strip489, strip490, strip491, strip492, strip493, strip494, strip495, strip496, strip497, strip498, strip499, strip500, strip501, strip502]
+def schunk_b8_1 : LawPatch := [sop503, sop506, sop507, sop508, sop509, sop513, sop514, sop515, sop516, sop517, sop518, sop519, sop520, sop521, sop522, sop523]
 theorem chunk_b8_1_strip : chunk_b8_1.map stripText = schunk_b8_1 := by
-  simp only [chunk_b8_1, schunk_b8_1, List.map_cons, List.map_nil, strip496, strip497, strip498, strip501, strip502, strip503, strip504, strip508, strip509, strip510, strip511, strip512, strip513, strip514, strip515, strip516]
-def schunk_b8_2 : LawPatch := [sop517, sop518, sop521, sop522, sop529, sop530, sop531, sop532, sop533, sop534, sop535, sop536, sop537, sop538, sop539, sop540]
+  simp only [chunk_b8_1, schunk_b8_1, List.map_cons, List.map_nil, strip503, strip506, strip507, strip508, strip509, strip513, strip514, strip515, strip516, strip517, strip518, strip519, strip520, strip521, strip522, strip523]
+def schunk_b8_2 : LawPatch := [sop526, sop527, sop534, sop535, sop536, sop537, sop538, sop539, sop540, sop541, sop542, sop543, sop544, sop545, sop546, sop547]
 theorem chunk_b8_2_strip : chunk_b8_2.map stripText = schunk_b8_2 := by
-  simp only [chunk_b8_2, schunk_b8_2, List.map_cons, List.map_nil, strip517, strip518, strip521, strip522, strip529, strip530, strip531, strip532, strip533, strip534, strip535, strip536, strip537, strip538, strip539, strip540]
-def schunk_b8_3 : LawPatch := [sop541, sop542, sop622, sop748, sop749, sop751, sop753, sop754, sop755]
+  simp only [chunk_b8_2, schunk_b8_2, List.map_cons, List.map_nil, strip526, strip527, strip534, strip535, strip536, strip537, strip538, strip539, strip540, strip541, strip542, strip543, strip544, strip545, strip546, strip547]
+def schunk_b8_3 : LawPatch := [sop550, sop551, sop552, sop553, sop627, sop753, sop754, sop756, sop758, sop759, sop760]
 theorem chunk_b8_3_strip : chunk_b8_3.map stripText = schunk_b8_3 := by
-  simp only [chunk_b8_3, schunk_b8_3, List.map_cons, List.map_nil, strip541, strip542, strip622, strip748, strip749, strip751, strip753, strip754, strip755]
+  simp only [chunk_b8_3, schunk_b8_3, List.map_cons, List.map_nil, strip550, strip551, strip552, strip553, strip627, strip753, strip754, strip756, strip758, strip759, strip760]
 def patchStripped_b8 : LawPatch := schunk_b8_0 ++ schunk_b8_1 ++ schunk_b8_2 ++ schunk_b8_3
 theorem patch_strip_b8 : patch_b8.map stripText = patchStripped_b8 := by
   rw [patch_b8, patchStripped_b8]
@@ -2555,7 +2567,7 @@ theorem replay_faults_b8 : lintBill secs_b8 refs_b8 patch_b8 = expectedFaults_b8
 
 /-- Provisions before the act: every provision the act names or cites, and every provision
 whose live cross-references point into a provision the act changes. -/
-def secs_b9 : List Sec := [s_BOE_A_1995_25444_a125, s_BOE_A_1995_25444_a128, s_BOE_A_1995_25444_a149, s_BOE_A_1995_25444_a150, s_BOE_A_1995_25444_a212, s_BOE_A_1995_25444_a24, s_BOE_A_1995_25444_a273, s_BOE_A_1995_25444_a275, s_BOE_A_1995_25444_a277, s_BOE_A_1995_25444_a279, s_BOE_A_1995_25444_a280, s_BOE_A_1995_25444_a281, s_BOE_A_1995_25444_a282, s_BOE_A_1995_25444_a282bis, s_BOE_A_1995_25444_a283, s_BOE_A_1995_25444_a284, s_BOE_A_1995_25444_a285, s_BOE_A_1995_25444_a297, s_BOE_A_1995_25444_a305, s_BOE_A_1995_25444_a307ter, s_BOE_A_1995_25444_a311, s_BOE_A_1995_25444_a312, s_BOE_A_1995_25444_a313, s_BOE_A_1995_25444_a368, s_BOE_A_1995_25444_a371, s_BOE_A_1995_25444_a372, s_BOE_A_1995_25444_a373, s_BOE_A_1995_25444_a567, s_BOE_A_1995_25444_a570bis, s_BOE_A_1995_25444_a570ter, s_BOE_A_1995_25444_a571, s_BOE_A_1995_25444_a605, s_BOE_A_1995_25444_a607, s_BOE_A_1995_25444_a614, s_BOE_A_1995_25444_a75, s_BOE_A_2000_323_a589]
+def secs_b9 : List Sec := [s_BOE_A_1995_25444_a125, s_BOE_A_1995_25444_a128, s_BOE_A_1995_25444_a149, s_BOE_A_1995_25444_a150, s_BOE_A_1995_25444_a212, s_BOE_A_1995_25444_a24, s_BOE_A_1995_25444_a273, s_BOE_A_1995_25444_a275, s_BOE_A_1995_25444_a277, s_BOE_A_1995_25444_a279, s_BOE_A_1995_25444_a280, s_BOE_A_1995_25444_a281, s_BOE_A_1995_25444_a282, s_BOE_A_1995_25444_a282bis, s_BOE_A_1995_25444_a283, s_BOE_A_1995_25444_a284, s_BOE_A_1995_25444_a285, s_BOE_A_1995_25444_a297, s_BOE_A_1995_25444_a305, s_BOE_A_1995_25444_a307ter, s_BOE_A_1995_25444_a311, s_BOE_A_1995_25444_a312, s_BOE_A_1995_25444_a313, s_BOE_A_1995_25444_a368, s_BOE_A_1995_25444_a371, s_BOE_A_1995_25444_a372, s_BOE_A_1995_25444_a373, s_BOE_A_1995_25444_a570bis, s_BOE_A_1995_25444_a570ter, s_BOE_A_1995_25444_a571, s_BOE_A_1995_25444_a605, s_BOE_A_1995_25444_a607, s_BOE_A_1995_25444_a614, s_BOE_A_1995_25444_a75, s_BOE_A_2000_323_a589]
 
 /-- Live cross-references before the act that point into a provision the act changes. -/
 def refs_b9 : List (String × Ref) := [
@@ -2563,10 +2575,10 @@ def refs_b9 : List (String × Ref) := [
   ("CP a571 → CP a570ter", ⟨⟨s_BOE_A_1995_25444_a571, "3", some 2⟩, ⟨s_BOE_A_1995_25444_a570ter, "", none⟩⟩)
 ]
 
-def chunk_b9_0 : LawPatch := [op545, op546, op547, op548, op549, op550, op551, op552, op553, op554, op555, op556, op585, op589, op590, op592]
-def chunk_b9_1 : LawPatch := [op605, op609, op610, op611, op612, op618, op619, op625, op626, op627, op628, op668, op669, op675, op677, op679]
-def chunk_b9_2 : LawPatch := [op680, op682, op684, op685, op686, op687, op688, op689, op691, op697, op700, op716, op721, op722, op723, op725]
-def chunk_b9_3 : LawPatch := [op727, op729, op730, op731, op733, op744, op756, op757]
+def chunk_b9_0 : LawPatch := [op554, op555, op556, op557, op558, op559, op560, op561, op590, op594, op595, op597, op610, op614, op615, op616]
+def chunk_b9_1 : LawPatch := [op617, op623, op624, op630, op631, op632, op633, op673, op674, op680, op682, op684, op685, op687, op689, op690]
+def chunk_b9_2 : LawPatch := [op691, op692, op693, op694, op696, op702, op705, op721, op726, op727, op728, op730, op732, op734, op735, op736]
+def chunk_b9_3 : LawPatch := [op738, op749, op761, op762]
 /-- The act's amendment instructions, as parsed by `tools/bill_parse.py`. -/
 def patch_b9 : LawPatch := chunk_b9_0 ++ chunk_b9_1 ++ chunk_b9_2 ++ chunk_b9_3
 
@@ -2574,18 +2586,18 @@ def patch_b9 : LawPatch := chunk_b9_0 ++ chunk_b9_1 ++ chunk_b9_2 ++ chunk_b9_3
 theorem pre_refs_ok_b9 : (refs_b9.map Prod.snd).all Ref.ok = true := by
   decide +kernel
 
-def schunk_b9_0 : LawPatch := [sop545, sop546, sop547, sop548, sop549, sop550, sop551, sop552, sop553, sop554, sop555, sop556, sop585, sop589, sop590, sop592]
+def schunk_b9_0 : LawPatch := [sop554, sop555, sop556, sop557, sop558, sop559, sop560, sop561, sop590, sop594, sop595, sop597, sop610, sop614, sop615, sop616]
 theorem chunk_b9_0_strip : chunk_b9_0.map stripText = schunk_b9_0 := by
-  simp only [chunk_b9_0, schunk_b9_0, List.map_cons, List.map_nil, strip545, strip546, strip547, strip548, strip549, strip550, strip551, strip552, strip553, strip554, strip555, strip556, strip585, strip589, strip590, strip592]
-def schunk_b9_1 : LawPatch := [sop605, sop609, sop610, sop611, sop612, sop618, sop619, sop625, sop626, sop627, sop628, sop668, sop669, sop675, sop677, sop679]
+  simp only [chunk_b9_0, schunk_b9_0, List.map_cons, List.map_nil, strip554, strip555, strip556, strip557, strip558, strip559, strip560, strip561, strip590, strip594, strip595, strip597, strip610, strip614, strip615, strip616]
+def schunk_b9_1 : LawPatch := [sop617, sop623, sop624, sop630, sop631, sop632, sop633, sop673, sop674, sop680, sop682, sop684, sop685, sop687, sop689, sop690]
 theorem chunk_b9_1_strip : chunk_b9_1.map stripText = schunk_b9_1 := by
-  simp only [chunk_b9_1, schunk_b9_1, List.map_cons, List.map_nil, strip605, strip609, strip610, strip611, strip612, strip618, strip619, strip625, strip626, strip627, strip628, strip668, strip669, strip675, strip677, strip679]
-def schunk_b9_2 : LawPatch := [sop680, sop682, sop684, sop685, sop686, sop687, sop688, sop689, sop691, sop697, sop700, sop716, sop721, sop722, sop723, sop725]
+  simp only [chunk_b9_1, schunk_b9_1, List.map_cons, List.map_nil, strip617, strip623, strip624, strip630, strip631, strip632, strip633, strip673, strip674, strip680, strip682, strip684, strip685, strip687, strip689, strip690]
+def schunk_b9_2 : LawPatch := [sop691, sop692, sop693, sop694, sop696, sop702, sop705, sop721, sop726, sop727, sop728, sop730, sop732, sop734, sop735, sop736]
 theorem chunk_b9_2_strip : chunk_b9_2.map stripText = schunk_b9_2 := by
-  simp only [chunk_b9_2, schunk_b9_2, List.map_cons, List.map_nil, strip680, strip682, strip684, strip685, strip686, strip687, strip688, strip689, strip691, strip697, strip700, strip716, strip721, strip722, strip723, strip725]
-def schunk_b9_3 : LawPatch := [sop727, sop729, sop730, sop731, sop733, sop744, sop756, sop757]
+  simp only [chunk_b9_2, schunk_b9_2, List.map_cons, List.map_nil, strip691, strip692, strip693, strip694, strip696, strip702, strip705, strip721, strip726, strip727, strip728, strip730, strip732, strip734, strip735, strip736]
+def schunk_b9_3 : LawPatch := [sop738, sop749, sop761, sop762]
 theorem chunk_b9_3_strip : chunk_b9_3.map stripText = schunk_b9_3 := by
-  simp only [chunk_b9_3, schunk_b9_3, List.map_cons, List.map_nil, strip727, strip729, strip730, strip731, strip733, strip744, strip756, strip757]
+  simp only [chunk_b9_3, schunk_b9_3, List.map_cons, List.map_nil, strip738, strip749, strip761, strip762]
 def patchStripped_b9 : LawPatch := schunk_b9_0 ++ schunk_b9_1 ++ schunk_b9_2 ++ schunk_b9_3
 theorem patch_strip_b9 : patch_b9.map stripText = patchStripped_b9 := by
   rw [patch_b9, patchStripped_b9]
