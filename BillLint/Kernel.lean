@@ -459,8 +459,9 @@ private def stepLint (st : LintState) (op : AmendmentOp) : LintState :=
               "El apartado contenedor «" ++ parent ++ "» no existe en «" ++ secId ++ "»"⟩]
           else
             []
+        -- A designation left without effect ("90. (Derogado)") may be given new content.
         let dupFault :=
-          if s.has path then
+          if s.subs.any (fun x => x.1 == path && x.2 == .inForce) then
             [⟨.duplicateDesignation, billSite, target,
               "La designación «" ++ path ++ "» ya existe en «" ++ secId ++ "»"⟩]
           else
@@ -723,6 +724,41 @@ def lintBill (secs : List Sec) (refs : List (String × Ref)) (patch : List Amend
   }
   let finalState := patch.foldl stepLint init
   finalState.faults ++ checkCrossRefs ⟨secs, refs⟩ finalState ++ checkCites finalState
+
+/-! ### Separating wording checks from the structural lint
+
+`lintBill` reads a replacement text only through `lintTextSlips`. So a text with no wording slip
+can be replaced by `[]` without changing the result (`lintBill_map_stripText`). Replays of long
+real acts use this to check each text in its own small kernel proof and run the full lint on the
+stripped patch, which keeps kernel memory bounded. -/
+
+/-- Drop the texts of a `replaceText` whose new text has no wording slip; other ops are unchanged. -/
+def stripText : AmendmentOp → AmendmentOp
+  | .replaceText s p o t site =>
+    if (lintTextSlips s p t site).isEmpty then .replaceText s p [] [] site else .replaceText s p o t site
+  | op => op
+
+theorem lintTextSlips_nil (s p site : String) : lintTextSlips s p [] site = [] := by
+  simp [lintTextSlips, missingWordPatterns, wrongLevelPatterns, listContains, parensScan]
+
+private theorem stepLint_stripText (st : LintState) (op : AmendmentOp) :
+    stepLint st (stripText op) = stepLint st op := by
+  cases op with
+  | replaceText s p o t site =>
+    simp only [stripText]
+    split
+    · next h =>
+      have ht : lintTextSlips s p t site = [] := List.isEmpty_iff.mp h
+      simp only [stepLint, lintTextSlips_nil, ht]
+    · rfl
+  | _ => rfl
+
+/-- Stripping slip-free replacement texts does not change the lint result. -/
+theorem lintBill_map_stripText (secs : List Sec) (refs : List (String × Ref)) (patch : List AmendmentOp) :
+    lintBill secs refs (patch.map stripText) = lintBill secs refs patch := by
+  have hf : (fun st op => stepLint st (stripText op)) = stepLint := by
+    funext st op; exact stepLint_stripText st op
+  simp only [lintBill, List.foldl_map, hf]
 
 /-- Pretty-print a `FaultKind` tag for human-readable `#eval` reports. -/
 def fmtFaultKind : FaultKind → String

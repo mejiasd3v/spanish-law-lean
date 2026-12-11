@@ -72,4 +72,14 @@ theorem renumber_cited_sec :
       [.wrongReference] := by
   decide +kernel
 
+/-- Adding a designation that exists only as a repealed subdivision is not a duplicate. -/
+theorem refill_repealed_designation :
+    lintBill [⟨"L/a5", .inForce, [("1", .inForce), ("2", .repealed)]⟩] [] [.addSub "L/a5" "2" "Uno"] = [] := by
+  decide +kernel
+
+theorem duplicate_live_designation :
+    (lintBill [⟨"L/a5", .inForce, [("1", .inForce), ("2", .inForce)]⟩] [] [.addSub "L/a5" "2" "Uno"]).map (·.kind) =
+      [.duplicateDesignation] := by
+  decide +kernel
+
 end BillLint.KernelChecks
