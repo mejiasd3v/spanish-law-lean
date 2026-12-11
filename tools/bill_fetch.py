@@ -461,6 +461,15 @@ def main() -> int:
         "bills": bills,
     }
 
+    # Keep the BillLint replay summary written by `tools/bill_review.py`.
+    if args.out.exists():
+        try:
+            previous = json.loads(args.out.read_text(encoding="utf-8"))
+            if isinstance(previous, dict) and "replays" in previous:
+                payload["replays"] = previous["replays"]
+        except json.JSONDecodeError:
+            pass
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
