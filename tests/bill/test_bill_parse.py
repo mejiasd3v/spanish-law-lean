@@ -129,6 +129,86 @@ class SuppressAndRenumberTests(unittest.TestCase):
                          [("renumber_sec", "a786bis", "a787bis")])
 
 
+class ReplayRegressionTests(unittest.TestCase):
+    """Forms that produced false positives when LO 7/2015 (BOE-A-2015-8167) was replayed."""
+
+    def test_dotted_article_number(self):
+        parsed, err = bp.parse_sentence("Se añade un apartado 4 al artículo 216 bis.3, con la siguiente redacción:")
+        self.assertIsNone(err)
+        self.assertEqual(parsed, [{"op": "add_sub", "prov": "a216bis", "path": "3/4",
+                                   "alt_prov": "a216bis3", "alt_strip": "3"}])
+
+    def test_renumber_absorbs_modified_unit(self):
+        self.assertEqual(
+            ops("Se suprime el apartado 2 y se modifica el apartado 3 del artículo 469 que pasa a ser apartado 2 "
+                "y queda redactado como sigue:"),
+            [("delete_sub", "a469", "2"), ("renumber_sub", "a469", "3", "2"), ("replace", "a469", "2")])
+
+    def test_uppercase_letter_kept(self):
+        self.assertEqual(ops("Se modifica la letra A) del apartado 3 del artículo 521, que queda redactada como sigue:"),
+                         [("replace", "a521", "3/A")])
+
+    def test_se_incluye_splits_clauses(self):
+        self.assertEqual(
+            ops("Se modifican los apartados 2 y 3 del artículo 561 y se incluye un nuevo apartado 4, con la siguiente redacción:"),
+            [("replace", "a561", "2"), ("replace", "a561", "3"), ("add_sub", "a561", "4")])
+
+    def test_dotted_apartado(self):
+        self.assertEqual(ops("Se modifica el artículo 10.5, que queda redactado como sigue:"),  # constructed variant
+                         [("replace", "a10", "5")])
+
+
+class ReplayRegressionTests2018(unittest.TestCase):
+    """Forms that produced false positives when RD 1512/2018 (BOE-A-2018-17995) was replayed."""
+
+    def test_renumber_before_add(self):
+        self.assertEqual(
+            ops("Se modifica la letra h) y se añade una nueva letra r) al apartado 2 del artículo 10, pasando a "
+                "denominarse con la letra s) la actual letra r), que quedan redactadas de la siguiente forma:"),
+            [("replace", "a10", "2/h"), ("renumber_sub", "a10", "2/r", "2/s"), ("add_sub", "a10", "2/r"),
+             ("replace", "a10", "2/s")])
+
+    def test_compound_dotted_designation_unhandled(self):
+        _, err = bp.parse_sentence(
+            "Se modifica el primer párrafo del apartado Uno y el tercer párrafo del apartado Dos.1.1.º, del artículo "
+            "26 bis, que quedan redactados de la siguiente forma:")
+        self.assertEqual(err, "compound dotted designation (apartado Dos.1.1.º)")
+
+
+class ReplayRegressionTests2015CP(unittest.TestCase):
+    """Forms that produced false positives when LO 1/2015 (BOE-A-2015-3439) was replayed."""
+
+    def test_numeral_unit_and_no_cross_inheritance(self):
+        self.assertEqual(
+            ops("Se modifica el apartado 1 y se añade un nuevo numeral 6.º en el apartado 2 del artículo 263, "
+                "con la siguiente redacción:"),
+            [("replace", "a263", "1"), ("add_sub", "a263", "2/6º")])
+
+    def test_numerales(self):
+        self.assertEqual(
+            ops("Se modifican los numerales 3.º y 5.º del apartado 1 del artículo 130, que quedan redactados como sigue:"),
+            [("replace", "a130", "1/3º"), ("replace", "a130", "1/5º")])
+
+
+class ReplayRegressionTests2025(unittest.TestCase):
+    """Forms that produced false positives when LO 1/2025 (BOE-A-2025-76) was replayed."""
+
+    def test_renumber_without_unit_word(self):
+        self.assertEqual(
+            ops("Se añade un nuevo apartado 5 al artículo 439, de forma que el actual apartado 5 pasa a ser el 8, "
+                "con la siguiente redacción:"),
+            [("renumber_sub", "a439", "5", "8"), ("add_sub", "a439", "5"), ("replace", "a439", "8")])
+
+
+class MissingSpaceTests(unittest.TestCase):
+    def test_unit_glued_to_number(self):
+        # LO 1/2025, art. 20.Quince, prints "del apartado1".
+        self.assertEqual(
+            ops("Se añaden dos nuevas letras i) y j) a la circunstancia 2.ª del apartado1 del artículo 795, "
+                "que quedan redactadas como sigue:"),
+            [("add_sub", "a795", "1/2ª/i"), ("add_sub", "a795", "1/2ª/j")])
+
+
 class UnhandledTests(unittest.TestCase):
     def test_heading_only(self):
         _, err = bp.parse_sentence("Se modifica la rúbrica del Libro I, que pasa a denominarse:")

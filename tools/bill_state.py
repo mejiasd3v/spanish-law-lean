@@ -57,7 +57,7 @@ def filter_texto(src: Path, dst: Path, cutoff: str) -> None:
                 if v not in keep:
                     b.remove(v)
             cad = b.get("fecha_caducidad", "")
-            if cad and cad > cutoff:
+            if cad and cad >= cutoff:  # still in force the day before the cut-off
                 del b.attrib["fecha_caducidad"]
     tree.write(dst, encoding="utf-8", xml_declaration=True)
 

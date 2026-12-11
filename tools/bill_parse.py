@@ -186,7 +186,7 @@ def sub_tags(unit: str, raw: str) -> list[str] | None:
             m = re.fullmatch(rf"([a-zñ])(?:\s*({LATIN}))?\)?", p, re.IGNORECASE)
             if not m:
                 return None
-            out.append(m.group(1).lower() + normalize_latin_suffix(m.group(2) or ""))
+            out.append(m.group(1) + normalize_latin_suffix(m.group(2) or ""))
         elif unit.startswith(("apartado", "número", "numero")):
             m = re.fullmatch(r"(\d+)\.?\s*([ºª°])", p)
             if m:
@@ -194,7 +194,7 @@ def sub_tags(unit: str, raw: str) -> list[str] | None:
                 continue
             m = re.fullmatch(rf"([a-zñ])(?:\s*({LATIN}))?\)", p, re.IGNORECASE)
             if m:
-                out.append(m.group(1).lower() + normalize_latin_suffix(m.group(2) or ""))
+                out.append(m.group(1) + normalize_latin_suffix(m.group(2) or ""))
                 continue
             m = re.fullmatch(rf"(\d+)(?:\s*({LATIN}))?", p, re.IGNORECASE)
             if m:
@@ -205,7 +205,7 @@ def sub_tags(unit: str, raw: str) -> list[str] | None:
             if n is None:
                 return None
             out.append(f"{n}{normalize_latin_suffix(m.group(2) or '')}")
-        elif unit.startswith(("ordinal", "regla", "circunstancia", "párrafo", "parrafo")):
+        elif unit.startswith(("ordinal", "numeral", "regla", "circunstancia", "párrafo", "parrafo")):
             m = re.fullmatch(r"(\d+)\.?\s*([ºª°])", p)
             if m:
                 out.append(f"{m.group(1)}{'º' if m.group(2) in 'º°' else 'ª'}")
@@ -224,7 +224,7 @@ def sub_tags(unit: str, raw: str) -> list[str] | None:
 # One subdivision unit mention: "la letra m)", "los apartados 2 y 3", "un nuevo apartado 3",
 # "el párrafo segundo", "el ordinal 2.º", "el número 3", "su apartado 2".
 UNIT_RE = re.compile(
-    rf"\b(?P<unit>apartados?|letras?|párrafos?|parrafos?|números?|numeros?|ordinal(?:es)?|reglas?|circunstancias?)\s+"
+    rf"\b(?P<unit>apartados?|letras?|párrafos?|parrafos?|números?|numeros?|numeral(?:es)?|ordinal(?:es)?|reglas?|circunstancias?)(?:\s+|(?=\d))"
     rf"(?P<val>(?:(?:\d+(?:\.?\s*[ºª°])?|[a-zñ]\)|[a-zñ]\s+{LATIN}\)|{ORDWORD}|{NUMWORD})(?:\s+{LATIN})?"
     rf"(?:\s*(?:,|\by\b|\be\b)\s*(?:\d+(?:\.?\s*[ºª°])?|[a-zñ]\)|[a-zñ]\s+{LATIN}\)|{ORDWORD}|{NUMWORD})(?:\s+{LATIN})?)*))",
     re.IGNORECASE,
@@ -243,15 +243,18 @@ INTEGRADA_RE = re.compile(
 )
 STRUCT_RE = re.compile(r"\b(?:la\s+|las\s+|el\s+|los\s+)?(?:secci[óo]n|secciones|cap[íi]tulos?|t[íi]tulos?|libros?)\b", re.IGNORECASE)
 CLAUSE_SPLIT_RE = re.compile(
-    rf"(?:,\s*|;\s*|\s+)(?:y\s+)?(?=(?:se\s+(?:modific|añad|introduc|incorpor|suprim|derog|da\s+nueva|adicion|renumer|sustituy)|quedan?\s+sin\s+contenido))",
+    rf"(?:,\s*|;\s*|\s+)(?:y\s+)?(?=(?:se\s+(?:modific|añad|introduc|incorpor|suprim|derog|da\s+nueva|adicion|renumer|sustituy|incluy|crea|insert)|quedan?\s+sin\s+contenido))",
     re.IGNORECASE,
 )
 _SEC_TAIL = rf"(?:\s+del\s+art[íi]culo\s+{ARTNUM})?"
 RENUM_RES = [
     re.compile(r"volvi[ée]ndose\s+a\s+(?:enumerar|numerar)\s+la\s+actual\s+(?P<unit>letra|apartado)\s+(?P<old>[^\s,]+?)\)?\s+como\s+(?:letra|apartado)\s+(?P<new>[^\s,.:]+?)\)?(?=[,\s.:]|$)", re.IGNORECASE),
     re.compile(r"pasando\s+(?:el|la)\s+actual\s+(?P<unit>letra|apartado)\s+(?P<old>[^\s,]+?)\)?\s+a\s+(?:numerarse|ser)\s+(?:como\s+)?(?:(?:la\s+)?letra\s+|(?:el\s+)?apartado\s+)?(?P<new>[^\s,.:]+?)\)?(?=[,\s.:]|$)", re.IGNORECASE),
-    re.compile(rf"(?:el|la)\s+(?:actual\s+)?(?P<unit>letra|apartado)\s+(?P<old>[^\s,]+?)\)?{_SEC_TAIL}\s*,?\s+(?:que\s+)?pasa\s+a\s+(?:ser|numerarse\s+como)\s+(?:su\s+|el\s+|la\s+)?(?:letra|apartado)\s+(?P<new>[^\s,.:]+?)\)?(?=[,\s.:]|$)", re.IGNORECASE),
+    re.compile(rf"(?:el|la)\s+(?:actual\s+)?(?P<unit>letra|apartado)\s+(?P<old>[^\s,]+?)\)?{_SEC_TAIL}\s*,?\s+(?:que\s+)?pasa\s+a\s+(?:ser|numerarse\s+como)\s+(?:su\s+|el\s+|la\s+)?(?:(?:letra|apartado)\s+)?(?P<new>[^\s,.:]+?)\)?(?=[,\s.:]|$)", re.IGNORECASE),
 ]
+RENUM_RES.append(re.compile(
+    r"pasando\s+a\s+denominarse\s+con\s+la\s+(?P<unit>letra|apartado)\s+(?P<new>[^\s,]+?)\)?\s+la\s+actual\s+(?:letra|apartado)\s+(?P<old>[^\s,.:]+?)\)?(?=[,\s.:]|$)",
+    re.IGNORECASE))
 NUMERA_RE = re.compile(rf"se\s+numera\s+(?:el\s+)?(?:actual\s+)?(?:contenido|texto)\s+del\s+art[íi]culo\s+(?P<art>{ARTNUM})\s+como\s+apartado\s+(?P<new>\d+)", re.IGNORECASE)
 RUBRICA_RE = re.compile(r"\br[úu]brica\b|\bse\s+modifica\s+la\s+numeraci[óo]n\s+de\s+la\s+r[úu]brica", re.IGNORECASE)
 NEW_ARTS_RE = re.compile(
@@ -279,6 +282,11 @@ def parse_anchor(clause: str) -> tuple[str, list[str], int] | None:
     for m in ART_ANCHOR_RE.finditer(clause):
         keys = expand_art_list(m.group("list"))
         if keys:
+            # "artículo 216 bis.3" / "artículo 10.5": a dotted subdivision after the number,
+            # recorded as "a216bis@3" and resolved against the corpus by the caller.
+            dot = re.match(r"\.(\d+)\b", clause[m.end():])
+            if dot and len(keys) == 1:
+                keys = [f"{keys[0]}@{dot.group(1)}"]
             best = ("art", keys, m.start())
             break
     for m in DISP_ANCHOR_RE.finditer(clause):
@@ -349,6 +357,8 @@ def parse_clause(clause: str) -> dict:
             return {"error": "heading (rúbrica) of a structural unit only"}
         return {"error": "structural unit (sección/capítulo/título/libro) without article list"}
     head = clause[: anchor[2]] if anchor else clause
+    if re.search(r"\b(?:apartado|número)\s+[A-Za-z0-9]+\.\d", head, re.IGNORECASE):
+        return {"error": "compound dotted designation (apartado Dos.1.1.º)"}
     units = parse_units(head)
     if units is None:
         return {"error": "unrecognised subdivision designation"}
@@ -358,8 +368,10 @@ def parse_clause(clause: str) -> dict:
     if paths is None:
         return {"error": "ambiguous subdivision container"}
     new_art = kind == "add" and not units and anchor is not None
+    kinds = [re.sub(r"(?:es|s)$", "", u) for u, _ in units]
     return {"kind": kind, "anchor": anchor, "paths": paths[0], "text_only": paths[1],
             "new_art": new_art, "has_units": bool(units),
+            "inner_unit": kinds[0] if kinds else None, "container_units": kinds[1:],
             "su": bool(re.search(r"\bsu\s+(?:apartado|letra|párrafo)", clause, re.I))}
 
 
@@ -419,6 +431,11 @@ def parse_sentence(sentence: str) -> tuple[list[dict], str | None]:
 
     clauses = [(i, parse_clause(c)) for i, c in split_clauses(work)]
     clauses = [(i, c) for i, c in clauses if c.get("error") != "no amendment verb"]
+    if renums:
+        # A renumbering phrase can absorb the units of its clause ("se modifica el apartado 3 ...
+        # que pasa a ser apartado 2"); the remaining "se modifica el" names nothing by itself.
+        clauses = [(i, c) for i, c in clauses
+                   if "error" in c or c.get("structural") or c.get("has_units") or c["anchor"] is not None]
     errs = [c["error"] for _, c in clauses if "error" in c]
     if errs:
         return [], errs[0]
@@ -435,7 +452,8 @@ def parse_sentence(sentence: str) -> tuple[list[dict], str | None]:
             other = clauses[j][1]
             if other.get("anchor") is not None:
                 c["anchor"] = other["anchor"]
-                if c.get("has_units") and other.get("has_units") and other["paths"] and "/" in other["paths"][0]:
+                if (c.get("has_units") and other.get("has_units") and other["paths"] and "/" in other["paths"][0]
+                        and c.get("inner_unit") not in other.get("container_units", [])):
                     prefix = other["paths"][0].rsplit("/", 1)[0]
                     if all("/" not in p for p in c["paths"]):
                         c["paths"] = [f"{prefix}/{p}" if p else prefix for p in c["paths"]]
@@ -453,7 +471,16 @@ def parse_sentence(sentence: str) -> tuple[list[dict], str | None]:
             continue
         _, keys, _ = c["anchor"]
         for key in keys:
+            alt = None
+            dot = None
+            if "@" in key:
+                key, dot = key.split("@", 1)
+                if not key[-1].isdigit():
+                    alt = f"{key}{dot}"  # LOPJ-style article "216 bis.3"
+            first = len(ops)
             for path in c["paths"]:
+                if dot is not None:
+                    path = f"{dot}/{path}" if path else dot
                 if c["kind"] == "modify":
                     ops.append({"op": "replace", "prov": key, "path": path, "text_only": c["text_only"]})
                 elif c["kind"] == "add":
@@ -472,11 +499,14 @@ def parse_sentence(sentence: str) -> tuple[list[dict], str | None]:
                         ops.append({"op": "delete_sub", "prov": key, "path": path})
                 else:
                     return [], "renumbering clause (unrecognised form)"
+            if alt:
+                for o in ops[first:]:
+                    o["alt_prov"], o["alt_strip"] = alt, dot
         events.append((i, ops))
 
     anchor_key = None
     if sentence_anchor and sentence_anchor[0] in ("art", "disp") and len(sentence_anchor[1]) == 1:
-        anchor_key = sentence_anchor[1][0]
+        anchor_key = sentence_anchor[1][0].split("@", 1)[0]
     if numera:
         k = art_key(numera.group("art"))
         if not k:
@@ -497,7 +527,16 @@ def parse_sentence(sentence: str) -> tuple[list[dict], str | None]:
             ops.append({"op": "replace", "prov": anchor_key, "path": new_p, "text_only": False})
         events.append((pos, ops))
     events.sort(key=lambda e: e[0])
-    return [op for _, ops in events for op in ops], None
+    out = [op for _, ops in events for op in ops]
+    # A renumbering frees its old designation before a new unit takes it ("se añade una nueva
+    # letra r) ..., pasando a denominarse con la letra s) la actual letra r)").
+    for k, op in enumerate(list(out)):
+        if op["op"] != "renumber_sub":
+            continue
+        j = next((j for j in range(k) if out[j]["op"] == "add_sub" and out[j]["path"] == op["old"]), None)
+        if j is not None:
+            out.insert(j, out.pop(k))
+    return out, None
 
 
 
