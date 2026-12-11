@@ -23,19 +23,67 @@ ROOT = Path(__file__).resolve().parent.parent
 REPLAY_DIR = ROOT / "build" / "bill_replay"
 TARGETS = [ROOT / "build" / "congreso_bills.json", ROOT / "web" / "data" / "bills.json"]
 
-# (act, bill site, target) -> (verdict, reason). Verdict: "true" | "false".
-REVIEW: dict[tuple[str, str, str], tuple[str, str]] = {
-    ("BOE-A-2015-8167", "DF 3.Dos", "BOE-A-1998-16718/a99"): (
-        "true", "LJCA art. 10.5 and art. 110 still cite art. 99, which DF 3.Dos suppresses; "
-                "the consolidated corpus still carries both citations (EsLaw.Faults)."),
-    ("BOE-A-2015-8167", "DF 3.Dos", "BOE-A-1998-16718/a101"): (
-        "true", "LJCA art. 10.6 still cites art. 101, which DF 3.Dos suppresses; the citation is still in force."),
-    ("BOE-A-2015-8167", "DF 3.Dos", "BOE-A-1998-16718/a96#6"): (
-        "true", "LJCA art. 15.1 still cites art. 96.6, which DF 3.Dos suppresses; the citation is still in force."),
-    ("BOE-A-2015-8167", "DF 3.Uno", "BOE-A-1998-16718/a139#1"): (
-        "false", "Art. 139.1 exists in substance. The official text of DF 3.Cinco prints «1 En primera» "
-                 "without the period after the designator, so the subdivision parser finds no apartado 1. "
-                 "Wrong fault kind; the underlying slip is typographical."),
+# (act, bill site, target) -> (verdict, class, reason). Verdict: "true" | "false".
+# Class: "reference" (a citation that no longer resolves), "instruction" (the instruction's wording
+# does not match the state it amends), "style" (Directrices de técnica normativa level word).
+REVIEW: dict[tuple[str, str, str], tuple[str, str, str]] = {
+    # LO 7/2015 (BOE-A-2015-8167), DF 3: LJCA.
+    ("BOE-A-2015-8167", "DF 3.Dos", "a99/LJCA"): (
+        "true", "reference", "LJCA art. 10.5 and art. 110.1.b) cite art. 99, which DF 3.Dos suppresses; both citations "
+        "are still in force (EsLaw.Faults)."),
+    ("BOE-A-2015-8167", "DF 3.Dos", "a101/LJCA"): (
+        "true", "reference", "LJCA art. 10.6 cites art. 101, which DF 3.Dos suppresses; still in force."),
+    ("BOE-A-2015-8167", "DF 3.Dos", "a96/LJCA#6"): (
+        "true", "reference", "LJCA art. 15.1 cites art. 96.6, which DF 3.Dos suppresses; still in force."),
+    ("BOE-A-2015-8167", "DF 3.Uno", "a139/LJCA#1"): (
+        "false", "reference", "Art. 139.1 exists in substance. The official text of DF 3.Cinco prints «1 En primera» "
+        "without the period after the designator, so the subdivision parser finds no apartado 1."),
+    # RD 1512/2018 (BOE-A-2018-17995).
+    ("BOE-A-2018-17995", "Art. tercero.Cuatro", "a36/RGAT"): (
+        "true", "reference", "Art. tercero.Cuatro suppresses RGAT art. 36 while RGAT art. 104 and DT 3 cite «artículo 36 "
+        "de este Reglamento» and RIVA arts. 63 and 64 cite «los artículos 33 a 36» of the RGAT; all four citations are "
+        "still in force."),
+    ("BOE-A-2018-17995", "Art. primero.Cinco", "a43/RIVA#2/b"): (
+        "true", "style", "New RIVA art. 43.2.b) says «el párrafo a) anterior» for letter a) of the same apartado "
+        "(Directriz 31: «letra a)»)."),
+    # LO 1/2015 (BOE-A-2015-3439): Código Penal.
+    ("BOE-A-2015-3439", "Art. único.Cuarenta y siete", "a88/CP"): (
+        "true", "reference", "Art. único.47 suppresses CP art. 88 while CP art. 94 cites it; still in force."),
+    ("BOE-A-2015-3439", "Art. único.Ciento cincuenta y nueve", "a286quinquies/CP"): (
+        "true", "reference", "New CP art. 288 as published cites «286 bis al 286 quinquies»; no art. 286 quinquies "
+        "exists. The BOE consolidated text of the same version reads «286 quater»."),
+    ("BOE-A-2015-3439", "Art. único.Ciento cincuenta y seis", "a286bis/CP"): (
+        "true", "instruction", "«Se introduce un nuevo artículo 286 bis» while art. 286 bis was in force; the BOE "
+        "records the change as «Se modifica»."),
+    ("BOE-A-2015-3439", "Art. único.Ciento ochenta y tres", "a345/CP"): (
+        "true", "instruction", "«Se añade un artículo 345» while art. 345 was in force; the BOE records «Se modifica»."),
+    ("BOE-A-2015-3439", "Art. único.Ciento setenta y cinco", "a326bis/CP"): (
+        "true", "instruction", "«Se modifica el artículo 326 bis» while no art. 326 bis existed; the BOE records "
+        "«Se añade»."),
+    ("BOE-A-2015-3439", "Art. único.Doscientos cincuenta y cuatro", "a570ter/CP#1"): (
+        "true", "style", "New CP art. 570 ter.1.c) says «no incluidos en el apartado a)» for letter a) "
+        "(Directriz 31: «letra a)»)."),
+    # LO 1/2025 (BOE-A-2025-76).
+    ("BOE-A-2025-76", "Art. 1.Treinta y siete", "a98/LOPJ"): (
+        "true", "reference", "Art. 1.37 suppresses LOPJ art. 98 while LEC art. 46 and CP DT 5 cite it; both "
+        "citations are still in force."),
+    ("BOE-A-2025-76", "Art. 1.Veintiséis", "a87ter/LOPJ"): (
+        "true", "reference", "LOPJ art. 87 ter is suppressed while LEC art. 49 bis cites «artículo 87 ter de la Ley "
+        "Orgánica del Poder Judicial» in an apartado the act leaves unchanged (it rewrites 49 bis.1 only)."),
+    ("BOE-A-2025-76", "Art. 1.Veintitrés", "a86/LOPJ"): (
+        "true", "instruction", "«Se introduce un nuevo artículo 86» while LOPJ art. 86 was in force; the BOE records "
+        "«Se modifica»."),
+    ("BOE-A-2025-76", "Art. 22.Tres", "a23/LEC#4"): (
+        "true", "instruction", "«Se modifican los apartados 4 y 5 del artículo 23» while LEC art. 23 had apartados 1 "
+        "to 3 only."),
+    ("BOE-A-2025-76", "Art. 22.Tres", "a23/LEC#5"): (
+        "true", "instruction", "Same instruction as apartado 4: apartado 5 did not exist."),
+    ("BOE-A-2025-76", "Art. 1.Veintitrés", "a778ter/LOPJ"): (
+        "false", "reference", "New LOPJ art. 86 cites «los artículos 778 bis y 778 ter» of the LEC without naming it; "
+        "the shared citation resolver attributes a bare citation to the citing law."),
+    ("BOE-A-2025-76", "Art. 20.Trece", "a786bis/LECrim"): (
+        "true", "reference", "Art. 20.13 renumbers LECrim art. 786 bis as 787 bis while art. 746 still cites "
+        "«artículo 786 bis»; still in force."),
 }
 
 
@@ -46,8 +94,8 @@ def main() -> int:
         faults = []
         for f in m["faults"]:
             key = (m["act"], f["site"], f["target"])
-            verdict, reason = REVIEW.get(key, ("unreviewed", ""))
-            faults.append({**f, "verdict": verdict, "reason": reason})
+            verdict, cls, reason = REVIEW.get(key, ("unreviewed", "", ""))
+            faults.append({**f, "verdict": verdict, "class": cls, "reason": reason})
         found_ins = len(m["instructions"])
         parsed_ins = sum(1 for e in m["instructions"] if not e["unhandled"])
         acts.append({
@@ -55,6 +103,7 @@ def main() -> int:
             "title": m["title"],
             "url": f"https://www.boe.es/diario_boe/txt.php?id={m['act']}",
             "lean_module": m.get("lean_module"),
+            "lean_modules": m.get("lean_modules", []),
             "laws": m["laws"],
             "instructions_found": found_ins,
             "instructions_parsed": parsed_ins,
@@ -76,7 +125,7 @@ def main() -> int:
               f"{a['references_checked']:5} {a['citations_checked']:5} {len(a['faults']):6} "
               f"{a['true_positives']:3} {a['false_positives']:3} {a['unreviewed']:3}")
         for f in a["faults"]:
-            print(f"    {f['verdict']:10} [{f['kind']}] {f['site']} {f['target']}")
+            print(f"    {f['verdict']:10} {f['class']:11} [{f['kind']}] {f['site']} {f['target']}")
 
     summary = {
         "method": "Retrospective replay: each act is linted against the corpus state in force before it, "
