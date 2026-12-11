@@ -6,7 +6,7 @@ Live at **[leyprobada.mejiasdev.com](https://leyprobada.mejiasdev.com)**.
 
 Spanish legislation as Lean 4 data, with machine-checked proofs about its structure, cross-references, rules, and one tax. The corpus is generated from the consolidated texts of the official **BOE Open Data** API (`boe.es/datosabiertos`). The project is modelled on [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law).
 
-Every theorem is checked by Lean 4's kernel (`v4.36.0`). `tools/audit.sh` checks all project declarations (15,880 today): none uses `sorry` or `native_decide`, and the only axioms any of them depend on are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
+Every theorem is checked by Lean 4's kernel (`v4.36.0`). `tools/audit.sh` checks all project declarations (25,539 today): none uses `sorry` or `native_decide`, and the only axioms any of them depend on are Lean's standard `propext`, `Classical.choice`, and `Quot.sound`.
 
 > **Not an official source, not legal advice.** Basado en datos de la Agencia Estatal Boletín Oficial del Estado ([boe.es](https://www.boe.es)). The texts used are consolidated texts "de carácter meramente informativo"; only the BOE gazette edition is official. The corpus is a snapshot: each law's consolidated text was last updated by the BOE between 2025-12-18 and 2026-12-04 (per-law dates in [`data/boe-snapshot.manifest.json`](data/boe-snapshot.manifest.json)). A proof here establishes a property of this project's formal model of a text. It does not establish how a court or the tax administration applies that text. See [NOTICE](NOTICE).
 
@@ -25,7 +25,7 @@ Where this is going: [ROADMAP.md](ROADMAP.md). How to contribute: [CONTRIBUTING.
 | **`TaxCalc`** (`TaxCalc/`, `lake exe taxcalc`) | Executable IRPF calculator (Ley 35/2006, tax year 2026) in exact euro-cent arithmetic, with proved properties. | 36 statutory figures checked against the BOE text |
 | **`TaxMandate`** (`TaxMandate/`) | A statutory model of when Spanish law requires an IRPF or IVA payment, with boundary cases. | 110 in-force places across 7 laws |
 | **`TitleX`** (`TitleX/`) | A model of constitutional reform (Arts. 166 to 169 CE) under two readings. | 4 enacted reforms checked |
-| **`BillLint`** (`BillLint/`) | A linter for amendment instructions, run as kernel proofs over the corpus. | demo bill: 7 defects, then 0 |
+| **`BillLint`** (`BillLint/`) | A linter for amendment instructions, run as kernel proofs over the corpus. | 5 enacted amending acts replayed: 24 faults, 22 true by manual review |
 | **Web app** (`web/`) | The site: fault explorer, IRPF calculator, and pages for each library. Go backend, React frontend, no database. | |
 
 ### What a proof here does and does not show
@@ -111,7 +111,21 @@ The Go calculator on the site (`web/irpf`) is a separate implementation. A test 
 
 **`TitleX`.** `art167_cannot_directly_touch_protected` proves that no single Art. 167 reform can amend a part protected by Art. 168. `literal_reading_two_step_loophole` proves that, under a literal reading, two Art. 167 reforms can: the first removes the protection, the second amends the part. `entrenched_reading_blocks_loophole` proves that a reading which treats Art. 168 as self-protecting blocks this, and `literal_and_entrenched_readings_diverge` proves the two readings differ. Which reading is correct is a doctrinal question the model does not settle. `historical_reforms_valid` checks the reforms of 1992, 2011, 2024, and 2026 as valid Art. 167 reforms.
 
-**`BillLint`.** Models amendment instructions as patches over the corpus and reports defects such as a deleted provision that is still cited, a duplicate designation, or a numbering gap. `DemoOriginal` (a synthetic bill with 7 planted defects) and `DemoRevised` (0 defects) are proved by `decide +kernel`.
+**`BillLint`.** Checks amendment instructions in Lean's kernel. It models an amending act as a patch over the provisions and live cross-references it touches, and reports: targets that are missing or not in force, duplicate and skipped designations, references the act breaks (by suppression, deletion, or renumbering without a concordance), new citations to places that do not exist or are not in force after the whole act, and a few wording slips.
+
+`tools/bill_parse.py` turns Spanish instructions ("Se modifica el apartado 2 del artículo 5…") into operations and counts the forms it does not handle instead of guessing. `tools/bill_replay.py` replays five enacted acts against the corpus as it stood before each one, rebuilt from the BOE's version history. The `BillLint.Replay` modules prove the exact fault list for each with `decide +kernel`.
+
+| Act | Instructions found | Parsed | Faults | True | False |
+|---|---:|---:|---:|---:|---:|
+| LO 1/2015 (Código Penal) | 265 | 243 | 6 | 6 | 0 |
+| LO 7/2015 (LOPJ, LJCA, LEC) | 136 | 135 | 5 | 4 | 1 |
+| RD 1512/2018 (RIVA, RGAT) | 21 | 20 | 5 | 5 | 0 |
+| Ley 2/2023 (control) | 4 | 4 | 0 | | |
+| LO 1/2025 (LOPJ, LEC, LECrim, LJCA, Código Civil) | 228 | 216 | 8 | 7 | 1 |
+
+Each fault was read against the pre-act text and the act; the verdicts and reasons are in `tools/bill_review.py`. Nine of the 22 true faults are broken references that are still in force today and would have been caught before enactment, for example LJCA Art. 10 citing Arts. 99 and 101 (LO 7/2015) and LECrim Art. 746 citing Art. 786 bis (LO 1/2025).
+
+Limits: the proofs establish what the linter computes on the parsed patch. They do not establish that the parser read the act correctly, that the reconstructed pre-act state is complete, or that a fault matters legally. For the largest acts the result is proved separately for independent groups of provisions; the claim that the groups together equal the whole-act result is argued in the module text, not proved. No pending bill has been linted. `DemoOriginal` and `DemoRevised` remain as a synthetic example (7 planted defects, then 0).
 
 ---
 
@@ -137,6 +151,7 @@ python3 -I tools/audit_grounding.py
 python3 -m unittest discover -s tests
 python3 -m unittest discover -s tests/rules
 python3 -m unittest discover -s tests/taxcalc
+python3 -m unittest discover -s tests/bill
 
 # 5. Build and test the web app
 cd web

@@ -411,7 +411,7 @@ export default function FaultsIndex({ faults, summary, corpus, filters }: Faults
                                             href={boeDocUrl(fault.introduced_by)}
                                             className="font-mono text-[#4B5563] hover:text-[#1B3B6F] hover:underline"
                                         >
-                                            Origen: {fault.introduced_by}
+                                            Última redacción: {fault.introduced_by}
                                         </ExternalLink>
                                     )}
                                 </div>

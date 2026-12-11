@@ -261,7 +261,7 @@ export default function FaultShow({ fault, law, relatedFaults }: FaultShowProps)
                                     href={boeDocUrl(fault.introduced_by)}
                                     className="pressable inline-flex min-h-10 items-center justify-center rounded-lg border border-[#CDD2DA] bg-[#F7F7F5] px-4 py-2 font-mono text-xs font-medium text-[#111827] hover:border-[#1B3B6F] hover:text-[#1B3B6F]"
                                 >
-                                    Origen: {fault.introduced_by}
+                                    Última redacción: {fault.introduced_by}
                                 </ExternalLink>
                             )}
 

@@ -16,7 +16,7 @@ jobs:
   lean:
     name: Pipeline, proofs, trust base
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +48,7 @@ jobs:
           python3 -m unittest discover -s tests
           python3 -m unittest discover -s tests/rules
           python3 -m unittest discover -s tests/taxcalc
+          python3 -m unittest discover -s tests/bill
 
       - name: Check all proofs
         run: lake build

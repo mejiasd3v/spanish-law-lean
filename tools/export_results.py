@@ -281,7 +281,11 @@ def main() -> int:
         "",
         "## Highlighted Kernel-Proved Reference Faults",
         "",
-        "| Law | Provision | Kind | Finding | Introduced by |",
+        "The last column is the act that last amended the citing provision. It is not always the act",
+        "that broke the reference: `BillLint.Replay` shows, for example, that LO 7/2015 broke LJCA",
+        "Art. 10's citations of Arts. 99 and 101.",
+        "",
+        "| Law | Provision | Kind | Finding | Text last amended by |",
         "|---|---|---|---|---|",
     ])
     for f in faults:

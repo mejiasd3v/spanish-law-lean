@@ -1367,10 +1367,10 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
       const introBoe = String(f.introduced_by);
       if (/^BOE-/i.test(introBoe)) {{
         introHtml =
-          '<span class="meta-item">Introduced by: <a href="' + boeActUrl(introBoe) +
+          '<span class="meta-item">Text last amended by: <a href="' + boeActUrl(introBoe) +
           '" target="_blank" rel="noopener noreferrer">' + highlight(introBoe, query) + EXT_SVG + "</a></span>";
       }} else {{
-        introHtml = '<span class="meta-item">Introduced by: <code>' + highlight(introBoe, query) + "</code></span>";
+        introHtml = '<span class="meta-item">Text last amended by: <code>' + highlight(introBoe, query) + "</code></span>";
       }}
     }}
 
