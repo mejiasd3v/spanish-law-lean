@@ -9,11 +9,12 @@ All theorems in this file are proved in pure Lean 4 core (no Mathlib) and verifi
 1. `applyScale_monotone` — Progressive bracket schedules have no bracket-jump inversions.
 2. `applyScale_le_base` — No progressive schedule with rates ≤ 100% can ever exceed its base.
 3. `cuotaGeneral_zero_below_minimo` — Tax quota is identically `0` whenever `base ≤ minimo`.
-4. `boe_scales_valid` & `boe_tables_exact_milestones` — Kernel-checked validity of all four
-   live 2026 BOE scales (Arts. 63, 65/74, 66, 76) and exact cent-for-cent agreement with the
-   cumulative quota tables published in the BOE.
-5. `totalTax_le_taxableBases` — For *every* `Taxpayer`, total IRPF quota never exceeds
-   `baseGeneral + baseSavings` (constitutional non-confiscatoriness, Art. 31.1 CE).
+4. `boe_scales_valid` & `boe_tables_exact_milestones` — Kernel-checked validity of the four
+   scales used (Arts. 63, 65, 66, 76) and cent-for-cent agreement with the cumulative quota
+   column of the BOE tables (`tools/taxcalc_ground.py` checks those columns in the BOE text).
+5. `totalTax_le_taxableBases` — For *every* `Taxpayer`, total cuota íntegra never exceeds
+   `baseGeneral + baseSavings` (effective rate on the bases ≤ 100%). Theorem 10 gives the
+   tighter statutory bound.
 6. `minimo_monotone_in_children`, `generalTax_antitone_in_children`,
    `totalTax_antitone_in_children` — Adding a qualifying dependent child never decreases
    `minimoPersonalFamiliar` and never increases general or total IRPF tax.
@@ -24,10 +25,15 @@ All theorems in this file are proved in pure Lean 4 core (no Mathlib) and verifi
    €300,000+ incomes!).
 8. `smi_worker_zero_tax` — Verifies the RDL 4/2024 statutory design equation for the €15,876
    SMI reference worker (`baseGeneral = €5,550 = minimoPersonalFamiliar`, `totalTax = €0`).
-9. `applyScaleFrom_lower_bound` & `universal_positive_irpf_above_minimo` — Universal
-   strict-positivity complement to Theorem 3: for *every* `Taxpayer` (any Autonomous Community
-   regional scale, any age/family profile), whenever `baseGeneral ≥ minimoPersonalFamiliar + 1 €`,
-   State general IRPF (Art. 63) and total IRPF are strictly positive.
+9. `applyScaleFrom_lower_bound` & `universal_positive_irpf_above_minimo` (alias
+   `universal_positive_cuota_integra_above_minimo`) — Universal strict-positivity complement
+   to Theorem 3: for *every* `Taxpayer`, whenever `baseGeneral ≥ minimoPersonalFamiliar + 1 €`,
+   the State general cuota (Art. 63) and the total cuota íntegra are strictly positive. This is
+   about the cuota íntegra: the 2026 DA 61.ª deduction can bring the final cuota to 0 above the
+   minimum (`TaxCalc.da61_zero_tax_above_minimo`).
+10. `totalTax_le_rate_bound` & `totalTax_le_47_30_reference` — the cuota íntegra is at most
+   (24,50 % + top regional rate) of the general base plus 30 % of the savings base; 47 % / 30 %
+   with the default Art. 65 scale.
 -/
 
 namespace TaxCalc
@@ -221,7 +227,8 @@ theorem boe_tables_exact_milestones :
 
 /-- **Theorem 5 (`totalTax_le_taxableBases`)**: For *every* `Taxpayer`, the total IRPF
     *cuota íntegra* never exceeds the sum of the general and savings taxable bases
-    (`effective rate ≤ 100%`). -/
+    (`effective rate ≤ 100%`). This is a sanity bound, not a test of Art. 31.1 CE, which sets
+    no numeric threshold; see `totalTax_le_rate_bound` for the tight bound. -/
 theorem totalTax_le_taxableBases (tp : Taxpayer) :
     (computeIrpf tp).totalTax ≤ (computeIrpf tp).baseGeneral + (computeIrpf tp).baseSavings := by
   have ⟨⟨hEGv, _, hEG50⟩, _, ⟨hEAv, _, hEA50⟩, ⟨hAAv, _, hAA50⟩⟩ := boe_scales_valid
@@ -524,7 +531,9 @@ theorem escalaEstatalGeneral_strict_pos_above (m b : Cents) (h : m + euros 1 ≤
 /-- **Theorem 9 (`universal_positive_irpf_above_minimo`)**:
     For **EVERY** `Taxpayer` — regardless of Autonomous Community regional scale, age, family
     status, or disability — whenever `baseGeneral ≥ minimoPersonalFamiliar + 1,00 €`, the
-    State general IRPF quota (Art. 63 LIRPF) and therefore total IRPF quota are strictly positive. -/
+    State general IRPF quota (Art. 63 LIRPF) and therefore the total **cuota íntegra** are
+    strictly positive. It says nothing about the cuota after deductions; see
+    `universal_positive_cuota_integra_above_minimo` (same statement, accurate name). -/
 theorem universal_positive_irpf_above_minimo (tp : Taxpayer)
     (hAbove : (computeIrpf tp).minimoPersonalFamiliar + euros 1 ≤ (computeIrpf tp).baseGeneral) :
     0 < (computeIrpf tp).stateGeneralTax ∧ 0 < (computeIrpf tp).totalTax := by
@@ -540,5 +549,119 @@ theorem universal_positive_irpf_above_minimo (tp : Taxpayer)
   · exact hPos
   · exact Nat.lt_of_lt_of_le hPos
       (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _))
+
+end TaxCalc
+
+/-! ## Theorem 10: Rate Bound (tighter than Theorem 5)
+
+`totalTax_le_taxableBases` only bounds the effective rate by 100 %. The statute gives a much
+tighter bound: the cuota íntegra never exceeds the top marginal rates applied to the whole
+bases. Art. 31.1 CE sets no numeric non-confiscation threshold, so these theorems are rate
+bounds, not a constitutional test. -/
+
+namespace TaxCalc
+
+theorem div_add_div_le (x y c : Nat) : x / c + y / c ≤ (x + y) / c := by
+  by_cases hc : c = 0
+  · subst hc; simp
+  · have hcpos : 0 < c := Nat.pos_of_ne_zero hc
+    apply (Nat.le_div_iff_mul_le hcpos).mpr
+    rw [Nat.add_mul]
+    exact Nat.add_le_add (Nat.div_mul_le_self x c) (Nat.div_mul_le_self y c)
+
+theorem applyScaleFrom_le_rate_sub :
+    ∀ (scale : List Bracket) (lower base : Cents) (r : RateBps),
+      ValidScaleFrom lower scale → AllRatesLe r scale →
+      applyScaleFrom lower scale base ≤ ((base - lower) * r) / 10000
+  | [], _, _, _, _, _ => Nat.zero_le _
+  | b :: rest, lower, base, r, hValid, hRates => by
+    unfold applyScaleFrom
+    by_cases h1 : base ≤ lower
+    · simp [h1]
+    · simp only [h1, ↓reduceIte]
+      obtain ⟨hRate, hRatesRest⟩ := hRates
+      cases hUp : b.upTo with
+      | none =>
+        simp only
+        exact Nat.div_le_div_right (Nat.mul_le_mul_left _ hRate)
+      | some upper =>
+        simp only [ValidScaleFrom, hUp] at hValid
+        obtain ⟨hLt, hRest⟩ := hValid
+        have hNotLe : ¬ (upper ≤ lower) := by
+          dsimp only [Cents] at *; omega
+        simp only [hNotLe, ↓reduceIte]
+        have hHead : applyRate (min base upper - lower) b.rateBps ≤
+            ((min base upper - lower) * r) / 10000 :=
+          Nat.div_le_div_right (Nat.mul_le_mul_left _ hRate)
+        have hTail := applyScaleFrom_le_rate_sub rest upper base r hRest hRatesRest
+        have hSum : (min base upper - lower) + (base - upper) = base - lower := by
+          dsimp only [Cents] at *; omega
+        have hAdd := div_add_div_le ((min base upper - lower) * r) ((base - upper) * r) 10000
+        rw [← Nat.add_mul, hSum] at hAdd
+        exact Nat.le_trans (Nat.add_le_add hHead hTail) hAdd
+
+/-- A valid schedule whose marginal rates are all `≤ r` charges at most `base × r`. -/
+theorem applyScale_le_rate (scale : List Bracket) (b : Cents) (r : RateBps)
+    (hValid : ValidScale scale) (hRates : AllRatesLe r scale) :
+    applyScale scale b ≤ (b * r) / 10000 := by
+  have h := applyScaleFrom_le_rate_sub scale 0 b r hValid hRates
+  simpa [applyScale] using h
+
+/-- Top marginal rates of the statutory scales: 24,50 % (Art. 63), 22,50 % (Art. 65),
+    15,00 % (Arts. 66 and 76). -/
+theorem boe_scales_top_rates :
+    AllRatesLe 2450 escalaEstatalGeneral ∧ AllRatesLe 2250 escalaAutonomicaGeneral ∧
+    AllRatesLe 1500 escalaEstatalAhorro ∧ AllRatesLe 1500 escalaAutonomicaAhorro := by
+  decide +kernel
+
+/-- **Theorem 10 (`totalTax_le_rate_bound`)**: for every taxpayer whose regional scale has
+    marginal rates `≤ rmax`, the cuota íntegra is at most `(24,50 % + rmax)` of the general base
+    plus `30,00 %` of the savings base. -/
+theorem totalTax_le_rate_bound (tp : Taxpayer) (rmax : RateBps)
+    (hReg : AllRatesLe rmax tp.autonomousScale.brackets) :
+    (computeIrpf tp).totalTax ≤
+      ((computeIrpf tp).baseGeneral * (2450 + rmax)) / 10000 +
+        ((computeIrpf tp).baseSavings * 3000) / 10000 := by
+  have ⟨⟨hEGv, _, _⟩, _, ⟨hEAv, _, _⟩, ⟨hAAv, _, _⟩⟩ := boe_scales_valid
+  have ⟨hEG, _, hEA, hAA⟩ := boe_scales_top_rates
+  simp only [computeIrpf, cuotaIntegraGeneral, cuotaIntegraAhorro]
+  generalize rendimientoNetoTrabajoPreArt20 tp - art20WorkReduction tp + tp.otherGeneralIncome = g
+  generalize tp.savingsIncome = s
+  generalize hmG : min g (minimoPersonalFamiliar tp) = mG
+  generalize hmS : min s (minimoPersonalFamiliar tp - g) = mS
+  have h1 : cuotaFromScale escalaEstatalGeneral g mG ≤ (g * 2450) / 10000 :=
+    Nat.le_trans (Nat.sub_le _ _) (applyScale_le_rate _ g 2450 hEGv hEG)
+  have h2 : cuotaFromScale tp.autonomousScale.brackets g mG ≤ (g * rmax) / 10000 :=
+    Nat.le_trans (Nat.sub_le _ _) (applyScale_le_rate _ g rmax tp.autonomousScale.valid hReg)
+  have h3 : cuotaFromScale escalaEstatalAhorro s mS ≤ (s * 1500) / 10000 :=
+    Nat.le_trans (Nat.sub_le _ _) (applyScale_le_rate _ s 1500 hEAv hEA)
+  have h4 : cuotaFromScale escalaAutonomicaAhorro s mS ≤ (s * 1500) / 10000 :=
+    Nat.le_trans (Nat.sub_le _ _) (applyScale_le_rate _ s 1500 hAAv hAA)
+  have hG := div_add_div_le (g * 2450) (g * rmax) 10000
+  rw [← Nat.mul_add] at hG
+  have hS := div_add_div_le (s * 1500) (s * 1500) 10000
+  rw [← Nat.mul_add] at hS
+  exact Nat.add_le_add (Nat.le_trans (Nat.add_le_add h1 h2) hG) (Nat.le_trans (Nat.add_le_add h3 h4) hS)
+
+/-- With the default regional scale (Art. 65) the combined top rates are 47 % on the general
+    base and 30 % on the savings base. -/
+theorem totalTax_le_47_30_reference (tp : Taxpayer)
+    (h : tp.autonomousScale = escalaAutonomicaReferencia) :
+    (computeIrpf tp).totalTax ≤
+      ((computeIrpf tp).baseGeneral * 4700) / 10000 + ((computeIrpf tp).baseSavings * 3000) / 10000 := by
+  have hReg : AllRatesLe 2250 tp.autonomousScale.brackets := by
+    rw [h]; exact boe_scales_top_rates.2.1
+  exact totalTax_le_rate_bound tp 2250 hReg
+
+/-! ## Accurate alias (Theorem 9 speaks about the cuota íntegra) -/
+
+/-- Alias of `universal_positive_irpf_above_minimo` whose name states its scope: the
+    **cuota íntegra** is positive above the minimum. After the 2026 DA 61.ª deduction this can
+    fail (`TaxCalc.da61_zero_tax_above_minimo`); see
+    `TaxCalc.universal_positive_cuotaResultante_above_minimo` for the version that survives. -/
+theorem universal_positive_cuota_integra_above_minimo (tp : Taxpayer)
+    (hAbove : (computeIrpf tp).minimoPersonalFamiliar + euros 1 ≤ (computeIrpf tp).baseGeneral) :
+    0 < (computeIrpf tp).stateGeneralTax ∧ 0 < (computeIrpf tp).totalTax :=
+  universal_positive_irpf_above_minimo tp hAbove
 
 end TaxCalc

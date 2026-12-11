@@ -68,8 +68,8 @@ def originalBill : LawPatch := [
   .renumberSub "BOE-A-2000-323/a250" "3" "4" "Art. 2.Uno",
   .addSub "BOE-A-2000-323/a250" "3" "Art. 2.Dos",
   .replaceText "BOE-A-2000-323/a135" "1"
-    "Cuando las oficinas judiciales y los sujetos intervinientes en un proceso estén obligados..."
-    "Cuando los escritos se presenten conforme a lo previsto en el de la Ley 1/2000, de 7 de enero..."
+    "Cuando las oficinas judiciales y los sujetos intervinientes en un proceso estén obligados...".toList
+    "Cuando los escritos se presenten conforme a lo previsto en el de la Ley 1/2000, de 7 de enero...".toList
     "Art. 2.Tres",
   -- Artículo tercero: modificación de la Ley Orgánica 10/1995 (CP)
   .suppressSec "BOE-A-1995-25444/a80" "Art. 3.Uno",

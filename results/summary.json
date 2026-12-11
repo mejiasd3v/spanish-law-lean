@@ -3,56 +3,175 @@
   "laws_in_scope": 30,
   "provisions_total": 9931,
   "provisions_in_force": 9290,
-  "subdivisions_total": 29678,
-  "valid_refs_proved": 4538,
-  "faults_total": 243,
-  "faults_proved_in_lean": 36,
-  "faults_recorded": 207,
+  "subdivisions_total": 29778,
+  "valid_refs_proved": 6346,
+  "faults_total": 253,
+  "faults_proved_in_lean": 35,
+  "faults_recorded": 218,
   "by_family": {
-    "outdated": 195,
-    "reference": 22,
-    "numbering": 13,
+    "outdated": 208,
+    "reference": 31,
+    "numbering": 3,
     "wording": 2,
-    "logic": 11
+    "logic": 9
   },
   "by_kind": {
-    "heldUnconstitutional": 30,
-    "refToInactive": 20,
+    "heldUnconstitutional": 43,
+    "refToInactive": 29,
     "danglingRef": 2,
-    "duplicateDesignation": 13,
+    "duplicateDesignation": 3,
     "extraWord": 1,
     "punctuation": 1,
     "staleName": 162,
     "expired": 3,
-    "conflictingDefinition": 11
+    "conflictingDefinition": 9
   },
   "by_law": {
-    "LECrim": 45,
+    "LECrim": 46,
     "CC": 14,
-    "LOTC": 1,
-    "LOPJ": 10,
+    "LOTC": 2,
+    "LOPJ": 12,
     "ISD": 5,
-    "IIEE": 2,
-    "RIVA": 7,
+    "IIEE": 3,
+    "RIVA": 2,
     "ITPAJD": 9,
-    "CP": 4,
-    "LJCA": 11,
-    "LEC": 12,
-    "RGRST": 1,
-    "RGRVA": 4,
-    "IRPF": 6,
-    "RGAT": 15,
-    "RIRPF": 2,
-    "LRJSP": 28,
+    "CP": 5,
+    "LJCA": 16,
+    "LEC": 16,
+    "IRPF": 7,
+    "RGAT": 12,
+    "IS": 12,
+    "LPACAP": 5,
     "ET": 3,
-    "LCSP": 7,
+    "LCSP": 9,
+    "LOPDGDD": 1,
     "IP": 5,
     "IVA": 6,
     "LGT": 10,
     "IRNR": 17,
     "RGR": 5,
-    "IS": 10,
-    "LPACAP": 2,
-    "RIS": 2
+    "RGRVA": 3,
+    "LRJSP": 25,
+    "RIS": 2,
+    "RIRPF": 1
+  },
+  "lean_modules": 198,
+  "snapshot": {
+    "oldest_boe_update": "2025-12-18",
+    "newest_boe_update": "2026-12-04"
+  },
+  "gaps": {
+    "citations": {
+      "detected": 15738,
+      "resolved_to_corpus_law": 7287,
+      "resolved_by_bare_intra_law_assumption": 3209,
+      "unresolved_external_numbered": 469,
+      "unresolved_external_named": 494,
+      "unresolved_anaphoric": 201,
+      "valid_subdivision_coarsened_to_article": 67,
+      "outcomes": {
+        "dropped_number_of_external_list": 8,
+        "fault_dangling_article": 1,
+        "fault_dangling_subdivision": 1,
+        "fault_inactive_article": 27,
+        "fault_inactive_subdivision": 4,
+        "resolved_bare": 3209,
+        "resolved_corpus_name": 387,
+        "resolved_corpus_number": 728,
+        "resolved_reglamento_parent": 419,
+        "resolved_self": 2544,
+        "skipped_inactive_target_in_dt_dd": 5,
+        "unresolved_ambiguous_self": 3,
+        "unresolved_anaphoric": 198,
+        "unresolved_bare_missing_article": 9,
+        "unresolved_external_name": 494,
+        "unresolved_external_number": 469,
+        "valid": 7165,
+        "valid_subdivision_coarsened_to_article": 67
+      },
+      "forms_not_attempted": {
+        "abbreviated_art": 11,
+        "disposicion": 389,
+        "plural_articulos": 97
+      },
+      "in_unscanned_amending_provisions": 754,
+      "external_laws_ranked": 225,
+      "external_laws_with_boe_id": 105
+    },
+    "parser": {
+      "blocks_without_version": 0,
+      "duplicate_key_provisions": 1,
+      "inactive_duplicate_blocks_skipped": 17,
+      "precepto_blocks": 9887,
+      "provisions_from_range_expansion": 127,
+      "superseded_blocks_skipped": 66,
+      "provisions_with_non_canonical_key": 100,
+      "non_canonical_key_by_cause": {
+        "heading_block": 89,
+        "other": 4,
+        "unexpanded_article_range": 7
+      },
+      "list_lines_not_parsed_as_subdivisions": {
+        "parenthesized_number": 6,
+        "primed_letter": 162
+      },
+      "provisions_with_repeated_subdivision_path": 48,
+      "provisions_with_list_restarted_after_lead_in": 40,
+      "unlabeled_paragraphs_after_nested_item": 1517,
+      "status_unknown": {
+        "provisions": 0,
+        "subdivisions": 0
+      }
+    },
+    "court_annulments_without_fault_kind": [
+      {
+        "site_code": "RIVA",
+        "site_key": "dt4",
+        "ruling": "BOE-A-2019-13563",
+        "texto": "la nulidad de las disposiciones transitorias 4 y 5, en la redacción dada por el Real Decreto 529/2017, de 26 de mayo, por Sentencia del TS de 5 de julio de 2019"
+      },
+      {
+        "site_code": "RIVA",
+        "site_key": "dt5",
+        "ruling": "BOE-A-2019-13563",
+        "texto": "la nulidad de las disposiciones transitorias 4 y 5, en la redacción dada por el Real Decreto 529/2017, de 26 de mayo, por Sentencia del TS de 5 de julio de 2019"
+      },
+      {
+        "site_code": "RIVA",
+        "site_key": "a74",
+        "ruling": "BOE-A-2016-4778",
+        "texto": "la nulidad del inciso indicado del art. 74.1, en la redacción dada por el art. 1.19 del Real Decreto 1073/2014, de 19 de diciembre, por Sentencia del TS de 9 de febrero de 2016"
+      },
+      {
+        "site_code": "RGRST",
+        "site_key": "a25",
+        "ruling": "BOE-A-2019-13353",
+        "texto": "la nulidad del art.25.4 en la redacción dada por el Real Decreto 1072/2017, de 29 de diciembre, por Sentencia del TS de 10 de julio de 2019"
+      },
+      {
+        "site_code": "RGRVA",
+        "site_key": "a51",
+        "ruling": "BOE-A-2019-9899",
+        "texto": "la nulidad del art. 51.2, en la redacción dada por el artículo único.11 del Real Decreto 1073/2017, de 29 de diciembre, por Sentencia del TS de 3 de junio de 2019"
+      },
+      {
+        "site_code": "RGAT",
+        "site_key": "a54ter",
+        "ruling": "BOE-A-2020-11045",
+        "texto": "la nulidad del art. 54 ter, en la redacción dada por el art. 11.1 del Real Decreto 1070/2017, de 29 de diciembre, por Sentencia del TS, de 23 de julio de 2020"
+      },
+      {
+        "site_code": "RGAT",
+        "site_key": "a197bis",
+        "ruling": "BOE-A-2019-16422",
+        "texto": "la nulidad del art. 197 bis. 2 del Reglamento, en la redacción dada por el Real Decreto 1070/2017, de 29 de diciembre, por Sentencia del TS de 25 de septiembre de 2019"
+      },
+      {
+        "site_code": "RIRPF",
+        "site_key": "a11",
+        "ruling": "BOE-A-2011-19782",
+        "texto": "la nulidad del inciso indicado del art. 11.3, por Sentencia del TS de 16 de noviembre de 2011"
+      }
+    ]
   }
 }

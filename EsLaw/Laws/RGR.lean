@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto 939/2005, de 29 de julio, por el que se aprueba el Reglamento General de Recaudación. (BOE-A-2005-14803)
 ELI: https://www.boe.es/eli/es/rd/2005/07/29/939
+BOE consolidated text last updated: 2026-11-16.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.RGR

@@ -4,15 +4,11 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 ## Project Layout
 
-- `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services.
-- `routes/` — Route definitions (`web.go`, `api.go`, `channels.go`).
+- `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, head metadata, and services.
+- `routes/` — Route definitions (`web.go`, `api.go`).
 - `handlers/` — Request handler packages organized by resource.
-- `models/` — Database models (and `CurrentUser`).
-- `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`.
-- `commands/` — Console commands and scheduled tasks.
-- `jobs/` — Queued jobs.
-- `events/` & `listeners/` — Application events and listeners.
-- `database/` — Migrations, seeders, and factories.
+- `services/` — Application services built in `services.New` and accessed via `services.From(ctx)`. `services/corpus.go` decodes the embedded corpus from `data/`.
+- `data/` — Generated corpus JSON, synced by `tools/sync_web_data.py`. Do not edit by hand. The app has no database, queue, or scheduled tasks.
 - `resources/js/pages/` — Inertia React page components.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 

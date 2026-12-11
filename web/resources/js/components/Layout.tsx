@@ -1,5 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { type ReactNode, useEffect, useState } from 'react';
+import { describeSnapshot } from '../lib/format';
+import type { SharedProps } from '../types';
 import ExternalLink from './ExternalLink';
 
 interface LayoutProps {
@@ -22,7 +24,8 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export default function Layout({ children }: LayoutProps) {
-    const { url } = usePage();
+    const { url, props } = usePage<SharedProps>();
+    const snapshotText = describeSnapshot(props.boeSnapshot);
     const [mobileOpen, setMobileOpen] = useState(false);
 
     useEffect(() => {
@@ -56,7 +59,7 @@ export default function Layout({ children }: LayoutProps) {
                             §
                         </span>
                         <span className="font-serif text-xl font-medium tracking-tight text-[#111827]">
-                            Derecho Español <span className="text-[#1B3B6F]">· Lean 4</span>
+                            Ley Probada
                         </span>
                     </Link>
 
@@ -143,10 +146,21 @@ export default function Layout({ children }: LayoutProps) {
                 <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
                     <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
                         <div className="max-w-md">
-                            <p className="font-serif text-lg font-medium text-[#111827]">Derecho Español · Lean 4</p>
+                            <p className="font-serif text-lg font-medium text-[#111827]">Ley Probada</p>
                             <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                                Uso informativo a partir de textos consolidados del BOE y datos abiertos del Senado. No
-                                constituye asesoramiento legal ni fiscal.
+                                Basado en datos de la{' '}
+                                <ExternalLink
+                                    href="https://www.boe.es"
+                                    className="underline decoration-[#CDD2DA] underline-offset-4 hover:text-[#1B3B6F]"
+                                >
+                                    Agencia Estatal Boletín Oficial del Estado
+                                </ExternalLink>
+                                .{snapshotText ? ` ${snapshotText}` : ''}
+                            </p>
+                            <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+                                Los textos consolidados tienen carácter meramente informativo. Ley Probada no es una
+                                fuente oficial y no está vinculada a la Agencia Estatal BOE: solo la edición oficial del
+                                BOE tiene validez jurídica. No constituye asesoramiento legal ni fiscal.
                             </p>
                         </div>
 
@@ -182,6 +196,11 @@ export default function Layout({ children }: LayoutProps) {
                                     <li>
                                         <Link href="/linter" className="hover:text-[#1B3B6F] hover:underline">
                                             BillLint
+                                        </Link>
+                                    </li>
+                                    <li>
+                                        <Link href="/metodo" className="hover:text-[#1B3B6F] hover:underline">
+                                            Método y fuentes
                                         </Link>
                                     </li>
                                 </ul>

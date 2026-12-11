@@ -1,0 +1,872 @@
+{
+ "boe": "BOE-A-1979-23709",
+ "code": "LOTC",
+ "title": "Ley Orgánica 2/1979, de 3 de octubre, del Tribunal Constitucional",
+ "uncurated": "unread",
+ "note": "Partial curation: Arts. 1-10, 32, 33, 35, 43, 44, 46. All other provisions are generated with read := false.",
+ "docstring": [
+  "/-!",
+  "# Ley Orgánica 2/1979, del Tribunal Constitucional: Typed Hohfeldian Rules (partial)",
+  "",
+  "Hohfeld-style typed `Norm` rules for the Ley Orgánica del Tribunal Constitucional",
+  "(`BOE-A-1979-23709`). Curated scope (`rules/LOTC.json`): Arts. 1–10 (jurisdiction, composition,",
+  "Pleno, Salas, Secciones, President, Vicepresident) and the standing and time-limit rules of the",
+  "three main proceedings (Arts. 32, 33, 35, 43, 44, 46). Every other provision is present with",
+  "`read := false` and no rules: nobody has analysed it yet.",
+  "",
+  "- Every `Norm.quote` is verbatim text of its own subdivision in `build/parsed/BOE-A-1979-23709.json`.",
+  "  `tools/rules_check.py` checks this offline; Lean's kernel does not.",
+  "- `refs` are only provisions the text cites by number, as `Loc`s into `EsLaw.Const.CE` and",
+  "  `EsLaw.Laws.LOTC`. Art. 46.1.a cites Art. 45, which is repealed; the `Loc` is kept and",
+  "  `EsLaw.Rules.lotc_a46_cites_repealed_a45` proves the defect.",
+  "-/"
+ ],
+ "provisions": {
+  "a1": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "El Tribunal Constitucional",
+     "what": "es el intérprete supremo de la Constitución, independiente de los demás órganos constitucionales",
+     "para": 0
+    },
+    {
+     "kind": "duty",
+     "who": "El Tribunal Constitucional",
+     "what": "está sometido sólo a la Constitución y a la Ley Orgánica del Tribunal Constitucional",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "establishment",
+     "who": "El Tribunal Constitucional",
+     "what": "es único en su orden y extiende su jurisdicción a todo el territorio nacional",
+     "para": 1
+    }
+   ]
+  },
+  "a2": {
+   "1": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conoce, en los casos y en la forma que determina esta Ley, de los asuntos de las letras a) a h)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer del recurso y de la cuestión de inconstitucionalidad contra Leyes, disposiciones normativas o actos con fuerza de Ley",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer del recurso de amparo por violación de los derechos y libertades del artículo 53.2 de la Constitución",
+     "refs": [
+      "CE:a53/2"
+     ],
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de los conflictos constitucionales de competencia entre el Estado y las Comunidades Autónomas o de éstas entre sí",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de los conflictos entre los órganos constitucionales del Estado",
+     "para": 4
+    }
+   ],
+   "1/dbis": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de los conflictos en defensa de la autonomía local",
+     "para": 5
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "declarar sobre la constitucionalidad de los tratados internacionales",
+     "para": 6
+    }
+   ],
+   "1/ebis": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "ejercer el control previo de inconstitucionalidad del artículo 79 de esta Ley",
+     "refs": [
+      "a79"
+     ],
+     "para": 7
+    }
+   ],
+   "1/f": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de las impugnaciones del artículo 161.2 de la Constitución",
+     "refs": [
+      "CE:a161/2"
+     ],
+     "para": 8
+    }
+   ],
+   "1/g": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "verificar si los nombramientos de sus Magistrados reúnen los requisitos de la Constitución y de esta Ley",
+     "para": 9
+    }
+   ],
+   "1/h": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de las demás materias que le atribuyan la Constitución y las Leyes orgánicas",
+     "para": 10
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional",
+     "what": "dictar reglamentos sobre su propio funcionamiento y organización y sobre el régimen de su personal y servicios",
+     "cond": [
+      "dentro del ámbito de esta Ley"
+     ],
+     "quote": "Dos. El Tribunal Constitucional podrá dictar reglamentos sobre su propio funcionamiento y organización, así como sobre el régimen de su personal y servicios, dentro del ámbito de la presente Ley."
+    },
+    {
+     "kind": "procedure",
+     "who": "Los reglamentos del Tribunal Constitucional",
+     "what": "se aprueban por el Tribunal en Pleno y se publican en el Boletín Oficial del Estado, autorizados por su Presidente",
+     "quote": "Estos reglamentos, que deberán ser aprobados por el Tribunal en Pleno, se publicarán en el «Boletín Oficial del Estado», autorizados por su Presidente."
+    }
+   ]
+  },
+  "a3": {
+   "": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer y decidir las cuestiones prejudiciales e incidentales no constitucionales directamente relacionadas con la materia de que conoce",
+     "cond": [
+      "a los solos efectos del enjuiciamiento constitucional de esa materia"
+     ],
+     "para": 0
+    }
+   ]
+  },
+  "a4": {
+   "1": [
+    {
+     "kind": "prohibition",
+     "who": "Cualquier órgano o parte",
+     "what": "promover cuestión de jurisdicción o competencia al Tribunal Constitucional",
+     "quote": "1. En ningún caso se podrá promover cuestión de jurisdicción o competencia al Tribunal Constitucional."
+    },
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional",
+     "what": "delimitar el ámbito de su jurisdicción y adoptar las medidas necesarias para preservarla, incluida la declaración de nulidad de los actos o resoluciones que la menoscaben",
+     "quote": "El Tribunal Constitucional delimitará el ámbito de su jurisdicción y adoptará cuantas medidas sean necesarias para preservarla, incluyendo la declaración de nulidad de aquellos actos o resoluciones que la menoscaben; asimismo podrá apreciar de oficio o a instancia de parte su competencia o incompetencia."
+    },
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional",
+     "what": "apreciar de oficio o a instancia de parte su competencia o incompetencia",
+     "quote": "El Tribunal Constitucional delimitará el ámbito de su jurisdicción y adoptará cuantas medidas sean necesarias para preservarla, incluyendo la declaración de nulidad de aquellos actos o resoluciones que la menoscaben; asimismo podrá apreciar de oficio o a instancia de parte su competencia o incompetencia."
+    }
+   ],
+   "2": [
+    {
+     "kind": "exemption",
+     "who": "Las resoluciones del Tribunal Constitucional",
+     "what": "no pueden ser enjuiciadas por ningún órgano jurisdiccional del Estado",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "duty",
+     "who": "El Tribunal Constitucional",
+     "what": "anular motivadamente y previa audiencia al Ministerio Fiscal y al órgano autor el acto o resolución que contravenga los apartados 1 y 2",
+     "refs": [
+      "a4/1",
+      "a4/2"
+     ],
+     "para": 2
+    }
+   ]
+  },
+  "a5": {
+   "": [
+    {
+     "kind": "establishment",
+     "who": "El Tribunal Constitucional",
+     "what": "está integrado por doce miembros con el título de Magistrados del Tribunal Constitucional",
+     "amt": "doce miembros",
+     "para": 0
+    }
+   ]
+  },
+  "a6": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "El Tribunal Constitucional",
+     "what": "actúa en Pleno, en Sala o en Sección",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "establishment",
+     "who": "El Pleno del Tribunal Constitucional",
+     "what": "está integrado por todos los Magistrados del Tribunal",
+     "quote": "Dos. El Pleno está integrado por todos los Magistrados del Tribunal."
+    },
+    {
+     "kind": "procedure",
+     "who": "El Presidente del Tribunal; en su defecto, el Vicepresidente; a falta de ambos, el Magistrado más antiguo y, a igual antigüedad, el de mayor edad",
+     "what": "preside el Pleno",
+     "quote": "Lo preside el Presidente del Tribunal y, en su defecto, el Vicepresidente y, a falta de ambos, el Magistrado más antiguo en el cargo y, en caso de igual antigüedad, el de mayor edad."
+    }
+   ]
+  },
+  "a7": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "El Tribunal Constitucional",
+     "what": "consta de dos Salas de seis Magistrados cada una",
+     "amt": "dos Salas; seis Magistrados por Sala",
+     "quote": "Uno. El Tribunal Constitucional consta de dos Salas."
+    },
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "nombrar a los seis Magistrados que componen cada Sala",
+     "quote": "Cada Sala está compuesta por seis Magistrados nombrados por el Tribunal en Pleno."
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "El Presidente del Tribunal Constitucional",
+     "what": "preside también la Sala Primera; en su defecto, el Magistrado más antiguo y, a igual antigüedad, el de mayor edad",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "procedure",
+     "who": "El Vicepresidente del Tribunal Constitucional",
+     "what": "preside la Sala Segunda; en su defecto, el Magistrado más antiguo y, a igual antigüedad, el de mayor edad",
+     "para": 2
+    }
+   ]
+  },
+  "a8": {
+   "1": [
+    {
+     "kind": "duty",
+     "who": "El Pleno y las Salas del Tribunal Constitucional",
+     "what": "constituir Secciones de su Presidente (o sustituto) y dos Magistrados para el despacho ordinario y la decisión o propuesta sobre la admisibilidad de los procesos",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "Las Secciones del Pleno",
+     "what": "dan cuenta al Pleno de las propuestas de admisión o inadmisión de asuntos de su competencia",
+     "quote": "2. Se dará cuenta al Pleno de las propuestas de admisión o inadmisión de asuntos de su competencia."
+    },
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "deferir a la Sala que corresponda el conocimiento de un asunto admitido",
+     "cond": [
+      "en los términos previstos en esta ley"
+     ],
+     "quote": "En el caso de admisión, el Pleno podrá deferir a la Sala que corresponda el conocimiento del asunto de que se trate, en los términos previstos en esta ley."
+    }
+   ],
+   "3": [
+    {
+     "kind": "competence",
+     "who": "Las Secciones del Tribunal Constitucional",
+     "what": "conocer y resolver los asuntos de amparo que la Sala les defiera",
+     "cond": [
+      "en los términos previstos en esta ley"
+     ],
+     "para": 2
+    }
+   ]
+  },
+  "a9": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "elegir de entre sus miembros, por votación secreta, a su Presidente y proponer al Rey su nombramiento",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "elegir al Presidente por mayoría absoluta en primera votación; si no se alcanza, por mayor número de votos en segunda votación; si hay empate repetido, se propone al de mayor antigüedad y, a igualdad, al de mayor edad",
+     "amt": "mayoría absoluta en primera votación",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "power",
+     "who": "El Rey",
+     "what": "nombrar al Presidente elegido por el Pleno",
+     "when": "período de tres años",
+     "para": 2
+    },
+    {
+     "kind": "permission",
+     "who": "El Presidente del Tribunal Constitucional",
+     "what": "ser reelegido",
+     "amt": "por una sola vez",
+     "cond": [
+      "expirado el período de tres años"
+     ],
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "elegir entre sus miembros un Vicepresidente por el procedimiento del apartado 2",
+     "when": "período de tres años",
+     "refs": [
+      "a9/2"
+     ],
+     "para": 3
+    },
+    {
+     "kind": "duty",
+     "who": "El Vicepresidente del Tribunal Constitucional",
+     "what": "sustituir al Presidente en caso de vacante, ausencia u otro motivo legal y presidir la Sala Segunda",
+     "para": 3
+    }
+   ]
+  },
+  "a10": {
+   "1": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conoce de los asuntos de las letras a) a n)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de la constitucionalidad o inconstitucionalidad de los tratados internacionales",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de los recursos de inconstitucionalidad contra las leyes y demás disposiciones con valor de ley",
+     "exc": [
+      "los de mera aplicación de doctrina, cuyo conocimiento puede atribuirse a las Salas en el trámite de admisión"
+     ],
+     "quote": "b) De los recursos de inconstitucionalidad contra las leyes y demás disposiciones con valor de ley, excepto los de mera aplicación de doctrina, cuyo conocimiento podrá atribuirse a las Salas en el trámite de admisión."
+    },
+    {
+     "kind": "duty",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "señalar la doctrina constitucional de aplicación al atribuir a la Sala el conocimiento del recurso",
+     "quote": "Al atribuir a la Sala el conocimiento del recurso, el Pleno deberá señalar la doctrina constitucional de aplicación."
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de las cuestiones de constitucionalidad que reserve para sí",
+     "para": 3
+    },
+    {
+     "kind": "duty",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "deferir las demás cuestiones de constitucionalidad a las Salas según un turno objetivo",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de los conflictos constitucionales de competencia entre el Estado y las Comunidades Autónomas o de éstas entre sí",
+     "para": 4
+    }
+   ],
+   "1/dbis": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de los recursos previos de inconstitucionalidad contra Proyectos y Propuestas de Reforma de Estatutos de Autonomía",
+     "para": 5
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de las impugnaciones del artículo 161.2 de la Constitución",
+     "refs": [
+      "CE:a161/2"
+     ],
+     "para": 6
+    }
+   ],
+   "1/f": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de los conflictos en defensa de la autonomía local",
+     "para": 7
+    }
+   ],
+   "1/g": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de los conflictos entre los órganos constitucionales del Estado",
+     "para": 8
+    }
+   ],
+   "1/h": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de las anulaciones en defensa de la jurisdicción del Tribunal del artículo 4.3",
+     "refs": [
+      "a4/3"
+     ],
+     "para": 9
+    }
+   ],
+   "1/i": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "verificar el cumplimiento de los requisitos para el nombramiento de Magistrado del Tribunal Constitucional",
+     "para": 10
+    }
+   ],
+   "1/j": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "nombrar a los Magistrados que han de integrar cada una de las Salas",
+     "para": 11
+    }
+   ],
+   "1/k": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de la recusación de los Magistrados del Tribunal Constitucional",
+     "para": 12
+    }
+   ],
+   "1/l": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer del cese de los Magistrados en los casos del artículo 23",
+     "refs": [
+      "a23"
+     ],
+     "para": 13
+    }
+   ],
+   "1/m": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "aprobar y modificar los reglamentos del Tribunal",
+     "para": 14
+    }
+   ],
+   "1/n": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "conocer de cualquier otro asunto de competencia del Tribunal que recabe para sí y de los que le atribuya expresamente una ley orgánica",
+     "cond": [
+      "recabarlo a propuesta del Presidente o de tres Magistrados"
+     ],
+     "para": 15
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "atribuir en el trámite de admisión la decisión de fondo de los asuntos de las letras d), e) y f) a la Sala que corresponda según un turno objetivo, comunicándolo a las partes",
+     "refs": [
+      "a10/1/d",
+      "a10/1/e",
+      "a10/1/f"
+     ],
+     "para": 16
+    }
+   ],
+   "3": [
+    {
+     "kind": "power",
+     "who": "El Tribunal Constitucional en Pleno",
+     "what": "elaborar su presupuesto, que se integra como sección independiente de los Presupuestos Generales del Estado",
+     "cond": [
+      "en ejercicio de su autonomía como órgano constitucional"
+     ],
+     "para": 17
+    }
+   ]
+  },
+  "a32": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno, el Defensor del Pueblo, cincuenta Diputados y cincuenta Senadores",
+     "what": "interponer recurso de inconstitucionalidad contra Estatutos de Autonomía, Leyes del Estado, disposiciones y actos con fuerza de ley del Estado o de las Comunidades Autónomas, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "interponer recurso de inconstitucionalidad contra Estatutos de Autonomía, Leyes del Estado, disposiciones y actos con fuerza de ley del Estado o de las Comunidades Autónomas, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "El Defensor del Pueblo",
+     "what": "interponer recurso de inconstitucionalidad contra Estatutos de Autonomía, Leyes del Estado, disposiciones y actos con fuerza de ley del Estado o de las Comunidades Autónomas, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "power",
+     "who": "Cincuenta Diputados",
+     "what": "interponer recurso de inconstitucionalidad contra Estatutos de Autonomía, Leyes del Estado, disposiciones y actos con fuerza de ley del Estado o de las Comunidades Autónomas, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales",
+     "amt": "cincuenta Diputados",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "power",
+     "who": "Cincuenta Senadores",
+     "what": "interponer recurso de inconstitucionalidad contra Estatutos de Autonomía, Leyes del Estado, disposiciones y actos con fuerza de ley del Estado o de las Comunidades Autónomas, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales",
+     "amt": "cincuenta Senadores",
+     "para": 4
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "Los órganos colegiados ejecutivos y las Asambleas de las Comunidades Autónomas",
+     "what": "interponer recurso de inconstitucionalidad contra Leyes, disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía",
+     "cond": [
+      "previo acuerdo adoptado al efecto"
+     ],
+     "para": 5
+    }
+   ]
+  },
+  "a33": {
+   "1": [
+    {
+     "kind": "procedure",
+     "who": "Quienes ejercitan el recurso de inconstitucionalidad",
+     "what": "formularlo mediante demanda ante el Tribunal Constitucional que identifique a los recurrentes y comisionados, concrete la norma impugnada y precise el precepto constitucional infringido",
+     "when": "tres meses a partir de la publicación de la Ley, disposición o acto con fuerza de Ley impugnado",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno y los órganos colegiados ejecutivos de las Comunidades Autónomas",
+     "what": "interponer el recurso de inconstitucionalidad en plazo ampliado",
+     "cond": [
+      "se cumplen los requisitos de las letras a) a c) con la finalidad de evitar la interposición del recurso"
+     ],
+     "when": "nueve meses",
+     "refs": [
+      "a33/1"
+     ],
+     "para": 1
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "procedure",
+     "who": "La Comisión Bilateral de Cooperación entre la Administración General del Estado y la Comunidad Autónoma",
+     "what": "se reúne, a solicitud de cualquiera de las dos Administraciones",
+     "cond": [
+      "requisito del plazo de nueve meses"
+     ],
+     "para": 2
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "procedure",
+     "who": "La Comisión Bilateral de Cooperación",
+     "what": "adopta un acuerdo de iniciación de negociaciones para resolver las discrepancias, que puede instar la modificación del texto y referirse a la invocación de la suspensión",
+     "cond": [
+      "requisito del plazo de nueve meses"
+     ],
+     "para": 3
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "duty",
+     "who": "El Presidente del Gobierno y los órganos colegiados ejecutivos de las Comunidades Autónomas",
+     "what": "poner el acuerdo en conocimiento del Tribunal Constitucional y publicarlo en el BOE y en el Diario Oficial de la Comunidad Autónoma",
+     "cond": [
+      "requisito del plazo de nueve meses"
+     ],
+     "when": "tres meses siguientes a la publicación de la norma",
+     "para": 4
+    }
+   ],
+   "3": [
+    {
+     "kind": "effect",
+     "who": "Los demás órganos y personas legitimados por el artículo 32",
+     "what": "conservan la facultad de interponer el recurso de inconstitucionalidad",
+     "refs": [
+      "a32"
+     ],
+     "para": 5
+    }
+   ]
+  },
+  "a35": {
+   "1": [
+    {
+     "kind": "duty",
+     "who": "Los Jueces y Tribunales",
+     "what": "plantear la cuestión de inconstitucionalidad al Tribunal Constitucional",
+     "cond": [
+      "consideran, de oficio o a instancia de parte, que una norma con rango de Ley aplicable al caso y de cuya validez dependa el fallo puede ser contraria a la Constitución"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "El órgano judicial",
+     "what": "plantear la cuestión sólo una vez concluso el procedimiento y dentro del plazo para dictar sentencia, concretando la norma, el precepto constitucional infringido y la relevancia para el fallo",
+     "quote": "Dos. El órgano judicial sólo podrá plantear la cuestión una vez concluso el procedimiento y dentro del plazo para dictar sentencia, o la resolución jurisdiccional que procediese, y deberá concretar la ley o norma con fuerza de ley cuya constitucionalidad se cuestiona, el precepto constitucional que se supone infringido y especificar o justificar en qué medida la decisión del proceso depende de la validez de la norma en cuestión."
+    },
+    {
+     "kind": "duty",
+     "who": "El órgano judicial",
+     "what": "oír a las partes y al Ministerio Fiscal antes de decidir por auto y resolver después",
+     "when": "plazo común e improrrogable de 10 días para alegar; tres días para resolver",
+     "quote": "Antes de adoptar mediante auto su decisión definitiva, el órgano judicial oirá a las partes y al Ministerio Fiscal para que en el plazo común e improrrogable de 10 días puedan alegar lo que deseen sobre la pertinencia de plantear la cuestión de inconstitucionalidad, o sobre el fondo de ésta; seguidamente y sin más trámite, el juez resolverá en el plazo de tres días."
+    },
+    {
+     "kind": "exemption",
+     "who": "El auto que decide sobre el planteamiento de la cuestión",
+     "what": "no es susceptible de recurso de ninguna clase",
+     "quote": "Dicho auto no será susceptible de recurso de ninguna clase."
+    },
+    {
+     "kind": "permission",
+     "who": "Las partes",
+     "what": "intentar de nuevo la cuestión de inconstitucionalidad en las sucesivas instancias o grados",
+     "cond": [
+      "mientras no haya sentencia firme"
+     ],
+     "quote": "No obstante, la cuestión de inconstitucionalidad podrá ser intentada de nuevo en las sucesivas instancias o grados en tanto no se llegue a sentencia firme."
+    }
+   ],
+   "3": [
+    {
+     "kind": "effect",
+     "who": "El planteamiento de la cuestión de constitucionalidad",
+     "what": "suspende provisionalmente el proceso judicial hasta que el Tribunal Constitucional se pronuncie sobre su admisión y, admitida, hasta que resuelva definitivamente",
+     "para": 2
+    }
+   ]
+  },
+  "a43": {
+   "1": [
+    {
+     "kind": "right",
+     "who": "Quien sufre la violación de un derecho o libertad susceptible de amparo",
+     "what": "recurrir en amparo las violaciones originadas por disposiciones, actos, omisiones o vías de hecho del Gobierno o de los órganos ejecutivos colegiados de las Comunidades Autónomas, o de sus autoridades, funcionarios o agentes",
+     "cond": [
+      "una vez agotada la vía judicial procedente"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "Quien interpone el recurso de amparo del artículo 43",
+     "what": "interponerlo en plazo",
+     "when": "veinte días siguientes a la notificación de la resolución recaída en el previo proceso judicial",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "prohibition",
+     "who": "Quien interpone el recurso de amparo del artículo 43",
+     "what": "fundarlo en algo distinto de la infracción, por una resolución firme, de los preceptos constitucionales que reconocen derechos o libertades susceptibles de amparo",
+     "para": 2
+    }
+   ]
+  },
+  "a44": {
+   "1": [
+    {
+     "kind": "right",
+     "who": "Quien sufre una violación de un derecho o libertad susceptible de amparo originada inmediata y directamente por un órgano judicial",
+     "what": "recurrir en amparo",
+     "cond": [
+      "se cumplen los requisitos de las letras a) a c)"
+     ],
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "procedure",
+     "who": "El recurrente en amparo (art. 44)",
+     "what": "haber agotado todos los medios de impugnación previstos por las normas procesales para el caso dentro de la vía judicial",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "procedure",
+     "who": "El recurrente en amparo (art. 44)",
+     "what": "que la violación sea imputable de modo inmediato y directo a una acción u omisión del órgano judicial",
+     "quote": "b) Que la violación del derecho o libertad sea imputable de modo inmediato y directo a una acción u omisión del órgano judicial con independencia de los hechos que dieron lugar al proceso en que aquellas se produjeron, acerca de los que, en ningún caso, entrará a conocer el Tribunal Constitucional."
+    },
+    {
+     "kind": "prohibition",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de los hechos que dieron lugar al proceso en que se produjo la violación",
+     "quote": "b) Que la violación del derecho o libertad sea imputable de modo inmediato y directo a una acción u omisión del órgano judicial con independencia de los hechos que dieron lugar al proceso en que aquellas se produjeron, acerca de los que, en ningún caso, entrará a conocer el Tribunal Constitucional."
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "procedure",
+     "who": "El recurrente en amparo (art. 44)",
+     "what": "haber denunciado formalmente en el proceso la vulneración tan pronto como hubiera lugar",
+     "cond": [
+      "si hubo oportunidad"
+     ],
+     "para": 3
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "El recurrente en amparo (art. 44)",
+     "what": "interponer el recurso en plazo",
+     "when": "30 días a partir de la notificación de la resolución recaída en el proceso judicial",
+     "para": 4
+    }
+   ]
+  },
+  "a46": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "Las personas y órganos de las letras a) y b)",
+     "what": "interponer el recurso de amparo constitucional",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "La persona directamente afectada, el Defensor del Pueblo y el Ministerio Fiscal",
+     "what": "interponer el recurso de amparo en los casos de los artículos 42 y 45",
+     "refs": [
+      "a42",
+      "a45"
+     ],
+     "note": "El artículo 45 está derogado (Ley Orgánica 8/1984); la cita sigue en el texto consolidado.",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "Quienes hayan sido parte en el proceso judicial correspondiente, el Defensor del Pueblo y el Ministerio Fiscal",
+     "what": "interponer el recurso de amparo en los casos de los artículos 43 y 44",
+     "refs": [
+      "a43",
+      "a44"
+     ],
+     "para": 2
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "La Sala competente para conocer del amparo",
+     "what": "comunicar el recurso a los posibles agraviados conocidos y ordenar anunciar su interposición en el BOE, con carácter preferente",
+     "cond": [
+      "el recurso lo promueve el Defensor del Pueblo o el Ministerio Fiscal"
+     ],
+     "para": 3
+    }
+   ]
+  }
+ }
+}

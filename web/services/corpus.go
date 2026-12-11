@@ -41,6 +41,14 @@ type Summary struct {
 	ByFamily           map[string]int `json:"by_family"`
 	ByKind             map[string]int `json:"by_kind"`
 	ByLaw              map[string]int `json:"by_law"`
+	// Snapshot is optional until the pipeline exports it.
+	Snapshot *Snapshot `json:"snapshot,omitempty"`
+}
+
+// Snapshot holds the range of BOE "last update" dates across the corpus.
+type Snapshot struct {
+	OldestBOEUpdate string `json:"oldest_boe_update"`
+	NewestBOEUpdate string `json:"newest_boe_update"`
 }
 
 // CorpusLaw matches an entry from web/data/corpus.json.
@@ -56,6 +64,7 @@ type CorpusLaw struct {
 	Subdivisions      int    `json:"subdivisions"`
 	RefsProved        int    `json:"refs_proved"`
 	Faults            int    `json:"faults"`
+	BOELastUpdate     string `json:"boe_last_update,omitempty"`
 }
 
 // Bill matches a parliamentary initiative entry in web/data/bills.json.
@@ -101,18 +110,23 @@ type CorpusStore struct {
 
 // NewCorpusStore decodes the embedded JSON/JSONL corpus files into memory.
 func NewCorpusStore() (*CorpusStore, error) {
+	return ParseCorpus(data.SummaryJSON, data.CorpusJSON, data.BillsJSON, data.FaultsJSONL)
+}
+
+// ParseCorpus decodes corpus files in the formats that tools/sync_web_data.py writes.
+func ParseCorpus(summaryJSON, corpusJSON, billsJSON, faultsJSONL []byte) (*CorpusStore, error) {
 	store := &CorpusStore{
 		lawsByCode: make(map[string]CorpusLaw),
 		faultsByID: make(map[string]Fault),
 	}
 
-	if err := json.Unmarshal(data.SummaryJSON, &store.Summary); err != nil {
+	if err := json.Unmarshal(summaryJSON, &store.Summary); err != nil {
 		return nil, fmt.Errorf("services: decode summary.json: %w", err)
 	}
-	if err := json.Unmarshal(data.CorpusJSON, &store.Laws); err != nil {
+	if err := json.Unmarshal(corpusJSON, &store.Laws); err != nil {
 		return nil, fmt.Errorf("services: decode corpus.json: %w", err)
 	}
-	if err := json.Unmarshal(data.BillsJSON, &store.BillsDataset); err != nil {
+	if err := json.Unmarshal(billsJSON, &store.BillsDataset); err != nil {
 		return nil, fmt.Errorf("services: decode bills.json: %w", err)
 	}
 	if store.BillsDataset.Bills == nil {
@@ -123,7 +137,7 @@ func NewCorpusStore() (*CorpusStore, error) {
 		store.lawsByCode[strings.ToUpper(law.Code)] = law
 	}
 
-	scanner := bufio.NewScanner(bytes.NewReader(data.FaultsJSONL))
+	scanner := bufio.NewScanner(bytes.NewReader(faultsJSONL))
 	scanner.Buffer(make([]byte, 0, 64*1024), 4*1024*1024)
 	store.Faults = make([]Fault, 0, store.Summary.FaultsTotal)
 	for scanner.Scan() {

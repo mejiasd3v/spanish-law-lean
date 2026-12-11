@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 2/1979, de 3 de octubre, del Tribunal Constitucional. (BOE-A-1979-23709)
 ELI: https://www.boe.es/eli/es/lo/1979/10/03/2
+BOE consolidated text last updated: 2026-06-12.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LOTC

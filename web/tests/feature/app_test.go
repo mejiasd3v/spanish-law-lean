@@ -7,8 +7,32 @@ import (
 	"go.laravel.com/webtest"
 
 	"app/irpf"
+	"app/services"
 	"app/tests"
 )
+
+// The counts below come from the embedded pipeline data, so regenerating web/data
+// does not break the tests; they check that pages, API, summary and fault list agree.
+func embeddedCorpus(t *testing.T) *services.CorpusStore {
+	t.Helper()
+	store, err := services.NewCorpusStore()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return store
+}
+
+func countFaults(store *services.CorpusStore, keep func(services.Fault) bool) int {
+	n := 0
+	for _, f := range store.Faults {
+		if keep(f) {
+			n++
+		}
+	}
+	return n
+}
+
+func isProved(f services.Fault) bool { return f.Proved }
 
 func assertInertiaPage(t *testing.T, client *laraveltest.Client, path, component string) *webtest.Response {
 	t.Helper()
@@ -22,11 +46,12 @@ func TestHealthRouteRespondsOK(t *testing.T) {
 
 func TestHomePageRendersWithSummaryAndCalculators(t *testing.T) {
 	client := tests.New(t)
+	corpus := embeddedCorpus(t)
 
 	assertInertiaPage(t, client, "/", "Home").
-		AssertProp("summary.laws_modelled", 32).
-		AssertProp("summary.faults_total", 243).
-		AssertProp("summary.faults_proved_in_lean", 36).
+		AssertProp("summary.laws_modelled", len(corpus.Laws)).
+		AssertProp("summary.faults_total", len(corpus.Faults)).
+		AssertProp("summary.faults_proved_in_lean", countFaults(corpus, isProved)).
 		AssertProp("calculators.0.slug", "irpf").
 		AssertProp("calculators.0.status", "live")
 }
@@ -35,7 +60,7 @@ func TestFaultsIndexRendersAllFaultsAndDeepLinkFilters(t *testing.T) {
 	client := tests.New(t)
 
 	assertInertiaPage(t, client, "/errores?law=IRPF&proved=true&q=art", "Faults/Index").
-		AssertProp("summary.faults_total", 243).
+		AssertProp("summary.faults_total", len(embeddedCorpus(t).Faults)).
 		AssertProp("filters.law", "IRPF").
 		AssertProp("filters.proved", "true").
 		AssertProp("filters.q", "art")
@@ -91,6 +116,10 @@ func TestTaxMandatePageRendersVerifiedChainAndScenarios(t *testing.T) {
 		AssertProp("scenarios.0.id", "typical_median").
 		AssertProp("scenarios.0.irpfCents", 308556).
 		AssertProp("scenarios.0.hasBindingMandate", true).
+		// 18.400 €: cuota íntegra 1.336,68 € minus the 2026 DA 61.ª deduction, as proved in
+		// TaxMandate.below_22k_exempt_from_filing_but_owes_irpf.
+		AssertProp("scenarios.1.id", "under_22k_single").
+		AssertProp("scenarios.1.irpfCents", 100699).
 		AssertProp("scenarios.4.id", "emigrant").
 		AssertProp("scenarios.4.hasBindingMandate", false).
 		AssertProp("theorems.0.module", "TaxMandate.Corpus")
@@ -98,32 +127,41 @@ func TestTaxMandatePageRendersVerifiedChainAndScenarios(t *testing.T) {
 
 func TestAPISummaryAndFaultsFiltering(t *testing.T) {
 	client := tests.New(t)
+	corpus := embeddedCorpus(t)
+	total := len(corpus.Faults)
+	proved := countFaults(corpus, isProved)
+	inIRPF := countFaults(corpus, func(f services.Fault) bool { return f.SiteCode == "IRPF" })
+	dangling := countFaults(corpus, func(f services.Fault) bool { return f.Kind == "danglingRef" })
+	if proved == 0 || inIRPF == 0 || dangling == 0 || proved == total {
+		t.Fatalf("embedded faults do not exercise the filters: total %d, proved %d, IRPF %d, danglingRef %d",
+			total, proved, inIRPF, dangling)
+	}
 
 	client.GetJSON("/api/summary").
 		AssertOK().
-		AssertJSONPath("laws_modelled", 32).
-		AssertJSONPath("faults_total", 243).
-		AssertJSONPath("faults_proved_in_lean", 36)
+		AssertJSONPath("laws_modelled", len(corpus.Laws)).
+		AssertJSONPath("faults_total", total).
+		AssertJSONPath("faults_proved_in_lean", proved)
 
 	client.GetJSON("/api/faults").
 		AssertOK().
-		AssertJSONPath("total", 243).
-		AssertJSONCount("faults", 243)
+		AssertJSONPath("total", total).
+		AssertJSONCount("faults", total)
 
 	client.GetJSON("/api/faults?proved=true").
 		AssertOK().
-		AssertJSONPath("total", 36).
-		AssertJSONCount("faults", 36)
+		AssertJSONPath("total", proved).
+		AssertJSONCount("faults", proved)
 
 	client.GetJSON("/api/faults?law=IRPF").
 		AssertOK().
-		AssertJSONPath("total", 6).
-		AssertJSONCount("faults", 6)
+		AssertJSONPath("total", inIRPF).
+		AssertJSONCount("faults", inIRPF)
 
 	client.GetJSON("/api/faults?kind=danglingRef").
 		AssertOK().
-		AssertJSONPath("total", 2).
-		AssertJSONCount("faults", 2)
+		AssertJSONPath("total", dangling).
+		AssertJSONCount("faults", dangling)
 }
 
 func TestAPIIrpfGetAndPostComputeExactSettlements(t *testing.T) {

@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores. (BOE-A-2015-11430)
 ELI: https://www.boe.es/eli/es/rdlg/2015/10/23/2
+BOE consolidated text last updated: 2026-12-04.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.ET

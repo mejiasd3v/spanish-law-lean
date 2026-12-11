@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley 19/1991, de 6 de junio, del Impuesto sobre el Patrimonio. (BOE-A-1991-14392)
 ELI: https://www.boe.es/eli/es/l/1991/06/06/19
+BOE consolidated text last updated: 2026-03-27.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.IP

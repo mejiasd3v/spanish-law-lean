@@ -1,0 +1,2469 @@
+{
+ "boe": "BOE-A-1997-25336",
+ "code": "LGob",
+ "title": "Ley 50/1997, de 27 de noviembre, del Gobierno",
+ "uncurated": "unread",
+ "note": "Hand-curated from the BOE consolidated text. `para` quotes a whole paragraph of the provision; `quote` is a verbatim substring of the item's own text. Keys `path@i` address a repeated designation by its subdivision index.",
+ "docstring": [
+  "/-!",
+  "# Ley 50/1997, del Gobierno: Typed Hohfeldian Rules and Kernel-Checked Coverage",
+  "",
+  "Hohfeld-style typed `Norm` rules for all 34 provisions of the Ley del Gobierno",
+  "(`BOE-A-1997-25336`). Every item is hand-curated from `rules/LGob.json` (`basis := .curated`);",
+  "none is auto-classified or unread.",
+  "",
+  "- Every `Norm.quote` is verbatim text of its own subdivision in `build/parsed/BOE-A-1997-25336.json`.",
+  "  `tools/rules_check.py` checks this offline; Lean's kernel does not (a `Sec` carries no text).",
+  "- `refs` are only provisions the text cites by number, as `Loc`s into `EsLaw.Const.CE`,",
+  "  `EsLaw.Laws.CC`, `EsLaw.Laws.LPACAP`, and this law. Citations of laws outside the corpus",
+  "  (Ley 3/2015, Ley 19/2013, Ley 12/1995, LOFAGE) carry no `Loc`.",
+  "- Where the text does not name the bearer, `who` says so (\"sujeto no expreso en el texto\").",
+  "- The kernel checks `Coverage.ok`, `Coverage.complete`, `Coverage.spans`, `Coverage.honest`,",
+  "  and the item counts. It does not check that a reading is legally correct.",
+  "-/"
+ ],
+ "provisions": {
+  "a1": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Gobierno",
+     "what": "dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado",
+     "quote": "1. El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado."
+    },
+    {
+     "kind": "power",
+     "who": "El Gobierno",
+     "what": "ejerce la función ejecutiva y la potestad reglamentaria",
+     "cond": [
+      "de acuerdo con la Constitución y las leyes"
+     ],
+     "quote": "Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes."
+    }
+   ],
+   "2": [
+    {
+     "kind": "establishment",
+     "who": "El Gobierno",
+     "what": "se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "establishment",
+     "who": "El Consejo de Ministros",
+     "what": "órgano en que se reúnen los miembros del Gobierno",
+     "para": 2
+    },
+    {
+     "kind": "establishment",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "órganos en que se reúnen los miembros del Gobierno",
+     "para": 2
+    }
+   ]
+  },
+  "a2": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo",
+     "exc": [
+      "la competencia y responsabilidad directa de los Ministros en su gestión"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "competence",
+     "who": "El Presidente del Gobierno",
+     "what": "le corresponden en todo caso las atribuciones de las letras a) a n)",
+     "para": 1
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "representar al Gobierno",
+     "para": 2
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "establecer el programa político del Gobierno y determinar las directrices de la política interior y exterior",
+     "para": 3
+    },
+    {
+     "kind": "duty",
+     "who": "El Presidente del Gobierno",
+     "what": "velar por el cumplimiento del programa político y de las directrices de la política interior y exterior",
+     "para": 3
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "proponer al Rey la disolución de las Cámaras o de las Cortes Generales",
+     "cond": [
+      "previa deliberación del Consejo de Ministros"
+     ],
+     "para": 4
+    }
+   ],
+   "2/d": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "plantear la cuestión de confianza",
+     "cond": [
+      "previa deliberación del Consejo de Ministros"
+     ],
+     "scope": "ante el Congreso de los Diputados",
+     "para": 5
+    }
+   ],
+   "2/e": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "proponer al Rey la convocatoria de un referéndum consultivo",
+     "cond": [
+      "previa autorización del Congreso de los Diputados"
+     ],
+     "para": 6
+    }
+   ],
+   "2/f": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "dirigir la política de defensa y ejercer respecto de las Fuerzas Armadas las funciones previstas en la legislación de defensa nacional y de organización militar",
+     "para": 7
+    }
+   ],
+   "2/g": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "convocar, presidir y fijar el orden del día de las reuniones del Consejo de Ministros",
+     "exc": [
+      "lo previsto en el artículo 62.g) de la Constitución"
+     ],
+     "refs": [
+      "CE:a62/g"
+     ],
+     "para": 8
+    }
+   ],
+   "2/h": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "refrendar, en su caso, los actos del Rey y someterle, para su sanción, las leyes y demás normas con rango de ley",
+     "cond": [
+      "de acuerdo con los artículos 64 y 91 de la Constitución"
+     ],
+     "refs": [
+      "CE:a64",
+      "CE:a91"
+     ],
+     "para": 9
+    }
+   ],
+   "2/i": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "interponer el recurso de inconstitucionalidad",
+     "para": 10
+    }
+   ],
+   "2/j": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales y las Secretarías de Estado",
+     "quote": "j) Crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales, así como las Secretarías de Estado,"
+    },
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "aprobar la estructura orgánica de la Presidencia del Gobierno",
+     "quote": "Asimismo, le corresponde la aprobación de la estructura orgánica de la Presidencia del Gobierno."
+    }
+   ],
+   "2/k": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "proponer al Rey el nombramiento y separación de los Vicepresidentes y de los Ministros",
+     "para": 12
+    }
+   ],
+   "2/l": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "resolver los conflictos de atribuciones entre los diferentes Ministerios",
+     "para": 13
+    }
+   ],
+   "2/m": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "impartir instrucciones a los demás miembros del Gobierno",
+     "para": 14
+    }
+   ],
+   "2/n": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "ejercer cuantas otras atribuciones le confieran la Constitución y las leyes",
+     "para": 15
+    }
+   ]
+  },
+  "a3": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "Los Vicepresidentes del Gobierno",
+     "what": "ejercen las funciones que les encomiende el Presidente",
+     "cond": [
+      "cuando existan"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "effect",
+     "who": "El Vicepresidente que asuma la titularidad de un Departamento Ministerial",
+     "what": "ostenta además la condición de Ministro",
+     "para": 1
+    }
+   ]
+  },
+  "a4": {
+   "1": [
+    {
+     "kind": "competence",
+     "who": "Los Ministros",
+     "what": "como titulares de sus Departamentos, tienen competencia y responsabilidad en la esfera específica de su actuación y les corresponden las funciones de las letras a) a d)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "Los Ministros",
+     "what": "desarrollar la acción del Gobierno en el ámbito de su Departamento",
+     "cond": [
+      "de conformidad con los acuerdos adoptados en Consejo de Ministros o con las directrices del Presidente del Gobierno"
+     ],
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "Los Ministros",
+     "what": "ejercer la potestad reglamentaria en las materias propias de su Departamento",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "power",
+     "who": "Los Ministros",
+     "what": "ejercer cuantas otras competencias les atribuyan las leyes, las normas de organización y funcionamiento del Gobierno y cualesquiera otras disposiciones",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "power",
+     "who": "Los Ministros",
+     "what": "refrendar, en su caso, los actos del Rey en materia de su competencia",
+     "para": 4
+    }
+   ],
+   "2": [
+    {
+     "kind": "establishment",
+     "who": "Los Ministros sin cartera",
+     "what": "pueden existir y se les atribuye la responsabilidad de determinadas funciones gubernamentales",
+     "quote": "2. Además de los Ministros titulares de un Departamento, podrán existir Ministros sin cartera, a los que se les atribuirá la responsabilidad de determinadas funciones gubernamentales."
+    },
+    {
+     "kind": "duty",
+     "who": "Real Decreto (el texto no precisa el órgano que lo aprueba)",
+     "what": "determinar el ámbito de competencias, la estructura administrativa y los medios materiales y personales de cada Ministro sin cartera",
+     "cond": [
+      "en caso de que existan Ministros sin cartera"
+     ],
+     "quote": "En caso de que existan Ministros sin cartera, por Real Decreto se determinará el ámbito de sus competencias, la estructura administrativa, así como los medios materiales y personales que queden adscritos al mismo."
+    }
+   ]
+  },
+  "a5": {
+   "1": [
+    {
+     "kind": "competence",
+     "who": "El Consejo de Ministros",
+     "what": "como órgano colegiado del Gobierno, le corresponden las funciones de las letras a) a k)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "aprobar los proyectos de ley",
+     "para": 1
+    },
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "remitir proyectos de ley al Congreso de los Diputados o, en su caso, al Senado",
+     "note": "'su remisión al Congreso de los Diputados o, en su caso, al Senado'",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "aprobar el Proyecto de Ley de Presupuestos Generales del Estado",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "aprobar los Reales Decretos-leyes y los Reales Decretos Legislativos",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "acordar la negociación y firma de Tratados internacionales y su aplicación provisional",
+     "para": 4
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "remitir los Tratados internacionales a las Cortes Generales",
+     "cond": [
+      "en los términos de los artículos 94 y 96.2 de la Constitución"
+     ],
+     "refs": [
+      "CE:a94",
+      "CE:a96/2"
+     ],
+     "para": 5
+    }
+   ],
+   "1/f": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "declarar los estados de alarma y de excepción",
+     "para": 6
+    },
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "proponer al Congreso de los Diputados la declaración del estado de sitio",
+     "para": 6
+    }
+   ],
+   "1/g": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "disponer la emisión de Deuda Pública o contraer crédito",
+     "cond": [
+      "cuando haya sido autorizado por una Ley"
+     ],
+     "para": 7
+    }
+   ],
+   "1/h": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "aprobar los reglamentos para el desarrollo y la ejecución de las leyes y las demás disposiciones reglamentarias que procedan",
+     "cond": [
+      "previo dictamen del Consejo de Estado (reglamentos de desarrollo y ejecución)"
+     ],
+     "para": 8
+    }
+   ],
+   "1/i": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "crear, modificar y suprimir los órganos directivos de los Departamentos Ministeriales",
+     "para": 9
+    }
+   ],
+   "1/j": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "adoptar programas, planes y directrices vinculantes para todos los órganos de la Administración General del Estado",
+     "para": 10
+    }
+   ],
+   "1/k": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "ejercer cuantas otras atribuciones le confieran la Constitución, las leyes y cualquier otra disposición",
+     "para": 11
+    }
+   ],
+   "2": [
+    {
+     "kind": "permission",
+     "who": "Los Secretarios de Estado y, excepcionalmente, otros altos cargos",
+     "what": "asistir a las reuniones del Consejo de Ministros",
+     "cond": [
+      "cuando sean convocados para ello"
+     ],
+     "exc": [
+      "lo dispuesto en los tratados internacionales válidamente celebrados por España"
+     ],
+     "para": 12
+    }
+   ],
+   "3": [
+    {
+     "kind": "effect",
+     "who": "Las deliberaciones del Consejo de Ministros",
+     "what": "son secretas",
+     "para": 13
+    }
+   ]
+  },
+  "a6": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "acordar mediante Real Decreto la creación, modificación y supresión de las Comisiones Delegadas del Gobierno",
+     "cond": [
+      "a propuesta del Presidente del Gobierno"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar en el Real Decreto de creación de una Comisión Delegada, en todo caso, los extremos de las letras a) a e)",
+     "para": 1
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar el miembro del Gobierno que asume la presidencia de la Comisión",
+     "para": 2
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar los miembros del Gobierno y, en su caso, Secretarios de Estado que la integran",
+     "para": 3
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar las funciones que se atribuyen a la Comisión",
+     "para": 4
+    }
+   ],
+   "2/d": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar el miembro de la Comisión al que corresponde su Secretaría",
+     "para": 5
+    }
+   ],
+   "2/e": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "especificar el régimen interno de funcionamiento, en particular el de convocatorias y suplencias",
+     "para": 6
+    }
+   ],
+   "3": [
+    {
+     "kind": "permission",
+     "who": "Los titulares de otros órganos superiores y directivos de la Administración General del Estado",
+     "what": "pueden ser convocados a las reuniones de las Comisiones Delegadas",
+     "cond": [
+      "que se estime conveniente"
+     ],
+     "para": 7
+    }
+   ],
+   "4": [
+    {
+     "kind": "competence",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "como órganos colegiados del Gobierno, les corresponden las funciones de las letras a) a d)",
+     "para": 8
+    }
+   ],
+   "4/a": [
+    {
+     "kind": "power",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "examinar las cuestiones de carácter general relacionadas con varios de los Departamentos Ministeriales que integren la Comisión",
+     "para": 9
+    }
+   ],
+   "4/b": [
+    {
+     "kind": "power",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "estudiar los asuntos que, afectando a varios Ministerios, requieran una propuesta conjunta previa a su resolución por el Consejo de Ministros",
+     "para": 10
+    }
+   ],
+   "4/c": [
+    {
+     "kind": "power",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "resolver los asuntos que, afectando a más de un Ministerio, no requieran ser elevados al Consejo de Ministros",
+     "para": 11
+    }
+   ],
+   "4/d": [
+    {
+     "kind": "power",
+     "who": "Las Comisiones Delegadas del Gobierno",
+     "what": "ejercer cualquier otra atribución que les confiera el ordenamiento jurídico o que les delegue el Consejo de Ministros",
+     "para": 12
+    }
+   ],
+   "5": [
+    {
+     "kind": "effect",
+     "who": "Las deliberaciones de las Comisiones Delegadas del Gobierno",
+     "what": "son secretas",
+     "para": 13
+    }
+   ]
+  },
+  "a7": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "Los Secretarios de Estado",
+     "what": "son órganos superiores de la Administración General del Estado, directamente responsables de la ejecución de la acción del Gobierno en un sector de actividad específica de un Departamento o de la Presidencia del Gobierno",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "Los Secretarios de Estado",
+     "what": "actúan bajo la dirección del titular del Departamento al que pertenezcan",
+     "quote": "2. Actúan bajo la dirección del titular del Departamento al que pertenezcan."
+    },
+    {
+     "kind": "duty",
+     "who": "Los Secretarios de Estado adscritos a la Presidencia del Gobierno",
+     "what": "actúan bajo la dirección del Presidente",
+     "quote": "Cuando estén adscritos a la Presidencia del Gobierno, actúan bajo la dirección del Presidente."
+    }
+   ],
+   "3": [
+    {
+     "kind": "competence",
+     "who": "Los Secretarios de Estado",
+     "what": "tienen las competencias que determina la Ley de Organización y Funcionamiento de la Administración General del Estado",
+     "note": "La ley citada no está en el corpus; no se emite Loc.",
+     "para": 2
+    }
+   ]
+  },
+  "a8": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "está integrada por los titulares de las Secretarías de Estado y por los Subsecretarios de los distintos Departamentos Ministeriales",
+     "para": 0
+    },
+    {
+     "kind": "establishment",
+     "who": "El Abogado General del Estado y los altos cargos con rango de Secretario de Estado o Subsecretario convocados por el Presidente",
+     "what": "asisten a la Comisión General de Secretarios de Estado y Subsecretarios",
+     "cond": [
+      "altos cargos: convocatoria del Presidente por razón de la materia"
+     ],
+     "para": 1
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "Un Vicepresidente del Gobierno o, en su defecto, el Ministro de la Presidencia",
+     "what": "presidir la Comisión General de Secretarios de Estado y Subsecretarios",
+     "quote": "2. La Presidencia de la Comisión General de Secretarios de Estado y Subsecretarios corresponde a un Vicepresidente del Gobierno o, en su defecto, al Ministro de la Presidencia."
+    },
+    {
+     "kind": "procedure",
+     "who": "El Ministro que corresponda según el orden de precedencia de los Departamentos ministeriales",
+     "what": "asume la presidencia de la Comisión",
+     "cond": [
+      "ausencia del Presidente de la Comisión"
+     ],
+     "quote": "En caso de ausencia del Presidente de la Comisión, la presidencia recaerá en el Ministro que corresponda según el orden de precedencia de los Departamentos ministeriales."
+    },
+    {
+     "kind": "definition",
+     "who": "Ausencia del Presidente de la Comisión",
+     "what": "no lo es la interrupción transitoria en la asistencia a la reunión",
+     "quote": "No se entenderá por ausencia la interrupción transitoria en la asistencia a la reunión de la Comisión."
+    },
+    {
+     "kind": "procedure",
+     "who": "La siguiente autoridad en rango presente",
+     "what": "ejerce las funciones que pudieran corresponder al Presidente durante la interrupción transitoria",
+     "quote": "En ese caso, las funciones que pudieran corresponder al Presidente serán ejercidas por la siguiente autoridad en rango presente, de conformidad con el orden de precedencia de los distintos Departamentos ministeriales."
+    }
+   ],
+   "3": [
+    {
+     "kind": "competence",
+     "who": "El Subsecretario de la Presidencia",
+     "what": "ejerce la Secretaría de la Comisión General de Secretarios de Estado y Subsecretarios",
+     "quote": "3. La Secretaría de la Comisión General de Secretarios de Estado y Subsecretarios será ejercida por el Subsecretario de la Presidencia."
+    },
+    {
+     "kind": "procedure",
+     "who": "El Director del Secretariado del Gobierno",
+     "what": "actúa como Secretario de la Comisión",
+     "cond": [
+      "ausencia, vacante o enfermedad del Subsecretario de la Presidencia"
+     ],
+     "quote": "En caso de ausencia, vacante o enfermedad, actuará como Secretario el Director del Secretariado del Gobierno."
+    }
+   ],
+   "4": [
+    {
+     "kind": "effect",
+     "who": "Las deliberaciones de la Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "son reservadas",
+     "quote": "4. Las deliberaciones de la Comisión General de Secretarios de Estado y Subsecretarios serán reservadas."
+    },
+    {
+     "kind": "prohibition",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "adoptar decisiones o acuerdos por delegación del Gobierno",
+     "quote": "En ningún caso la Comisión podrá adoptar decisiones o acuerdos por delegación del Gobierno."
+    }
+   ],
+   "5": [
+    {
+     "kind": "competence",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "le corresponden las funciones de las letras a) y b)",
+     "para": 5
+    }
+   ],
+   "5/a": [
+    {
+     "kind": "power",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "examinar todos los asuntos que vayan a someterse a aprobación del Consejo de Ministros",
+     "exc": [
+      "los nombramientos, ceses y ascensos a cualquiera de los empleos de la categoría de oficiales generales",
+      "los asuntos que, excepcionalmente y por razones de urgencia, deban ser sometidos directamente al Consejo de Ministros"
+     ],
+     "para": 6
+    }
+   ],
+   "5/b": [
+    {
+     "kind": "power",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "analizar o discutir los asuntos que, sin ser competencia del Consejo de Ministros o sus Comisiones Delegadas, afecten a varios Ministerios y le sean sometidos por su presidente",
+     "para": 7
+    }
+   ],
+   "6": [
+    {
+     "kind": "permission",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "celebrar sesiones, deliberar y aprobar actas a distancia por medios electrónicos",
+     "cond": [
+      "los miembros participantes se encuentran en territorio español",
+      "queda acreditada su identidad"
+     ],
+     "quote": "6. La Comisión General de Secretarios de Estado y Subsecretarios podrá celebrar sesiones, deliberar y aprobar actas a distancia por medios electrónicos, siempre que los miembros participantes se encuentren en territorio español y quede acreditada su identidad."
+    },
+    {
+     "kind": "duty",
+     "who": "La Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "asegurar la comunicación en tiempo real entre los miembros y disponer los medios para garantizar el carácter secreto o reservado de las deliberaciones",
+     "cond": [
+      "sesión a distancia por medios electrónicos"
+     ],
+     "quote": "Asimismo, se deberá asegurar la comunicación entre ellos en tiempo real durante la sesión, disponiéndose los medios necesarios para garantizar el carácter secreto o reservado de sus deliberaciones."
+    }
+   ]
+  },
+  "a9": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "El Secretariado del Gobierno",
+     "what": "es órgano de apoyo del Consejo de Ministros, de las Comisiones Delegadas del Gobierno y de la Comisión General de Secretarios de Estado y Subsecretarios",
+     "para": 0
+    },
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "ejerce las funciones de las letras a) a f)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "asistir al Ministro-Secretario del Consejo de Ministros",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "remitir las convocatorias a los miembros de los órganos colegiados del Gobierno",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "colaborar con las Secretarías Técnicas de las Comisiones Delegadas del Gobierno",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "archivar y custodiar las convocatorias, órdenes del día y actas de las reuniones",
+     "para": 4
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "duty",
+     "who": "El Secretariado del Gobierno",
+     "what": "velar por el cumplimiento de los principios de buena regulación en las iniciativas normativas y contribuir a la mejora de la calidad técnica de las disposiciones del Gobierno",
+     "para": 5
+    }
+   ],
+   "1/f": [
+    {
+     "kind": "duty",
+     "who": "El Secretariado del Gobierno",
+     "what": "velar por la correcta y fiel publicación en el Boletín Oficial del Estado de las disposiciones y normas del Gobierno que deban insertarse en él",
+     "para": 6
+    }
+   ],
+   "2": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "como órgano de asistencia al Ministro de la Presidencia, ejerce las funciones de las letras a) a c)",
+     "para": 7
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "tramitar la sanción y promulgación real de las leyes aprobadas por las Cortes Generales y la expedición de los Reales Decretos",
+     "para": 8
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "tramitar los actos y disposiciones del Rey cuyo refrendo corresponde al Presidente del Gobierno",
+     "para": 9
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "competence",
+     "who": "El Secretariado del Gobierno",
+     "what": "tramitar los actos y disposiciones que el ordenamiento jurídico atribuye a la competencia del Presidente del Gobierno",
+     "para": 10
+    }
+   ],
+   "3": [
+    {
+     "kind": "establishment",
+     "who": "El Secretariado del Gobierno",
+     "what": "se integra en la estructura orgánica del Ministerio de la Presidencia",
+     "quote": "3. El Secretariado del Gobierno se integra en la estructura orgánica del Ministerio de la Presidencia, tal como se prevea en el Real Decreto de estructura de ese Ministerio."
+    },
+    {
+     "kind": "competence",
+     "who": "El Director del Secretariado del Gobierno",
+     "what": "ejerce la secretaría adjunta de la Comisión General de Secretarios de Estado y Subsecretarios",
+     "quote": "El Director del Secretariado del Gobierno ejercerá la secretaría adjunta de la Comisión General de Secretarios de Estado y Subsecretarios."
+    }
+   ],
+   "4": [
+    {
+     "kind": "duty",
+     "who": "El Secretariado del Gobierno",
+     "what": "proponer al Ministro de la Presidencia la aprobación de las instrucciones para la tramitación de asuntos ante los órganos colegiados del Gobierno",
+     "quote": "4. De conformidad con las funciones que tiene atribuidas y de acuerdo con las normas que rigen la elaboración de las disposiciones de carácter general, el Secretariado del Gobierno propondrá al Ministro de la Presidencia la aprobación de las instrucciones que han de seguirse para la tramitación de asuntos ante los órganos colegiados del Gobierno y los demás previstos en el apartado segundo de este artículo."
+    },
+    {
+     "kind": "procedure",
+     "who": "Las instrucciones de tramitación",
+     "what": "deben prever la forma de documentar electrónicamente propuestas y acuerdos, asegurando la identidad de los órganos intervinientes y la fehaciencia del contenido",
+     "quote": "Las instrucciones preverán expresamente la forma de documentar las propuestas y acuerdos adoptados por medios electrónicos, que deberán asegurar la identidad de los órganos intervinientes y la fehaciencia del contenido."
+    }
+   ]
+  },
+  "a10": {
+   "1": [
+    {
+     "kind": "establishment",
+     "who": "Los Gabinetes",
+     "what": "son órganos de apoyo político y técnico del Presidente del Gobierno, de los Vicepresidentes, de los Ministros y de los Secretarios de Estado",
+     "quote": "1. Los Gabinetes son órganos de apoyo político y técnico del Presidente del Gobierno, de los Vicepresidentes, de los Ministros y de los Secretarios de Estado."
+    },
+    {
+     "kind": "prohibition",
+     "who": "Los miembros de los Gabinetes",
+     "what": "adoptar actos o resoluciones que correspondan legalmente a los órganos de la Administración General del Estado o de las organizaciones adscritas a ella",
+     "exc": [
+      "su asistencia o pertenencia a órganos colegiados que adopten decisiones administrativas"
+     ],
+     "quote": "Los miembros de los Gabinetes realizan tareas de confianza y asesoramiento especial sin que en ningún caso puedan adoptar actos o resoluciones que correspondan legalmente a los órganos de la Administración General del Estado o de las organizaciones adscritas a ella, sin perjuicio de su asistencia o pertenencia a órganos colegiados que adopten decisiones administrativas."
+    },
+    {
+     "kind": "power",
+     "who": "Los directores de los gabinetes",
+     "what": "dictar los actos administrativos propios de la jefatura de la unidad que dirigen",
+     "quote": "Asimismo, los directores de los gabinetes podrán dictar los actos administrativos propios de la jefatura de la unidad que dirigen."
+    },
+    {
+     "kind": "purpose",
+     "who": "Los Gabinetes",
+     "what": "prestan apoyo a los miembros del Gobierno y Secretarios de Estado en su labor política, en las tareas parlamentarias y en sus relaciones con las instituciones y la organización administrativa",
+     "para": 1
+    },
+    {
+     "kind": "competence",
+     "who": "El Presidente del Gobierno",
+     "what": "regular por Real Decreto el Gabinete de la Presidencia del Gobierno, determinando entre otros aspectos su estructura y funciones",
+     "quote": "El Gabinete de la Presidencia del Gobierno se regulará por Real Decreto del Presidente en el que se determinará, entre otros aspectos, su estructura y funciones."
+    },
+    {
+     "kind": "effect",
+     "who": "El resto de Gabinetes",
+     "what": "se rigen por lo dispuesto en esta Ley",
+     "quote": "El resto de Gabinetes se regulará por lo dispuesto en esta Ley."
+    }
+   ],
+   "2": [
+    {
+     "kind": "effect",
+     "who": "Los Directores de Gabinete",
+     "what": "tienen el nivel orgánico que se determine reglamentariamente",
+     "quote": "2. Los Directores de Gabinete tendrán el nivel orgánico que se determine reglamentariamente."
+    },
+    {
+     "kind": "effect",
+     "who": "El resto de miembros del Gabinete",
+     "what": "tienen la situación y grado administrativo que les corresponda según su legislación",
+     "quote": "El resto de miembros del Gabinete tendrán la situación y grado administrativo que les corresponda en virtud de la legislación correspondiente."
+    }
+   ],
+   "3": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "determinar las retribuciones de los miembros de los Gabinetes",
+     "cond": [
+      "dentro de las consignaciones presupuestarias establecidas al efecto",
+      "adecuándose a las retribuciones de la Administración General del Estado"
+     ],
+     "para": 4
+    }
+   ]
+  },
+  "a11": {
+   "": [
+    {
+     "kind": "definition",
+     "who": "Los miembros del Gobierno",
+     "what": "requisitos: ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo, no estar inhabilitado para empleo o cargo público por sentencia judicial firme y reunir los requisitos de idoneidad de la Ley 3/2015",
+     "note": "La Ley 3/2015 no está en el corpus; no se emite Loc.",
+     "para": 0
+    }
+   ]
+  },
+  "a12": {
+   "1": [
+    {
+     "kind": "procedure",
+     "who": "El Presidente del Gobierno",
+     "what": "su nombramiento y cese se producen en los términos previstos en la Constitución",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Rey",
+     "what": "nombrar y separar a los Vicepresidentes y Ministros",
+     "cond": [
+      "a propuesta del Presidente del Gobierno"
+     ],
+     "quote": "2. Los Vicepresidentes y Ministros serán nombrados y separados por el Rey, a propuesta del Presidente del Gobierno."
+    },
+    {
+     "kind": "effect",
+     "who": "El nombramiento de Vicepresidente o Ministro",
+     "what": "conlleva el cese en el puesto que se estuviera desempeñando",
+     "exc": [
+      "la designación como Vicepresidente de un Ministro que conserve la titularidad del Departamento"
+     ],
+     "quote": "El nombramiento conllevará el cese en el puesto que, en su caso, se estuviera desempeñando, salvo cuando en el caso de los Vicepresidentes, se designe como tal a un Ministro que conserve la titularidad del Departamento."
+    },
+    {
+     "kind": "procedure",
+     "who": "El nombramiento del nuevo titular",
+     "what": "deja constancia de que el cese en el cargo anterior correspondía al Consejo de Ministros",
+     "cond": [
+      "el cese en el anterior cargo corresponde al Consejo de Ministros"
+     ],
+     "quote": "Cuando el cese en el anterior cargo correspondiera al Consejo de Ministros, se dejará constancia de esta circunstancia en el nombramiento del nuevo titular."
+    },
+    {
+     "kind": "effect",
+     "who": "La separación de los Ministros sin cartera",
+     "what": "lleva aparejada la extinción de dichos órganos",
+     "quote": "La separación de los Ministros sin cartera llevará aparejada la extinción de dichos órganos."
+    }
+   ],
+   "2bis": [
+    {
+     "kind": "duty",
+     "who": "Quien propone y quien nombra a Vicepresidentes y Ministros (sujeto no expreso en el texto)",
+     "what": "garantizar la presencia equilibrada de mujeres y hombres en el nombramiento de las personas titulares de Vicepresidencias y Ministerios",
+     "amt": "cada sexo como mínimo el cuarenta por ciento en su conjunto",
+     "para": 2
+    }
+   ],
+   "3": [
+    {
+     "kind": "effect",
+     "who": "La separación de los Vicepresidentes del Gobierno",
+     "what": "lleva aparejada la extinción de dichos órganos",
+     "exc": [
+      "que simultáneamente se designe otro vicepresidente en sustitución del separado"
+     ],
+     "para": 3
+    }
+   ],
+   "4": [
+    {
+     "kind": "competence",
+     "who": "Real Decreto (el texto no precisa el órgano que lo aprueba)",
+     "what": "regular el estatuto aplicable a los Presidentes del Gobierno tras su cese",
+     "para": 4
+    }
+   ]
+  },
+  "a13": {
+   "1": [
+    {
+     "kind": "procedure",
+     "who": "Los Vicepresidentes, según su orden de prelación, y en su defecto los Ministros, según el orden de precedencia de los Departamentos",
+     "what": "asumen las funciones del Presidente del Gobierno",
+     "cond": [
+      "vacante, ausencia o enfermedad del Presidente del Gobierno"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "determinar por Real Decreto la suplencia de los Ministros para el despacho ordinario de los asuntos de su competencia",
+     "quote": "2. La suplencia de los Ministros, para el despacho ordinario de los asuntos de su competencia, será determinada por Real Decreto del Presidente del Gobierno, debiendo recaer, en todo caso, en otro miembro del Gobierno."
+    },
+    {
+     "kind": "duty",
+     "who": "El Presidente del Gobierno",
+     "what": "hacer recaer la suplencia de un Ministro en otro miembro del Gobierno",
+     "quote": "2. La suplencia de los Ministros, para el despacho ordinario de los asuntos de su competencia, será determinada por Real Decreto del Presidente del Gobierno, debiendo recaer, en todo caso, en otro miembro del Gobierno."
+    },
+    {
+     "kind": "duty",
+     "who": "El Presidente del Gobierno",
+     "what": "expresar en el Real Decreto de suplencia, entre otras cuestiones, la causa y el carácter de la suplencia",
+     "quote": "El Real Decreto expresará entre otras cuestiones la causa y el carácter de la suplencia."
+    }
+   ],
+   "3": [
+    {
+     "kind": "definition",
+     "who": "Ausencia de un miembro del Gobierno",
+     "what": "no lo es la interrupción transitoria de la asistencia a la reunión de un órgano colegiado",
+     "quote": "3. No se entenderá por ausencia la interrupción transitoria de la asistencia a la reunión de un órgano colegiado."
+    },
+    {
+     "kind": "procedure",
+     "who": "La siguiente autoridad en rango presente",
+     "what": "ejerce las funciones del miembro del Gobierno durante la interrupción transitoria",
+     "quote": "En tales casos, las funciones que pudieran corresponder al miembro del gobierno durante esa situación serán ejercidas por la siguiente autoridad en rango presente."
+    }
+   ]
+  },
+  "a14": {
+   "1": [
+    {
+     "kind": "prohibition",
+     "who": "Los miembros del Gobierno",
+     "what": "ejercer otras funciones representativas que las propias del mandato parlamentario, cualquier otra función pública que no derive de su cargo, o actividad profesional o mercantil alguna",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "Los miembros del Gobierno",
+     "what": "están sujetos al régimen de incompatibilidades de los altos cargos de la Administración General del Estado",
+     "para": 1
+    }
+   ]
+  },
+  "a15": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "nombrar y separar por Real Decreto a los Secretarios de Estado",
+     "cond": [
+      "a propuesta del Presidente del Gobierno o del miembro del Gobierno a cuyo Departamento pertenezcan"
+     ],
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "procedure",
+     "who": "La suplencia de los Secretarios de Estado del mismo Departamento",
+     "what": "se determina según el orden de precedencia derivado del Real Decreto de estructura orgánica del Ministerio",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "designar a quien supla a los Secretarios de Estado dependientes directamente de la Presidencia del Gobierno",
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "duty",
+     "who": "Los Secretarios de Estado",
+     "what": "están sujetos al régimen de incompatibilidades de los altos cargos de la Administración General del Estado",
+     "para": 3
+    }
+   ]
+  },
+  "a16": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "nombrar y separar por Real Decreto a los Directores de los Gabinetes del Presidente, de los Vicepresidentes y de los Ministros",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "Los Ministros (mediante Orden Ministerial)",
+     "what": "nombrar a los Directores de Gabinete de los Secretarios de Estado",
+     "cond": [
+      "previo conocimiento del Consejo de Ministros"
+     ],
+     "note": "El texto dice 'por Orden Ministerial'; el art. 24.1.f) atribuye las Órdenes Ministeriales a los Ministros.",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "effect",
+     "who": "Los Directores de los Gabinetes",
+     "what": "cesan automáticamente cuando cesa el titular del cargo del que dependen",
+     "quote": "3. Los Directores de los Gabinetes cesarán automáticamente cuando cese el titular del cargo del que dependen."
+    },
+    {
+     "kind": "effect",
+     "who": "Los Directores de los Gabinetes",
+     "what": "continúan hasta la formación del nuevo Gobierno",
+     "cond": [
+      "Gobierno en funciones"
+     ],
+     "quote": "En el supuesto del Gobierno en funciones continuarán hasta la formación del nuevo Gobierno."
+    }
+   ],
+   "4": [
+    {
+     "kind": "effect",
+     "who": "Los funcionarios que se incorporen a los Gabinetes",
+     "what": "pasan a la situación de servicios especiales",
+     "exc": [
+      "que opten por permanecer en la situación de servicio activo en su Administración de origen"
+     ],
+     "para": 3
+    },
+    {
+     "kind": "right",
+     "who": "El personal no funcionario que se incorpore a los Gabinetes",
+     "what": "reserva del puesto y antigüedad",
+     "cond": [
+      "conforme a su legislación específica"
+     ],
+     "para": 4
+    }
+   ]
+  },
+  "a17": {
+   "": [
+    {
+     "kind": "effect",
+     "who": "El Gobierno",
+     "what": "se rige en su organización y funcionamiento por esta Ley y por las normas de las letras a) y b)",
+     "para": 0
+    }
+   ],
+   "a": [
+    {
+     "kind": "effect",
+     "who": "Los Reales Decretos del Presidente del Gobierno sobre composición y organización del Gobierno y de sus órganos de colaboración y apoyo",
+     "what": "rigen la organización y funcionamiento del Gobierno",
+     "para": 1
+    }
+   ],
+   "b": [
+    {
+     "kind": "effect",
+     "who": "Las disposiciones organizativas internas, de funcionamiento y actuación del Presidente del Gobierno o del Consejo de Ministros",
+     "what": "rigen la organización y funcionamiento del Gobierno",
+     "para": 2
+    }
+   ]
+  },
+  "a18": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "convocar y presidir las reuniones del Consejo de Ministros",
+     "para": 0
+    },
+    {
+     "kind": "competence",
+     "who": "El Ministro de la Presidencia",
+     "what": "actúa como Secretario del Consejo de Ministros",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "definition",
+     "who": "Las reuniones del Consejo de Ministros",
+     "what": "pueden tener carácter decisorio o deliberante",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "fijar el orden del día de las reuniones del Consejo de Ministros",
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "procedure",
+     "who": "El acta de las sesiones del Consejo de Ministros",
+     "what": "se levanta y recoge exclusivamente tiempo y lugar de celebración, asistentes, acuerdos adoptados e informes presentados",
+     "para": 3
+    }
+   ]
+  },
+  "a19": {
+   "": [
+    {
+     "kind": "effect",
+     "who": "Las Comisiones Delegadas del Gobierno y la Comisión General de Secretarios de Estado y Subsecretarios",
+     "what": "se les aplica el artículo 18 en relación con las actas",
+     "refs": [
+      "a18"
+     ],
+     "para": 0
+    }
+   ]
+  },
+  "a20": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno y los Ministros",
+     "what": "delegar el ejercicio de competencias propias en los órganos de las letras a) y b)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "delegar el ejercicio de competencias propias en el Vicepresidente o Vicepresidentes y en los Ministros",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "Los Ministros",
+     "what": "delegar el ejercicio de competencias propias en los Secretarios de Estado y Subsecretarios dependientes de ellos, en los Delegados del Gobierno en las Comunidades Autónomas y en los demás órganos directivos del Ministerio",
+     "para": 2
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "delegar sus funciones administrativas en las Comisiones Delegadas del Gobierno",
+     "cond": [
+      "a propuesta del Presidente del Gobierno"
+     ],
+     "para": 3
+    }
+   ],
+   "3": [
+    {
+     "kind": "prohibition",
+     "who": "Los órganos del Gobierno titulares de las competencias enumeradas",
+     "what": "delegar las competencias de las letras a) a d)",
+     "para": 4
+    }
+   ],
+   "3/a": [
+    {
+     "kind": "prohibition",
+     "who": "Los órganos del Gobierno titulares de las competencias enumeradas",
+     "what": "delegar las competencias atribuidas directamente por la Constitución",
+     "para": 5
+    }
+   ],
+   "3/b": [
+    {
+     "kind": "prohibition",
+     "who": "El Consejo de Ministros",
+     "what": "delegar las competencias relativas al nombramiento y separación de los altos cargos",
+     "para": 6
+    }
+   ],
+   "3/c": [
+    {
+     "kind": "prohibition",
+     "who": "Los órganos colegiados del Gobierno",
+     "what": "delegar las competencias que tienen atribuidas",
+     "exc": [
+      "la delegación de funciones administrativas del Consejo de Ministros en las Comisiones Delegadas (apartado 2)"
+     ],
+     "refs": [
+      "a20/2"
+     ],
+     "para": 7
+    }
+   ],
+   "3/d": [
+    {
+     "kind": "prohibition",
+     "who": "Los órganos del Gobierno titulares de las competencias enumeradas",
+     "what": "delegar las competencias atribuidas por una ley que prohíba expresamente la delegación",
+     "para": 8
+    }
+   ],
+   "4": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "avocar para sí el conocimiento de un asunto cuya decisión corresponda a las Comisiones Delegadas del Gobierno",
+     "cond": [
+      "a propuesta del Presidente del Gobierno"
+     ],
+     "para": 9
+    },
+    {
+     "kind": "procedure",
+     "who": "La avocación",
+     "what": "se realiza mediante acuerdo motivado, mencionado expresamente en la decisión que se adopte",
+     "quote": "La avocación se realizará mediante acuerdo motivado al efecto, del que se hará mención expresa en la decisión que se adopte en el ejercicio de la avocación."
+    },
+    {
+     "kind": "exemption",
+     "who": "El acuerdo de avocación",
+     "what": "no es recurrible de forma autónoma",
+     "exc": [
+      "puede impugnarse en el recurso que se interponga contra la decisión adoptada"
+     ],
+     "quote": "Contra el acuerdo de avocación no cabrá recurso, aunque podrá impugnarse en el que, en su caso, se interponga contra la decisión adoptada."
+    }
+   ]
+  },
+  "a21": {
+   "1": [
+    {
+     "kind": "effect",
+     "who": "El Gobierno",
+     "what": "cesa tras la celebración de elecciones generales, en los casos de pérdida de confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "effect",
+     "who": "El Gobierno cesante",
+     "what": "continúa en funciones hasta la toma de posesión del nuevo Gobierno, con las limitaciones de esta Ley",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno en funciones",
+     "what": "facilitar el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes al mismo",
+     "para": 2
+    },
+    {
+     "kind": "prohibition",
+     "who": "El Gobierno en funciones",
+     "what": "adoptar medidas distintas del despacho ordinario de los asuntos públicos",
+     "exc": [
+      "casos de urgencia debidamente acreditados",
+      "razones de interés general cuya acreditación expresa así lo justifique"
+     ],
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "prohibition",
+     "who": "El Presidente del Gobierno en funciones",
+     "what": "ejercer las facultades de las letras a) a c)",
+     "para": 3
+    }
+   ],
+   "4/a": [
+    {
+     "kind": "prohibition",
+     "who": "El Presidente del Gobierno en funciones",
+     "what": "proponer al Rey la disolución de las Cámaras o de las Cortes Generales",
+     "para": 4
+    }
+   ],
+   "4/b": [
+    {
+     "kind": "prohibition",
+     "who": "El Presidente del Gobierno en funciones",
+     "what": "plantear la cuestión de confianza",
+     "para": 5
+    }
+   ],
+   "4/c": [
+    {
+     "kind": "prohibition",
+     "who": "El Presidente del Gobierno en funciones",
+     "what": "proponer al Rey la convocatoria de un referéndum consultivo",
+     "para": 6
+    }
+   ],
+   "5": [
+    {
+     "kind": "prohibition",
+     "who": "El Gobierno en funciones",
+     "what": "ejercer las facultades de las letras a) y b)",
+     "para": 7
+    }
+   ],
+   "5/a": [
+    {
+     "kind": "prohibition",
+     "who": "El Gobierno en funciones",
+     "what": "aprobar el Proyecto de Ley de Presupuestos Generales del Estado",
+     "para": 8
+    }
+   ],
+   "5/b": [
+    {
+     "kind": "prohibition",
+     "who": "El Gobierno en funciones",
+     "what": "remitir proyectos de ley al Congreso de los Diputados o, en su caso, al Senado",
+     "note": "El texto dice 'Presentar proyectos de ley'; se usa la misma etiqueta que la remisión del art. 5.1.a).",
+     "para": 9
+    }
+   ],
+   "6": [
+    {
+     "kind": "effect",
+     "who": "Las delegaciones legislativas otorgadas por las Cortes Generales",
+     "what": "quedan en suspenso",
+     "cond": [
+      "el Gobierno está en funciones como consecuencia de la celebración de elecciones generales"
+     ],
+     "para": 10
+    }
+   ]
+  },
+  "a22": {
+   "": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno",
+     "what": "ejercer la iniciativa y la potestad reglamentaria de conformidad con los principios y reglas del Título VI de la Ley 39/2015 y del Título V de esta Ley",
+     "refs": [
+      "LPACAP:a127",
+      "LPACAP:a128",
+      "LPACAP:a129",
+      "LPACAP:a130",
+      "LPACAP:a131",
+      "LPACAP:a132",
+      "LPACAP:a133"
+     ],
+     "para": 0
+    }
+   ]
+  },
+  "a23": {
+   "": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno y sus miembros (como autores o proponentes de leyes y reglamentos)",
+     "what": "prever en las disposiciones de entrada en vigor el comienzo de la vigencia el 2 de enero o el 1 de julio siguientes a su aprobación",
+     "cond": [
+      "la norma impone nuevas obligaciones a personas físicas o jurídicas que desempeñan una actividad económica o profesional, como consecuencia del ejercicio de ésta"
+     ],
+     "exc": [
+      "lo establecido en el artículo 2.1 del Código Civil"
+     ],
+     "when": "2 de enero o 1 de julio siguientes a la aprobación",
+     "refs": [
+      "CC:a2/1"
+     ],
+     "para": 0
+    },
+    {
+     "kind": "exemption",
+     "who": "Los reales decretos-leyes y las normas cuyo plazo de transposición de directivas u otras razones justificadas lo aconsejen",
+     "what": "no están sujetos a la regla de entrada en vigor del 2 de enero o del 1 de julio",
+     "cond": [
+      "la razón debe quedar acreditada en la Memoria"
+     ],
+     "para": 1
+    }
+   ]
+  },
+  "a24": {
+   "1": [
+    {
+     "kind": "definition",
+     "who": "Las decisiones del Gobierno de la Nación y de sus miembros",
+     "what": "revisten las formas de las letras a) a f)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "definition",
+     "who": "Reales Decretos Legislativos y Reales Decretos-leyes",
+     "what": "las decisiones que aprueban, respectivamente, las normas de los artículos 82 y 86 de la Constitución",
+     "refs": [
+      "CE:a82",
+      "CE:a86"
+     ],
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "definition",
+     "who": "Reales Decretos del Presidente del Gobierno",
+     "what": "las disposiciones y actos cuya adopción se atribuye al Presidente",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "definition",
+     "who": "Reales Decretos acordados en Consejo de Ministros",
+     "what": "las decisiones que aprueban normas reglamentarias de su competencia y las resoluciones que deban adoptar esa forma",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "definition",
+     "who": "Acuerdos del Consejo de Ministros",
+     "what": "las decisiones del Consejo que no deban adoptar la forma de Real Decreto",
+     "para": 4
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "definition",
+     "who": "Acuerdos adoptados en Comisiones Delegadas del Gobierno",
+     "what": "las disposiciones y resoluciones de esas Comisiones, con forma de Orden del Ministro competente o del Ministro de la Presidencia si la competencia corresponde a distintos Ministros",
+     "para": 5
+    }
+   ],
+   "1/f": [
+    {
+     "kind": "definition",
+     "who": "Órdenes Ministeriales",
+     "what": "las disposiciones y resoluciones de los Ministros; si afectan a varios Departamentos, Orden del Ministro de la Presidencia a propuesta de los Ministros interesados",
+     "para": 6
+    }
+   ],
+   "2": [
+    {
+     "kind": "definition",
+     "who": "Los reglamentos",
+     "what": "se ordenan según la jerarquía de los números 1.º y 2.º",
+     "para": 7
+    }
+   ],
+   "2/1º": [
+    {
+     "kind": "definition",
+     "who": "Las disposiciones aprobadas por Real Decreto del Presidente del Gobierno o acordado en el Consejo de Ministros",
+     "what": "ocupan el primer rango reglamentario",
+     "para": 8
+    }
+   ],
+   "2/2º": [
+    {
+     "kind": "definition",
+     "who": "Las disposiciones aprobadas por Orden Ministerial",
+     "what": "ocupan el segundo rango reglamentario",
+     "para": 9
+    }
+   ]
+  },
+  "a25": {
+   "1": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno",
+     "what": "aprobar un Plan Normativo con las iniciativas legislativas o reglamentarias que vayan a elevarse para su aprobación en el año siguiente",
+     "when": "anualmente",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno (en el Plan Anual Normativo)",
+     "what": "identificar las normas que habrán de someterse a un análisis de los resultados de su aplicación, atendiendo sobre todo a su coste y a las cargas administrativas",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "duty",
+     "who": "El proponente de una propuesta normativa no incluida en el Plan Anual Normativo",
+     "what": "justificar este hecho en la Memoria del Análisis de Impacto Normativo",
+     "cond": [
+      "la propuesta no figura en el Plan Anual Normativo"
+     ],
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "competence",
+     "who": "El Ministerio de la Presidencia",
+     "what": "coordinar el Plan Anual Normativo para asegurar la congruencia de las iniciativas y evitar sucesivas modificaciones del régimen legal de un sector en un corto espacio de tiempo",
+     "quote": "4. El Plan Anual Normativo estará coordinado por el Ministerio de la Presidencia, con el objeto de asegurar la congruencia de todas las iniciativas que se tramiten y de evitar sucesivas modificaciones del régimen legal aplicable a un determinado sector o área de actividad en un corto espacio de tiempo."
+    },
+    {
+     "kind": "duty",
+     "who": "El Ministro de la Presidencia",
+     "what": "elevar el Plan Anual Normativo al Consejo de Ministros para su aprobación",
+     "when": "antes del 30 de abril",
+     "quote": "El Ministro de la Presidencia elevará el Plan al Consejo de Ministros para su aprobación antes del 30 de abril."
+    },
+    {
+     "kind": "power",
+     "who": "El Ministerio de la Presidencia",
+     "what": "aprobar por orden los modelos de información a remitir sobre cada iniciativa normativa para su inclusión en el Plan",
+     "para": 4
+    }
+   ]
+  },
+  "a26": {
+   "": [
+    {
+     "kind": "procedure",
+     "who": "La elaboración de anteproyectos de ley, proyectos de real decreto legislativo y normas reglamentarias",
+     "what": "se ajusta al procedimiento de los apartados 1 a 11",
+     "para": 0
+    }
+   ],
+   "1": [
+    {
+     "kind": "procedure",
+     "who": "La redacción de la norma",
+     "what": "va precedida de los estudios y consultas que se estimen convenientes para garantizar el acierto y la legalidad de la norma",
+     "para": 1
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "El departamento competente",
+     "what": "sustanciar, a través de su portal web y antes de elaborar el texto, una consulta pública que recabe la opinión de los sujetos potencialmente afectados y de las organizaciones más representativas sobre las letras a) a d)",
+     "para": 2
+    }
+   ],
+   "2/a@2": [
+    {
+     "kind": "procedure",
+     "who": "La consulta pública previa",
+     "what": "versa sobre los problemas que se pretenden solucionar con la nueva norma",
+     "para": 3
+    }
+   ],
+   "2/b@3": [
+    {
+     "kind": "procedure",
+     "who": "La consulta pública previa",
+     "what": "versa sobre la necesidad y oportunidad de su aprobación",
+     "para": 4
+    }
+   ],
+   "2/c@4": [
+    {
+     "kind": "procedure",
+     "who": "La consulta pública previa",
+     "what": "versa sobre los objetivos de la norma",
+     "para": 5
+    }
+   ],
+   "2/d@5": [
+    {
+     "kind": "procedure",
+     "who": "La consulta pública previa",
+     "what": "versa sobre las posibles soluciones alternativas regulatorias y no regulatorias",
+     "para": 6
+    },
+    {
+     "kind": "permission",
+     "who": "El departamento competente",
+     "what": "prescindir de la consulta pública previa cuando concurra alguna de las circunstancias siguientes (letras a) a f))",
+     "para": 7
+    }
+   ],
+   "2/a@6": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "normas presupuestarias u organizativas de la Administración General del Estado o de organizaciones dependientes o vinculadas"
+     ],
+     "para": 8
+    }
+   ],
+   "2/b@7": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "razones graves de interés público que lo justifiquen"
+     ],
+     "para": 9
+    }
+   ],
+   "2/c@8": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "la propuesta no tiene un impacto significativo en la actividad económica"
+     ],
+     "para": 10
+    }
+   ],
+   "2/d@9": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "la propuesta no impone obligaciones relevantes a los destinatarios"
+     ],
+     "para": 11
+    }
+   ],
+   "2/e": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "la propuesta regula aspectos parciales de una materia"
+     ],
+     "para": 12
+    }
+   ],
+   "2/f": [
+    {
+     "kind": "exemption",
+     "who": "El departamento competente",
+     "what": "puede prescindir de la consulta pública previa",
+     "cond": [
+      "se acuerda la tramitación urgente en los términos del artículo 27.2"
+     ],
+     "refs": [
+      "a27/2"
+     ],
+     "para": 13
+    },
+    {
+     "kind": "duty",
+     "who": "El departamento competente",
+     "what": "justificar en la Memoria del Análisis de Impacto Normativo, de forma motivada, las razones para prescindir de la consulta pública",
+     "para": 14
+    },
+    {
+     "kind": "duty",
+     "who": "El departamento competente",
+     "what": "realizar la consulta pública de forma que todos los potenciales destinatarios puedan opinar, con un tiempo suficiente",
+     "when": "no inferior a quince días naturales",
+     "para": 15
+    }
+   ],
+   "3": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "elaborar con carácter preceptivo una Memoria del Análisis de Impacto Normativo con los apartados a) a h)",
+     "para": 16
+    }
+   ],
+   "3/a": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria la oportunidad de la propuesta y las alternativas estudiadas, justificando la necesidad de la norma frente a no regular",
+     "para": 17
+    }
+   ],
+   "3/b": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria el contenido y análisis jurídico, con el listado pormenorizado de las normas que quedarán derogadas",
+     "para": 18
+    }
+   ],
+   "3/c": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria el análisis de la adecuación de la norma al orden de distribución de competencias",
+     "para": 19
+    }
+   ],
+   "3/d": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria el impacto económico y presupuestario, con el efecto sobre la competencia, la unidad de mercado y la competitividad, y el test Pyme",
+     "para": 20
+    }
+   ],
+   "3/e": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "identificar en la Memoria las cargas administrativas de la propuesta y cuantificar su coste de cumplimiento, en especial para las pequeñas y medianas empresas",
+     "para": 21
+    }
+   ],
+   "3/f": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria el impacto por razón de género",
+     "para": 22
+    }
+   ],
+   "3/g": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria un resumen de las principales aportaciones recibidas en la consulta pública del apartado 2",
+     "refs": [
+      "a26/2"
+     ],
+     "para": 23
+    }
+   ],
+   "3/h": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "incluir en la Memoria el impacto por razón de cambio climático, valorado en términos de mitigación y adaptación",
+     "para": 24
+    },
+    {
+     "kind": "permission",
+     "who": "El órgano proponente",
+     "what": "incluir en la Memoria cualquier otro extremo que considere relevante",
+     "para": 25
+    }
+   ],
+   "4": [
+    {
+     "kind": "duty",
+     "who": "El titular o titulares de los Departamentos proponentes",
+     "what": "elevar el anteproyecto de ley o proyecto de real decreto legislativo al Consejo de Ministros, previo sometimiento a la Comisión General de Secretarios de Estado y Subsecretarios",
+     "cond": [
+      "cumplidos los trámites anteriores"
+     ],
+     "para": 26
+    },
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "decidir los ulteriores trámites, en particular las consultas, dictámenes e informes convenientes y los términos de su realización",
+     "exc": [
+      "los trámites legalmente preceptivos"
+     ],
+     "para": 26
+    },
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "prescindir de ese trámite y acordar la aprobación del anteproyecto de ley o proyecto de real decreto legislativo y su remisión al Congreso de los Diputados o al Senado",
+     "cond": [
+      "razones de urgencia",
+      "cumplimentados los trámites de carácter preceptivo"
+     ],
+     "para": 27
+    }
+   ],
+   "5": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "recabar los informes y dictámenes preceptivos y los estudios y consultas convenientes para garantizar el acierto y la legalidad del texto",
+     "para": 28
+    },
+    {
+     "kind": "duty",
+     "who": "Los órganos que emiten informes preceptivos",
+     "what": "emitir el informe en plazo",
+     "when": "diez días, o un mes si se solicita a otra Administración o a un órgano u Organismo dotado de especial independencia o autonomía",
+     "exc": [
+      "que normativamente se establezca otra cosa"
+     ],
+     "para": 29
+    },
+    {
+     "kind": "power",
+     "who": "El centro directivo competente",
+     "what": "solicitar motivadamente la emisión urgente de los informes, estudios y consultas",
+     "when": "no superior a la mitad de los plazos ordinarios",
+     "para": 30
+    },
+    {
+     "kind": "duty",
+     "who": "La Secretaría General Técnica del Ministerio o Ministerios proponentes",
+     "what": "informar los anteproyectos de ley, los proyectos de real decreto legislativo y los proyectos de disposiciones reglamentarias",
+     "para": 31
+    },
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "recabar la aprobación previa del Ministerio de Hacienda y Función Pública",
+     "cond": [
+      "la propuesta afecta a la organización administrativa de la Administración General del Estado, a su régimen de personal, a los procedimientos o a la inspección de los servicios"
+     ],
+     "when": "tras los demás informes (salvo el dictamen del Consejo de Estado) y antes de someterla al órgano competente para promulgarla",
+     "quote": "Asimismo, cuando la propuesta normativa afectara a la organización administrativa de la Administración General del Estado, a su régimen de personal, a los procedimientos y a la inspección de los servicios, será necesario recabar la aprobación previa del Ministerio de Hacienda y Función Pública una vez emitidos el resto de informes que conformen el expediente, a excepción en su caso del dictamen del Consejo de Estado, y antes de ser sometida al órgano competente para promulgarla."
+    },
+    {
+     "kind": "effect",
+     "who": "La aprobación previa del Ministerio de Hacienda y Función Pública",
+     "what": "se entiende concedida si no se formula ninguna objeción",
+     "when": "15 días desde la recepción de la solicitud y de los textos definitivos",
+     "quote": "Si transcurridos 15 días desde la recepción de la solicitud y de los textos definitivos de la propuesta no se hubiera formulado ninguna objeción, se entenderá concedida la aprobación."
+    },
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "recabar informe previo del Ministerio de Política Territorial",
+     "cond": [
+      "la norma pudiera afectar a la distribución de las competencias entre el Estado y las Comunidades Autónomas"
+     ],
+     "para": 33
+    }
+   ],
+   "6": [
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "publicar el texto en el portal web para dar audiencia a los ciudadanos afectados y obtener aportaciones adicionales",
+     "cond": [
+      "la norma afecta a los derechos e intereses legítimos de las personas"
+     ],
+     "quote": "6. Sin perjuicio de la consulta previa a la redacción del texto de la iniciativa, cuando la norma afecte a los derechos e intereses legítimos de las personas, el centro directivo competente publicará el texto en el portal web correspondiente, con el objeto de dar audiencia a los ciudadanos afectados y obtener cuantas aportaciones adicionales puedan hacerse por otras personas o entidades."
+    },
+    {
+     "kind": "permission",
+     "who": "El centro directivo competente",
+     "what": "recabar directamente la opinión de las organizaciones o asociaciones reconocidas por ley que agrupen o representen a las personas afectadas",
+     "quote": "Asimismo, podrá recabarse directamente la opinión de las organizaciones o asociaciones reconocidas por ley que agrupen o representen a las personas cuyos derechos o intereses legítimos se vieren afectados por la norma y cuyos fines guarden relación directa con su objeto."
+    },
+    {
+     "kind": "procedure",
+     "who": "La audiencia e información públicas",
+     "what": "tiene un plazo mínimo, reducible por razones debidamente motivadas o en tramitación urgente (art. 27.2)",
+     "when": "mínimo 15 días hábiles; reducible hasta un mínimo de siete días hábiles",
+     "refs": [
+      "a27/2"
+     ],
+     "quote": "El plazo mínimo de esta audiencia e información públicas será de 15 días hábiles, y podrá ser reducido hasta un mínimo de siete días hábiles cuando razones debidamente motivadas así lo justifiquen; así como cuando se aplique la tramitación urgente de iniciativas normativas, tal y como se establece en el artículo 27.2."
+    },
+    {
+     "kind": "duty",
+     "who": "El centro directivo competente",
+     "what": "dejar constancia en la Memoria de la reducción del plazo de audiencia",
+     "quote": "De ello deberá dejarse constancia en la Memoria del Análisis de Impacto Normativo."
+    },
+    {
+     "kind": "exemption",
+     "who": "El centro directivo competente",
+     "what": "puede omitir la audiencia e información pública",
+     "cond": [
+      "graves razones de interés público, justificadas en la Memoria"
+     ],
+     "quote": "El trámite de audiencia e información pública sólo podrá omitirse cuando existan graves razones de interés público, que deberán justificarse en la Memoria del Análisis de Impacto Normativo."
+    },
+    {
+     "kind": "exemption",
+     "who": "Las disposiciones presupuestarias o que regulen los órganos, cargos y autoridades del Gobierno o de organizaciones dependientes o vinculadas",
+     "what": "no se someten al trámite de audiencia e información pública",
+     "quote": "Asimismo, no será de aplicación a las disposiciones presupuestarias o que regulen los órganos, cargos y autoridades del Gobierno o de las organizaciones dependientes o vinculadas a éstas."
+    }
+   ],
+   "7": [
+    {
+     "kind": "duty",
+     "who": "El órgano proponente (sujeto no expreso en el texto)",
+     "what": "recabar el dictamen del Consejo de Estado u órgano consultivo equivalente",
+     "cond": [
+      "cuando fuera preceptivo o se considere conveniente"
+     ],
+     "para": 37
+    }
+   ],
+   "8": [
+    {
+     "kind": "procedure",
+     "who": "La propuesta normativa",
+     "what": "se somete a la Comisión General de Secretarios de Estado y Subsecretarios y se eleva al Consejo de Ministros; los proyectos de ley se remiten al Congreso o al Senado con Exposición de Motivos y la documentación del procedimiento",
+     "cond": [
+      "cumplidos los trámites anteriores"
+     ],
+     "note": "Cita la Ley 19/2013, art. 7, que no está en el corpus; no se emite Loc.",
+     "para": 38
+    }
+   ],
+   "9": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar los aspectos de las letras a) a g) para asegurar la coordinación y la calidad de la actividad normativa del Gobierno",
+     "para": 39
+    }
+   ],
+   "9/a": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar la calidad técnica y el rango de la propuesta normativa",
+     "para": 40
+    }
+   ],
+   "9/b": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar la congruencia de la iniciativa con el ordenamiento nacional y de la Unión Europea, con otras en elaboración o previstas en el Plan Anual Normativo y con las que se tramitan en las Cortes Generales",
+     "para": 41
+    }
+   ],
+   "9/c": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar la necesidad de incluir la derogación expresa de otras normas y de refundir en la nueva otras del mismo ámbito",
+     "para": 42
+    }
+   ],
+   "9/d": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar el contenido preceptivo de la Memoria y, en particular, la inclusión de una evaluación posterior cuando sea preceptiva",
+     "para": 43
+    }
+   ],
+   "9/e": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar el cumplimiento de los principios y reglas de este Título",
+     "para": 44
+    }
+   ],
+   "9/f": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar la congruencia con los proyectos de reducción de cargas administrativas o buena regulación aprobados para la Administración General del Estado",
+     "para": 45
+    }
+   ],
+   "9/g": [
+    {
+     "kind": "duty",
+     "who": "El Ministerio de la Presidencia",
+     "what": "analizar la posible extralimitación de la iniciativa respecto de la norma comunitaria que se trasponga",
+     "para": 46
+    },
+    {
+     "kind": "competence",
+     "who": "Reglamento (el texto no precisa el órgano)",
+     "what": "determinar la composición del órgano encargado de esta función y su modo de intervención en el procedimiento",
+     "para": 47
+    }
+   ],
+   "10": [
+    {
+     "kind": "duty",
+     "who": "El órgano proponente (sujeto no expreso en el texto)",
+     "what": "conservar en el expediente administrativo, en formato electrónico, la Memoria, los informes y dictámenes, los estudios y consultas y demás actuaciones",
+     "para": 48
+    }
+   ],
+   "11": [
+    {
+     "kind": "exemption",
+     "who": "Los decretos-leyes",
+     "what": "no se tramitan conforme a los artículos 26 y 27",
+     "exc": [
+      "la memoria del apartado 3, con carácter abreviado",
+      "lo establecido en los números 1, 8, 9 y 10"
+     ],
+     "refs": [
+      "a26/3",
+      "a26/1",
+      "a26/8",
+      "a26/9",
+      "a26/10",
+      "a27"
+     ],
+     "para": 49
+    }
+   ]
+  },
+  "a27": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "acordar la tramitación urgente del procedimiento de elaboración y aprobación de anteproyectos de ley, reales decretos legislativos y reales decretos",
+     "cond": [
+      "a propuesta del titular del departamento al que corresponda la iniciativa normativa",
+      "concurre alguno de los casos de las letras a) o b)"
+     ],
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "acordar la tramitación urgente",
+     "cond": [
+      "es necesario para que la norma entre en vigor en el plazo de transposición de directivas comunitarias o el establecido en otras normas de Derecho de la Unión Europea"
+     ],
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "power",
+     "who": "El Consejo de Ministros",
+     "what": "acordar la tramitación urgente",
+     "cond": [
+      "concurren circunstancias extraordinarias que, no habiendo podido preverse con anterioridad, exigen la aprobación urgente de la norma"
+     ],
+     "para": 2
+    },
+    {
+     "kind": "duty",
+     "who": "El órgano proponente (sujeto no expreso en el texto)",
+     "what": "mencionar en la Memoria el acuerdo de tramitación urgente y las circunstancias que lo fundamentan",
+     "para": 3
+    }
+   ],
+   "2": [
+    {
+     "kind": "effect",
+     "who": "La tramitación por vía de urgencia",
+     "what": "produce los efectos de las letras a) a c)",
+     "para": 4
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "effect",
+     "who": "Los plazos de los trámites del procedimiento de elaboración",
+     "what": "se reducen a la mitad de su duración",
+     "quote": "a) Los plazos previstos para la realización de los trámites del procedimiento de elaboración, establecidos en ésta o en otra norma, se reducirán a la mitad de su duración."
+    },
+    {
+     "kind": "procedure",
+     "who": "El órgano competente o, en su caso, el Consejo de Ministros",
+     "what": "adoptar el acuerdo necesario para requerir el dictamen de un órgano consultivo en el plazo reducido",
+     "cond": [
+      "la normativa del órgano consultivo exige un acuerdo para requerirlo en ese plazo"
+     ],
+     "quote": "Si, en aplicación de la normativa reguladora de los órganos consultivos que hubieran de emitir dictamen, fuera necesario un acuerdo para requerirlo en dicho plazo, se adoptará por el órgano competente; y si fuera el Consejo de Ministros, se recogerá en el acuerdo previsto en el apartado 1 de este artículo."
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "exemption",
+     "who": "El departamento proponente",
+     "what": "no precisa el trámite de consulta pública del artículo 26.2",
+     "exc": [
+      "los trámites de audiencia o información pública del artículo 26.6"
+     ],
+     "when": "siete días (audiencia o información pública)",
+     "refs": [
+      "a26/2",
+      "a26/6"
+     ],
+     "para": 6
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "effect",
+     "who": "La falta de emisión en plazo de un dictamen o informe preceptivo",
+     "what": "no impide la continuación del procedimiento",
+     "exc": [
+      "su eventual incorporación y consideración cuando se reciba"
+     ],
+     "para": 7
+    }
+   ]
+  },
+  "a28": {
+   "1": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "aprobar un informe anual sobre el grado de cumplimiento del Plan Anual Normativo del año anterior, las iniciativas no incluidas en el Plan y las evaluaciones plurianuales con efectos en el año evaluado",
+     "cond": [
+      "a propuesta del Ministerio de la Presidencia"
+     ],
+     "when": "antes del 30 de abril de cada año",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros",
+     "what": "incluir en el informe anual las conclusiones del análisis de la aplicación de las normas del artículo 25.2 que debían evaluarse en el ejercicio anterior",
+     "refs": [
+      "a25/2"
+     ],
+     "para": 1
+    },
+    {
+     "kind": "procedure",
+     "who": "La evaluación de la aplicación de las normas",
+     "what": "se realiza en los términos y plazos de la Memoria y comprende en todo caso las letras a) a c)",
+     "para": 1
+    }
+   ],
+   "2/a": [
+    {
+     "kind": "definition",
+     "who": "La eficacia de la norma",
+     "what": "la medida en que ha conseguido los fines pretendidos con su aprobación",
+     "para": 2
+    }
+   ],
+   "2/b": [
+    {
+     "kind": "definition",
+     "who": "La eficiencia de la norma",
+     "what": "se evalúa identificando las cargas administrativas que podrían no haber sido necesarias",
+     "para": 3
+    }
+   ],
+   "2/c": [
+    {
+     "kind": "procedure",
+     "who": "La evaluación de la aplicación de las normas",
+     "what": "comprende la sostenibilidad de la disposición",
+     "para": 4
+    },
+    {
+     "kind": "permission",
+     "who": "El Consejo de Ministros (en el informe anual)",
+     "what": "incluir recomendaciones específicas de modificación y, en su caso, derogación de las normas evaluadas",
+     "cond": [
+      "cuando así lo aconseje el resultado del análisis"
+     ],
+     "para": 5
+    }
+   ]
+  },
+  "a29": {
+   "1": [
+    {
+     "kind": "duty",
+     "who": "El Gobierno",
+     "what": "está sujeto a la Constitución y al resto del ordenamiento jurídico en toda su actuación",
+     "para": 0
+    }
+   ],
+   "2": [
+    {
+     "kind": "power",
+     "who": "Las Cortes Generales",
+     "what": "controlar políticamente todos los actos y omisiones del Gobierno",
+     "para": 1
+    }
+   ],
+   "3": [
+    {
+     "kind": "competence",
+     "who": "La jurisdicción contencioso-administrativa",
+     "what": "conocer de la impugnación de los actos, la inactividad y las vías de hecho del Gobierno y de los órganos y autoridades regulados en esta Ley",
+     "cond": [
+      "de conformidad con su Ley reguladora"
+     ],
+     "para": 2
+    }
+   ],
+   "4": [
+    {
+     "kind": "competence",
+     "who": "El Tribunal Constitucional",
+     "what": "conocer de la impugnación de la actuación del Gobierno",
+     "cond": [
+      "en los términos de su Ley Orgánica"
+     ],
+     "para": 3
+    }
+   ]
+  },
+  "da1": {
+   "": [
+    {
+     "kind": "right",
+     "who": "Quienes hubieran sido Presidentes del Gobierno",
+     "what": "utilizar el título de Presidente del Gobierno",
+     "para": 0
+    },
+    {
+     "kind": "right",
+     "who": "Quienes hubieran sido Presidentes del Gobierno",
+     "what": "gozar de los derechos, honores y precedencias que legal o reglamentariamente se determinen",
+     "para": 0
+    }
+   ]
+  },
+  "da2": {
+   "": [
+    {
+     "kind": "definition",
+     "who": "El Consejo de Estado",
+     "what": "es el supremo órgano consultivo del Gobierno",
+     "para": 0
+    },
+    {
+     "kind": "duty",
+     "who": "El Consejo de Estado",
+     "what": "ajustarse en su organización, funcionamiento y régimen interior a su Ley Orgánica y a su Reglamento, en garantía de su autonomía",
+     "para": 0
+    }
+   ]
+  },
+  "da3": {
+   "1": [
+    {
+     "kind": "power",
+     "who": "El Presidente del Gobierno",
+     "what": "decidir motivadamente que el Consejo de Ministros y las Comisiones Delegadas celebren sesiones, adopten acuerdos y aprueben actas a distancia por medios electrónicos",
+     "cond": [
+      "situaciones excepcionales en que la naturaleza de la crisis lo exija",
+      "los miembros participantes se encuentran en territorio español",
+      "queda acreditada su identidad"
+     ],
+     "quote": "1. En situaciones excepcionales, y cuando la naturaleza de la crisis lo exija, el Presidente del Gobierno podrá decidir motivadamente que el Consejo de Ministros y las Comisiones Delegadas del Gobierno puedan celebrar sesiones, adoptar acuerdos y aprobar actas a distancia por medios electrónicos, siempre que los miembros participantes se encuentren en territorio español y quede acreditada su identidad."
+    },
+    {
+     "kind": "duty",
+     "who": "El Consejo de Ministros y las Comisiones Delegadas del Gobierno (en sesión a distancia)",
+     "what": "asegurar la comunicación en tiempo real y disponer los medios para garantizar el carácter secreto o reservado de las deliberaciones",
+     "quote": "Asimismo, se deberá asegurar la comunicación entre ellos en tiempo real durante la sesión, disponiéndose los medios necesarios para garantizar el carácter secreto o reservado de sus deliberaciones."
+    }
+   ],
+   "2": [
+    {
+     "kind": "definition",
+     "who": "Medios electrónicos válidos (a efectos de esta disposición)",
+     "what": "las audioconferencias y videoconferencias",
+     "para": 1
+    }
+   ]
+  },
+  "dt": {
+   "": [
+    {
+     "kind": "exemption",
+     "who": "Los procedimientos de elaboración de normas con rango de ley y reglamentos ya iniciados a la entrada en vigor de la Ley Orgánica de medidas en materia de eficiencia del Servicio Público de Justicia",
+     "what": "no necesitan consulta pública",
+     "cond": [
+      "concurre alguna de las circunstancias del artículo 26.2"
+     ],
+     "refs": [
+      "a26/2"
+     ],
+     "para": 0
+    }
+   ]
+  },
+  "dd": {
+   "1": [
+    {
+     "kind": "effect",
+     "who": "Las disposiciones de igual o inferior rango que se opongan a esta Ley",
+     "what": "quedan derogadas, en concreto las de las letras a) a e)",
+     "para": 0
+    }
+   ],
+   "1/a": [
+    {
+     "kind": "effect",
+     "who": "Los artículos aún vigentes de la Ley de Régimen Jurídico de la Administración del Estado (texto refundido de 26 de julio de 1957)",
+     "what": "quedan derogados",
+     "para": 1
+    }
+   ],
+   "1/b": [
+    {
+     "kind": "effect",
+     "who": "Los artículos aún vigentes de la Ley 10/1983, de Organización de la Administración Central del Estado",
+     "what": "quedan derogados",
+     "para": 2
+    }
+   ],
+   "1/c": [
+    {
+     "kind": "effect",
+     "who": "Los artículos 48 a 53 de la Ley de Conflictos Jurisdiccionales de 17 de julio de 1948",
+     "what": "quedan derogados",
+     "para": 3
+    }
+   ],
+   "1/d": [
+    {
+     "kind": "effect",
+     "who": "Los artículos 129 a 132 de la Ley de Procedimiento Administrativo de 17 de julio de 1958",
+     "what": "quedan derogados",
+     "para": 4
+    }
+   ],
+   "1/e": [
+    {
+     "kind": "effect",
+     "who": "Las menciones a los Directores de los Gabinetes de los Secretarios de Estado del artículo 1.g) de la Ley 12/1995",
+     "what": "se suprimen",
+     "para": 5
+    }
+   ]
+  }
+ }
+}

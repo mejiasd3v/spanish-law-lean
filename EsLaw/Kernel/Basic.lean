@@ -54,6 +54,13 @@ def live (s : Sec) (path : String) : Bool :=
 def count (s : Sec) (path : String) : Nat :=
   (s.subs.filter (fun x => x.1 == path)).length
 
+/-- Every recorded ancestor of subdivision `path` is in force: for `"1/21º/a"`, the entries
+`"1"` and `"1/21º"` (when present in `s.subs`). `Sec.live` and `Loc.inForce` check only the
+entry itself, and a parsed law can record an in-force entry under a suppressed parent, so
+callers that need "in force in context" use this. -/
+def ancestorsLive (s : Sec) (path : String) : Bool :=
+  s.subs.all fun x => !((x.1.toList ++ ['/']).isPrefixOf path.toList) || x.2 == .inForce
+
 theorem live_has {s : Sec} {p : String} (h : s.live p = true) : s.has p = true := by
   unfold live at h
   unfold has
@@ -110,6 +117,14 @@ def inForce (l : Loc) : Bool :=
     | some x => x.1 == l.path && x.2 == .inForce
     | none => false
 
+/-- The place is in force and so is every recorded ancestor subdivision (`Sec.ancestorsLive`).
+Stronger than `inForce`, which does not look at ancestors. -/
+def inForceDeep (l : Loc) : Bool := l.inForce && l.sec.ancestorsLive l.path
+
+theorem inForceDeep_inForce {l : Loc} (h : l.inForceDeep = true) : l.inForce = true := by
+  simp only [inForceDeep, Bool.and_eq_true] at h
+  exact h.1
+
 theorem valid_has {l : Loc} (h : l.valid = true) : l.sec.has l.path = true := by
   obtain ⟨s, p, i⟩ := l
   cases i with
@@ -150,7 +165,12 @@ structure Ref where
   dst : Loc
   deriving Repr, Inhabited
 
-/-- A reference is sound when the citing provision exists and the cited provision exists and is in force. -/
+/-- A reference is sound when the citing provision exists and the cited provision exists and is in force.
+
+What `Ref.ok` does NOT establish: that `dst` is the provision the text of `src` means (the
+parser's resolution of "artículo 87" to a law and article is trusted, and a hand-written `Ref`
+can join any two live provisions), and that the ancestors of `dst` are in force (see
+`Loc.inForceDeep`). -/
 def Ref.ok (r : Ref) : Bool := r.src.valid && r.dst.inForce
 
 theorem Ref.ok_sound {r : Ref} (h : r.ok = true) :

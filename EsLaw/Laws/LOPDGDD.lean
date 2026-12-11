@@ -3,6 +3,8 @@ import EsLaw.Kernel.Index
 
 /-! Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. (BOE-A-2018-16673)
 ELI: https://www.boe.es/eli/es/lo/2018/12/05/3
+BOE consolidated text last updated: 2026-10-08.
+Texto consolidado de carácter meramente informativo; only the BOE gazette edition is official.
 Generated from official BOE Open Data consolidated XML. -/
 
 namespace EsLaw.Laws.LOPDGDD
@@ -351,7 +353,7 @@ noncomputable def «da15» : Sec := ⟨"BOE-A-2018-16673/da15", .inForce, []⟩
 noncomputable def «da16» : Sec := ⟨"BOE-A-2018-16673/da16", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)]⟩
 
 /-- Disposición adicional decimoséptima (BOE block `da-17`, introduced by `BOE-A-2018-16673`) -/
-noncomputable def «da17» : Sec := ⟨"BOE-A-2018-16673/da17", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("1/j", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/d/1º", .inForce), ("2/d/2º", .inForce), ("2/i", .inForce), ("2/e", .inForce), ("2/e/1º", .inForce), ("2/e/2º", .inForce), ("2/e/3º", .inForce), ("2/f", .inForce), ("2/f/1º", .inForce), ("2/f/2º", .inForce), ("2/f/3º", .inForce), ("2/f/4º", .inForce), ("2/g", .inForce), ("2/h", .inForce)]⟩
+noncomputable def «da17» : Sec := ⟨"BOE-A-2018-16673/da17", .inForce, [("1", .inForce), ("1/a", .inForce), ("1/b", .inForce), ("1/c", .inForce), ("1/d", .inForce), ("1/e", .inForce), ("1/f", .inForce), ("1/g", .inForce), ("1/h", .inForce), ("1/i", .inForce), ("1/j", .inForce), ("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("2/c", .inForce), ("2/d", .inForce), ("2/d/1º", .inForce), ("2/d/2º", .inForce), ("2/e", .inForce), ("2/e/1º", .inForce), ("2/e/2º", .inForce), ("2/e/3º", .inForce), ("2/f", .inForce), ("2/f/1º", .inForce), ("2/f/2º", .inForce), ("2/f/3º", .inForce), ("2/f/4º", .inForce), ("2/g", .inForce), ("2/h", .inForce)]⟩
 
 /-- Disposición adicional decimoctava (BOE block `da-18`, introduced by `BOE-A-2018-16673`) -/
 noncomputable def «da18» : Sec := ⟨"BOE-A-2018-16673/da18", .inForce, []⟩
@@ -452,7 +454,7 @@ noncomputable def indexPart : IndexPart :=
 noncomputable def index : Index :=
   ⟨"BOE-A-2018-16673/", [indexPart], by decide +kernel⟩
 
-/-- 144 provisions and 521 subdivisions. -/
-theorem size : all.length = 144 ∧ (all.map (fun s => s.subs.length)).sum = 521 := by decide +kernel
+/-- 144 provisions and 520 subdivisions. -/
+theorem size : all.length = 144 ∧ (all.map (fun s => s.subs.length)).sum = 520 := by decide +kernel
 
 end EsLaw.Laws.LOPDGDD

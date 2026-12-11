@@ -16,7 +16,6 @@ import argparse
 import html
 import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -72,7 +71,8 @@ def load_data(summary_path: Path, faults_path: Path) -> tuple[dict[str, Any], li
 
 
 def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
-    generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    snapshot = summary.get("snapshot") or {}
+    snapshot_range = f"{snapshot.get('oldest_boe_update', '?')} to {snapshot.get('newest_boe_update', '?')}"
 
     # Build law metadata map covering all laws appearing in faults/summary
     law_meta: dict[str, dict[str, str]] = {}
@@ -89,7 +89,6 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
         "faults": faults,
         "law_meta": law_meta,
         "families": list(ALL_FAMILIES),
-        "generated_utc": generated_utc,
     }
     embedded_json = safe_json_for_script(payload)
 
@@ -944,7 +943,8 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
         </p>
       </div>
       <div class="header-meta">
-        <span>Generated {html.escape(generated_utc)}</span>
+        <span>BOE texts last updated {html.escape(snapshot_range)}</span>
+        <span>Basado en datos de la Agencia Estatal Boletín Oficial del Estado (<a href="https://www.boe.es" target="_blank" rel="noopener noreferrer">https://www.boe.es</a>)</span>
         <span>Source: <a href="https://www.boe.es/datosabiertos/" target="_blank" rel="noopener noreferrer">BOE Open Data API</a></span>
       </div>
     </div>
@@ -1367,10 +1367,10 @@ def render_html(summary: dict[str, Any], faults: list[dict[str, Any]]) -> str:
       const introBoe = String(f.introduced_by);
       if (/^BOE-/i.test(introBoe)) {{
         introHtml =
-          '<span class="meta-item">Introduced by: <a href="' + boeActUrl(introBoe) +
+          '<span class="meta-item">Text last amended by: <a href="' + boeActUrl(introBoe) +
           '" target="_blank" rel="noopener noreferrer">' + highlight(introBoe, query) + EXT_SVG + "</a></span>";
       }} else {{
-        introHtml = '<span class="meta-item">Introduced by: <code>' + highlight(introBoe, query) + "</code></span>";
+        introHtml = '<span class="meta-item">Text last amended by: <code>' + highlight(introBoe, query) + "</code></span>";
       }}
     }}
 
