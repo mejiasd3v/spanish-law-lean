@@ -75,7 +75,7 @@ var siteHead = head.Config{
 		SiteName:    siteName,
 		TwitterCard: "summary_large_image",
 		Images: []head.Image{
-			{URL: "/og.png", Alt: "Ley Probada: el BOE, comprobado artículo por artículo", Width: 1200, Height: 630},
+			{URL: "/og.png", Alt: "Ley Probada: leyes del BOE, revisadas con pruebas formales", Width: 1200, Height: 630},
 		},
 		Meta:        map[string]string{"og:locale": "es_ES"},
 		ThemeColors: []head.ThemeColor{{Color: "#F7F7F5"}},
