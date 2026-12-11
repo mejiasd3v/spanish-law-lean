@@ -338,5 +338,1495 @@
       "chamber": "Cortes Generales (Senado Open Data)",
       "procedimiento": "Urgente"
     }
-  ]
+  ],
+  "replays": {
+    "method": "Retrospective replay: each act is linted against the corpus state in force before it, rebuilt from BOE consolidated version history; faults are kernel-proved in BillLint.Replay.*.",
+    "acts": [
+      {
+        "act": "BOE-A-2015-3439",
+        "title": "Ley Orgánica 1/2015, de 30 de marzo, por la que se modifica la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-3439",
+        "lean_module": "BillLint.Replay.LO1_2015_CP",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO1_2015_CP",
+            "seconds": 27.7,
+            "peak_rss_mb": 2449
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T0",
+            "seconds": 26.6,
+            "peak_rss_mb": 1760,
+            "text_chars": 9817
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T1",
+            "seconds": 25.4,
+            "peak_rss_mb": 986,
+            "text_chars": 9109
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T2",
+            "seconds": 26.6,
+            "peak_rss_mb": 1224,
+            "text_chars": 9823
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T3",
+            "seconds": 21.6,
+            "peak_rss_mb": 1777,
+            "text_chars": 7942
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T4",
+            "seconds": 25.3,
+            "peak_rss_mb": 1579,
+            "text_chars": 9372
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T5",
+            "seconds": 13.3,
+            "peak_rss_mb": 1764,
+            "text_chars": 4671
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T6",
+            "seconds": 27.7,
+            "peak_rss_mb": 2629,
+            "text_chars": 9929
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T7",
+            "seconds": 22.3,
+            "peak_rss_mb": 1627,
+            "text_chars": 8199
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T8",
+            "seconds": 25.9,
+            "peak_rss_mb": 1282,
+            "text_chars": 9568
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T9",
+            "seconds": 26.1,
+            "peak_rss_mb": 1387,
+            "text_chars": 9846
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T10",
+            "seconds": 23.6,
+            "peak_rss_mb": 1075,
+            "text_chars": 8977
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T11",
+            "seconds": 25.3,
+            "peak_rss_mb": 1234,
+            "text_chars": 9487
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T12",
+            "seconds": 21.6,
+            "peak_rss_mb": 1251,
+            "text_chars": 7989
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T13",
+            "seconds": 19.7,
+            "peak_rss_mb": 1983,
+            "text_chars": 7170
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T14",
+            "seconds": 26.1,
+            "peak_rss_mb": 1468,
+            "text_chars": 9704
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T15",
+            "seconds": 27.2,
+            "peak_rss_mb": 1082,
+            "text_chars": 9787
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T16",
+            "seconds": 26.8,
+            "peak_rss_mb": 1473,
+            "text_chars": 9937
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T17",
+            "seconds": 22.9,
+            "peak_rss_mb": 1848,
+            "text_chars": 8398
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T18",
+            "seconds": 23.1,
+            "peak_rss_mb": 1280,
+            "text_chars": 8529
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T19",
+            "seconds": 25.8,
+            "peak_rss_mb": 1261,
+            "text_chars": 9505
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T20",
+            "seconds": 24.1,
+            "peak_rss_mb": 1200,
+            "text_chars": 9228
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T21",
+            "seconds": 26.3,
+            "peak_rss_mb": 1082,
+            "text_chars": 9931
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T22",
+            "seconds": 24.4,
+            "peak_rss_mb": 1011,
+            "text_chars": 9144
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T23",
+            "seconds": 25.8,
+            "peak_rss_mb": 979,
+            "text_chars": 9870
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T24",
+            "seconds": 25.3,
+            "peak_rss_mb": 938,
+            "text_chars": 9900
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T25",
+            "seconds": 24.1,
+            "peak_rss_mb": 2069,
+            "text_chars": 9429
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T26",
+            "seconds": 24.8,
+            "peak_rss_mb": 968,
+            "text_chars": 9779
+          },
+          {
+            "module": "BillLint.Replay.LO1_2015_CP_T27",
+            "seconds": 13.5,
+            "peak_rss_mb": 952,
+            "text_chars": 5362
+          }
+        ],
+        "laws": {
+          "BOE-A-1995-25444": {
+            "code": "CP",
+            "cutoff": "20150331",
+            "boe_changed_provisions": 295,
+            "parsed_targets": 240,
+            "found": 240,
+            "missed": [
+              "a148",
+              "a149",
+              "a155",
+              "a161",
+              "a165",
+              "a185",
+              "a186",
+              "a191",
+              "a201",
+              "a223",
+              "a224",
+              "a225",
+              "a228",
+              "a229",
+              "a230",
+              "a231",
+              "a232",
+              "a244",
+              "a267",
+              "a287",
+              "a296",
+              "a314",
+              "a358bis",
+              "a435",
+              "a451",
+              "a46",
+              "a472",
+              "a486",
+              "a487",
+              "a490",
+              "a491",
+              "a617",
+              "a618",
+              "a619",
+              "a620",
+              "a621",
+              "a622",
+              "a623",
+              "a624",
+              "a625",
+              "a626",
+              "a627",
+              "a628",
+              "a629",
+              "a630",
+              "a631",
+              "a632",
+              "a633",
+              "a634",
+              "a635",
+              "a636",
+              "a637",
+              "a638",
+              "a639",
+              "da2"
+            ],
+            "extra": [],
+            "boe_changed_heading_blocks": [
+              "ciibis"
+            ],
+            "boe_changed_by_term_substitution_only": 0
+          }
+        },
+        "instructions_found": 263,
+        "instructions_parsed": 241,
+        "act_instructions_corpus": 281,
+        "act_instructions_corpus_parsed": 258,
+        "unhandled": [
+          {
+            "site": "Art. único.1",
+            "reason": "term substitution across the law",
+            "text": "Todas las referencias contenidas en la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, a los términos «incapaz» o «incapaces» se sustituyen por los términos «persona con discapacidad neces"
+          },
+          {
+            "site": "Art. único.1",
+            "reason": "term substitution across the law",
+            "text": "Todas las referencias contenidas en la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, al Rey se sustituyen por los términos «Rey o Reina»."
+          },
+          {
+            "site": "Art. único.2",
+            "reason": "term substitution across the law",
+            "text": "Todas las referencias contenidas en la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, al término «minusvalía» se sustituyen por el término «discapacidad.»"
+          },
+          {
+            "site": "Art. único.2",
+            "reason": "term substitution across the law",
+            "text": "Todas las referencias contenidas en la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal, al Príncipe heredero de la Corona se sustituyen por «Príncipe o Princesa de Asturias»."
+          },
+          {
+            "site": "Art. único.Ciento catorce",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica de la Sección 3.ª del Capítulo III del Título XII del Libro II, que pasa a decir «Del abandono de familia, menores o personas con discapacidad necesitadas de especial protección"
+          },
+          {
+            "site": "Art. único.Ciento cincuenta y cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica de la Sección 4.ª del Capítulo XI del Título XIII del Libro II, que pasa a denominarse «Delitos de corrupción en los negocios» y que comprenderá los artículos 286 bis a 286 quat"
+          },
+          {
+            "site": "Art. único.Ciento ochenta y seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica de la Sección 5.ª del Capítulo II del Título XVII del Libro II y se introduce en esta Sección un nuevo artículo 358 bis, con la siguiente redacción:"
+          },
+          {
+            "site": "Art. único.Ciento treinta y cuatro",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Capítulo VII del Título XIII del Libro II, que tendrá la siguiente redacción:"
+          },
+          {
+            "site": "Art. único.Ciento treinta y nueve",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se añade un Capítulo VII bis al Título XIII del Libro II, que comprenderá los artículos 259 a 261 bis, con la siguiente rúbrica:"
+          },
+          {
+            "site": "Art. único.Ciento uno",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Capítulo V del Título VIII del Libro II, con la siguiente redacción:"
+          },
+          {
+            "site": "Art. único.Ciento veintinueve",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se añade una Sección 2.ª bis al Capítulo VI del Título XIII del Libro II, con la rúbrica «De la apropiación indebida», que comprenderá los artículos 253 y 254."
+          },
+          {
+            "site": "Art. único.Ciento veintisiete",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica de la Sección 2.ª del Capítulo VI del Título XIII del Libro II, que pasa a denominarse «De la administración desleal» y que comprenderá el artículo 252."
+          },
+          {
+            "site": "Art. único.Cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Libro I, que pasa a denominarse:"
+          },
+          {
+            "site": "Art. único.Cincuenta y cuatro",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Título V del Libro I, que pasa a denominarse:"
+          },
+          {
+            "site": "Art. único.Dieciséis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Título II del Libro I, que pasa a denominarse:"
+          },
+          {
+            "site": "Art. único.Doscientos cincuenta y nueve",
+            "reason": "term substitution across the law",
+            "text": "Sustitución de términos en el Código Penal."
+          },
+          {
+            "site": "Art. único.Doscientos cincuenta y ocho",
+            "reason": "term substitution across the law",
+            "text": "Sustitución de términos en el Código Penal."
+          },
+          {
+            "site": "Art. único.Doscientos sesenta",
+            "reason": "term substitution across the law",
+            "text": "Sustitución de términos en el Código Penal."
+          },
+          {
+            "site": "Art. único.Doscientos veintinueve",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Capítulo X del Título XIX del Libro II, que tendrá la siguiente redacción:"
+          },
+          {
+            "site": "Art. único.Noventa y seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Capítulo II bis del Título VIII del Libro II, que tendrá la siguiente redacción:"
+          },
+          {
+            "site": "Art. único.Seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Capítulo I del Título I del Libro I, que pasa a denominarse:"
+          },
+          {
+            "site": "DD única.1",
+            "reason": "structural unit (sección/capítulo/título/libro) without article list",
+            "text": "Queda derogado el Libro III de la Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal."
+          },
+          {
+            "site": "DF 2.Ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del Libro VI de la Ley de Enjuiciamiento Criminal, que queda redactada del siguiente modo:"
+          }
+        ],
+        "operations": 758,
+        "references_checked": 211,
+        "citations_checked": 196,
+        "faults": [
+          {
+            "kind": "duplicateDesignation",
+            "site": "Art. único.Ciento cincuenta y seis",
+            "target": "a286bis/CP",
+            "detail": "El precepto «a286bis/CP» ya existe y está vigente",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "«Se introduce un nuevo artículo 286 bis» while art. 286 bis was in force; the BOE records the change as «Se modifica»."
+          },
+          {
+            "kind": "duplicateDesignation",
+            "site": "Art. único.Ciento ochenta y tres",
+            "target": "a345/CP",
+            "detail": "El precepto «a345/CP» ya existe y está vigente",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "«Se añade un artículo 345» while art. 345 was in force; the BOE records «Se modifica»."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. único.Cuarenta y siete",
+            "target": "a88/CP",
+            "detail": "La referencia viva «CP a94 → CP a88» queda apuntando a un precepto suprimido («a88/CP»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. único.47 suppresses CP art. 88 while CP art. 94 cites it; still in force."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "Art. único.Ciento setenta y cinco",
+            "target": "a326bis/CP",
+            "detail": "El precepto «a326bis/CP» no existe en el corpus",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "«Se modifica el artículo 326 bis» while no art. 326 bis existed; the BOE records «Se añade»."
+          },
+          {
+            "kind": "wrongReference",
+            "site": "Art. único.Doscientos cincuenta y cuatro",
+            "target": "a570ter/CP#1",
+            "detail": "Cita mal formada («el apartado a)»): nivel erróneo: use «letra a)» en lugar de «apartado a)»",
+            "verdict": "true",
+            "class": "style",
+            "reason": "New CP art. 570 ter.1.c) says «no incluidos en el apartado a)» for letter a) (Directriz 31: «letra a)»)."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "Art. único.Ciento cincuenta y nueve",
+            "target": "a286quinquies/CP",
+            "detail": "La nueva redacción de «a288/CP» cita «a286quinquies/CP», que no existe",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "New CP art. 288 as published cites «286 bis al 286 quinquies»; no art. 286 quinquies exists. The BOE consolidated text of the same version reads «286 quater»."
+          }
+        ],
+        "true_positives": 6,
+        "false_positives": 0,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2025-76",
+        "title": "Ley Orgánica 1/2025, de 2 de enero, de medidas en materia de eficiencia del Servicio Público de Justicia.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-76",
+        "lean_module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC",
+            "seconds": 4.0,
+            "peak_rss_mb": 825
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T0",
+            "seconds": 26.2,
+            "peak_rss_mb": 2865,
+            "text_chars": 9881
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T1",
+            "seconds": 24.0,
+            "peak_rss_mb": 1871,
+            "text_chars": 9508
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T2",
+            "seconds": 22.9,
+            "peak_rss_mb": 2313,
+            "text_chars": 8579
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T3",
+            "seconds": 18.8,
+            "peak_rss_mb": 1669,
+            "text_chars": 7205
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T4",
+            "seconds": 24.5,
+            "peak_rss_mb": 1803,
+            "text_chars": 9546
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T5",
+            "seconds": 24.4,
+            "peak_rss_mb": 1536,
+            "text_chars": 9792
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LECrim_LJCA_CC_T6",
+            "seconds": 0.9,
+            "peak_rss_mb": 526,
+            "text_chars": 215
+          }
+        ],
+        "laws": {
+          "BOE-A-1882-6036": {
+            "code": "LECrim",
+            "cutoff": "20250103",
+            "boe_changed_provisions": 19,
+            "parsed_targets": 20,
+            "found": 19,
+            "missed": [],
+            "extra": [
+              "a786bis"
+            ],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-1889-4763": {
+            "code": "CC",
+            "cutoff": "20250103",
+            "boe_changed_provisions": 6,
+            "parsed_targets": 6,
+            "found": 6,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-1998-16718": {
+            "code": "LJCA",
+            "cutoff": "20250103",
+            "boe_changed_provisions": 5,
+            "parsed_targets": 5,
+            "found": 5,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          }
+        },
+        "instructions_found": 31,
+        "instructions_parsed": 30,
+        "act_instructions_corpus": 228,
+        "act_instructions_corpus_parsed": 216,
+        "unhandled": [
+          {
+            "site": "Art. 1.Cuarenta y cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo II del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Cuarenta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo IV del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Cuarenta y seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo III del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Ochenta y cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la numeración de la rúbrica del capítulo II del título I del libro V, que pasa a ser el capítulo III."
+          },
+          {
+            "site": "Art. 1.Ochenta y uno",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la numeración de la rúbrica del capítulo I del título I del libro V, que pasa a ser el capítulo II."
+          },
+          {
+            "site": "Art. 1.Ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo I del título II del libro I:"
+          },
+          {
+            "site": "Art. 1.Seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del libro I:"
+          },
+          {
+            "site": "Art. 1.Setenta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del título I del libro V, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Setenta y siete",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del libro V, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Treinta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo VI del título IV del libro I, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Veinte",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo V del título IV del libro I:"
+          },
+          {
+            "site": "Art. 20.Nueve",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo V del título II del libro IV, que queda redactada como sigue:"
+          }
+        ],
+        "operations": 105,
+        "references_checked": 29,
+        "citations_checked": 34,
+        "faults": [
+          {
+            "kind": "wrongReference",
+            "site": "Art. 20.Trece",
+            "target": "a786bis/LECrim",
+            "detail": "La referencia viva «LECrim a746 → LECrim a786bis» sigue citando «a786bis/LECrim», renumerado a «a787bis/LECrim» sin disposición de concordancia",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. 20.13 renumbers LECrim art. 786 bis as 787 bis while art. 746 still cites «artículo 786 bis»; still in force."
+          }
+        ],
+        "true_positives": 1,
+        "false_positives": 0,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2025-76",
+        "title": "Ley Orgánica 1/2025, de 2 de enero, de medidas en materia de eficiencia del Servicio Público de Justicia.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-76",
+        "lean_module": "BillLint.Replay.LO1_2025_LOPJ_LEC",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC",
+            "seconds": 15.3,
+            "peak_rss_mb": 1104
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T0",
+            "seconds": 21.5,
+            "peak_rss_mb": 1120,
+            "text_chars": 7954
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T1",
+            "seconds": 26.2,
+            "peak_rss_mb": 1832,
+            "text_chars": 9289
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T2",
+            "seconds": 19.2,
+            "peak_rss_mb": 1503,
+            "text_chars": 7055
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T3",
+            "seconds": 11.9,
+            "peak_rss_mb": 1566,
+            "text_chars": 3922
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T4",
+            "seconds": 34.3,
+            "peak_rss_mb": 3753,
+            "text_chars": 11864
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T5",
+            "seconds": 14.1,
+            "peak_rss_mb": 1820,
+            "text_chars": 4883
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T6",
+            "seconds": 28.7,
+            "peak_rss_mb": 3207,
+            "text_chars": 9766
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T7",
+            "seconds": 23.6,
+            "peak_rss_mb": 1677,
+            "text_chars": 8718
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T8",
+            "seconds": 19.7,
+            "peak_rss_mb": 1798,
+            "text_chars": 7012
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T9",
+            "seconds": 25.3,
+            "peak_rss_mb": 1420,
+            "text_chars": 9182
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T10",
+            "seconds": 22.7,
+            "peak_rss_mb": 1401,
+            "text_chars": 8224
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T11",
+            "seconds": 27.9,
+            "peak_rss_mb": 1682,
+            "text_chars": 9831
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T12",
+            "seconds": 25.4,
+            "peak_rss_mb": 1056,
+            "text_chars": 9097
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T13",
+            "seconds": 27.6,
+            "peak_rss_mb": 2858,
+            "text_chars": 9824
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T14",
+            "seconds": 27.3,
+            "peak_rss_mb": 1010,
+            "text_chars": 9810
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T15",
+            "seconds": 26.3,
+            "peak_rss_mb": 1562,
+            "text_chars": 9507
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T16",
+            "seconds": 23.8,
+            "peak_rss_mb": 1212,
+            "text_chars": 8690
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T17",
+            "seconds": 26.5,
+            "peak_rss_mb": 1326,
+            "text_chars": 9812
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T18",
+            "seconds": 17.3,
+            "peak_rss_mb": 930,
+            "text_chars": 6340
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T19",
+            "seconds": 25.9,
+            "peak_rss_mb": 2085,
+            "text_chars": 9551
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T20",
+            "seconds": 24.3,
+            "peak_rss_mb": 1089,
+            "text_chars": 8817
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T21",
+            "seconds": 24.3,
+            "peak_rss_mb": 1293,
+            "text_chars": 8948
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T22",
+            "seconds": 26.1,
+            "peak_rss_mb": 1298,
+            "text_chars": 9451
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T23",
+            "seconds": 26.8,
+            "peak_rss_mb": 1214,
+            "text_chars": 9899
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T24",
+            "seconds": 26.0,
+            "peak_rss_mb": 1505,
+            "text_chars": 9696
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T25",
+            "seconds": 18.2,
+            "peak_rss_mb": 1003,
+            "text_chars": 6688
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T26",
+            "seconds": 23.7,
+            "peak_rss_mb": 1624,
+            "text_chars": 8585
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T27",
+            "seconds": 21.1,
+            "peak_rss_mb": 1095,
+            "text_chars": 7922
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T28",
+            "seconds": 22.9,
+            "peak_rss_mb": 1157,
+            "text_chars": 8403
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T29",
+            "seconds": 18.4,
+            "peak_rss_mb": 1314,
+            "text_chars": 6829
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T30",
+            "seconds": 25.8,
+            "peak_rss_mb": 1660,
+            "text_chars": 9823
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T31",
+            "seconds": 26.4,
+            "peak_rss_mb": 2336,
+            "text_chars": 9811
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T32",
+            "seconds": 21.8,
+            "peak_rss_mb": 1180,
+            "text_chars": 8419
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T33",
+            "seconds": 23.2,
+            "peak_rss_mb": 2835,
+            "text_chars": 8333
+          },
+          {
+            "module": "BillLint.Replay.LO1_2025_LOPJ_LEC_T34",
+            "seconds": 24.9,
+            "peak_rss_mb": 1105,
+            "text_chars": 9534
+          }
+        ],
+        "laws": {
+          "BOE-A-1985-12666": {
+            "code": "LOPJ",
+            "cutoff": "20250103",
+            "boe_changed_provisions": 113,
+            "parsed_targets": 113,
+            "found": 113,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-2000-323": {
+            "code": "LEC",
+            "cutoff": "20250103",
+            "boe_changed_provisions": 83,
+            "parsed_targets": 83,
+            "found": 83,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          }
+        },
+        "instructions_found": 197,
+        "instructions_parsed": 186,
+        "act_instructions_corpus": 228,
+        "act_instructions_corpus_parsed": 216,
+        "unhandled": [
+          {
+            "site": "Art. 1.Cuarenta y cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo II del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Cuarenta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo IV del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Cuarenta y seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo III del título III del libro II:"
+          },
+          {
+            "site": "Art. 1.Ochenta y cinco",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la numeración de la rúbrica del capítulo II del título I del libro V, que pasa a ser el capítulo III."
+          },
+          {
+            "site": "Art. 1.Ochenta y uno",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la numeración de la rúbrica del capítulo I del título I del libro V, que pasa a ser el capítulo II."
+          },
+          {
+            "site": "Art. 1.Ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo I del título II del libro I:"
+          },
+          {
+            "site": "Art. 1.Seis",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del libro I:"
+          },
+          {
+            "site": "Art. 1.Setenta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del título I del libro V, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Setenta y siete",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del libro V, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Treinta y ocho",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo VI del título IV del libro I, que queda redactada como sigue:"
+          },
+          {
+            "site": "Art. 1.Veinte",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo V del título IV del libro I:"
+          },
+          {
+            "site": "Art. 20.Nueve",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del capítulo V del título II del libro IV, que queda redactada como sigue:"
+          }
+        ],
+        "operations": 634,
+        "references_checked": 120,
+        "citations_checked": 157,
+        "faults": [
+          {
+            "kind": "refToInactive",
+            "site": "Art. 1.Treinta y siete",
+            "target": "a98/LOPJ",
+            "detail": "La referencia viva «CP dt5 → LOPJ a98» queda apuntando a un precepto suprimido («a98/LOPJ»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. 1.37 suppresses LOPJ art. 98 while LEC art. 46 and CP DT 5 cite it; both citations are still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. 1.Treinta y siete",
+            "target": "a98/LOPJ",
+            "detail": "La referencia viva «LEC a46 → LOPJ a98» queda apuntando a un precepto suprimido («a98/LOPJ»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. 1.37 suppresses LOPJ art. 98 while LEC art. 46 and CP DT 5 cite it; both citations are still in force."
+          },
+          {
+            "kind": "duplicateDesignation",
+            "site": "Art. 1.Veintitrés",
+            "target": "a86/LOPJ",
+            "detail": "El precepto «a86/LOPJ» ya existe y está vigente",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "«Se introduce un nuevo artículo 86» while LOPJ art. 86 was in force; the BOE records «Se modifica»."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. 1.Veintiséis",
+            "target": "a87ter/LOPJ",
+            "detail": "La referencia viva «LEC a49bis → LOPJ a87ter» queda apuntando a un precepto suprimido («a87ter/LOPJ»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "LOPJ art. 87 ter is suppressed while LEC art. 49 bis cites «artículo 87 ter de la Ley Orgánica del Poder Judicial» in an apartado the act leaves unchanged (it rewrites 49 bis.1 only)."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "Art. 22.Tres",
+            "target": "a23/LEC#4",
+            "detail": "El apartado «4» no existe en «a23/LEC»",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "«Se modifican los apartados 4 y 5 del artículo 23» while LEC art. 23 had apartados 1 to 3 only."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "Art. 22.Tres",
+            "target": "a23/LEC#5",
+            "detail": "El apartado «5» no existe en «a23/LEC»",
+            "verdict": "true",
+            "class": "instruction",
+            "reason": "Same instruction as apartado 4: apartado 5 did not exist."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "Art. 1.Veintitrés",
+            "target": "a778ter/LOPJ",
+            "detail": "La nueva redacción de «a86/LOPJ» cita «a778ter/LOPJ», que no existe",
+            "verdict": "false",
+            "class": "reference",
+            "reason": "New LOPJ art. 86 cites «los artículos 778 bis y 778 ter» of the LEC without naming it; the shared citation resolver attributes a bare citation to the citing law."
+          }
+        ],
+        "true_positives": 6,
+        "false_positives": 1,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2015-8167",
+        "title": "Ley Orgánica 7/2015, de 21 de julio, por la que se modifica la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-8167",
+        "lean_module": "BillLint.Replay.LO7_2015_LEC",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO7_2015_LEC",
+            "seconds": 1.0,
+            "peak_rss_mb": 565
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LEC_T0",
+            "seconds": 22.7,
+            "peak_rss_mb": 989,
+            "text_chars": 9988
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LEC_T1",
+            "seconds": 2.2,
+            "peak_rss_mb": 615,
+            "text_chars": 812
+          }
+        ],
+        "laws": {
+          "BOE-A-2000-323": {
+            "code": "LEC",
+            "cutoff": "20150722",
+            "boe_changed_provisions": 14,
+            "parsed_targets": 15,
+            "found": 14,
+            "missed": [],
+            "extra": [
+              "a118"
+            ],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 318
+          }
+        },
+        "instructions_found": 15,
+        "instructions_parsed": 15,
+        "act_instructions_corpus": 136,
+        "act_instructions_corpus_parsed": 135,
+        "unhandled": [
+          {
+            "site": "Art. único.Ciento cuatro",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del título II del libro VII, que queda redactada como sigue:"
+          }
+        ],
+        "operations": 36,
+        "references_checked": 7,
+        "citations_checked": 2,
+        "faults": [],
+        "true_positives": 0,
+        "false_positives": 0,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2015-8167",
+        "title": "Ley Orgánica 7/2015, de 21 de julio, por la que se modifica la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-8167",
+        "lean_module": "BillLint.Replay.LO7_2015_LJCA",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO7_2015_LJCA",
+            "seconds": 2.5,
+            "peak_rss_mb": 765
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LJCA_T0",
+            "seconds": 18.2,
+            "peak_rss_mb": 1310,
+            "text_chars": 7378
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LJCA_T1",
+            "seconds": 20.7,
+            "peak_rss_mb": 1533,
+            "text_chars": 8156
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LJCA_T2",
+            "seconds": 23.8,
+            "peak_rss_mb": 1546,
+            "text_chars": 9634
+          }
+        ],
+        "laws": {
+          "BOE-A-1998-16718": {
+            "code": "LJCA",
+            "cutoff": "20150722",
+            "boe_changed_provisions": 20,
+            "parsed_targets": 20,
+            "found": 20,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [
+              "s4_2",
+              "s5_2"
+            ],
+            "boe_changed_by_term_substitution_only": 2
+          }
+        },
+        "instructions_found": 5,
+        "instructions_parsed": 5,
+        "act_instructions_corpus": 136,
+        "act_instructions_corpus_parsed": 135,
+        "unhandled": [
+          {
+            "site": "Art. único.Ciento cuatro",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del título II del libro VII, que queda redactada como sigue:"
+          }
+        ],
+        "operations": 48,
+        "references_checked": 22,
+        "citations_checked": 14,
+        "faults": [
+          {
+            "kind": "refToInactive",
+            "site": "DF 3.Dos",
+            "target": "a99/LJCA",
+            "detail": "La referencia viva «LJCA a10 → LJCA a99» queda apuntando a un precepto suprimido («a99/LJCA»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "LJCA art. 10.5 and art. 110.1.b) cite art. 99, which DF 3.Dos suppresses; both citations are still in force (EsLaw.Faults)."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "DF 3.Dos",
+            "target": "a101/LJCA",
+            "detail": "La referencia viva «LJCA a10 → LJCA a101» queda apuntando a un precepto suprimido («a101/LJCA»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "LJCA art. 10.6 cites art. 101, which DF 3.Dos suppresses; still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "DF 3.Dos",
+            "target": "a96/LJCA#6",
+            "detail": "La referencia viva «LJCA a15 → LJCA a96.6» queda apuntando a un precepto suprimido («a96/LJCA»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "LJCA art. 15.1 cites art. 96.6, which DF 3.Dos suppresses; still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "DF 3.Dos",
+            "target": "a99/LJCA",
+            "detail": "La referencia viva «LJCA a110 → LJCA a99» queda apuntando a un precepto suprimido («a99/LJCA»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "LJCA art. 10.5 and art. 110.1.b) cite art. 99, which DF 3.Dos suppresses; both citations are still in force (EsLaw.Faults)."
+          },
+          {
+            "kind": "danglingRef",
+            "site": "DF 3.Uno",
+            "target": "a139/LJCA#1",
+            "detail": "La nueva redacción de «a93/LJCA» cita «a139/LJCA#1», que no existe",
+            "verdict": "false",
+            "class": "reference",
+            "reason": "Art. 139.1 exists in substance. The official text of DF 3.Cinco prints «1 En primera» without the period after the designator, so the subdivision parser finds no apartado 1."
+          }
+        ],
+        "true_positives": 4,
+        "false_positives": 1,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2015-8167",
+        "title": "Ley Orgánica 7/2015, de 21 de julio, por la que se modifica la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-8167",
+        "lean_module": "BillLint.Replay.LO7_2015_LOPJ",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ",
+            "seconds": 7.0,
+            "peak_rss_mb": 816
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T0",
+            "seconds": 18.6,
+            "peak_rss_mb": 1251,
+            "text_chars": 7451
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T1",
+            "seconds": 26.1,
+            "peak_rss_mb": 1243,
+            "text_chars": 9741
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T2",
+            "seconds": 23.9,
+            "peak_rss_mb": 1141,
+            "text_chars": 8897
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T3",
+            "seconds": 26.3,
+            "peak_rss_mb": 1189,
+            "text_chars": 9782
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T4",
+            "seconds": 23.0,
+            "peak_rss_mb": 951,
+            "text_chars": 8754
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T5",
+            "seconds": 25.7,
+            "peak_rss_mb": 904,
+            "text_chars": 9718
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T6",
+            "seconds": 25.0,
+            "peak_rss_mb": 1110,
+            "text_chars": 9682
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T7",
+            "seconds": 25.3,
+            "peak_rss_mb": 1170,
+            "text_chars": 9585
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T8",
+            "seconds": 19.9,
+            "peak_rss_mb": 908,
+            "text_chars": 7359
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T9",
+            "seconds": 25.0,
+            "peak_rss_mb": 2182,
+            "text_chars": 9667
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T10",
+            "seconds": 14.2,
+            "peak_rss_mb": 1645,
+            "text_chars": 5428
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T11",
+            "seconds": 13.5,
+            "peak_rss_mb": 1847,
+            "text_chars": 4936
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T12",
+            "seconds": 21.9,
+            "peak_rss_mb": 2078,
+            "text_chars": 8431
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T13",
+            "seconds": 19.2,
+            "peak_rss_mb": 1285,
+            "text_chars": 7453
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T14",
+            "seconds": 22.6,
+            "peak_rss_mb": 2085,
+            "text_chars": 8860
+          },
+          {
+            "module": "BillLint.Replay.LO7_2015_LOPJ_T15",
+            "seconds": 14.8,
+            "peak_rss_mb": 897,
+            "text_chars": 5620
+          }
+        ],
+        "laws": {
+          "BOE-A-1985-12666": {
+            "code": "LOPJ",
+            "cutoff": "20150722",
+            "boe_changed_provisions": 124,
+            "parsed_targets": 125,
+            "found": 122,
+            "missed": [
+              "a434",
+              "ac"
+            ],
+            "extra": [
+              "a411",
+              "a412",
+              "a413"
+            ],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 45
+          }
+        },
+        "instructions_found": 116,
+        "instructions_parsed": 115,
+        "act_instructions_corpus": 136,
+        "act_instructions_corpus_parsed": 135,
+        "unhandled": [
+          {
+            "site": "Art. único.Ciento cuatro",
+            "reason": "heading (rúbrica) of a structural unit only",
+            "text": "Se modifica la rúbrica del título II del libro VII, que queda redactada como sigue:"
+          }
+        ],
+        "operations": 360,
+        "references_checked": 37,
+        "citations_checked": 31,
+        "faults": [],
+        "true_positives": 0,
+        "false_positives": 0,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2023-4513",
+        "title": "Ley 2/2023, de 20 de febrero, reguladora de la protección de las personas que informen sobre infracciones normativas y de lucha contra la corrupción.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-4513",
+        "lean_module": "BillLint.Replay.Ley2_2023",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.Ley2_2023",
+            "seconds": 0.9,
+            "peak_rss_mb": 545
+          },
+          {
+            "module": "BillLint.Replay.Ley2_2023_T0",
+            "seconds": 5.6,
+            "peak_rss_mb": 766,
+            "text_chars": 2435
+          }
+        ],
+        "laws": {
+          "BOE-A-1998-16718": {
+            "code": "LJCA",
+            "cutoff": "20230221",
+            "boe_changed_provisions": 2,
+            "parsed_targets": 2,
+            "found": 2,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-2017-12902": {
+            "code": "LCSP",
+            "cutoff": "20230221",
+            "boe_changed_provisions": 1,
+            "parsed_targets": 1,
+            "found": 1,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-2018-16673": {
+            "code": "LOPDGDD",
+            "cutoff": "20230221",
+            "boe_changed_provisions": 1,
+            "parsed_targets": 1,
+            "found": 1,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          }
+        },
+        "instructions_found": 4,
+        "instructions_parsed": 4,
+        "act_instructions_corpus": 4,
+        "act_instructions_corpus_parsed": 4,
+        "unhandled": [],
+        "operations": 11,
+        "references_checked": 16,
+        "citations_checked": 0,
+        "faults": [],
+        "true_positives": 0,
+        "false_positives": 0,
+        "unreviewed": 0
+      },
+      {
+        "act": "BOE-A-2018-17995",
+        "title": "Real Decreto 1512/2018, de 28 de diciembre, por el que se modifican el Reglamento del Impuesto sobre el Valor Añadido, aprobado por el Real Decreto 1624/1992, de 29 de diciembre, el Reglamento por el que se regulan las obligaciones de facturación, aprobado por el Real Decreto 1619/2012, de 30 de noviembre, el Reglamento General de las actuaciones y los procedimientos de gestión e inspección tributaria y de desarrollo de las normas comunes de los procedimientos de aplicación de los tributos, aprobado por el Real Decreto 1065/2007, de 27 de julio, y el Reglamento de los Impuestos Especiales, aprobado por el Real Decreto 1165/1995, de 7 de julio.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-17995",
+        "lean_module": "BillLint.Replay.RD1512_2018",
+        "lean_modules": [
+          {
+            "module": "BillLint.Replay.RD1512_2018",
+            "seconds": 5.9,
+            "peak_rss_mb": 1050
+          },
+          {
+            "module": "BillLint.Replay.RD1512_2018_T0",
+            "seconds": 22.9,
+            "peak_rss_mb": 1107,
+            "text_chars": 9800
+          }
+        ],
+        "laws": {
+          "BOE-A-1992-28925": {
+            "code": "RIVA",
+            "cutoff": "20181229",
+            "boe_changed_provisions": 15,
+            "parsed_targets": 14,
+            "found": 14,
+            "missed": [
+              "a26bis"
+            ],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          },
+          "BOE-A-2007-15984": {
+            "code": "RGAT",
+            "cutoff": "20181229",
+            "boe_changed_provisions": 6,
+            "parsed_targets": 6,
+            "found": 6,
+            "missed": [],
+            "extra": [],
+            "boe_changed_heading_blocks": [],
+            "boe_changed_by_term_substitution_only": 0
+          }
+        },
+        "instructions_found": 21,
+        "instructions_parsed": 20,
+        "act_instructions_corpus": 21,
+        "act_instructions_corpus_parsed": 20,
+        "unhandled": [
+          {
+            "site": "Art. primero.Tres",
+            "reason": "compound dotted designation (apartado Dos.1.1.º)",
+            "text": "Se modifica el primer párrafo del apartado Uno y el tercer párrafo del apartado Dos.1.1.º, del artículo 26 bis, que quedan redactados de la siguiente forma:"
+          }
+        ],
+        "operations": 72,
+        "references_checked": 57,
+        "citations_checked": 26,
+        "faults": [
+          {
+            "kind": "wrongReference",
+            "site": "Art. primero.Cinco",
+            "target": "a43/RIVA#2/b",
+            "detail": "Cita mal formada («el párrafo a)»): nivel erróneo: use «letra a)» en lugar de «párrafo a)»",
+            "verdict": "true",
+            "class": "style",
+            "reason": "New RIVA art. 43.2.b) says «el párrafo a) anterior» for letter a) of the same apartado (Directriz 31: «letra a)»)."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. tercero.Cuatro",
+            "target": "a36/RGAT",
+            "detail": "La referencia viva «RIVA a63 → RGAT a36» queda apuntando a un precepto suprimido («a36/RGAT»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. tercero.Cuatro suppresses RGAT art. 36 while RGAT art. 104 and DT 3 cite «artículo 36 de este Reglamento» and RIVA arts. 63 and 64 cite «los artículos 33 a 36» of the RGAT; all four citations are still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. tercero.Cuatro",
+            "target": "a36/RGAT",
+            "detail": "La referencia viva «RIVA a64 → RGAT a36» queda apuntando a un precepto suprimido («a36/RGAT»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. tercero.Cuatro suppresses RGAT art. 36 while RGAT art. 104 and DT 3 cite «artículo 36 de este Reglamento» and RIVA arts. 63 and 64 cite «los artículos 33 a 36» of the RGAT; all four citations are still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. tercero.Cuatro",
+            "target": "a36/RGAT",
+            "detail": "La referencia viva «RGAT a104 → RGAT a36» queda apuntando a un precepto suprimido («a36/RGAT»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. tercero.Cuatro suppresses RGAT art. 36 while RGAT art. 104 and DT 3 cite «artículo 36 de este Reglamento» and RIVA arts. 63 and 64 cite «los artículos 33 a 36» of the RGAT; all four citations are still in force."
+          },
+          {
+            "kind": "refToInactive",
+            "site": "Art. tercero.Cuatro",
+            "target": "a36/RGAT",
+            "detail": "La referencia viva «RGAT dt3 → RGAT a36» queda apuntando a un precepto suprimido («a36/RGAT»)",
+            "verdict": "true",
+            "class": "reference",
+            "reason": "Art. tercero.Cuatro suppresses RGAT art. 36 while RGAT art. 104 and DT 3 cite «artículo 36 de este Reglamento» and RIVA arts. 63 and 64 cite «los artículos 33 a 36» of the RGAT; all four citations are still in force."
+          }
+        ],
+        "true_positives": 5,
+        "false_positives": 0,
+        "unreviewed": 0
+      }
+    ]
+  }
 }
